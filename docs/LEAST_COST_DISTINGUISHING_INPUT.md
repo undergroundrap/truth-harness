@@ -114,6 +114,34 @@ stdin (`-`). Neither the plan nor the instance replay is a kernel proof.
 These steps cover one checked reduction, not the composition of arbitrary
 results across engines.
 
+### Recover a word from labels
+
+An independent producer does not have to guess the original word. With a
+[`truth-harness.automata-cost-handoff-labels.v0` packet](../fixtures/weighted-paths/automata-handoff-labels.json),
+send only the bound query and graph hashes and the proposed `labels`;
+do not send a `claim` or replacement graph.
+
+```sh
+node tools/automata-cost-handoff.mjs recover fixtures/weighted-paths/automata-handoff-query.json fixtures/weighted-paths/automata-handoff-labels.json
+```
+
+Recovery checks the weighted certificate first. It selects the reachable
+mismatch vertex with the lowest exact distance, breaking ties by vertex
+index. It follows the first ranked tight predecessor for each vertex in
+the ordered product graph, then translates those exact edges into symbols.
+Strictly decreasing ranks prevent zero-cost cycles from trapping the
+backward walk. The word is empty if the selected vertex is the starting
+pair. A different mismatch at cost zero can win the vertex-index tie-break.
+If no mismatch is reachable, the claim is `no_distinguishing_word`.
+
+The result is `recovered` (exit 0) only after the existing original-machine
+replay accepts the constructed claim. The report includes the original
+labels hash, selected vertex, product edge indices, and the exact
+`submission_json` string for ordinary `replay`. Unsupported, invalid,
+rejected, or unreplayable evidence does not return a successful recovery.
+This is witness extraction from supplied, checked distances, not a path
+solver, automatic route selection, or kernel-backed proof.
+
 ## One-Command Offline Replay
 
 With the reviewed local Lean pilot image (below) and a local Truth Harness
