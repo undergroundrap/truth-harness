@@ -1,0 +1,113 @@
+import { createHash } from "node:crypto";
+import { realpath } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { boundedInput } from "./pit-witness.mjs";
+import { parseUniqueJson } from "./unique-json.mjs";
+
+const limit = 64;
+const index = z.number().int().min(0).max(limit - 1);
+const integer = z.string().regex(/^(?:0|-?[1-9][0-9]{0,127})$/u);
+const problemSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.assignment-problem.v0"),
+  size: z.number().int().min(1).max(limit),
+  edges: z.array(z.tuple([index, index, integer])).max(limit * limit),
+});
+const certificateSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.assignment-certificate.v0"),
+  columns: z.array(index).max(limit),
+  row_potentials: z.array(integer).max(limit),
+  column_potentials: z.array(integer).max(limit),
+});
+const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+const report = fields => ({
+  schema_version: "truth-harness.assignment-certificate-report.v0",
+  scope: "supplied-square-assignment-with-signed-integer-costs",
+  proof_checker_backed: false,
+  ...fields,
+});
+
+function read(raw, schema) {
+  if (typeof raw !== "string" || Buffer.byteLength(raw, "utf8") > 65536) return null;
+  try {
+    const value = parseUniqueJson(raw, { naturalNumbersOnly: true });
+    // Reject all extra fields before schema parsing, including prototype-like JSON keys.
+    if (!value || typeof value !== "object" || Array.isArray(value)
+      || Object.keys(value).some(key => !Object.hasOwn(schema.shape, key))) return null;
+    const result = schema.safeParse(value);
+    return result.success ? result.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function checkAssignmentCertificate(problemRaw, certificateRaw) {
+  const problem = read(problemRaw, problemSchema);
+  if (!problem) return report({ status: "invalid", input: "problem", error: "invalid_problem_shape" });
+  const { size, edges } = problem;
+  const costs = Array.from({ length: size }, () => Array(size));
+  for (const [edge_index, [row, column, price]] of edges.entries()) {
+    if (row >= size || column >= size) {
+      return report({ status: "invalid", input: "problem", error: "edge_out_of_range", edge_index });
+    }
+    if (costs[row][column] !== undefined) {
+      return report({ status: "invalid", input: "problem", error: "duplicate_edge", edge_index });
+    }
+    costs[row][column] = BigInt(price);
+  }
+
+  const certificate = read(certificateRaw, certificateSchema);
+  if (!certificate) return report({ status: "invalid", input: "certificate", error: "invalid_certificate_shape" });
+  const { columns, row_potentials, column_potentials } = certificate;
+  if ([columns, row_potentials, column_potentials].some(values => values.length !== size)
+    || columns.some(column => column >= size)) {
+    return report({ status: "invalid", input: "certificate", error: "certificate_dimensions" });
+  }
+
+  const context = { problem_sha256: hash(problemRaw), certificate_sha256: hash(certificateRaw),
+    size, edge_count: edges.length };
+  const reject = failure => report({ status: "rejected", ...context, failure });
+  const seen = new Set();
+  let objective = 0n;
+  for (const [row, column] of columns.entries()) {
+    if (seen.has(column)) return reject({ condition: "assignment_not_bijective", row, column });
+    seen.add(column);
+    const price = costs[row][column];
+    if (price === undefined) return reject({ condition: "forbidden_pair", row, column });
+    objective += price;
+  }
+
+  const u = row_potentials.map(BigInt), v = column_potentials.map(BigInt);
+  for (const [row, column] of edges) {
+    const bound = u[row] + v[column], price = costs[row][column];
+    if (bound > price) return reject({ condition: "dual_constraint", row, column,
+      bound: String(bound), cost: String(price) });
+  }
+
+  for (const [row, column] of columns.entries()) {
+    const bound = u[row] + v[column], price = costs[row][column];
+    if (bound !== price) return reject({ condition: "selected_edge_not_tight", row, column,
+      bound: String(bound), cost: String(price) });
+  }
+
+  const lower = [...u, ...v].reduce((sum, price) => sum + price, 0n);
+  return report({ status: "accepted", ...context, objective: String(objective), lower_bound: String(lower) });
+}
+
+const main = import.meta.main ?? (process.argv[1] &&
+  await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
+if (main) {
+  const args = process.argv.slice(2);
+  let result;
+  if (args.length !== 2 || args.some(arg => arg.startsWith("--")) || args.every(arg => arg === "-")) {
+    result = report({ status: "invalid", error: "Usage: assignment-certificate.mjs <problem.json|-> <certificate.json|->" });
+  } else {
+    try {
+      result = checkAssignmentCertificate(await boundedInput(args[0]), await boundedInput(args[1]));
+    } catch {
+      result = report({ status: "invalid", error: "input_read_failed" });
+    }
+  }
+  console.log(JSON.stringify(result, null, 2));
+  process.exitCode = result.status === "accepted" ? 0 : result.status === "rejected" ? 1 : 2;
+}

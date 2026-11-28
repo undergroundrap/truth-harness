@@ -1,0 +1,50 @@
+{
+  "schema_version": "truth-harness.lean-automata-cost-check.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "theorems": [
+    "word_walk_cost_iff",
+    "least_cost_distinguishing_word",
+    "no_distinguishing_word_of_unreachable_mismatches"
+  ],
+  "lean_version": "4.36.0",
+  "checker": "lake comparator",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "evidence_scope": "bundled-lean-deterministic-automata-least-cost-distinguishing-word",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "input_sha256": {
+    "Challenge.lean": "5e1d997690c955d15665c6e788a596c461644eb3867e4a5b21ca40950ddfca2c",
+    "WeightedModel.lean": "dee14a9d4f1138aef845a987c47df59ad7095763897c346931b5e59c27e389db",
+    "WeightedSoundness.lean": "60a11e7230014a38bca5cabb2f10a6b2c9e22fe07ba6ebaf8e3b2a18f0fe193f",
+    "AutomataCostModel.lean": "e80fc626b17501bca8aa0a20fc648c5d3b7ff54f33d0b10f20db5da1157f4f4f",
+    "Solution.lean": "32ec1fd578f5e0e15dc48871230d0dcee008284219445c681fc7b70812afde36",
+    "lakefile.toml": "cc20938ef72a16f6c443ba8ae30c572016619806425e0c4b6eeede7c41d98552"
+  },
+  "comparator_config_sha256": "0bbd1ddd1a05cd29bb9600343857aebb989b0ecbc3ec2d56cb7dc8f2137121c8",
+  "negative_controls": {
+    "different_statement": {
+      "status": "rejected",
+      "reason": "statement_mismatch",
+      "candidate_sha256": "392b934641f104be8025d8cadda930938f20e38911e119063e475994b404c6cf",
+      "comparator_config_sha256": "5297051da1b540134b9c96f83b61a3bbddb105dce528cf415344461b7fae6d3d"
+    },
+    "unfinished_proof": {
+      "status": "rejected",
+      "reason": "forbidden_axiom",
+      "candidate_sha256": "5e1d997690c955d15665c6e788a596c461644eb3867e4a5b21ca40950ddfca2c",
+      "comparator_config_sha256": "445d297628877131be48e4c301042d2c2551e065ef74065c2a75b64225052256"
+    }
+  },
+  "limitations": [
+    "The theorem covers the mathematical model, not a runtime automaton encoder, producer, or certificate checker.",
+    "Total deterministic symbol transitions with natural-number fees; no epsilon moves or negative costs.",
+    "Offline Docker runtime settings are required but are not attested by this receipt.",
+    "Standalone theorem receipt; not admissible to the general workspace proof gate."
+  ]
+}
