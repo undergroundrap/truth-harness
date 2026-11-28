@@ -1,0 +1,6 @@
+{
+  "schema_version": "truth-harness.automata-cost-handoff-labels.v0",
+  "query_sha256": "d24cf02bc4d3a29906eb6b251c49e9a28af41e138f8f7f5b1e650bc9358342bc",
+  "graph_sha256": "76039e365ac8a7f1d5bc9bafc903faf33ca7a5e1673732690523d6569a8bf628",
+  "labels": [{"distance":"0","rank":0},null,null,null,{"distance":"4","rank":1},null,null,{"distance":"9","rank":3},{"distance":"8","rank":2}]
+}

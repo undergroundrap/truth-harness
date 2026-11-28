@@ -63,7 +63,7 @@ function readRequest(raw) {
   return input;
 }
 
-function checkRequest({ vertex_count, source, edges, labels }, requestHash) {
+function checkRequest({ vertex_count, source, edges, labels }, requestHash, predecessorEdges) {
   const context = { request_sha256: requestHash,
     vertex_count, edge_count: edges.length, source };
   const reject = failure => report({ status: "rejected", ...context, failure });
@@ -80,7 +80,10 @@ function checkRequest({ vertex_count, source, edges, labels }, requestHash) {
       return reject({ condition: "edge_bound", reason: distances[to] === null ? "unlabeled_successor" : "bound_exceeded",
         edge_index, from, to, weight, from_label: labels[from], label: labels[to], upper_bound: String(bound) });
     }
-    if (distances[to] === bound && labels[from].rank < labels[to].rank) rankedPredecessor[to] = 1;
+    if (distances[to] === bound && labels[from].rank < labels[to].rank) {
+      if (predecessorEdges && !rankedPredecessor[to] && to !== source) predecessorEdges[to] = edge_index;
+      rankedPredecessor[to] = 1;
+    }
   }
 
   let labeled_count = 0;
@@ -94,9 +97,13 @@ function checkRequest({ vertex_count, source, edges, labels }, requestHash) {
   return report({ status: "accepted", ...context, labeled_count, unlabeled_count: vertex_count - labeled_count });
 }
 
-export function inspectWeightedPathCertificate(raw) {
+export function inspectWeightedPathCertificate(raw, { withPredecessors = false } = {}) {
   const request = readRequest(raw);
-  return { request, report: checkRequest(request, createHash("sha256").update(raw).digest("hex")) };
+  const predecessors = withPredecessors ? Array(request.vertex_count).fill(null) : undefined;
+  const verdict = checkRequest(request, createHash("sha256").update(raw).digest("hex"), predecessors);
+  return verdict.status === "accepted" && predecessors
+    ? { request, report: verdict, predecessor_edge_indices: predecessors }
+    : { request, report: verdict };
 }
 
 export function checkWeightedPathCertificate(raw) {
