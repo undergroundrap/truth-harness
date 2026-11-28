@@ -1,0 +1,8 @@
+{
+  "schema_version": "truth-harness.automata-cost-query.v0",
+  "alphabet": ["r", "t"],
+  "fees": ["4", "2"],
+  "fee_overrides": [[2, 2, "t", "1"]],
+  "left": { "start": 0, "accepting": [2], "transitions": [[1,0],[2,1],[2,2]] },
+  "right": { "start": 0, "accepting": [2], "transitions": [[1,0],[2,1],[2,1]] }
+}

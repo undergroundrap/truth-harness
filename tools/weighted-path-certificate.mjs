@@ -32,6 +32,14 @@ function rejectUnknownFields(value, shape, path) {
   }
 }
 
+export function isWeightedPathLabelArray(value) {
+  return Array.isArray(value) && value.length <= vertexLimit && value.every(label => label === null
+    || (label && typeof label === "object" && !Array.isArray(label)
+      && Object.keys(label).length === 2 && Object.hasOwn(label, "distance") && Object.hasOwn(label, "rank")
+      && typeof label.distance === "string" && typeof label.rank === "number"
+      && labelSchema.safeParse(label).success));
+}
+
 function readRequest(raw) {
   if (typeof raw !== "string" || Buffer.byteLength(raw, "utf8") > 65536) {
     throw new Error("Expected certificate JSON text of at most 65536 bytes");
