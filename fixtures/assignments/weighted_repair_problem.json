@@ -1,0 +1,6 @@
+{
+  "schema_version": "truth-harness.assignment-weighted-repair-problem.v0",
+  "size": 3,
+  "existing_edges": [[0,0],[1,1]],
+  "allowed_additions": [[2,2,"9007199254740997"],[1,2,"3"],[2,1,"9007199254740993"]]
+}

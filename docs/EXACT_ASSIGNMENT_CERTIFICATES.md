@@ -85,6 +85,41 @@ not establish that its repair is nonoptimal. There is no kernel-backed
 repair receipt, solver, restricted-addition policy, or weighted repair
 objective in this lane.
 
+## Check a weighted, restricted repair
+
+```sh
+node tools/assignment-certificate.mjs fixtures/assignments/weighted_repair_problem.json fixtures/assignments/weighted_repair_certificate.json
+node tools/assignment-certificate.mjs fixtures/assignments/restricted_repair_problem.json fixtures/assignments/restricted_repair_certificate.json
+```
+
+In the separately versioned `truth-harness.assignment-weighted-repair-problem.v0`
+model, `existing_edges` are zero-based `[row, column]` pairs that cost
+nothing to keep. `allowed_additions` are `[row, column, "price"]` triples
+with canonical nonnegative integer strings of at most 128 digits.
+A pair may appear only once across both lists. A pair in neither list
+cannot be added. The same size and file limits apply.
+
+- A `truth-harness.assignment-weighted-repair-certificate.v0` uses the
+  same permutation and signed potentials as the minimum-cost certificate.
+  This version allows up to 130 digits per potential: a chain of tight
+  pairs can require potentials wider than any individual 128-digit price.
+  The checker verifies them on every existing or permitted pair with the
+  appropriate price. The chosen pairs that are not already present are
+  exactly the links purchased. The receipt concludes
+  `minimum_cost_repair` and reports the chosen `columns`, priced
+  `added_edges`, exact `objective`, and exact `lower_bound`.
+- A `truth-harness.assignment-restricted-repair-infeasibility-certificate.v0`
+  contains nonempty `rows` only, aside from its version. The checker
+  recomputes the complete neighborhood in the graph with every permitted
+  addition included, even if an addition costs a great deal. If the
+  neighborhood is too small, the receipt concludes `no_permitted_repair`.
+
+The first fixture demonstrates that two purchased links can cost less than
+one. The second demonstrates that unrestricted repair may exist even if
+restricted repair does not. The unit-count and original-graph certificate
+versions are not accepted on this model. There is no search, budgeted
+impossibility check, or kernel verification of the translation or instance.
+
 ## Replay the general theorem
 
 With the locally reviewed Lean 4.36.0 / NanoDa pilot base available, build

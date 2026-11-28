@@ -13,6 +13,13 @@ const problemSchema = z.strictObject({
   size: z.number().int().min(1).max(limit),
   edges: z.array(z.tuple([index, index, integer])).max(limit * limit),
 });
+const additionCost = z.string().regex(/^(?:0|[1-9][0-9]{0,127})$/u);
+const weightedProblemSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.assignment-weighted-repair-problem.v0"),
+  size: z.number().int().min(1).max(limit),
+  existing_edges: z.array(z.tuple([index, index])).max(limit * limit),
+  allowed_additions: z.array(z.tuple([index, index, additionCost])).max(limit * limit),
+});
 const certificateSchema = z.strictObject({
   schema_version: z.literal("truth-harness.assignment-certificate.v0"),
   columns: z.array(index).max(limit),
@@ -28,12 +35,25 @@ const repairSchema = z.strictObject({
   columns: z.array(index).max(limit),
   rows: z.array(index).max(limit),
 });
+// An integer dual may need magnitudes up to size times the largest price.
+const weightedPotential = z.string().regex(/^(?:0|-?[1-9][0-9]{0,129})$/u);
+const weightedCertificateSchema = certificateSchema.extend({
+  schema_version: z.literal("truth-harness.assignment-weighted-repair-certificate.v0"),
+  row_potentials: z.array(weightedPotential).max(limit),
+  column_potentials: z.array(weightedPotential).max(limit),
+});
+const restrictedHallSchema = hallSchema.extend({
+  schema_version: z.literal("truth-harness.assignment-restricted-repair-infeasibility-certificate.v0"),
+});
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const report = fields => ({
   schema_version: "truth-harness.assignment-certificate-report.v0",
   scope: "supplied-square-assignment-with-signed-integer-costs",
   proof_checker_backed: false,
   ...fields,
+});
+const invalidDimensions = ({ scope }) => report({
+  ...(scope ? { scope } : {}), status: "invalid", input: "certificate", error: "certificate_dimensions",
 });
 
 function read(raw, ...schemas) {
@@ -54,7 +74,7 @@ function read(raw, ...schemas) {
 
 function deriveHallWitness({ size, edges }, rows, context) {
   if (rows.length > size || rows.some(row => row >= size)) {
-    return { rejection: report({ status: "invalid", input: "certificate", error: "certificate_dimensions" }) };
+    return { rejection: invalidDimensions(context) };
   }
   const selected = new Set();
   for (const row of rows) {
@@ -87,7 +107,7 @@ function checkHallWitness(witness, context) {
 function checkMinimumRepair(columns, costs, witness, context) {
   const size = costs.length;
   if (columns.length !== size || columns.some(column => column >= size)) {
-    return report({ status: "invalid", input: "certificate", error: "certificate_dimensions" });
+    return invalidDimensions(context);
   }
   const used = new Set(), addedEdges = [];
   for (const [row, column] of columns.entries()) {
@@ -112,36 +132,12 @@ function checkMinimumRepair(columns, costs, witness, context) {
     columns, added_edges: addedEdges, witness });
 }
 
-export function checkAssignmentCertificate(problemRaw, certificateRaw) {
-  const problem = read(problemRaw, problemSchema);
-  if (!problem) return report({ status: "invalid", input: "problem", error: "invalid_problem_shape" });
-  const { size, edges } = problem;
-  const costs = Array.from({ length: size }, () => Array(size));
-  for (const [edge_index, [row, column, price]] of edges.entries()) {
-    if (row >= size || column >= size) {
-      return report({ status: "invalid", input: "problem", error: "edge_out_of_range", edge_index });
-    }
-    if (costs[row][column] !== undefined) {
-      return report({ status: "invalid", input: "problem", error: "duplicate_edge", edge_index });
-    }
-    costs[row][column] = BigInt(price);
-  }
-
-  const certificate = read(certificateRaw, certificateSchema, hallSchema, repairSchema);
-  if (!certificate) return report({ status: "invalid", input: "certificate", error: "invalid_certificate_shape" });
-  const context = { problem_sha256: hash(problemRaw), certificate_sha256: hash(certificateRaw),
-    size, edge_count: edges.length };
-  if (Object.hasOwn(certificate, "rows")) {
-    const { rejection, witness } = deriveHallWitness(problem, certificate.rows, context);
-    if (rejection) return rejection;
-    if (Object.hasOwn(certificate, "columns")) return checkMinimumRepair(certificate.columns, costs, witness, context);
-    return checkHallWitness(witness, context);
-  }
-
+function checkOptimalAssignment(edges, costs, certificate, context) {
+  const size = costs.length;
   const { columns, row_potentials, column_potentials } = certificate;
   if ([columns, row_potentials, column_potentials].some(values => values.length !== size)
     || columns.some(column => column >= size)) {
-    return report({ status: "invalid", input: "certificate", error: "certificate_dimensions" });
+    return invalidDimensions(context);
   }
 
   const reject = failure => report({ status: "rejected", ...context, failure });
@@ -170,6 +166,53 @@ export function checkAssignmentCertificate(problemRaw, certificateRaw) {
 
   const lower = [...u, ...v].reduce((sum, price) => sum + price, 0n);
   return report({ status: "accepted", ...context, objective: String(objective), lower_bound: String(lower) });
+}
+
+export function checkAssignmentCertificate(problemRaw, certificateRaw) {
+  const problem = read(problemRaw, problemSchema, weightedProblemSchema);
+  if (!problem) return report({ status: "invalid", input: "problem", error: "invalid_problem_shape" });
+  const { size } = problem;
+  const weighted = Object.hasOwn(problem, "allowed_additions");
+  const edges = weighted
+    ? [...problem.existing_edges.map(([row, column]) => [row, column, "0"]), ...problem.allowed_additions]
+    : problem.edges;
+  const scope = weighted ? { scope: "supplied-square-assignment-with-restricted-nonnegative-addition-costs" } : {};
+  const costs = Array.from({ length: size }, () => Array(size));
+  for (const [edge_index, [row, column, price]] of edges.entries()) {
+    if (row >= size || column >= size) {
+      return report({ ...scope, status: "invalid", input: "problem", error: "edge_out_of_range", edge_index });
+    }
+    if (costs[row][column] !== undefined) {
+      return report({ ...scope, status: "invalid", input: "problem", error: "duplicate_edge", edge_index });
+    }
+    costs[row][column] = BigInt(price);
+  }
+
+  const certificate = weighted
+    ? read(certificateRaw, weightedCertificateSchema, restrictedHallSchema)
+    : read(certificateRaw, certificateSchema, hallSchema, repairSchema);
+  if (!certificate) {
+    return report({ ...scope, status: "invalid", input: "certificate", error: "invalid_certificate_shape" });
+  }
+  const context = { ...scope, problem_sha256: hash(problemRaw), certificate_sha256: hash(certificateRaw),
+    size, edge_count: edges.length };
+  if (Object.hasOwn(certificate, "rows")) {
+    const { rejection, witness } = deriveHallWitness({ size, edges }, certificate.rows, context);
+    if (rejection) return rejection;
+    if (Object.hasOwn(certificate, "columns")) return checkMinimumRepair(certificate.columns, costs, witness, context);
+    const verdict = checkHallWitness(witness, context);
+    return weighted && verdict.status === "accepted" ? { ...verdict, conclusion: "no_permitted_repair" } : verdict;
+  }
+
+  const verdict = checkOptimalAssignment(edges, costs, certificate, context);
+  if (!weighted || verdict.status !== "accepted") return verdict;
+  const additions = new Map(problem.allowed_additions.map(([i, j, price]) => [i * size + j, price]));
+  const { columns } = certificate;
+  const added_edges = columns.flatMap((j, i) => {
+    const price = additions.get(i * size + j);
+    return price === undefined ? [] : [[i, j, price]];
+  });
+  return { ...verdict, conclusion: "minimum_cost_repair", columns, added_edges };
 }
 
 const main = import.meta.main ?? (process.argv[1] &&

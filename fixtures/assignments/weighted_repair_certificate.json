@@ -1,0 +1,6 @@
+{
+  "schema_version": "truth-harness.assignment-weighted-repair-certificate.v0",
+  "columns": [0,2,1],
+  "row_potentials": ["0","0","9007199254740993"],
+  "column_potentials": ["0","0","3"]
+}
