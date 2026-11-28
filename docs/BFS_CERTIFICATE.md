@@ -94,6 +94,9 @@ that the Python producer is correct on all inputs. Weighted edges are outside
 the theorem. The runtime certificate report remains non-kernel-backed, and the
 theorem receipt cannot close unrelated proof gates.
 
+See the separate [weighted certificate theorem](WEIGHTED_PATH_CERTIFICATE.md)
+for the ranked predecessor conditions used with nonnegative integer weights.
+
 ## Independent Producer Gate
 
 The [producer test](../tools/bfs-producer-gate.test.js) runs as part of
