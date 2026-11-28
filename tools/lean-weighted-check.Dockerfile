@@ -1,5 +1,7 @@
 ARG LEAN_PILOT_BASE=truth-harness:lean-prefix-check
-FROM ${LEAN_PILOT_BASE}
+ARG DEPENDENCY_BASE=truth-harness:dev
+FROM ${DEPENDENCY_BASE} AS dependencies
+FROM ${LEAN_PILOT_BASE} AS weighted
 
 COPY docs/examples/lean-weighted-check/WeightedModel.lean \
      docs/examples/lean-weighted-check/Challenge.lean \
@@ -18,3 +20,13 @@ ENV LEAN_NUM_THREADS=2
 USER node
 WORKDIR /opt/weighted-path-proof
 ENTRYPOINT ["node", "/opt/weighted-path-proof/lean-weighted-check.mjs"]
+
+FROM weighted AS automata-replay
+COPY --from=dependencies /workspace/node_modules/zod /opt/automata-replay/node_modules/zod
+COPY tools/automata-cost-replay.mjs tools/automata-cost-applicability.mjs \
+     tools/weighted-path-certificate.mjs tools/pit-witness.mjs tools/unique-json.mjs /opt/automata-replay/
+ENV TRUTH_HARNESS_AUTOMATA_REPLAY=1
+WORKDIR /opt/automata-replay
+ENTRYPOINT ["node", "/opt/automata-replay/automata-cost-replay.mjs", "--in-container"]
+
+FROM weighted AS weighted-default

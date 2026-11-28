@@ -71,10 +71,66 @@ rechecks the distance certificate, and validates the claimed word or absence.
 and refers to the matching theorem, but does not replay Lean, certify the
 upstream decoder, or admit a proof into the workspace.
 
+## One-Command Offline Replay
+
+With the reviewed local Lean pilot image (below) and a local Truth Harness
+development image named `truth-harness:dev`, build the combined image once
+using Docker BuildKit:
+
+```sh
+docker build --platform linux/amd64 --network none -f tools/lean-weighted-check.Dockerfile --target automata-replay -t truth-harness:automata-cost-replay .
+```
+
+Use `--build-arg LEAN_PILOT_BASE=<local-tag>` or
+`--build-arg DEPENDENCY_BASE=<local-tag>` if those images have different
+local names. The combined image copies the current checkout's fixed proof
+sources and checker; it does not fetch proof dependencies. If a development
+base is missing, build the standard Dockerfile's `dev` target first, which may
+need network access to provision dependencies. The replay itself does not.
+
+From the repository root, run the checked-in model and its
+[certificate](../fixtures/weighted-paths/chunked-newline-certificate.json):
+
+```sh
+node tools/automata-cost-replay.mjs fixtures/weighted-paths/chunked-newline-model.json fixtures/weighted-paths/chunked-newline-certificate.json
+```
+
+Replace these paths to use your own model and certificate. One input can be
+`-` for stdin. The launcher streams the exact validated UTF-8 bytes into a
+non-root, read-only Docker container with no network, pulls, or host mounts.
+It does not accept a saved receipt as a substitute for either input or run
+caller-supplied Lean code. A local Docker Unix socket or Windows named pipe
+is required. TCP and SSH daemon endpoints are refused before any input is
+sent.
+
+- `instance` records applicability, the exact model and certificate hashes,
+  and the checked result for that model. `theorem_replay` stays `not_run`
+  unless the instance passes.
+- A passing instance triggers the fixed Lean/NanoDa comparator with both
+  rejection controls. On success, `theorem_replay` contains that freshly
+  emitted theorem receipt, the matching theorem name, and the hash of the
+  exact comparator runner stdout. This binds evidence for replay; it is
+  not a signature or an attestation of the Docker host.
+- The fixed runner's deterministic stdout must match the reviewed
+  [golden receipt](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json)
+  hash. The golden file is a test fixture, not an input to replay. A proof
+  or runner upgrade must freshly replay and update this pin under review.
+- Exit 0 (`replayed`) requires both checks. Exit 1 means the instance was
+  declined or rejected (or evidence is incomplete). Exit 2 means invalid
+  input, a tool failure, or failed theorem replay. Failed theorem replay
+  preserves an accepted instance report but marks the combined result
+  `unverified`. If the launcher loses the worker's result, it reports
+  theorem replay as `unknown`, not as skipped.
+
+Only the nested theorem receipt carries kernel proof status. Neither the
+model binding nor the combined result is a proof of the upstream program,
+the runtime checker, or admission to a general workspace proof gate.
+
 ## Replay
 
 From the repository root, with the local Lean 4.36.0/NanoDa
-`truth-harness:lean-prefix-check` base image available:
+`truth-harness:lean-prefix-check` base image available, use BuildKit so the
+standalone target skips the combined runner's unused dependency stage:
 
 ```bash
 docker build --network none -f tools/lean-weighted-check.Dockerfile -t truth-harness:lean-automata-cost-proof .

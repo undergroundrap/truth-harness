@@ -105,6 +105,8 @@ Use the checksum-pinned Lean 4.36.0 image from the
 trusted local tag, pass `--build-arg LEAN_PILOT_BASE=<local-tag>` to the first
 command below. This reuses the toolchain layers without downloading a second
 Lean distribution or changing the frozen BFS benchmark inputs.
+Use Docker BuildKit so this standalone target skips the combined automata
+runner's unused development dependency stage.
 
 ```sh
 docker build --platform linux/amd64 --network none -f tools/lean-weighted-check.Dockerfile -t truth-harness:lean-weighted-path-proof .
