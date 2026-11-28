@@ -23,6 +23,15 @@ const automata = {
   limitations: ["The theorem covers the mathematical model, not a runtime automaton encoder, producer, or certificate checker.",
     "Total deterministic symbol transitions with natural-number fees; no epsilon moves or negative costs."],
 };
+const assignment = {
+  schema: "truth-harness.lean-assignment-check.v0",
+  fixture: "/opt/assignment-proof",
+  theorems: ["assignment_potentials_lower_bound", "assignment_tight_certificate_sound"],
+  models: ["AssignmentModel.lean"],
+  scope: "bundled-lean-exact-assignment-optimality",
+  limitations: ["The theorem covers finite one-to-one assignments with signed integer costs.",
+    "No runtime certificate checker, solver, or infeasibility claim was verified."],
+};
 let preset = weighted;
 const leanVersion = "4.36.0";
 const permittedAxioms = ["propext"];
@@ -73,9 +82,10 @@ function requireRejection(verdict, expectedErrors) {
 
 try {
   const args = process.argv.slice(2);
-  assert.ok(args.every(arg => arg === "--automata-cost" || arg === "--self-test")
-    && new Set(args).size === args.length, "Expected only --automata-cost and/or --self-test");
-  preset = args.includes("--automata-cost") ? automata : weighted;
+  const modes = args.filter(arg => arg === "--automata-cost" || arg === "--assignment");
+  assert.ok(modes.length <= 1 && args.every(arg => modes.includes(arg) || arg === "--self-test")
+    && new Set(args).size === args.length, "Expected one optional proof mode and/or --self-test");
+  preset = modes[0] === "--assignment" ? assignment : modes[0] === "--automata-cost" ? automata : weighted;
   const selfTest = args.includes("--self-test");
   const { fixture, theorems } = preset;
   assert.ok(process.platform === "linux" && process.getuid() !== 0, "Use the non-root offline Docker pilot");

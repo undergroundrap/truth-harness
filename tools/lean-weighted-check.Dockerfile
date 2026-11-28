@@ -16,6 +16,11 @@ COPY docs/examples/lean-automata-cost-check/AutomataCostModel.lean \
      docs/examples/lean-automata-cost-check/lakefile.toml \
      docs/examples/lean-weighted-check/WeightedModel.lean /opt/automata-cost-proof/
 COPY docs/examples/lean-weighted-check/Solution.lean /opt/automata-cost-proof/WeightedSoundness.lean
+COPY docs/examples/lean-assignment-check/AssignmentModel.lean \
+     docs/examples/lean-assignment-check/Challenge.lean \
+     docs/examples/lean-assignment-check/Solution.lean \
+     docs/examples/lean-assignment-check/DifferentStatement.lean \
+     docs/examples/lean-assignment-check/lakefile.toml /opt/assignment-proof/
 ENV LEAN_NUM_THREADS=2
 USER node
 WORKDIR /opt/weighted-path-proof
