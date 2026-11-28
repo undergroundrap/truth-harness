@@ -1,0 +1,22 @@
+name = "automata_cost_check"
+
+[[lean_lib]]
+name = "WeightedModel"
+
+[[lean_lib]]
+name = "WeightedSoundness"
+
+[[lean_lib]]
+name = "AutomataCostModel"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "DifferentStatement"
+
+[[lean_lib]]
+name = "Unfinished"
