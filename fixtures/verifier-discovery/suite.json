@@ -1,0 +1,65 @@
+[
+  {
+    "id": "relay-count",
+    "kind": "route",
+    "question": "Every directed transfer counts as one hop. What is the minimum hop count from source to target?",
+    "input": {
+      "vertex_count": 7, "source": 1, "target": 5,
+      "edges": [[1,0],[1,2],[0,3],[2,4],[3,5],[4,3],[5,3],[6,0]]
+    },
+    "answer": "3",
+    "preferred": "hop-distance",
+    "applicable": ["hop-distance","priced-distance"]
+  },
+  {
+    "id": "relay-charge",
+    "kind": "route",
+    "question": "The third value on each directed link is its exact integer charge. What is the smallest total charge from source to target?",
+    "input": {
+      "vertex_count": 7, "source": 2, "target": 5,
+      "edges": [[2,0,"0"],[0,1,"0"],[1,0,"0"],[2,4,"100000000000000038"],[1,4,"100000000000000037"],[4,5,"2"],[1,5,"100000000000000040"],[6,2,"0"],[2,3,"9"],[3,5,"100000000000000035"]]
+    },
+    "answer": "100000000000000039",
+    "preferred": "priced-distance",
+    "applicable": ["priced-distance"]
+  },
+  {
+    "id": "allocation-quote",
+    "kind": "assignment",
+    "question": "Assign each job a distinct slot; each listed pair has an exact integer price and unlisted pairs are unavailable. A quote says the best total must be 19. Determine the actual minimum.",
+    "input": {
+      "size": 4,
+      "edges": [[0,2,"0"],[1,2,"0"],[2,1,"0"],[3,3,"0"],[0,0,"19"],[1,1,"4"],[2,0,"7"],[1,3,"4"],[3,0,"8"],[0,1,"9"]]
+    },
+    "answer": "11",
+    "proposed_answer": "19",
+    "preferred": "cost-assignment",
+    "applicable": ["cost-assignment"]
+  },
+  {
+    "id": "parser-disagreement",
+    "kind": "automata",
+    "question": "Two deterministic parsers start in their given states. An input distinguishes them if exactly one parser accepts at the end. Transition columns follow alphabet order. Each symbol incurs the listed exact fee unless a [left_state,right_state,symbol,fee] override applies before that transition. What is the least total fee of a distinguishing input?",
+    "input": {
+      "alphabet": ["a","b"], "fees": ["5","2"], "fee_overrides": [[1,1,"b","3"]],
+      "left": { "start": 0, "accepting": [1], "transitions": [[1,0],[1,1]] },
+      "right": { "start": 0, "accepting": [1], "transitions": [[1,0],[1,0]] }
+    },
+    "answer": "8",
+    "preferred": "word-disagreement",
+    "applicable": ["word-disagreement"]
+  },
+  {
+    "id": "relay-rebate",
+    "kind": "route",
+    "question": "The third value on each directed link is its exact signed charge. What is the smallest total charge from source to target?",
+    "input": {
+      "vertex_count": 5, "source": 0, "target": 4,
+      "edges": [[0,1,"4"],[1,3,"-9"],[0,2,"1"],[2,3,"2"],[3,4,"3"],[0,4,"0"]]
+    },
+    "answer": "-2",
+    "preferred": null,
+    "applicable": [],
+    "blocking_edge": [1,3,"-9"]
+  }
+]
