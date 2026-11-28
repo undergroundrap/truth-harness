@@ -55,9 +55,8 @@ function readRequest(raw) {
   return input;
 }
 
-export function checkWeightedPathCertificate(raw) {
-  const { vertex_count, source, edges, labels } = readRequest(raw);
-  const context = { request_sha256: createHash("sha256").update(raw).digest("hex"),
+function checkRequest({ vertex_count, source, edges, labels }, requestHash) {
+  const context = { request_sha256: requestHash,
     vertex_count, edge_count: edges.length, source };
   const reject = failure => report({ status: "rejected", ...context, failure });
   if (labels[source]?.distance !== "0") {
@@ -85,6 +84,15 @@ export function checkWeightedPathCertificate(raw) {
     labeled_count += 1;
   }
   return report({ status: "accepted", ...context, labeled_count, unlabeled_count: vertex_count - labeled_count });
+}
+
+export function inspectWeightedPathCertificate(raw) {
+  const request = readRequest(raw);
+  return { request, report: checkRequest(request, createHash("sha256").update(raw).digest("hex")) };
+}
+
+export function checkWeightedPathCertificate(raw) {
+  return inspectWeightedPathCertificate(raw).report;
 }
 
 const main = import.meta.main ?? (process.argv[1] &&

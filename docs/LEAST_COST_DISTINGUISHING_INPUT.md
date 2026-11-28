@@ -28,6 +28,49 @@ cover nondeterministic/partial transitions, epsilon moves, negative fees, or
 suboptimality caused by integer overflow in an implementation. They do not
 formally verify the JSON encoder, Dijkstra producer, or runtime checker.
 
+## Instance Applicability
+
+Use the local checker to verify that the supplied automata and certificate meet
+the reduction's hypotheses. The [decoder fixture](../fixtures/weighted-paths/chunked-newline-model.json)
+models whether the old and fixed newline decoders emit at least two LF
+characters. It is based on a [published aiogzip fix](https://github.com/geoff-davis/aiogzip/commit/ef24dbd0ef62da9794709d9b996d7f32c0469330);
+its costs are benchmark choices, not library measurements.
+
+```sh
+node tools/automata-cost-applicability.mjs model.json certificate.json
+```
+
+Both files are bounded to 64 KiB of UTF-8 with no BOM. One input can be `-`
+(stdin). Without a certificate, the checker reports the model assumptions
+it could check, then returns `incomplete` if the model is supported.
+
+- `model.json` uses `truth-harness.automata-cost-instance.v0`. The ordered
+  alphabet has distinct nonempty token IDs (ASCII letters, digits, underscore,
+  period or hyphen). Each machine supplies a `start` state, an `accepting`
+  list, and a total `transitions` table indexed by state and then symbol.
+  State IDs are zero-based. Each step consumes one symbol and has exactly one
+  next state. A word distinguishes only when exactly one machine accepts at
+  its end.
+- Each symbol has a canonical decimal-string fee in `fees`; optional
+  `fee_overrides` are rows `[left, right, symbol, "fee"]`, referring to the
+  pair **before** the step. Zero is allowed; negative and fractional fees are
+  not. A claim is either `{"kind":"least_cost","word":[...],"cost":"..."}`
+  or `{"kind":"no_distinguishing_word"}`.
+- `certificate.json` uses the existing [weighted certificate format](WEIGHTED_PATH_CERTIFICATE.md).
+  Number pair `(l,r)` as `l * right_state_count + r`. Supply exactly one
+  edge per pair and symbol, ordered by left state, right state, then symbol,
+  including duplicate edges. Limits are 4,096 product pairs and 8,192 edges.
+
+Exit 0 means all obligations passed. Exit 1 means the model was declined,
+evidence is missing, or a certificate or claim was rejected. Exit 2 means
+unreadable or invalid input. The JSON distinguishes these cases and identifies
+the failed obligation without marking later obligations as checked. It binds
+both input hashes when both are parsed, compares the ordered edges and fees,
+rechecks the distance certificate, and validates the claimed word or absence.
+`proof_checker_backed` is always false: this adapter checks the supplied model
+and refers to the matching theorem, but does not replay Lean, certify the
+upstream decoder, or admit a proof into the workspace.
+
 ## Replay
 
 From the repository root, with the local Lean 4.36.0/NanoDa
