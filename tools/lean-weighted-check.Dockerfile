@@ -21,6 +21,11 @@ COPY docs/examples/lean-assignment-check/AssignmentModel.lean \
      docs/examples/lean-assignment-check/Solution.lean \
      docs/examples/lean-assignment-check/DifferentStatement.lean \
      docs/examples/lean-assignment-check/lakefile.toml /opt/assignment-proof/
+COPY docs/examples/lean-assignment-infeasibility-check/Challenge.lean \
+     docs/examples/lean-assignment-infeasibility-check/Solution.lean \
+     docs/examples/lean-assignment-infeasibility-check/DifferentStatement.lean \
+     docs/examples/lean-assignment-infeasibility-check/lakefile.toml \
+     docs/examples/lean-assignment-check/AssignmentModel.lean /opt/assignment-infeasibility-proof/
 ENV LEAN_NUM_THREADS=2
 USER node
 WORKDIR /opt/weighted-path-proof

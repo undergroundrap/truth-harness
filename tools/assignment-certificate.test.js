@@ -14,6 +14,11 @@ const problem = JSON.parse(problemBytes), candidate = JSON.parse(certificateByte
 const check = (p, c) => checkAssignmentCertificate(JSON.stringify(p), JSON.stringify(c));
 const digest = x => createHash("sha256").update(x).digest("hex");
 const cli = fileURLToPath(new URL("./assignment-certificate.mjs", import.meta.url));
+const hallProblemPath = fileURLToPath(new URL("hall_problem.json", root));
+const hallCertificatePath = fileURLToPath(new URL("hall_certificate.json", root));
+const hallProblemBytes = readFileSync(hallProblemPath, "utf8");
+const hallCertificateBytes = readFileSync(hallCertificatePath, "utf8");
+const hallProblem = JSON.parse(hallProblemBytes), hall = JSON.parse(hallCertificateBytes);
 
 describe("exact assignment certificates", () => {
   it("binds both exact inputs and checks a sparse instance with signed costs and potentials", () => {
@@ -159,5 +164,79 @@ describe("exact assignment certificates", () => {
       expect(JSON.parse(invalid.stdout)).toMatchObject({ status: "invalid", error: "input_read_failed" });
     }
     expect(run(["-", "-"]).status).toBe(2);
+  });
+});
+
+describe("assignment infeasibility certificates", () => {
+  it("derives the complete neighborhood, sorts the witness, and binds both inputs", () => {
+    const result = checkAssignmentCertificate(hallProblemBytes, hallCertificateBytes);
+    expect(result).toMatchObject({
+      status: "accepted", conclusion: "infeasible", proof_checker_backed: false,
+      problem_sha256: digest(hallProblemBytes), certificate_sha256: digest(hallCertificateBytes),
+      witness: { rows: [0,1,2], neighbor_columns: [0,1], deficiency: 1 },
+    });
+    expect(result).not.toHaveProperty("trust");
+    const reordered = check(hallProblem, { ...hall, rows: [2,0,1] });
+    expect(reordered.witness).toEqual(result.witness);
+    expect(reordered.certificate_sha256).not.toBe(result.certificate_sha256);
+    expect(check(hallProblem, { ...hall, rows: [4] })).toMatchObject({ status: "rejected",
+      failure: { condition: "hall_not_deficient" } });
+  });
+
+  it("rejects a short neighborhood as soon as another column is eligible", () => {
+    const expanded = { ...hallProblem, edges: [...hallProblem.edges, [2,2,"999999999999999999999"]] };
+    const result = check(expanded, hall);
+    expect(result).toMatchObject({ status: "rejected",
+      failure: { condition: "hall_not_deficient", row_count: 3, neighbor_count: 3 } });
+    expect(result).not.toHaveProperty("conclusion");
+    expect(check(hallProblem, { ...hall, rows: [0,0,1] })).toMatchObject({ status: "rejected",
+      failure: { condition: "hall_rows_not_distinct", row: 0 } });
+  });
+
+  it("accepts an isolated row but fails closed on malformed witnesses", () => {
+    const isolated = { ...hallProblem, edges: hallProblem.edges.filter(([i]) => i !== 1) };
+    expect(check(isolated, { ...hall, rows: [1] })).toMatchObject({ status: "accepted",
+      witness: { rows: [1], neighbor_columns: [], deficiency: 1 } });
+    for (const c of [{ ...hall, rows: [] }, { ...hall, rows: [-1] }, { ...hall, rows: [5] },
+      { ...hall, schema_version: "unrecognized" }, { ...hall, neighbor_columns: [] },
+      { ...hall, trust: "proved" }]) {
+      expect(check(hallProblem, c)).toMatchObject({ status: "invalid", input: "certificate" });
+    }
+  });
+
+  it("matches direct perfect-matching enumeration on all 512 three-by-three graphs", () => {
+    const permutations = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+    const indices = [0,1,2];
+    for (let graph = 0; graph < 512; graph++) {
+      const hasEdge = (i, j) => (graph & (1 << (3 * i + j))) !== 0;
+      const edges = indices.flatMap(i => indices.filter(j => hasEdge(i, j)).map(j => [i,j,"0"]));
+      const p = { ...hallProblem, size: 3, edges };
+      const hasMatching = permutations.some(order => order.every((j, i) => hasEdge(i, j)));
+      let hasWitness = false;
+      for (let selection = 1; selection < 8; selection++) {
+        const rows = indices.filter(i => (selection & (1 << i)) !== 0);
+        const result = check(p, { ...hall, rows });
+        if (result.status === "accepted") {
+          expect(hasMatching, `accepted witness on graph ${graph} with rows ${rows}`).toBe(false);
+          hasWitness = true;
+        } else {
+          expect(result.status).toBe("rejected");
+        }
+      }
+      expect(hasWitness, `graph ${graph}`).toBe(!hasMatching);
+    }
+  });
+
+  it("supports the same CLI exit codes and byte-faithful file and stdin receipts", () => {
+    const run = (path, input) => spawnSync(process.execPath, [cli, hallProblemPath, path],
+      { input, encoding: "utf8", timeout: 7000, windowsHide: true, shell: false });
+    const file = run(hallCertificatePath);
+    const stdin = run("-", hallCertificateBytes);
+    expect(file.status, file.stderr).toBe(0);
+    expect(stdin.status, stdin.stderr).toBe(0);
+    expect(stdin.stdout).toBe(file.stdout);
+    expect(JSON.parse(file.stdout)).toEqual(checkAssignmentCertificate(hallProblemBytes, hallCertificateBytes));
+    expect(run("-", JSON.stringify({ ...hall, rows: [0] })).status).toBe(1);
+    expect(run("-", JSON.stringify({ ...hall, rows: [] })).status).toBe(2);
   });
 });
