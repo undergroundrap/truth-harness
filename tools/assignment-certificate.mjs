@@ -23,6 +23,11 @@ const hallSchema = z.strictObject({
   schema_version: z.literal("truth-harness.assignment-infeasibility-certificate.v0"),
   rows: z.array(index).min(1).max(limit),
 });
+const repairSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.assignment-repair-certificate.v0"),
+  columns: z.array(index).max(limit),
+  rows: z.array(index).max(limit),
+});
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const report = fields => ({
   schema_version: "truth-harness.assignment-certificate-report.v0",
@@ -47,14 +52,15 @@ function read(raw, ...schemas) {
   }
 }
 
-function checkHallWitness({ size, edges }, rows, context) {
+function deriveHallWitness({ size, edges }, rows, context) {
   if (rows.length > size || rows.some(row => row >= size)) {
-    return report({ status: "invalid", input: "certificate", error: "certificate_dimensions" });
+    return { rejection: report({ status: "invalid", input: "certificate", error: "certificate_dimensions" }) };
   }
   const selected = new Set();
   for (const row of rows) {
     if (selected.has(row)) {
-      return report({ status: "rejected", ...context, failure: { condition: "hall_rows_not_distinct", row } });
+      return { rejection: report({ status: "rejected", ...context,
+        failure: { condition: "hall_rows_not_distinct", row } }) };
     }
     selected.add(row);
   }
@@ -62,15 +68,48 @@ function checkHallWitness({ size, edges }, rows, context) {
   for (const [row, column] of edges) {
     if (selected.has(row)) neighbors.add(column);
   }
-  const deficiency = selected.size - neighbors.size;
+  const ascending = set => [...set].sort((a, b) => a - b);
+  return { witness: { rows: ascending(selected), neighbor_columns: ascending(neighbors),
+    deficiency: selected.size - neighbors.size } };
+}
+
+function checkHallWitness(witness, context) {
+  const { deficiency } = witness;
   if (deficiency <= 0) {
     return report({ status: "rejected", ...context, failure: {
-      condition: "hall_not_deficient", row_count: selected.size, neighbor_count: neighbors.size,
+      condition: "hall_not_deficient", row_count: witness.rows.length,
+      neighbor_count: witness.neighbor_columns.length,
     } });
   }
-  const ascending = set => [...set].sort((a, b) => a - b);
-  return report({ status: "accepted", ...context, conclusion: "infeasible",
-    witness: { rows: ascending(selected), neighbor_columns: ascending(neighbors), deficiency } });
+  return report({ status: "accepted", ...context, conclusion: "infeasible", witness });
+}
+
+function checkMinimumRepair(columns, costs, witness, context) {
+  const size = costs.length;
+  if (columns.length !== size || columns.some(column => column >= size)) {
+    return report({ status: "invalid", input: "certificate", error: "certificate_dimensions" });
+  }
+  const used = new Set(), addedEdges = [];
+  for (const [row, column] of columns.entries()) {
+    if (used.has(column)) {
+      return report({ status: "rejected", ...context,
+        failure: { condition: "assignment_not_bijective", row, column } });
+    }
+    used.add(column);
+    if (costs[row][column] === undefined) addedEdges.push([row, column]);
+  }
+
+  // Each selected row beyond the original neighborhood needs a new link.
+  const lowerBound = Math.max(0, witness.deficiency);
+  if (addedEdges.length !== lowerBound) {
+    return report({ status: "rejected", ...context, failure: {
+      condition: "repair_bound_not_tight", added_edge_count: addedEdges.length,
+      lower_bound_added_edges: lowerBound,
+    } });
+  }
+  return report({ status: "accepted", ...context, conclusion: "minimum_repair",
+    minimum_added_edges: addedEdges.length, lower_bound_added_edges: lowerBound,
+    columns, added_edges: addedEdges, witness });
 }
 
 export function checkAssignmentCertificate(problemRaw, certificateRaw) {
@@ -88,11 +127,16 @@ export function checkAssignmentCertificate(problemRaw, certificateRaw) {
     costs[row][column] = BigInt(price);
   }
 
-  const certificate = read(certificateRaw, certificateSchema, hallSchema);
+  const certificate = read(certificateRaw, certificateSchema, hallSchema, repairSchema);
   if (!certificate) return report({ status: "invalid", input: "certificate", error: "invalid_certificate_shape" });
   const context = { problem_sha256: hash(problemRaw), certificate_sha256: hash(certificateRaw),
     size, edge_count: edges.length };
-  if (Object.hasOwn(certificate, "rows")) return checkHallWitness(problem, certificate.rows, context);
+  if (Object.hasOwn(certificate, "rows")) {
+    const { rejection, witness } = deriveHallWitness(problem, certificate.rows, context);
+    if (rejection) return rejection;
+    if (Object.hasOwn(certificate, "columns")) return checkMinimumRepair(certificate.columns, costs, witness, context);
+    return checkHallWitness(witness, context);
+  }
 
   const { columns, row_potentials, column_potentials } = certificate;
   if ([columns, row_potentials, column_potentials].some(values => values.length !== size)

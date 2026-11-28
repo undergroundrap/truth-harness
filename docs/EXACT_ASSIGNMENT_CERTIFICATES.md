@@ -3,7 +3,8 @@
 A solver may propose an assignment, but the checker requires independent
 optimality evidence. The supported model is a square one-to-one assignment
 with signed integer costs and optional forbidden pairs. The checker
-validates optimality or infeasibility evidence; it does not search for it.
+validates optimality, infeasibility, or minimum-repair evidence; it does
+not search for it.
 
 ## Check an instance
 
@@ -53,6 +54,36 @@ The receipt reports `conclusion: "infeasible"` only on acceptance. Its
 `witness` contains sorted `rows`, sorted `neighbor_columns`, and the positive
 `deficiency`. Rejection means the witness failed, not that the problem is
 feasible. The input hashes, trust boundary, and exit codes are as above.
+
+## Check a minimum repair
+
+```sh
+node tools/assignment-certificate.mjs fixtures/assignments/hall_problem.json fixtures/assignments/repair_certificate.json
+```
+
+Here a repair adds previously forbidden pairs. Any missing pair may be
+added at unit penalty; edge prices in the original problem do not affect
+this objective. The repair certificate `truth-harness.assignment-repair-certificate.v0`
+combines `columns`, a permutation giving the proposed assignment, and
+`rows`, a list of distinct row indices in the original problem.
+
+The checker derives the upper bound by listing exactly the chosen pairs
+that were missing. Adding those pairs makes the permutation feasible.
+For the lower bound it recomputes the original eligible column union of
+the selected rows. At most that many of the selected rows can use an
+originally allowed pair in any one-to-one assignment. Any excess must
+use new pairs, one per row. The two counts must match.
+
+An accepted receipt reports `conclusion: "minimum_repair"`,
+`minimum_added_edges`, `lower_bound_added_edges`, the permutation
+`columns`, the derived `added_edges` as `[row, column]` pairs, and the
+original neighborhood `witness`. In the example, adding `[2, 2]` suffices,
+and three rows sharing two original options show that zero additions
+cannot suffice. An empty `rows` list supplies a zero bound and is enough
+when the proposed permutation already works. A rejected certificate does
+not establish that its repair is nonoptimal. There is no kernel-backed
+repair receipt, solver, restricted-addition policy, or weighted repair
+objective in this lane.
 
 ## Replay the general theorem
 
