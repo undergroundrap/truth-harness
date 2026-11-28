@@ -32,6 +32,18 @@ const assignment = {
   limitations: ["The theorem covers finite one-to-one assignments with signed integer costs.",
     "No runtime certificate checker, solver, or infeasibility claim was verified."],
 };
+const hall = {
+  schema: "truth-harness.lean-assignment-infeasibility-check.v0",
+  fixture: "/opt/assignment-infeasibility-proof",
+  theorems: ["assignment_hall_witness_sound"],
+  models: ["AssignmentModel.lean"],
+  scope: "bundled-lean-assignment-infeasibility",
+  limitations: ["A deficient row subset rules out a feasible assignment in the finite model.",
+    "No runtime certificate checker, witness generator, or converse theorem was verified."],
+};
+const presets = new Map([
+  ["--automata-cost", automata], ["--assignment", assignment], ["--assignment-infeasibility", hall],
+]);
 let preset = weighted;
 const leanVersion = "4.36.0";
 const permittedAxioms = ["propext"];
@@ -82,10 +94,10 @@ function requireRejection(verdict, expectedErrors) {
 
 try {
   const args = process.argv.slice(2);
-  const modes = args.filter(arg => arg === "--automata-cost" || arg === "--assignment");
-  assert.ok(modes.length <= 1 && args.every(arg => modes.includes(arg) || arg === "--self-test")
+  const modes = args.filter(arg => presets.has(arg));
+  assert.ok(modes.length <= 1 && args.every(arg => presets.has(arg) || arg === "--self-test")
     && new Set(args).size === args.length, "Expected one optional proof mode and/or --self-test");
-  preset = modes[0] === "--assignment" ? assignment : modes[0] === "--automata-cost" ? automata : weighted;
+  preset = presets.get(modes[0]) ?? weighted;
   const selfTest = args.includes("--self-test");
   const { fixture, theorems } = preset;
   assert.ok(process.platform === "linux" && process.getuid() !== 0, "Use the non-root offline Docker pilot");

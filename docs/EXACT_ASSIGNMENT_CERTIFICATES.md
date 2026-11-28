@@ -1,9 +1,9 @@
-# Exact minimum-cost assignment certificates
+# Exact assignment certificates
 
 A solver may propose an assignment, but the checker requires independent
 optimality evidence. The supported model is a square one-to-one assignment
-with signed integer costs and optional forbidden pairs. It does not solve
-the instance or certify infeasibility.
+with signed integer costs and optional forbidden pairs. The checker
+validates optimality or infeasibility evidence; it does not search for it.
 
 ## Check an instance
 
@@ -35,6 +35,25 @@ binds both input hashes on acceptance or a failed mathematical condition.
 The runtime receipt has `proof_checker_backed: false`: the implementation
 and problem translation are not themselves kernel-verified.
 
+## Check infeasibility
+
+```sh
+node tools/assignment-certificate.mjs fixtures/assignments/hall_problem.json fixtures/assignments/hall_certificate.json
+```
+
+An infeasibility certificate uses `truth-harness.assignment-infeasibility-certificate.v0`
+and contains only its schema version and `rows`, a nonempty list of distinct
+zero-based row indices. The checker computes every column reachable by an
+allowed edge from those rows, regardless of cost. A caller cannot provide a
+partial neighborhood. If fewer columns are available than selected rows,
+no one-to-one assignment can exist. The example selects three rows whose
+only eligible columns are 0 and 1.
+
+The receipt reports `conclusion: "infeasible"` only on acceptance. Its
+`witness` contains sorted `rows`, sorted `neighbor_columns`, and the positive
+`deficiency`. Rejection means the witness failed, not that the problem is
+feasible. The input hashes, trust boundary, and exit codes are as above.
+
 ## Replay the general theorem
 
 With the locally reviewed Lean 4.36.0 / NanoDa pilot base available, build
@@ -52,3 +71,9 @@ including sparse graphs and negative costs. Both kernels must accept them
 and reject the wrong-statement and unfinished-proof controls. The theorem
 receipt is separate from the instance receipt and not general workspace
 proof admission.
+
+Use `--assignment-infeasibility --self-test` in place of `--assignment --self-test`
+to replay the [Hall-witness soundness theorem](examples/lean-assignment-infeasibility-check/Challenge.lean)
+in the same image. It rules out a feasible assignment if a set of distinct
+rows has too few eligible columns. It does not prove that a submitted graph
+has such a set, implement search, or certify the JavaScript checker.
