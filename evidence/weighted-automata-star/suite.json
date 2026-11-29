@@ -1,0 +1,203 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "cases": [
+    {
+      "id": "weighted-star-denesting",
+      "left": {
+        "op": "star",
+        "body": {
+          "op": "add",
+          "terms": [
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "2/3"
+            },
+            {
+              "op": "letter",
+              "symbol": "b",
+              "weight": "-1/5"
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "star",
+            "body": {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "2/3"
+            }
+          },
+          {
+            "op": "star",
+            "body": {
+              "op": "concat",
+              "factors": [
+                {
+                  "op": "letter",
+                  "symbol": "b",
+                  "weight": "-1/5"
+                },
+                {
+                  "op": "star",
+                  "body": {
+                    "op": "letter",
+                    "symbol": "a",
+                    "weight": "2/3"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "conclusion": "equivalent",
+        "left_states": 5,
+        "right_states": 9,
+        "oracle_words": 63
+      }
+    },
+    {
+      "id": "cancelled-constant-star",
+      "left": {
+        "op": "star",
+        "body": {
+          "op": "add",
+          "terms": [
+            {
+              "op": "scalar",
+              "value": "1/3"
+            },
+            {
+              "op": "scalar",
+              "value": "-1/3"
+            },
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "1/2"
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "star",
+        "body": {
+          "op": "letter",
+          "symbol": "a",
+          "weight": "1/2"
+        }
+      },
+      "expected": {
+        "conclusion": "equivalent",
+        "left_states": 5,
+        "right_states": 3,
+        "oracle_words": 63
+      }
+    },
+    {
+      "id": "reversed-star-chunk",
+      "left": {
+        "op": "star",
+        "body": {
+          "op": "concat",
+          "factors": [
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "2/3"
+            },
+            {
+              "op": "letter",
+              "symbol": "b",
+              "weight": "-1/5"
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "star",
+        "body": {
+          "op": "concat",
+          "factors": [
+            {
+              "op": "letter",
+              "symbol": "b",
+              "weight": "-1/5"
+            },
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "2/3"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "conclusion": "inequivalent",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "-2/15",
+        "right_value": "0",
+        "oracle_words": 63
+      }
+    }
+  ],
+  "controls": {
+    "improper_star": {
+      "left": {
+        "op": "star",
+        "body": {
+          "op": "add",
+          "terms": [
+            {
+              "op": "scalar",
+              "value": "1"
+            },
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "2/3"
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "star",
+        "body": {
+          "op": "letter",
+          "symbol": "a",
+          "weight": "2/3"
+        }
+      },
+      "condition": "improper_star_operand",
+      "constant": "1"
+    },
+    "zero_star": {
+      "left": {
+        "op": "star",
+        "body": {
+          "op": "scalar",
+          "value": "0"
+        }
+      },
+      "right": {
+        "op": "scalar",
+        "value": "1"
+      },
+      "conclusion": "equivalent"
+    },
+    "stale": "query_digest_mismatch"
+  }
+}

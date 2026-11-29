@@ -25,3 +25,22 @@ describe("weighted word expressions", () => {
     });
   });
 });
+
+describe("proper repetition", () => {
+  const repeated = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-star/suite.json", import.meta.url)));
+  const cancelled = repeated.cases[1];
+  const starQuery = left => JSON.stringify({ schema_version: "truth-harness.weighted-word-expression.v0",
+    alphabet: repeated.alphabet, left, right: cancelled.right });
+
+  test("admits a zero empty coefficient established by exact cancellation", () => {
+    expect(findWeightedWordExpressionCertificate(starQuery(cancelled.left))).toMatchObject({
+      status: "accepted", verification: { verification: { conclusion: "equivalent", basis_rows: 2 } }
+    });
+  });
+
+  test("rejects star with a nonzero empty coefficient", () => {
+    expect(findWeightedWordExpressionCertificate(starQuery({
+      op: "star", body: { op: "scalar", value: "1" }
+    }))).toMatchObject({ status: "rejected", failure: { condition: "improper_star_operand" } });
+  });
+});

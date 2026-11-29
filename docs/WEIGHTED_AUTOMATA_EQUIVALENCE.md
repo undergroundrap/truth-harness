@@ -101,3 +101,11 @@ node tools/weighted-word-expression.mjs check expression-query.json certificate.
 A `truth-harness.weighted-word-expression.v0` query supplies `alphabet`, `left`, and `right`. Expression nodes use `op`. A `scalar` with `value` gives a coefficient on the empty word. A `letter` with `symbol` and `weight` gives a coefficient on one letter. An `add` supplies `terms`, and a `concat` supplies ordered `factors`. Weights are signed rational strings, and optional `letter_costs` use the matrix query's nonnegative integer format.
 
 The concatenation coefficient at w sums the product of the two factor coefficients over every ordered split w = uv. Compiling the two factors creates a cross block that feeds the left output into the right initial row whenever a prefix ends. The initial cross contribution includes the empty split. The executable checker binds the expression input bytes, recompiles the matrices, then replays the underlying exact equivalence, counterexample, or minimum-cost certificate. Lean and NanoDa verify the sum and Cauchy product operations on typed matrices. [Schützenberger's automata construction](https://doi.org/10.1016/S0019-9958(61)80020-X) · [Frozen expression replays](../evidence/weighted-automata-cauchy/README.md)
+
+## Repeat proper word expressions
+
+The AST operation `{"op":"star","body":...}` sums every finite concatenation of nonempty pieces. It is available when exact evaluation gives a zero empty coefficient. The matrix update adds feedback from final states to the starting row. An isolated state supplies the empty word.
+
+[Offline examples, assumptions, and controls](../evidence/weighted-automata-star/README.md) · [Accepted operator theorem](../evidence/weighted-automata-star/kernel-star-receipt.json)
+
+To replay `rational_automata_proper_star` through both kernels, append the [proper-star proof fragments](../evidence/weighted-automata-star/) to the [Cauchy fragments](../evidence/weighted-automata-cauchy/) and the base [automata proof lane](examples/lean-weighted-automata-equivalence/) in base, Cauchy, star order. Use the assembled challenge and solution with the [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof). The regression script `tools/lean-export-proof.test.ps1` shows the exact assembly.

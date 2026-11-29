@@ -385,3 +385,18 @@ if (($cauchyChecked | ConvertFrom-Json).trust -cne 'proved' -or $cauchyChecked -
   throw 'The expression Cauchy theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS weighted expression sum and Cauchy product and identical offline replay'
+
+$star = Join-Path $root 'evidence/weighted-automata-star'
+$starChallenge = Fixture 'weighted-expression-star-challenge' (
+  [IO.File]::ReadAllText($cauchyChallenge) + [IO.File]::ReadAllText((Join-Path $star 'Challenge.lean.inc')))
+$starSolution = Fixture 'weighted-expression-star-solution' (
+  [IO.File]::ReadAllText($cauchySolution) + [IO.File]::ReadAllText((Join-Path $star 'Solution.lean.inc')))
+$weightedArgs.Challenge = $starChallenge
+$weightedArgs.Theorem = 'rational_automata_proper_star'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-star'
+$starChecked = & $runner @weightedArgs -Solution $starSolution
+$starReplayed = & $runner @weightedArgs -Replay
+if (($starChecked | ConvertFrom-Json).trust -cne 'proved' -or $starChecked -cne $starReplayed) {
+  throw 'The proper star theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS proper rational star and identical offline replay'

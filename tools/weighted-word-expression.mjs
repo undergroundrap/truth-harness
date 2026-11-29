@@ -23,7 +23,8 @@ const operators = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("scalar"), value: coefficient }),
   z.strictObject({ op: z.literal("letter"), symbol, weight: coefficient }),
   z.strictObject({ op: z.literal("add"), terms: z.array(expression).min(2).max(maxStates) }),
-  z.strictObject({ op: z.literal("concat"), factors: z.array(expression).min(2).max(maxStates) })
+  z.strictObject({ op: z.literal("concat"), factors: z.array(expression).min(2).max(maxStates) }),
+  z.strictObject({ op: z.literal("star"), body: expression })
 ]);
 const querySchema = z.strictObject({ schema_version: z.literal(queryVersion),
   alphabet: z.array(symbol).min(1).max(maxSymbols), left: expression, right: expression,
@@ -111,6 +112,27 @@ function concatenate(left, right, ops) {
   };
 }
 
+function properStar(model, ops) {
+  if (model.initial.length >= maxStates) throw new CompileStop("limited", "compiled_state_budget");
+  const constant = dot(model.initial, model.final, ops);
+  if (constant.numerator !== 0n) {
+    throw new CompileStop("rejected", "improper_star_operand", { constant: constant.toString() });
+  }
+  return {
+    initial: [...model.initial, one],
+    transitions: model.transitions.map(matrix => [
+      ...matrix.map(row => {
+        const stop = dot(row, model.final, ops);
+        const continued = row.map((value, i) => model.initial[i].numerator === 0n || stop.numerator === 0n ?
+          value : ops.add(value, ops.multiply(stop, model.initial[i])));
+        return [...continued, zero];
+      }),
+      zeros(model.initial.length + 1)
+    ]),
+    final: [...model.final, one]
+  };
+}
+
 function compile(expression, alphabet, ops) {
   const { op } = expression;
   if (op === "scalar") {
@@ -123,6 +145,7 @@ function compile(expression, alphabet, ops) {
     return { initial: [rat(expression.weight), zero], final: [zero, one],
       transitions: alphabet.map(letter => [[zero, letter === expression.symbol ? one : zero], [zero, zero]]) };
   }
+  if (op === "star") return properStar(compile(expression.body, alphabet, ops), ops);
   const [first, ...rest] = op === "add" ? expression.terms : expression.factors;
   return rest.reduce((left, term) => {
     const right = compile(term, alphabet, ops);
