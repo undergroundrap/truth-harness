@@ -627,14 +627,14 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `three-route-language-carried-ports/five-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | A skipped block changes the 65-vertex optimum to minus twenty-two. Both kernels check the full graph and an omitted carried destination fails export | [Counted](../evidence/three-route-language-carried-ports/scored.json) |
 | `three-route-language-carried-ports/nine-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | The 117-vertex graph closes at minus thirty-one with 512 optima. A minus-thirty-two witness reuses the future shared gate | Continuation of `three-route-language-carried-ports/five-block-carried-gate` |
 
-### Kernel counts of tight transition histories
+### Kernel counts of tight histories and physical upper bounds
 
 [Source collection](../evidence/three-route-language-tight-counts/scored.json)
 
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
-| `three-route-language-tight-counts/five-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | Both kernels check 64 transition histories at minus twenty-two. Decrementing a positive successor count fails export | Continuation of `three-route-language-carried-ports/five-block-carried-gate` |
-| `three-route-language-tight-counts/nine-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | Both kernels check 512 tight histories on the 117-vertex graph. The direct exact search counts the same number of physical triples | Continuation of `three-route-language-carried-ports/five-block-carried-gate` |
+| `three-route-language-tight-counts/five-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | Both kernels check 64 tight histories and at most 64 distinct physical triples at minus twenty-two. Decrementing a positive successor count fails export | Continuation of `three-route-language-carried-ports/five-block-carried-gate` |
+| `three-route-language-tight-counts/nine-block-carried-gate` | `cs.routing.regular-language-physical-capacity` | Both kernels check at most 512 physical triples at the optimum on 117 vertices. Exact search gives the matching count and the formal lower count remains open | Continuation of `three-route-language-carried-ports/five-block-carried-gate` |
 
 ### Flow continuation claims
 

@@ -1507,18 +1507,18 @@
     },
     {
       "id": "three-route-language-tight-counts",
-      "title": "Kernel counts of tight transition histories",
+      "title": "Kernel counts of tight histories and physical upper bounds",
       "source": "evidence/three-route-language-tight-counts/scored.json",
       "entries": "cases",
       "cases": {
         "five-block-carried-gate": {
           "family": "cs.routing.regular-language-physical-capacity",
-          "outcome": "Both kernels check 64 transition histories at minus twenty-two. Decrementing a positive successor count fails export",
+          "outcome": "Both kernels check 64 tight histories and at most 64 distinct physical triples at minus twenty-two. Decrementing a positive successor count fails export",
           "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
         },
         "nine-block-carried-gate": {
           "family": "cs.routing.regular-language-physical-capacity",
-          "outcome": "Both kernels check 512 tight histories on the 117-vertex graph. The direct exact search counts the same number of physical triples",
+          "outcome": "Both kernels check at most 512 physical triples at the optimum on 117 vertices. Exact search gives the matching count and the formal lower count remains open",
           "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
         }
       }
