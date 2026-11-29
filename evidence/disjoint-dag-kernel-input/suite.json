@@ -1,0 +1,29 @@
+{
+  "frozen_on": "2026-11-29",
+  "cases": [
+    {
+      "id": "wide-integer-detour",
+      "vertex_count": 6,
+      "sources": [0, 1],
+      "targets": [4, 5],
+      "edges": [[0, 2, "-9007199254740993"], [1, 2, "0"], [2, 4, "9007199254740993"],
+        [2, 5, "0"], [0, 3, "9007199254741093"], [3, 4, "-9007199254741090"], [1, 5, "7"]],
+      "paths": [[0, 3, 4], [1, 2, 5]],
+      "vertex_price": {
+        "vertex": 2,
+        "amount": "3",
+        "potentials": [
+          ["0", "0", "-9007199254740990", "9007199254741093", "3", "-9007199254740990"],
+          ["9007199254740993", "0", "3", "18014398509482086", "9007199254740996", "3"]
+        ]
+      },
+      "expected": { "optimum": "3", "optimum_count": "1", "disjoint_count": "3", "unrestricted_minimum": "0" }
+    }
+  ],
+  "controls": {
+    "mutated_query_edge": { "index": 4, "cost": "9007199254741094", "new_optimum": "4" },
+    "colliding_paths": [[0, 2, 4], [1, 2, 5]],
+    "inflate_potential": { "label": 1, "vertex": 5, "value": "4" },
+    "rejections": ["changed_query_bytes", "changed_witness_cost", "above_true_lower_bound", "colliding_paths"]
+  }
+}

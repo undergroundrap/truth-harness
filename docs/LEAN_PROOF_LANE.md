@@ -43,6 +43,11 @@ export. Proof trust attaches to that export and formal statement. The
 submitted source digest records build provenance. The standalone packet
 uses `truth-harness.lean-export-proof.v0`.
 
+The concrete signed-routing example checks a generated theorem against the
+exact canonical graph and witness texts. Its proof verifies both encoded
+inputs and closes the optimum with typed paths and vertex potentials.
+[Concrete DAG inputs and dual-kernel replay](../evidence/disjoint-dag-kernel-input/README.md)
+
 Run the acceptance suite with `./tools/lean-export-proof.test.ps1` after
 building the image. It checks the CS lemma, offline replay, statement and
 helper changes, an unfinished dependency, a generated native axiom,

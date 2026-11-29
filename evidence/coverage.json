@@ -78,9 +78,9 @@
       "id": "cs.routing.disjoint-dag-cost-spectrum",
       "problem_type": "Signed cost counts for two fixed vertex-disjoint DAG routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cost cutoffs, and optimal route witnesses. Both kernels check the path classification, coefficient, cutoff, and deletion rules.",
-      "evidence": ["docs/DISJOINT_DAG_COST_SPECTRA.md", "evidence/disjoint-dag-cost-spectrum/README.md", "evidence/disjoint-dag-cost-cap/README.md", "evidence/disjoint-dag-witness/README.md"],
-      "gap": "Binding concrete serialized graphs to typed optimum statements, tightening cutoffs with route-specific information, and reducing searches on dense tied optima."
+      "scope": "Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cutoffs, and path witnesses. Both kernels also replay concrete canonical inputs when a single price closes the signed optimum.",
+      "evidence": ["docs/DISJOINT_DAG_COST_SPECTRA.md", "evidence/disjoint-dag-cost-spectrum/README.md", "evidence/disjoint-dag-cost-cap/README.md", "evidence/disjoint-dag-witness/README.md", "evidence/disjoint-dag-kernel-input/README.md"],
+      "gap": "Concrete optimum proofs when a single price leaves a gap, broader serialized graph encodings, and reducing searches on dense tied optima."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -438,6 +438,17 @@
       "cases": {
         "two-tied-optima-with-decoys": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "Two optimal disjoint pairs cost minus 5. Grouped deletion finds a checkable pair in 17 probes, compared with 58 for single-edge deletion",
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"two-tied-optima-with-decoys","/cases/0/spectrum/status":"accepted","/cases/0/spectrum/objective":"-5","/cases/0/spectrum/optimal_count":"2","/cases/0/grouped/search/conclusion":"optimal","/cases/0/grouped/replay/status":"accepted","/cases/0/grouped/replay/upper_bound":"-5"} } }
+      }
+    },
+    {
+      "id": "disjoint-dag-kernel-input",
+      "title": "In-house proof for exact signed graph and witness bytes",
+      "source": "evidence/disjoint-dag-kernel-input/suite.json",
+      "entries": "cases",
+      "replay": "evidence/disjoint-dag-kernel-input/scored.json",
+      "cases": {
+        "wide-integer-detour": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "Lean and NanoDa certify optimum 3 for the canonical graph and witness bytes. One unit changes the exact optimum to 4 and the old proof is rejected",
+          "tally": { "checks": {"/status":"replayed","/cases/0/id":"wide-integer-detour","/cases/0/binding/status":"prepared","/cases/0/recorded_kernel/status":"accepted","/cases/0/recorded_kernel/trust":"proved","/cases/0/recorded_kernel/proof_checker_backed":true,"/cases/0/spectrum/objective":"3","/cases/0/route/upper_bound":"3"} } }
       }
     },
     {

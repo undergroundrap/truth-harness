@@ -50,3 +50,15 @@ node tools/disjoint-dag-witness.mjs check query.json witness.json
 The search starts by replaying a full or capped spectrum that certifies an optimum. It tries deleting a group of edges and runs a capped spectrum on the smaller graph at the known optimum. A positive count lets it keep the deletion. A group that cannot be removed is divided until each kept edge is necessary. Further deletions preserve the failure of a rejected single-edge deletion. At completion, any remaining optimal pair uses every kept edge. Vertex disjointness then identifies its two paths in the reduced graph. This is an exact self-reduction based on edge removal. [Cao, Qi, and Wang on extraction from path polynomials](https://arxiv.org/html/2611.02154v1#S1)
 
 Save the `witness` field and pass it to `check`. The checker binds the input query bytes and verifies the two paths, endpoints, disjointness, and original cost without running the spectrum algorithm. Its feasible upper bound meets the spectrum's lower bound. The search defaults to 128 deletion probes, supports a `--max-probes` limit and `--term-budget`, and accepts `--individual` for the per-edge baseline. Resource-limited searches retain the checked lower bound. [Frozen probe comparison and replays](../evidence/disjoint-dag-witness/README.md)
+
+## Bind an optimum proof to concrete input
+
+```text
+node tools/disjoint-dag-kernel-input.mjs query.json witness.json price.json
+```
+
+The preparer accepts a canonical graph, its checked witness, and a single-vertex price packet. Use compact JSON followed by one LF. Query keys appear as `schema_version`, `vertex_count`, `sources`, `targets`, and `edges` in that order. Witness keys appear as `schema_version`, `query_sha256`, `cost`, and `paths`. The `truth-harness.disjoint-dag-single-price.v0` proof hint contains `query_sha256`, `vertex`, a nonnegative integer `amount` string, and two arrays of signed integer potential strings in vertex order.
+
+Each pair's potential is zero at its source. Across every edge, its increase is at most the edge cost plus the arrival price. Summing along the paid paths bounds each route. At most one route pays the chosen vertex price, so the two target potentials minus that price give a lower bound. If it meets the checked upper bound, the preparer emits `challenge_source` and `solution_source`. A gap stays visible as a bounded result.
+
+The generated theorem states that typed graph and witness values serialize to the exact supplied JSON texts. It proves the reported witness cost and a matching lower bound on all disjoint path pairs in that graph. The independent Lean encoder checks both text equalities inside the theorem. The proof checks the charged edge inequalities and witness in the kernels. Admission uses the current resource limits of the offline proof lane. The method applies when one supplied price and checked potentials close the bound. [Concrete example and offline replay](../evidence/disjoint-dag-kernel-input/README.md)
