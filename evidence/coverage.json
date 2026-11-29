@@ -63,8 +63,8 @@
       "problem_type": "Integral minimum-cost flow on a cyclic graph",
       "kinds": ["kernel-replay", "engine-replay", "gap"],
       "scope": "Both kernels check an attaining flow and a universal integer lower bound given a potential certificate. The typed model supports cycles, parallel arcs and signed bounds, with checked instances through 501 arcs.",
-      "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md", "evidence/min-cost-flow-wire/README.md"],
-      "gap": "Formal binding for noncanonical whitespace and performance at larger scales."
+      "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md", "evidence/min-cost-flow-wire/README.md", "evidence/min-cost-flow-sparse/README.md"],
+      "gap": "Formal binding for noncanonical whitespace and scale tests on large heterogeneous published instances."
     },
     {
       "id": "cs.flow.infeasibility",
@@ -502,6 +502,29 @@
           "family": "cs.flow.infeasibility",
           "outcome": "The same exact input equality accompanies the infeasibility theorem for the signed lower-bound case",
           "continuation_of": "min-cost-flow-cuts-in-house/signed-lower-cut"
+        }
+      }
+    },
+    {
+      "id": "min-cost-flow-sparse",
+      "title": "Sparse conservation and checked price lookups",
+      "source": "evidence/min-cost-flow-sparse/scored.json",
+      "entries": "cases",
+      "cases": {
+        "handmade_03": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "The public input retains its optimum while conservation uses 1,002 checked endpoint updates in place of 41,082 arc inspections",
+          "continuation_of": "min-cost-flow-certificates/handmade_03"
+        },
+        "example_00": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "Both kernels replay sparse conservation together with exact input binding and reject a changed balance at the same objective",
+          "continuation_of": "min-cost-flow-certificates/example_00"
+        },
+        "fixed-loop-scale": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "The 1,000-arc control replays at minus 6,684,940 with checked prices. A fixed-self-loop reduction reuses the 501-arc optimum and yields a smaller proof export",
+          "continuation_of": "min-cost-flow-certificates/handmade_03"
         }
       }
     },

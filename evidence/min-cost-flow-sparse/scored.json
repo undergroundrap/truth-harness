@@ -1,0 +1,257 @@
+{
+  "status": "replayed",
+  "cases": [
+    {
+      "id": "handmade_03",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_optimum",
+        "query_sha256": "cfa77d7baee7dfdeced3975a4bf2da18ad78695a4ebd8099eba9ab13e127fb83",
+        "objective": "-6684939",
+        "balance_check": "checked-arc-updates",
+        "challenge_sha256": "8a76503e3d4fd32d87ef82b9f781ecfaeb4d12171793f8655c8148cf5334a6b2",
+        "solution_sha256": "85a9860924ac6a6e2365723702b1bfeea0c3649e02ca8e92f3b4bd5fadd5d657",
+        "vertices": 82,
+        "arcs": 501
+      },
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "8a76503e3d4fd32d87ef82b9f781ecfaeb4d12171793f8655c8148cf5334a6b2",
+        "submitted_source_sha256": "85a9860924ac6a6e2365723702b1bfeea0c3649e02ca8e92f3b4bd5fadd5d657",
+        "challenge_export_sha256": "54ebbf4854d4fe35bf181fac099f415885af7e295b7d8403958cbdb9ed8ab663",
+        "solution_export_sha256": "ed1a05f799bfdbbbe5a71b994a20699a99d33f3fb26ad7377e1e34c8cd6dd1cd",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 7886635,
+      "source_bytes": [
+        24702,
+        61697
+      ],
+      "conservation": {
+        "old_arc_inspections": 41082,
+        "checked_endpoint_updates": 1002,
+        "balance_checkpoints": 32
+      },
+      "old_export_bytes": 7034683
+    },
+    {
+      "id": "example_00",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_optimum_on_original_input",
+        "query_sha256": "f4909ee0d3c01672cdb017fc2016b1a6c74f6c4481920e7c08666ed08dda9337",
+        "objective": "-2",
+        "canonical_input_bound": true,
+        "balance_check": "checked-arc-updates",
+        "challenge_sha256": "bd7d3aa3d1435da9edd180fbffff4d2e0129d7e7297698a89f54ffd6492307a7",
+        "solution_sha256": "72d03bebe8f429680b1a346dda228dced53582244a1d3d5ad16ad1e93fedf655",
+        "vertices": 3,
+        "arcs": 5
+      },
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_optimum_on_original_input",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "bd7d3aa3d1435da9edd180fbffff4d2e0129d7e7297698a89f54ffd6492307a7",
+        "submitted_source_sha256": "72d03bebe8f429680b1a346dda228dced53582244a1d3d5ad16ad1e93fedf655",
+        "challenge_export_sha256": "4cadfa912d09bad2b6f948eed4f2b5e95e6100897e07d78b16e2b54eea86cb76",
+        "solution_export_sha256": "98cc03daac2ef9644506d451a473d7fcd9eae753fd13a15a435ec0489ef79a15",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 6850426,
+      "source_bytes": [
+        10168,
+        13579
+      ]
+    },
+    {
+      "id": "fixed-loop-scale",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_optimum",
+        "query_sha256": "3b9f9c1ea4d56d89fcfa36080b184773e5aa4c49570396ae9b63f63595499ed1",
+        "objective": "-6684940",
+        "balance_check": "checked-arc-updates",
+        "checked_price_cache": true,
+        "challenge_sha256": "51c0e844d9a91fa93e913066bfea14310bc4d8657da29c4aabea59ed68bcf19f",
+        "solution_sha256": "28d0829ba324505e04a054bbd414afe591cacdc6c461645bce384625c05c22ca",
+        "vertices": 82,
+        "arcs": 1000
+      },
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "51c0e844d9a91fa93e913066bfea14310bc4d8657da29c4aabea59ed68bcf19f",
+        "submitted_source_sha256": "28d0829ba324505e04a054bbd414afe591cacdc6c461645bce384625c05c22ca",
+        "challenge_export_sha256": "cac1474020ba7411385815e235c91c61cf6adab44419709268fb78bf9a2b1a79",
+        "solution_export_sha256": "b86a182a6506e6d2f6c699b5eb7303bd4e36c3308b908b54dcfc73544210145d",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 9287803,
+      "source_bytes": [
+        40373,
+        132280
+      ],
+      "vertices": 82,
+      "arcs": 1000,
+      "old_arc_inspections": 82000,
+      "checked_endpoint_updates": 2000,
+      "runs": [
+        {
+          "method": "sparse balance checks",
+          "attempt": 1,
+          "status": "timeout",
+          "stage": "export",
+          "receipt_produced": false
+        },
+        {
+          "method": "sparse balance checks",
+          "attempt": 2,
+          "isolated": true,
+          "status": "timeout",
+          "stage": "export",
+          "receipt_produced": false
+        },
+        {
+          "method": "sparse balances and checked price lookup",
+          "status": "accepted",
+          "export_bytes": 9287803
+        }
+      ],
+      "timed_out_solution_sha256": "618ef8f4aece7f939aba17102903aa80bfad5a943ba6a7a0ef0dafad193390e7",
+      "baseline": {
+        "method": "per-vertex conservation and direct price reduction",
+        "isolated": true,
+        "status": "timeout",
+        "stage": "export",
+        "receipt_produced": false,
+        "solution_sha256": "868f1f8a98418aa04c490ed2160b74707d44e457b85ebc263c50e4811692dc1f"
+      },
+      "fixed_loop_reduction": {
+        "prepared": {
+          "status": "prepared",
+          "proof_checker_backed": false,
+          "query_sha256": "3b9f9c1ea4d56d89fcfa36080b184773e5aa4c49570396ae9b63f63595499ed1",
+          "objective": "-6684940",
+          "theorem": "library_checker_bflow_optimum_with_fixed_loops",
+          "reduced_arcs": 501,
+          "fixed_loops": 499,
+          "challenge_sha256": "40702e37b10b10e914e2d358ad979738267beba3dec738ee9dae91a07185b9de",
+          "solution_sha256": "2a73e9bce3e541d1db0831d1388be67f295f912e84bac0c6937317f32691c226"
+        },
+        "receipt": {
+          "schema_version": "truth-harness.lean-export-proof.v0",
+          "status": "accepted",
+          "trust": "proved",
+          "proof_checker_backed": true,
+          "scope": "trusted-formal-statement-and-accepted-export",
+          "theorem": "library_checker_bflow_optimum_with_fixed_loops",
+          "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+          "challenge_sha256": "40702e37b10b10e914e2d358ad979738267beba3dec738ee9dae91a07185b9de",
+          "submitted_source_sha256": "2a73e9bce3e541d1db0831d1388be67f295f912e84bac0c6937317f32691c226",
+          "challenge_export_sha256": "2b128711596be2cce6362bfa90cddc566a802e1d521bb0cfb46a1f47e4ca8a8f",
+          "solution_export_sha256": "0c5655a7f0e22c5120a542b1deaf5b04ba912fc607e3adaa1426538890e855bc",
+          "kernels": [
+            "lean",
+            "nanoda"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        },
+        "export_bytes": 7809461,
+        "source_bytes": [
+          42421,
+          82831
+        ]
+      }
+    }
+  ],
+  "theorem": {
+    "prepared": {
+      "theorem": "bflow_net_vector_sound",
+      "challenge_sha256": "791b5483c622ae15582e5746c31c164c0c585ed7ccced9e0b31e06640f1ffd5a",
+      "solution_sha256": "82e0fc13943783c2bd7d7be085924b8ffe53de42df655d50a343d469467d74bf"
+    },
+    "receipt": {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "bflow_net_vector_sound",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "791b5483c622ae15582e5746c31c164c0c585ed7ccced9e0b31e06640f1ffd5a",
+      "submitted_source_sha256": "82e0fc13943783c2bd7d7be085924b8ffe53de42df655d50a343d469467d74bf",
+      "challenge_export_sha256": "ffc13d2718220afe3eee39898128a0307f6f2acda4e689be8287432ea0d033f4",
+      "solution_export_sha256": "64573f680ccb5b0a52d7fbc73286d0a3309eba53b4dd2993dc3951b720e5cf56",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    "export_bytes": 4202070,
+    "source_bytes": [
+      8150,
+      8474
+    ]
+  },
+  "controls": {
+    "changed_balance": {
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false,
+      "challenge_sha256": "38861febf6280def5b78fce5bccb39becf6b675bb8ced746607307dcc4b89276",
+      "solution_sha256": "3374746c3730e0efc488c829f18bde29e7cab7a5bf29aa98de91fdfaed598168"
+    }
+  }
+}
