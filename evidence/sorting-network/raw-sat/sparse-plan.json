@@ -1,0 +1,7 @@
+{
+  "frozenOn": "2026-11-29",
+  "reference": "global-sat-plan.json",
+  "comparison": "Repeat the same unrestricted empty-prefix queries and round, memory, CPU, and time budgets. Replace repeated wire-copy clauses with one guarded frame condition per wire, and make each slot's chosen comparator unique with binary selector bits.",
+  "expected": "The smaller formula preserves every allowed sorting network. Measure memory, formula sizes, elapsed time, and which rounds remain unresolved.",
+  "scope": "A solver outcome alone remains scoped to its formula. Independently check every proposed construction over all binary inputs. Bind any claimed lower bound to the exact formula and replay its proof before reporting it as proved."
+}

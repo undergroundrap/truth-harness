@@ -1,0 +1,124 @@
+{
+  "key": "sorting-network/open-14-size-50",
+  "wires": 14,
+  "prefix": [],
+  "slots": 50,
+  "tests": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    11,
+    15,
+    10,
+    13,
+    24,
+    21,
+    5,
+    25
+  ],
+  "rounds": [
+    {
+      "vars": 9199,
+      "clauses": 50,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 9199,
+      "clauses": 137977,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 9199,
+      "clauses": 275904,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 9199,
+      "clauses": 413831,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 9199,
+      "clauses": 551758,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 9199,
+      "clauses": 689685,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 9199,
+      "clauses": 827612,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 9996,
+      "clauses": 965539,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 11424,
+      "clauses": 1103466,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 12852,
+      "clauses": 1241393,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 14280,
+      "clauses": 1379320,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 15708,
+      "clauses": 1517247,
+      "solverStatus": 10,
+      "counterexample": 24
+    },
+    {
+      "vars": 17136,
+      "clauses": 1655174,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 18564,
+      "clauses": 1793101,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 19992,
+      "clauses": 1931028,
+      "solverStatus": 10,
+      "counterexample": 25
+    },
+    {
+      "vars": 21420,
+      "clauses": 2068955,
+      "solverStatus": null
+    }
+  ],
+  "status": "unresolved",
+  "reason": "ETIMEDOUT",
+  "cgroupPeakBytes": 460320768,
+  "processMillis": 94931
+}

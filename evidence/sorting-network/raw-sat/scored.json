@@ -1,0 +1,125 @@
+{
+  "status": "replayed",
+  "lower": {
+    "status": "unsat-log",
+    "claimedSlots": 2,
+    "rounds": 5,
+    "tests": 4,
+    "last": {
+      "vars": 76,
+      "clauses": 230,
+      "solverStatus": 20
+    },
+    "processMillis": 85,
+    "cgroupPeakBytes": 13606912,
+    "dimacsSha256": "d500f9c5a1f96ce9127abcfc8c96df20665253be34a2eaba4e1090aa15b9c928",
+    "lratSha256": "2bc93cf3e567234fd108c4f2c82afe235874144f43fea537f8461ce78a03f038",
+    "receipt": {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "bounded_tail",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "9aa332af53337d6313dab9f7a3a21374649e188e2bd8c48f8bf12a04ca277ef6",
+      "submitted_source_sha256": "8d1faca49eb7c89664d61a878e37895a23b843215239f0d8a2eeef9ceaca7260",
+      "challenge_export_sha256": "b598d0241733b63a949c5d00eed2cb15b485b86e4ac3d1105c582aa228914cc6",
+      "solution_export_sha256": "2f53e5a71d75df79021a1d1fb17aa9fbdfded2209bfa1cbec5ee7ae473cab4ec",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  },
+  "upper": {
+    "sorts": true,
+    "comparators": 3,
+    "binaryInputs": 8
+  },
+  "unrestricted": {
+    "nine": {
+      "stream": {
+        "status": "unresolved",
+        "claimedSlots": 24,
+        "rounds": 24,
+        "tests": 24,
+        "last": {
+          "vars": 10350,
+          "clauses": 407791,
+          "solverStatus": 10,
+          "counterexample": 41
+        },
+        "outcome": "budget",
+        "processMillis": 27109,
+        "cgroupPeakBytes": 122142720
+      },
+      "sparse": {
+        "status": "unresolved",
+        "claimedSlots": 24,
+        "rounds": 24,
+        "tests": 24,
+        "last": {
+          "vars": 10494,
+          "clauses": 134911,
+          "solverStatus": 10,
+          "counterexample": 33
+        },
+        "outcome": "budget",
+        "processMillis": 21174,
+        "cgroupPeakBytes": 71696384
+      }
+    },
+    "fourteen": {
+      "stream": {
+        "status": "unresolved",
+        "claimedSlots": 50,
+        "rounds": 16,
+        "tests": 15,
+        "last": {
+          "vars": 21420,
+          "clauses": 2068955,
+          "solverStatus": null
+        },
+        "outcome": "ETIMEDOUT",
+        "processMillis": 94931,
+        "cgroupPeakBytes": 460320768
+      },
+      "sparse": {
+        "status": "unresolved",
+        "claimedSlots": 50,
+        "rounds": 24,
+        "tests": 24,
+        "last": {
+          "vars": 33194,
+          "clauses": 692971,
+          "solverStatus": 10,
+          "counterexample": 60
+        },
+        "outcome": "budget",
+        "processMillis": 103781,
+        "cgroupPeakBytes": 218603520
+      }
+    }
+  },
+  "originalNineAllocator": {
+    "status": "unresolved",
+    "claimedSlots": 24,
+    "rounds": 24,
+    "tests": 24,
+    "last": {
+      "vars": 10350,
+      "clauses": 407791,
+      "solverStatus": 10,
+      "counterexample": 41
+    },
+    "outcome": "budget",
+    "processMillis": 27008,
+    "cgroupPeakBytes": 265281536
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-29",
+  "cases": [
+    {"key":"sorting-network/published-3-size-lower-bound","wires":3,"prefix":[],"slots":2,"expected":"unsat","reference":"https://bertdobbelaere.github.io/sorting_networks.html#N3L3D3"},
+    {"key":"sorting-network/published-3-size-3-positive","wires":3,"prefix":[],"slots":3,"expected":"candidate","reference":"https://bertdobbelaere.github.io/sorting_networks.html#N3L3D3"}
+  ],
+  "limits": {"rounds":12,"solverSecondsPerRound":10,"totalSeconds":120,"memoryBytes":1073741824,"cpus":2,"pids":64}
+}
