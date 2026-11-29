@@ -54,6 +54,46 @@ The receipt reports `conclusion: "infeasible"` only on acceptance. Its
 `deficiency`. Rejection means the witness failed, not that the problem is
 feasible. The input hashes, trust boundary, and exit codes are as above.
 
+## Replay a weighted path handoff
+
+If pair costs are independently achievable shortest-path costs on one
+nonnegative directed graph, use the [query](../fixtures/assignments/weighted-handoff-query.json)
+and [submission](../fixtures/assignments/weighted-handoff-submission.json)
+formats to bind those costs to the exact assignment being checked:
+
+```sh
+node tools/weighted-assignment-handoff.mjs plan fixtures/assignments/weighted-handoff-query.json
+node tools/weighted-assignment-handoff.mjs replay fixtures/assignments/weighted-handoff-query.json fixtures/assignments/weighted-handoff-submission.json
+```
+
+- Query `truth-harness.weighted-assignment-handoff-query.v0`: a `graph` with
+  `vertex_count` and `edges` in weighted-certificate format, plus ordered
+  `source_vertices` (rows) and `target_vertices` (columns). Both axes have
+  the same length, from 1 to 64, and no repeats within either axis.
+- Submission `truth-harness.weighted-assignment-handoff-submission.v0`: the
+  `query_sha256` from `plan` and the original JSON texts in
+  `distance_requests_json`, `problem_json`, and `certificate_json`. The
+  first field is an array with exactly one request per declared source.
+
+Replay checks each distance certificate, requiring the same directed edge
+multiset (including weights and multiplicities) and distinct source coverage.
+If a target is unreachable its pair is forbidden. A distance of zero remains
+an allowed cost. Edges and request order may vary; the query's ordered axes
+determine the row and column meaning. Only after matching the full derived
+cost table does replay run the existing checker on the original submitted
+assignment problem and certificate bytes. The receipt includes the derived
+table, its hash, and the original distance and assignment receipts. An
+optimality or Hall certificate can then close this bounded instance.
+
+`ready` and `replayed` exit 0, rejected evidence exits 1, and invalid input
+exits 2. Each outer packet is limited to 64 KiB of UTF-8 without BOM
+(the submission limit includes the nested texts). At most one CLI input may
+be stdin (`-`). The tool checks supplied evidence; it does not generate
+distances or a matching. Costs must be independent across pairs. Shared
+capacity, congestion, interacting routes, and arbitrary mathematical claims
+are outside this reduction. Runtime receipts remain
+`proof_checker_backed: false`.
+
 ## Replay the general theorem
 
 With the locally reviewed Lean 4.36.0 / NanoDa pilot base available, build
