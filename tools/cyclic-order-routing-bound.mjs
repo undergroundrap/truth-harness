@@ -7,6 +7,7 @@ import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-rou
 import { cyclicOrder, minimumCyclicDeletion, ordersDiffer } from "./ring-cyclic-deletion.mjs";
 import { ringArcDeviates, routeCategoryCosts } from "./ring-route-cost.mjs";
 import { readVertexPrices } from "./ring-vertex-prices.mjs";
+import { evaluateVertexSplitLeaves, readVertexSplitPolicy } from "./ring-vertex-splits.mjs";
 import { layeredRoutingPaths, checkLayeredPathFamily } from "./layered-routing-paths.mjs";
 
 const witnessSchema = z.strictObject({
@@ -87,9 +88,9 @@ function checkCostInterval(bounds, numeric, arcsChecked, lower, upper) {
   });
 }
 
-function checkWholeRouteCost(query, outgoing, width, bounds, upper, prices) {
+function checkWholeRouteCost(query, outgoing, width, bounds, upper, prices, arrivalMasks) {
   const profiles = query.sources.map((source, label) =>
-    routeCategoryCosts(outgoing, width, source, query.targets[label], prices?.table));
+    routeCategoryCosts(outgoing, width, source, query.targets[label], prices?.table, false, arrivalMasks?.[label]));
   const arcsChecked = query.transitions.reduce((sum, arcs) => sum + arcs.length, 0);
   bounds.route_costs = {
     label_minima: profiles.map(({ ordinary, deviating }) => ({
@@ -123,9 +124,33 @@ function checkWholeRouteCost(query, outgoing, width, bounds, upper, prices) {
   return checkCostInterval(bounds, { cost_floor: String(floor), lower_bound: String(lower) }, arcsChecked, lower, upper);
 }
 
+function checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, tree) {
+  const leaves = evaluateVertexSplitLeaves(query, tree, masks =>
+    checkWholeRouteCost(query, outgoing, width, { ...bounds }, undefined, prices, masks));
+  let lower;
+  for (const leaf of leaves) {
+    if (leaf.conclusion !== "infeasible") lower = minimum(lower, BigInt(leaf.lower_bound));
+  }
+  bounds.vertex_splits = {
+    splits: (tree.length - 1) / 2,
+    leaves: leaves.map(leaf => leaf.conclusion === "infeasible" ? null : leaf.lower_bound),
+    arc_relaxations: leaves.reduce((sum, leaf) => sum + leaf.route_costs.arc_relaxations, 0)
+  };
+  const arcsChecked = leaves[0].arcs_checked;
+  if (lower === undefined) {
+    if (upper !== undefined) return report({
+      status: "invalid", ...bounds, upper_bound: String(upper), error: "inconsistent_bounds"
+    });
+    return report({
+      status: "accepted", ...bounds, arcs_checked: arcsChecked, conclusion: "infeasible", reason: "no_feasible_split_leaf"
+    });
+  }
+  return checkCostInterval(bounds, { lower_bound: String(lower) }, arcsChecked, lower, upper);
+}
+
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false, routeCostSurcharge = false,
-  vertexPricesRaw
+  vertexPricesRaw, vertexSplitsRaw
 } = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
@@ -143,7 +168,14 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
     context.price_sha256 = prices.price_sha256;
     if ("failure" in prices) return report({ status: "rejected", ...context, failure: prices.failure });
   }
-  const wholeRoute = routeCostSurcharge || prices !== undefined;
+  let splitPolicy;
+  if (vertexSplitsRaw !== undefined) {
+    splitPolicy = readVertexSplitPolicy(vertexSplitsRaw, query, query_sha256);
+    if ("error" in splitPolicy) return report({ status: "invalid", ...context, error: splitPolicy.error });
+    context.vertex_split_sha256 = splitPolicy.vertex_split_sha256;
+    if ("failure" in splitPolicy) return report({ status: "rejected", ...context, failure: splitPolicy.failure });
+  }
+  const wholeRoute = routeCostSurcharge || prices !== undefined || splitPolicy !== undefined;
   const source_order = cyclicOrder(sources, width);
   const target_order = cyclicOrder(targets, width);
   const orderChanged = ordersDiffer(source_order, target_order);
@@ -166,6 +198,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (tripleProjection && sources.length === 4 && orderChanged) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
+  if (splitPolicy) return checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy.tree);
   if (wholeRoute) return checkWholeRouteCost(query, outgoing, width, bounds, upper, prices);
   const reachability = reachableSurcharge || weightedSurcharge
     ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))
@@ -243,26 +276,31 @@ if (main) {
   ]);
   const options = {};
   let pricePath;
+  let splitPath;
   while (args[0]?.startsWith("--")) {
     const flag = args[0];
     if (flag === "--vertex-prices" && pricePath === undefined) {
       args.shift();
       pricePath = args.shift() ?? "";
+    } else if (flag === "--vertex-splits" && splitPath === undefined) {
+      args.shift();
+      splitPath = args.shift() ?? "";
     } else if (flags.has(flag) && !options[flags.get(flag)]) {
       options[flags.get(args.shift())] = true;
     } else break;
   }
   let result;
-  const paths = pricePath === undefined ? args : [pricePath, ...args];
+  const paths = [pricePath, splitPath].filter(path => path !== undefined).concat(args);
   if (args.length < 1 || args.length > 2 || paths.some(arg => !arg || arg.startsWith("--")) ||
     paths.filter(arg => arg === "-").length > 1) {
     result = report({
       status: "invalid",
-      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] [--vertex-prices prices.json|-] <query.json|-> [witness.json|-]"
+      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] [--vertex-prices prices.json|-] [--vertex-splits tree.json|-] <query.json|-> [witness.json|-]"
     });
   } else {
     try {
       if (pricePath !== undefined) options.vertexPricesRaw = await boundedInput(pricePath);
+      if (splitPath !== undefined) options.vertexSplitsRaw = await boundedInput(splitPath);
       result = replayCyclicOrderRouting(await boundedInput(args[0]),
         args.length === 2 ? await boundedInput(args[1]) : undefined, options);
     } catch {

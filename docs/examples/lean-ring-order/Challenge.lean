@@ -253,3 +253,34 @@ theorem ring_price_mixture_ceiling {families vertices : Nat}
     (belowEachFamily : ∀ i, lower ≤ cost i + (List.ofFn fun j => price j * excess i j).sum) :
     (List.ofFn weight).sum * lower ≤ (List.ofFn fun i => weight i * cost i).sum := by
   sorry
+
+inductive RingVertexSplit (width routes : Nat) where
+  | leaf (bound : Option Int)
+  | split (layer : Nat) (vertex : Fin width) (label : Fin routes)
+      (visit avoid : RingVertexSplit width routes)
+
+def ringSplitMinimum (first second : Option Int) : Option Int :=
+  match first, second with
+  | none, _ => second
+  | _, none => first
+  | some a, some b => some (min a b)
+
+def ringSplitLower {width routes : Nat} : RingVertexSplit width routes → Option Int
+  | .leaf bound => bound
+  | .split _ _ _ visit avoid => ringSplitMinimum (ringSplitLower visit) (ringSplitLower avoid)
+
+def ringSplitSoundFor {width routes : Nat} (positions : Nat → Fin routes → Fin width) (cost : Int) :
+    RingVertexSplit width routes → Prop
+  | .leaf bound => ∃ lower, bound = some lower ∧ lower ≤ cost
+  | .split layer vertex label visit avoid =>
+    ((positions layer label = vertex ∧
+        ∀ other, other ≠ label → positions layer other ≠ vertex) →
+      ringSplitSoundFor positions cost visit) ∧
+    (positions layer label ≠ vertex → ringSplitSoundFor positions cost avoid)
+
+theorem ring_vertex_split_tree_lower_bound {width routes : Nat}
+    (positions : Nat → Fin routes → Fin width) (cost : Int)
+    (distinct : ∀ layer, Function.Injective (positions layer))
+    (tree : RingVertexSplit width routes) (leaves : ringSplitSoundFor positions cost tree) :
+    ∃ lower, ringSplitLower tree = some lower ∧ lower ≤ cost := by
+  sorry

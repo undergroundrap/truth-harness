@@ -4,7 +4,7 @@ export function ringArcDeviates(from, to, width) {
 
 // Labels are checked independently. The second coordinate records whether at
 // least one of the paid arcs departed from a stay or clockwise advance.
-export function routeCategoryCosts(outgoing, width, source, target, arrivalPrices, tracePaths = false) {
+export function routeCategoryCosts(outgoing, width, source, target, arrivalPrices, tracePaths = false, arrivalMasks) {
   let current = [Array(width), Array(width)];
   current[0][source] = 0n;
   const predecessors = tracePaths ? [] : undefined;
@@ -17,6 +17,7 @@ export function routeCategoryCosts(outgoing, width, source, target, arrivalPrice
         const prefix = costs[from];
         if (prefix === undefined) continue;
         for (const [to, cost] of options) {
+          if (arrivalMasks && !(arrivalMasks[layer + 1] & (1 << to))) continue;
           const category = deviated || Number(ringArcDeviates(from, to, width));
           const candidate = prefix + cost + (arrivalPrices?.[layer + 1][to] ?? 0n);
           const prior = next[category][to];

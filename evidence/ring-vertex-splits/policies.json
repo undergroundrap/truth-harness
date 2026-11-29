@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "four-crossing-price-gap",
+      "tree": [
+        [2, 0, 0], [3, 0, 0], null, [5, 1, 0], null, null,
+        [5, 1, 0], [4, 1, 1], null, null, null
+      ]
+    },
+    {
+      "id": "four-crossing-without-bypass",
+      "tree": [
+        [2, 0, 0], [3, 0, 0], null, [5, 1, 0], null, null,
+        [5, 1, 1], null, [4, 1, 1], null, null
+      ]
+    },
+    {
+      "id": "four-crossings-plus-toll-gate",
+      "tree": [
+        [2, 0, 0], [3, 0, 0], null, [5, 1, 0], null, null,
+        [5, 1, 0], [4, 1, 1], null, null, [7, 1, 0], null, null
+      ]
+    }
+  ]
+}

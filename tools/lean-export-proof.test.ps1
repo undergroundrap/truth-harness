@@ -207,3 +207,12 @@ if (($mixtureChecked | ConvertFrom-Json).trust -cne 'proved' -or $mixtureChecked
   throw 'The vertex price mixture theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS vertex price mixture ceiling and identical offline replay'
+
+$ringArgs.Theorem = 'ring_vertex_split_tree_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-vertex-split-tree'
+$splitChecked = & $runner @ringArgs -Solution $ringSolution
+$splitReplayed = & $runner @ringArgs -Replay
+if (($splitChecked | ConvertFrom-Json).trust -cne 'proved' -or $splitChecked -cne $splitReplayed) {
+  throw 'The vertex split tree theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS vertex split tree bound and identical offline replay'
