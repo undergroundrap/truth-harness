@@ -1,0 +1,10 @@
+{
+  "schema_version": "truth-harness.weighted-assignment-handoff-submission.v0",
+  "query_sha256": "089d7ef25fd900fe122084cd8a940f2d56d21af5df34c2a9cb3c2a1b2221e47f",
+  "distance_requests_json": [
+    "{\"schema_version\":\"truth-harness.weighted-path-certificate.v0\",\"vertex_count\":4,\"edges\":[[0,2,\"4\"],[0,3,\"8\"],[1,2,\"3\"],[1,3,\"3\"],[2,3,\"1\"]],\"source\":0,\"labels\":[{\"distance\":\"0\",\"rank\":0},null,{\"distance\":\"4\",\"rank\":1},{\"distance\":\"5\",\"rank\":2}]}",
+    "{\"schema_version\":\"truth-harness.weighted-path-certificate.v0\",\"vertex_count\":4,\"edges\":[[0,2,\"4\"],[0,3,\"8\"],[1,2,\"3\"],[1,3,\"3\"],[2,3,\"1\"]],\"source\":1,\"labels\":[null,{\"distance\":\"0\",\"rank\":0},{\"distance\":\"3\",\"rank\":1},{\"distance\":\"3\",\"rank\":1}]}"
+  ],
+  "problem_json": "{\"schema_version\":\"truth-harness.assignment-problem.v0\",\"size\":2,\"edges\":[[0,0,\"4\"],[0,1,\"5\"],[1,0,\"3\"],[1,1,\"3\"]]}",
+  "certificate_json": "{\"schema_version\":\"truth-harness.assignment-certificate.v0\",\"columns\":[0,1],\"row_potentials\":[\"4\",\"3\"],\"column_potentials\":[\"0\",\"0\"]}"
+}
