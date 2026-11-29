@@ -1,0 +1,21 @@
+{
+  "export_bytes": [
+    12321704,
+    12562181,
+    12562691
+  ],
+  "controls": {
+    "corrupted_root": {
+      "status": "rejected",
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false
+    },
+    "transplant": {
+      "status": "rejected",
+      "stage": "compare",
+      "exit": 1,
+      "receipt_produced": false
+    }
+  }
+}

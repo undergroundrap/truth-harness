@@ -15,7 +15,7 @@ Changing the first lane's first bridge to the fallback symbol was predicted to g
 
 ### What the kernels check
 
-Each local profile supplies the cheapest cost of a residue transition. The terminal row encodes accepted residues, bridge labels, and bridge cost. The checker verifies all Bellman rows over the 27 states, and the proof establishes that a legal transition sequence attains the stated optimum and that every legal sequence costs at least that much. Changing the root entry from **1** to **0** fails the check. The graph-to-profile computation and complete counts have independent exact replay. Admission of that graph-to-table binding remains open. [Soundness rules](../../docs/examples/lean-three-route-wire/RegularMinPlus.lean) · [Corrupted table control](corrupted-table-control.json)
+Each local profile supplies the cheapest cost of a residue transition. The terminal row encodes accepted residues, bridge labels, and bridge cost. The checker verifies all Bellman rows over the 27 states, and the proof establishes that a legal transition sequence attains the stated optimum and that every legal sequence costs at least that much. Changing the root entry from **1** to **0** fails the check. The graph-to-profile computation and complete counts have independent exact replay. A follow-up proves the canonical graph optima and the graph-to-table binding in both kernels. [Soundness rules](../../docs/examples/lean-three-route-wire/RegularMinPlus.lean) · [Corrupted table control](corrupted-table-control.json) · [Full graph proof](../three-route-language-graph-proof/README.md)
 
 ## Replay
 
