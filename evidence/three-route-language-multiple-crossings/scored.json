@@ -1,0 +1,333 @@
+{
+  "status": "replayed",
+  "suite_sha256": "a5b68abb90b6a15fa4be4101c230ba00c7f78769a59096c7703ce23f189f1054",
+  "cases": [
+    {
+      "id": "four-block-shared-alternative-gate",
+      "optimum": "-5",
+      "optimal_count": "48",
+      "vertices": 52,
+      "cuts": [
+        12,
+        25,
+        38
+      ],
+      "query_sha256": "065856208024ccb5899ef33c1d6eb822ba6e54a893c50f72ef775ddb88c5f5a3",
+      "witness_sha256": "2c9d9d5e51ce47ac530209b006204e2892fc0e2d5139973086f3cb0155f71fd3",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 638,
+        "suffix_transition_checks": 315,
+        "pruned_by_cost": 127,
+        "candidate_cost_checks": 921,
+        "successor_bundles": 646,
+        "expanded_states": 429,
+        "peak_pending_states": 54,
+        "peak_pending_coefficients": 82,
+        "peak_row_support": 4,
+        "physical_collisions_pruned": 156
+      },
+      "multi": {
+        "schema_version": "truth-harness.three-route-multi-series-report.v0",
+        "scope": "signed-ordered-language-spectra-through-bounded-crossing-tuples",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "065856208024ccb5899ef33c1d6eb822ba6e54a893c50f72ef775ddb88c5f5a3",
+        "separators": [
+          {
+            "cut": 12,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 25,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 38,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_replays": 4,
+          "block_coefficient_updates": 390,
+          "cut_branch_checks": 57,
+          "suffix_probes": 114,
+          "boundary_states": 25,
+          "coefficients": 106,
+          "peak_pending_coefficients": 3
+        },
+        "reused_word_transformations": true,
+        "suffix_floor": "-5",
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "065856208024ccb5899ef33c1d6eb822ba6e54a893c50f72ef775ddb88c5f5a3",
+          "at_most": "-5",
+          "disjoint": [
+            [
+              "-5",
+              "48"
+            ]
+          ]
+        },
+        "certificate_sha256": "d70ca05eb88f5d23630c675f332f2d8f85f646630956b8a0c441fd882d8fa4a8",
+        "conclusion": "optimal",
+        "objective": "-5",
+        "optimal_count": "48"
+      },
+      "old": {
+        "condition": "unique_owned_crossing_required",
+        "cut": 12
+      },
+      "below": {
+        "lower_bound": "-5",
+        "coefficients": 0
+      }
+    },
+    {
+      "id": "nine-block-shared-alternative-gate",
+      "optimum": "-14",
+      "optimal_count": "14336",
+      "vertices": 117,
+      "cuts": [
+        12,
+        25,
+        38,
+        51,
+        64,
+        77,
+        90,
+        103
+      ],
+      "query_sha256": "d1b827a80c8a9904e143b60886f7074289e48ab4230c3e0d90a8bf2b44f31be6",
+      "witness_sha256": "5727f9d4a6409d0152a1fd3d79842e6d3e6e49c015a98e3a6cee2003a183c730",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 14690,
+        "suffix_transition_checks": 735,
+        "pruned_by_cost": 2087,
+        "candidate_cost_checks": 19646,
+        "successor_bundles": 6283,
+        "expanded_states": 4281,
+        "peak_pending_states": 281,
+        "peak_pending_coefficients": 877,
+        "peak_row_support": 11,
+        "physical_collisions_pruned": 2869
+      },
+      "multi": {
+        "schema_version": "truth-harness.three-route-multi-series-report.v0",
+        "scope": "signed-ordered-language-spectra-through-bounded-crossing-tuples",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "d1b827a80c8a9904e143b60886f7074289e48ab4230c3e0d90a8bf2b44f31be6",
+        "separators": [
+          {
+            "cut": 12,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 25,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 38,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 51,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 64,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 77,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 90,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          },
+          {
+            "cut": 103,
+            "owned_crossings": [
+              2,
+              2,
+              1
+            ],
+            "crossing_products": 4,
+            "distinct_port_tuples": 3
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_replays": 4,
+          "block_coefficient_updates": 390,
+          "cut_branch_checks": 192,
+          "suffix_probes": 384,
+          "boundary_states": 70,
+          "coefficients": 625,
+          "peak_pending_coefficients": 5
+        },
+        "reused_word_transformations": true,
+        "suffix_floor": "-14",
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "d1b827a80c8a9904e143b60886f7074289e48ab4230c3e0d90a8bf2b44f31be6",
+          "at_most": "-14",
+          "disjoint": [
+            [
+              "-14",
+              "14336"
+            ]
+          ]
+        },
+        "certificate_sha256": "ee9fe4c53f2830fa46b51ec4a1648fde9e4c4998c2a25a4740ad84ad2c932ba6",
+        "conclusion": "optimal",
+        "objective": "-14",
+        "optimal_count": "14336"
+      },
+      "old": {
+        "condition": "unique_owned_crossing_required",
+        "cut": 12
+      },
+      "below": {
+        "lower_bound": "-14",
+        "coefficients": 0
+      }
+    }
+  ],
+  "kernels": [
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_branched_separator_covers",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "4d863b0f3b9e215022ae05215beeaa7e948a08e8286548d11151971fbbfb59c1",
+      "submitted_source_sha256": "b5b3c9944a2fcd2ad8dee21657fbbb487e0d7a8f16ea5a87d8fe2d697d0587ed",
+      "challenge_export_sha256": "d679f66bc43b8eb77651ba80386d31b55f5a5432d0d67a857ad275a5ab43b457",
+      "solution_export_sha256": "8b5f8e10c7fb8ab94ad37f9402535d91758ce05ed33134463584af7d1d54e106",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_relaxed_languages_lower",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "2d28e4a9ecfedd3da2935d6f4b020176621b07f9ed2e5b524801a7a702a2a30d",
+      "submitted_source_sha256": "b5b3c9944a2fcd2ad8dee21657fbbb487e0d7a8f16ea5a87d8fe2d697d0587ed",
+      "challenge_export_sha256": "76a712b91942967662c263c548d3885feb69775b64d2e9a754c83f5ccc23b4f7",
+      "solution_export_sha256": "d0d17e6d7c43ad826deb8a9df221a71bbe4efd8b0c3dd8e601e0035bfac1a56f",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  ],
+  "controls": {
+    "capacity": {
+      "condition": "physical_vertex_reused",
+      "lane": 1,
+      "vertex": 13
+    },
+    "skipped_block": {
+      "condition": "crossing_spans_multiple_blocks",
+      "arc": [
+        10,
+        26
+      ]
+    },
+    "crossing_limit": {
+      "condition": "bounded_owned_crossings_required",
+      "cut": 12,
+      "lane": 0,
+      "available": 5,
+      "maximum": 4
+    },
+    "all_conflict": "infeasible",
+    "wide_monoid_fallback": {
+      "certificate_sha256": "1b918bb46192a9bbe8c224d43fb8bcf50d4dd27129cec95188780ce82cd51acc",
+      "reused": false
+    }
+  }
+}

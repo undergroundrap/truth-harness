@@ -59,6 +59,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Complete signed routing graph proof](../evidence/three-route-language-graph-proof/README.md) | Lean and NanoDa independently check a feasible witness and graph-derived lower bound for three canonical inputs. The 96-vertex optimum is 1, and editing one bridge gives −14. |
 | [Order-sensitive bridge languages](../evidence/three-route-language-ordered/README.md) | The same bridge-label totals admit different routes when a reset moves. The 48-vertex optima are −6 and −3, and a 96-vertex holdout moves from −14 to −8. The direct certificates and both kernels agree. |
 | [Shared profile for one changing arc price](../evidence/three-route-language-price-profile/README.md) | A 120-vertex holdout uses one local replay across ten different signed fees. Exact and kernel replays close the two optima at −100 and −94. |
+| [Multiple bridge choices with physical capacity](../evidence/three-route-language-multiple-crossings/README.md) | A 117-vertex graph reaches −14 with 14,336 optima after checking compatible physical endpoints. Four cached block profiles reproduce the direct certificate. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 

@@ -19,7 +19,7 @@ function residueIndex([a, b, c], sizes) {
   return (a * sizes[1] + b) * sizes[2] + c;
 }
 
-function liftTransformations(transitions) {
+export function liftTransformations(transitions) {
   const identity = transitions.map((_, state) => state);
   const maps = [identity], ids = new Map([[identity.join(","), 0]]), next = [];
   for (const transformation of maps) {

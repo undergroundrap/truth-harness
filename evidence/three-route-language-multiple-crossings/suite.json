@@ -1,0 +1,126 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "two-owned-bridges-per-lane-sharing-an-entry-gate",
+  "provenance": "Add one shared entry gate to each repeated parity block. Each cut has a direct owned bridge for every lane and an alternative owned bridge for lanes zero and one. Lane zero's alternative costs minus two and emits a. Lane one's alternative costs minus one and emits b. Their common destination prevents simultaneous use. Only lane zero has the mod-three fallback language.",
+  "seed": "evidence/three-route-price-discovery/query.json",
+  "block_width": 13,
+  "bridge_direct_cost": "0",
+  "bridge_alternative_costs": [
+    "-2",
+    "-1"
+  ],
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "automata": [
+    {
+      "initial": 0,
+      "accepting": [
+        0
+      ],
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0,
+        1,
+        2
+      ],
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0,
+        1,
+        2
+      ],
+      "transitions": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "four-block-shared-alternative-gate",
+      "blocks": 4,
+      "expected_vertices": 52,
+      "optimum": "-5",
+      "optimal_count": "48",
+      "lane_zero_uses": [
+        0,
+        1
+      ],
+      "lane_one_uses": [
+        2
+      ]
+    },
+    {
+      "id": "nine-block-shared-alternative-gate",
+      "blocks": 9,
+      "expected_vertices": 117,
+      "optimum": "-14",
+      "optimal_count": "14336",
+      "lane_zero_uses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lane_one_uses": [
+        6,
+        7
+      ]
+    }
+  ],
+  "controls": {
+    "ignoring_shared_gate": {
+      "claimed_optimum": "-7",
+      "failure": "physical_vertex_reused"
+    },
+    "unique_owned_crossing": "unique_owned_crossing_required",
+    "skipping_a_block": "crossing_spans_multiple_blocks"
+  },
+  "reasoning": "With four blocks and all cheapest local triples, exactly two first-lane alternative bridges give an accepted word. The remaining cut uses the second-lane alternative. Three first-lane alternatives require one local fallback change costing at least three. With nine blocks, six first-lane alternatives admit all cheapest local triples. Seven alternatives require one change and eight require two. The physical shared gate always permits at most one alternative per cut. Each cheapest local choice has two disjoint triples."
+}
