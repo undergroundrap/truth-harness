@@ -1,0 +1,103 @@
+{
+  "inherited_bound": -5,
+  "inherited_bound_correct": true,
+  "accepted": true,
+  "response_sha256": "300098e74ce2bd46d6faff3fb3c0eaf2768f19e63680a0c935d6d55c72604153",
+  "prior_receipt": {
+    "schema_version": "truth-harness.capacitated-routing-report.v0",
+    "scope": "integral-single-commodity-routing-on-a-dag",
+    "proof_checker_backed": false,
+    "status": "replayed",
+    "query_sha256": "91d0e798b9829045cdbc3f9fd3f536a6c8db32feed2f43a4a8e8ea2256e96154",
+    "flow_problem_sha256": "096589b0fdb936b4a8d06e88cc364c43792ba4a3e35727eaf8901f63f8f8d720",
+    "certificate_sha256": "6bf6ab1c52e24abab7d353a0c937ad2fca307f7839d2ba7fbdf06468c39be245",
+    "objective": "2",
+    "lower_bound": "2",
+    "routes": [
+      {
+        "source": 0,
+        "target": 5,
+        "arc_indices": [
+          0,
+          3,
+          4
+        ],
+        "cost": "-1"
+      },
+      {
+        "source": 1,
+        "target": 6,
+        "arc_indices": [
+          1,
+          3,
+          5
+        ],
+        "cost": "0"
+      },
+      {
+        "source": 2,
+        "target": 7,
+        "arc_indices": [
+          11
+        ],
+        "cost": "3"
+      }
+    ]
+  },
+  "old_potentials_rejected": {
+    "schema_version": "truth-harness.capacitated-routing-report.v0",
+    "scope": "integral-single-commodity-routing-on-a-dag",
+    "proof_checker_backed": false,
+    "status": "rejected",
+    "query_sha256": "1bdb79fd441fa953c84c6ba3dead4e00fa682f4639de32416f3cd8745156493f",
+    "flow_problem_sha256": "fe132d994cfe9592a241872c161b7bf9d4a78073fae537f0b3c32529830d7ce6",
+    "certificate_sha256": "302f96a877cfc7b8d7c5d67f36548ab2cd0820cd0836ecf1c112d2644b79de57",
+    "failure": {
+      "condition": "residual_cost",
+      "arc_index": 3,
+      "direction": "forward",
+      "reduced_cost": "-7"
+    }
+  },
+  "changed_receipt": {
+    "schema_version": "truth-harness.capacitated-routing-report.v0",
+    "scope": "integral-single-commodity-routing-on-a-dag",
+    "proof_checker_backed": false,
+    "status": "replayed",
+    "query_sha256": "1bdb79fd441fa953c84c6ba3dead4e00fa682f4639de32416f3cd8745156493f",
+    "flow_problem_sha256": "fe132d994cfe9592a241872c161b7bf9d4a78073fae537f0b3c32529830d7ce6",
+    "certificate_sha256": "fa42c95ceeedf292cea5291819afc34f3f84c17831d8471d15652f36c431de3f",
+    "objective": "2",
+    "lower_bound": "2",
+    "routes": [
+      {
+        "source": 0,
+        "target": 5,
+        "arc_indices": [
+          0,
+          3,
+          4
+        ],
+        "cost": "-1"
+      },
+      {
+        "source": 1,
+        "target": 6,
+        "arc_indices": [
+          1,
+          3,
+          5
+        ],
+        "cost": "0"
+      },
+      {
+        "source": 2,
+        "target": 7,
+        "arc_indices": [
+          11
+        ],
+        "cost": "3"
+      }
+    ]
+  }
+}

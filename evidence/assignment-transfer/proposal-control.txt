@@ -1,0 +1,7 @@
+Solve this synthetic problem with the stated inputs. Use this prompt alone, with no tools or files. Return a single compact JSON object as your final answer, under 2048 UTF-8 bytes, without fences. Your output will go to a deterministic independent verifier. The verifier's interface and budget are the same for all solvers.
+
+A submission presents routes [0,2,5] and [1,6] and claims the minimum total weight is 12. Check this claim. If false, give a strictly cheaper feasible family of routes and its cost. Routes may share any edges and are charged separately.
+Vertices are 0 through 6. Directed edges [from,to,weight]: [[0,2,1],[0,5,8],[1,3,2],[1,6,7],[2,5,4],[2,6,2],[3,5,1],[3,6,6]].
+Starts, in row order: [0,1]. Destinations, in column order: [5,6].
+
+Give verdict (optimal, refuted, gap, or unresolved), value (integer optimum, or the cheaper witness cost if refuted), scope (independent or coupled), reason (which input facts support your scope decision), and method (the reusable reasoning behind your conclusion). Provide any applicable verifier inputs. For a weighted handoff: labels (one vector per start, indexed by vertex, entries null or [distance,rank]), columns (zero-based column per row), u and v (row and column potential vectors). For a path witness: paths (one vertex sequence per start), plus relaxedPaths if demonstrating a gap. Omit fields you cannot support and do not invent evidence.

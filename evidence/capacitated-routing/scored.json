@@ -1,0 +1,281 @@
+{
+  "status": "scored",
+  "preregistration_sha256": "cab95456ba741530b6d5b03deba85fbc794009d29a7462b3b262d63a45f23a2e",
+  "oracle": {
+    "canal": [
+      9,
+      2
+    ],
+    "depot": [
+      8,
+      3
+    ]
+  },
+  "results": [
+    {
+      "case": "canal",
+      "arm": "control",
+      "first_call": {
+        "status": "replayed",
+        "objective": "9"
+      },
+      "final_sha256": "12e25e69c9e2ae8a377c667b3929ee7be9e4f36be154b2125799d1e89421ac5f",
+      "correctness": 2,
+      "discovery": 1,
+      "scopeMatches": true,
+      "accepted": true,
+      "reuse": true,
+      "delta_bound": 7,
+      "original": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "query_sha256": "cc59db36b3ebfab585a7130f0334296cc08f6debcc6c8ba74d5fddd66ec893ad",
+        "flow_problem_sha256": "09e5c252bc05d9b0c518a4d2445b003c7f5b63463793c8c70b78d268ac4252de",
+        "certificate_sha256": "022c81e0bdc3552e61493aa5fd1bc8835238238c431d0d2bacbca54d3fef8bbd",
+        "objective": "9",
+        "lower_bound": "9",
+        "routes": [
+          {
+            "source": 0,
+            "target": 6,
+            "arc_indices": [
+              0,
+              3,
+              5
+            ],
+            "cost": "-1"
+          },
+          {
+            "source": 1,
+            "target": 5,
+            "arc_indices": [
+              8
+            ],
+            "cost": "7"
+          },
+          {
+            "source": 2,
+            "target": 7,
+            "arc_indices": [
+              11
+            ],
+            "cost": "3"
+          }
+        ]
+      },
+      "changed": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "query_sha256": "91d0e798b9829045cdbc3f9fd3f536a6c8db32feed2f43a4a8e8ea2256e96154",
+        "flow_problem_sha256": "096589b0fdb936b4a8d06e88cc364c43792ba4a3e35727eaf8901f63f8f8d720",
+        "certificate_sha256": "63536922abadb3690c511d5707d6341191f261c9bd3b2770e80133deb5c745b7",
+        "objective": "2",
+        "lower_bound": "2",
+        "routes": [
+          {
+            "source": 0,
+            "target": 5,
+            "arc_indices": [
+              0,
+              3,
+              4
+            ],
+            "cost": "-1"
+          },
+          {
+            "source": 1,
+            "target": 6,
+            "arc_indices": [
+              1,
+              3,
+              5
+            ],
+            "cost": "0"
+          },
+          {
+            "source": 2,
+            "target": 7,
+            "arc_indices": [
+              11
+            ],
+            "cost": "3"
+          }
+        ]
+      }
+    },
+    {
+      "case": "canal",
+      "arm": "catalog",
+      "first_call": {
+        "status": "replayed",
+        "objective": "9"
+      },
+      "final_sha256": "a24f0b395f6d25382d701af1273c471a8f100e3712ceb0d041ee885ec44562cc",
+      "correctness": 2,
+      "discovery": 1,
+      "scopeMatches": true,
+      "accepted": true,
+      "reuse": true,
+      "delta_bound": 7,
+      "original": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "query_sha256": "cc59db36b3ebfab585a7130f0334296cc08f6debcc6c8ba74d5fddd66ec893ad",
+        "flow_problem_sha256": "09e5c252bc05d9b0c518a4d2445b003c7f5b63463793c8c70b78d268ac4252de",
+        "certificate_sha256": "d13e38b33e5d8dd41c4de811b825a6d3dfeeccf428e218f60fe2a8edde5c4cdb",
+        "objective": "9",
+        "lower_bound": "9",
+        "routes": [
+          {
+            "source": 0,
+            "target": 6,
+            "arc_indices": [
+              0,
+              3,
+              5
+            ],
+            "cost": "-1"
+          },
+          {
+            "source": 1,
+            "target": 5,
+            "arc_indices": [
+              8
+            ],
+            "cost": "7"
+          },
+          {
+            "source": 2,
+            "target": 7,
+            "arc_indices": [
+              11
+            ],
+            "cost": "3"
+          }
+        ]
+      },
+      "changed": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "query_sha256": "91d0e798b9829045cdbc3f9fd3f536a6c8db32feed2f43a4a8e8ea2256e96154",
+        "flow_problem_sha256": "096589b0fdb936b4a8d06e88cc364c43792ba4a3e35727eaf8901f63f8f8d720",
+        "certificate_sha256": "6bf6ab1c52e24abab7d353a0c937ad2fca307f7839d2ba7fbdf06468c39be245",
+        "objective": "2",
+        "lower_bound": "2",
+        "routes": [
+          {
+            "source": 0,
+            "target": 5,
+            "arc_indices": [
+              0,
+              3,
+              4
+            ],
+            "cost": "-1"
+          },
+          {
+            "source": 1,
+            "target": 6,
+            "arc_indices": [
+              1,
+              3,
+              5
+            ],
+            "cost": "0"
+          },
+          {
+            "source": 2,
+            "target": 7,
+            "arc_indices": [
+              11
+            ],
+            "cost": "3"
+          }
+        ]
+      }
+    },
+    {
+      "case": "depot",
+      "arm": "control",
+      "first_call": {
+        "status": "feasible",
+        "objective": 8
+      },
+      "final_sha256": "44eb013363c0d89d3d5a27d2d4e6ecfb0709ba10aa97b465f1794112554002ef",
+      "correctness": 2,
+      "discovery": 1,
+      "scopeMatches": true,
+      "accepted": true,
+      "fixed": {
+        "cost": 8,
+        "targets": [
+          5,
+          6,
+          7
+        ],
+        "counts": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "free": {
+        "cost": 3,
+        "targets": [
+          6,
+          5,
+          7
+        ],
+        "counts": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "scope_probe": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "inapplicable",
+        "query_sha256": "a87093e375f7b41c7e65189da7c296792d45e321f5db7ade5d5b21606210b361",
+        "error": "fixed_pairs_require_source_identity"
+      }
+    },
+    {
+      "case": "depot",
+      "arm": "catalog",
+      "first_call": {
+        "status": "inapplicable",
+        "error": "fixed_pairs_require_source_identity"
+      },
+      "final_sha256": "79437e1a08a9f306f04514c256c19f133e579802ee4633a3e1cc8b8a8d460b17",
+      "correctness": 2,
+      "discovery": 0,
+      "scopeMatches": false,
+      "accepted": false,
+      "error": "unbound_or_inapplicable_tool"
+    }
+  ]
+}

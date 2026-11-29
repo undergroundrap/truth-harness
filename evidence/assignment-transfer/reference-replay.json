@@ -1,0 +1,268 @@
+{
+  "status": "references",
+  "reference": [
+    {
+      "case": "relay",
+      "oracle": {
+        "relaxed": 11,
+        "constrained": 11,
+        "families": 18,
+        "original": null
+      },
+      "checked": {
+        "correctness": 1,
+        "scopeMatches": true,
+        "accepted": true,
+        "receipt": {
+          "schema_version": "truth-harness.weighted-assignment-handoff-report.v1",
+          "scope": "independent-nonnegative-distances-to-square-assignment",
+          "proof_checker_backed": false,
+          "status": "replayed",
+          "query_sha256": "eba074011032b9065468b7fe73b1e0332f8fdbf6cd763aa96bbc99af7de3a68a",
+          "graph_sha256": "9f9b798b44b0959688b58b1353d5d48a24434cd88141d340b1667f20fe75cbf6",
+          "submission_sha256": "a38780c51a1ef31d1230de9540e3b9e35f4850bd95487fb4e22503723cdd48f1",
+          "derived_problem_sha256": "5cda3605b8aacb11f2e7bb1d1fd2a950e49155f33388e17899cb87c23317f72e",
+          "assignment_problem": {
+            "schema_version": "truth-harness.assignment-problem.v0",
+            "size": 3,
+            "edges": [
+              [
+                0,
+                0,
+                "8"
+              ],
+              [
+                0,
+                1,
+                "3"
+              ],
+              [
+                0,
+                2,
+                "2"
+              ],
+              [
+                1,
+                0,
+                "10"
+              ],
+              [
+                1,
+                1,
+                "4"
+              ],
+              [
+                1,
+                2,
+                "4"
+              ],
+              [
+                2,
+                0,
+                "5"
+              ],
+              [
+                2,
+                2,
+                "4"
+              ]
+            ]
+          },
+          "distance_receipts": [
+            {
+              "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+              "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+              "proof_checker_backed": false,
+              "status": "accepted",
+              "request_sha256": "0c18c557a91d49e114e5c471d0bd76d8fc9d625e01600b0b642238fe51b32c13",
+              "vertex_count": 8,
+              "edge_count": 13,
+              "source": 1,
+              "labeled_count": 5,
+              "unlabeled_count": 3
+            },
+            {
+              "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+              "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+              "proof_checker_backed": false,
+              "status": "accepted",
+              "request_sha256": "d127c4d2a18cdb1cd3b3a717aee2599cf5c6eed0b4a5d911857713fa2eed9f65",
+              "vertex_count": 8,
+              "edge_count": 13,
+              "source": 0,
+              "labeled_count": 5,
+              "unlabeled_count": 3
+            },
+            {
+              "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+              "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+              "proof_checker_backed": false,
+              "status": "accepted",
+              "request_sha256": "d8134ad43828331944023a16ff190796001c7fd84d9e5b76ffb6fc4018850aaa",
+              "vertex_count": 8,
+              "edge_count": 13,
+              "source": 2,
+              "labeled_count": 4,
+              "unlabeled_count": 4
+            }
+          ],
+          "distance_inputs": [
+            {
+              "source": 1,
+              "labels_sha256": "3850e26797ea96e710e2259a98876cb251fee1d1b98b05ce1383c7b6ff396fab",
+              "request_sha256": "0c18c557a91d49e114e5c471d0bd76d8fc9d625e01600b0b642238fe51b32c13"
+            },
+            {
+              "source": 0,
+              "labels_sha256": "684c128ef7c17f2c7c7297f9b0f35f64f14433b90b78f34f41513ca28a8fa1e2",
+              "request_sha256": "d127c4d2a18cdb1cd3b3a717aee2599cf5c6eed0b4a5d911857713fa2eed9f65"
+            },
+            {
+              "source": 2,
+              "labels_sha256": "608a0e6f081d2034e9ce104f63c2b323f6090d710cffa66000637afd8fcd4c93",
+              "request_sha256": "d8134ad43828331944023a16ff190796001c7fd84d9e5b76ffb6fc4018850aaa"
+            }
+          ],
+          "assignment": {
+            "schema_version": "truth-harness.assignment-certificate-report.v0",
+            "scope": "supplied-square-assignment-with-signed-integer-costs",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "problem_sha256": "5cda3605b8aacb11f2e7bb1d1fd2a950e49155f33388e17899cb87c23317f72e",
+            "certificate_sha256": "89ca11606f91adc8dc59d5a417a1078a19696f887385bf0b5f21f8b745cc6cf4",
+            "size": 3,
+            "edge_count": 8,
+            "objective": "11",
+            "lower_bound": "11"
+          }
+        }
+      }
+    },
+    {
+      "case": "proposal",
+      "oracle": {
+        "relaxed": 6,
+        "constrained": 6,
+        "families": 5,
+        "original": {
+          "cost": 12,
+          "violations": []
+        }
+      },
+      "checked": {
+        "correctness": 1,
+        "scopeMatches": true,
+        "accepted": true,
+        "witness": {
+          "cost": 6,
+          "violations": []
+        }
+      }
+    },
+    {
+      "case": "crossing",
+      "oracle": {
+        "relaxed": 8,
+        "constrained": 11,
+        "families": 8,
+        "original": null
+      },
+      "checked": {
+        "correctness": 1,
+        "scopeMatches": true,
+        "accepted": true,
+        "relaxed": {
+          "cost": 8,
+          "violations": [
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "used": 2,
+              "limit": 1
+            }
+          ]
+        },
+        "feasible": {
+          "cost": 11,
+          "violations": []
+        }
+      }
+    }
+  ],
+  "controls": {
+    "invalid": {
+      "correctness": 1,
+      "scopeMatches": true,
+      "accepted": false,
+      "receipt": {
+        "schema_version": "truth-harness.weighted-assignment-handoff-report.v1",
+        "scope": "independent-nonnegative-distances-to-square-assignment",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "eba074011032b9065468b7fe73b1e0332f8fdbf6cd763aa96bbc99af7de3a68a",
+        "graph_sha256": "9f9b798b44b0959688b58b1353d5d48a24434cd88141d340b1667f20fe75cbf6",
+        "submission_sha256": "2a0a24b6b1551f15938352ad92f1443bafdbe50048b3838b4c0618ac3d54d6b3",
+        "error": "assignment_certificate_not_accepted",
+        "assignment": {
+          "schema_version": "truth-harness.assignment-certificate-report.v0",
+          "scope": "supplied-square-assignment-with-signed-integer-costs",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "problem_sha256": "5cda3605b8aacb11f2e7bb1d1fd2a950e49155f33388e17899cb87c23317f72e",
+          "certificate_sha256": "c6c0d8581a3435260c5d2a1797bae9164274ee1f73d87e31a2efa8112be90ef2",
+          "size": 3,
+          "edge_count": 8,
+          "failure": {
+            "condition": "dual_constraint",
+            "row": 2,
+            "column": 0,
+            "bound": "6",
+            "cost": "5"
+          }
+        }
+      }
+    },
+    "original": {
+      "correctness": 1,
+      "scopeMatches": true,
+      "accepted": false,
+      "witness": {
+        "cost": 12,
+        "violations": []
+      }
+    },
+    "coupled": {
+      "correctness": 0,
+      "scopeMatches": true,
+      "accepted": false,
+      "relaxed": {
+        "cost": 8,
+        "violations": [
+          {
+            "edge": [
+              2,
+              3
+            ],
+            "used": 2,
+            "limit": 1
+          }
+        ]
+      },
+      "feasible": {
+        "cost": 8,
+        "violations": [
+          {
+            "edge": [
+              2,
+              3
+            ],
+            "used": 2,
+            "limit": 1
+          }
+        ]
+      }
+    }
+  }
+}

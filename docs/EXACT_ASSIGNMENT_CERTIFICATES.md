@@ -94,6 +94,9 @@ capacity, congestion, interacting routes, and arbitrary mathematical claims
 are outside this reduction. Runtime receipts remain
 `proof_checker_backed: false`.
 
+For shared arc capacities with interchangeable destinations on a directed
+acyclic graph, use the [capacitated routing handoff](CAPACITATED_ROUTING_CERTIFICATES.md).
+
 ## Replay the general theorem
 
 With the locally reviewed Lean 4.36.0 / NanoDa pilot base available, build

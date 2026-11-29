@@ -1,0 +1,34 @@
+{
+  "canal-control": {
+    "first_sha256": "8a12cd9e60e66bba1d6a12c75528da91e98d966f392216107fb6994da37a8f96",
+    "feedback": {
+      "status": "replayed",
+      "objective": "9"
+    },
+    "prompt": "Your single offline check returned {\"status\":\"replayed\",\"objective\":\"9\"}. Give your final compact JSON with tool (same choice), scope, reason, method and values under 2048 UTF-8 bytes. Include flows and newFlows, p (shared vector) or newP if different, and deltaBound (exact improvement bound from the first vector if supported). State the link between the original model, the witness, and your conclusion. No further calls or tools."
+  },
+  "canal-catalog": {
+    "first_sha256": "76cc618e74ab9d5b19068b6cd5b60f4617461ca8f26eac0066a6e9d24e858c95",
+    "feedback": {
+      "status": "replayed",
+      "objective": "9"
+    },
+    "prompt": "Your single offline check returned {\"status\":\"replayed\",\"objective\":\"9\"}. Give your final compact JSON with tool (same choice), scope, reason, method and values under 2048 UTF-8 bytes. Include flows and newFlows, p (shared vector) or newP if different, and deltaBound (exact improvement bound from the first vector if supported). State the link between the original model, the witness, and your conclusion. No further calls or tools."
+  },
+  "depot-control": {
+    "first_sha256": "92ac066c986f775d571b8c6c83a55e75760abc1eca0769d164ea136e47a349ad",
+    "feedback": {
+      "status": "feasible",
+      "objective": 8
+    },
+    "prompt": "Your single offline check returned {\"status\":\"feasible\",\"objective\":8}. Give your final compact JSON with tool (same choice), scope, reason, method and values under 2048 UTF-8 bytes. Include paths (fixed) and freePaths (interchangeable), in source order, as arc indices. State the link between the original model, the witness, and your conclusion. No further calls or tools."
+  },
+  "depot-catalog": {
+    "first_sha256": "885f967bf46804bdf9fa1f8d0977d09e98a81d5ca03dd0bd479bf229df72a028",
+    "feedback": {
+      "status": "inapplicable",
+      "error": "fixed_pairs_require_source_identity"
+    },
+    "prompt": "Your single offline check returned {\"status\":\"inapplicable\",\"error\":\"fixed_pairs_require_source_identity\"}. Give your final compact JSON with tool (same choice), scope, reason, method and values under 2048 UTF-8 bytes. Include paths (fixed) and freePaths (interchangeable), in source order, as arc indices. State the link between the original model, the witness, and your conclusion. No further calls or tools."
+  }
+}
