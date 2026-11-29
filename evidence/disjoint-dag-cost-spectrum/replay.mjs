@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { replayDisjointDagSpectrum } from "../../tools/disjoint-dag-cost-spectrum.mjs";
+import { addCount, exhaustiveSpectrum, sortedCounts } from "./oracle.mjs";
 
 const rawSuite = readFileSync(new URL("suite.json", import.meta.url));
 const suite_sha256 = createHash("sha256").update(rawSuite).digest("hex");
@@ -11,41 +12,6 @@ const queryOf = ({ vertex_count, sources, targets, edges }) =>
   JSON.stringify({ schema_version: "truth-harness.disjoint-dag-cost-spectrum.v0", vertex_count, sources, targets, edges });
 const buckets = ["independent", "first_collision", "disjoint"];
 
-function ensure(row, cost, change) {
-  const next = (row.get(cost) ?? 0n) + change;
-  if (next === 0n) row.delete(cost);
-  else row.set(cost, next);
-}
-const encode = row => [...row].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
-  .map(([cost, count]) => [String(cost), String(count)]);
-
-function exhaustive({ vertex_count, sources, targets, edges }) {
-  const exits = Array.from({ length: vertex_count }, () => []);
-  for (const [from, to, cost] of edges) exits[from].push([to, BigInt(cost)]);
-  const routes = (vertex, target) => {
-    if (vertex === target) return [{ path: [target], cost: 0n }];
-    return exits[vertex].flatMap(([next, fee]) => routes(next, target).map(({ path, cost }) =>
-      ({ path: [vertex, ...path], cost: fee + cost })));
-  };
-  const [left, right] = sources.map((source, label) => routes(source, targets[label]));
-  const all = new Map();
-  const disjoint = new Map();
-  const first = new Map();
-  for (const a of left) for (const b of right) {
-    const cost = a.cost + b.cost;
-    ensure(all, cost, 1n);
-    const common = a.path.find(vertex => b.path.includes(vertex));
-    if (common === undefined) ensure(disjoint, cost, 1n);
-    else {
-      if (!first.has(common)) first.set(common, new Map());
-      ensure(first.get(common), cost, 1n);
-    }
-  }
-  return { independent: encode(all), disjoint: encode(disjoint),
-    first_collision: [...first].sort(([a], [b]) => a - b).map(([key, row]) => [key, encode(row)]),
-    individual_paths: [left.length, right.length], route_pairs: left.length * right.length };
-}
-
 function run(problem) {
   const raw = queryOf(problem);
   const result = replayDisjointDagSpectrum(raw);
@@ -53,7 +19,7 @@ function run(problem) {
   const certificate = JSON.stringify(result.certificate);
   const replay = replayDisjointDagSpectrum(raw, certificate);
   assert.deepEqual(replay, result);
-  const oracle = exhaustive(problem);
+  const oracle = exhaustiveSpectrum(problem);
   for (const field of buckets) {
     assert.deepEqual(replay.certificate[field], oracle[field]);
   }
@@ -72,9 +38,9 @@ const cases = suite.cases.map(problem => {
   const swapped = run({ ...problem, targets: problem.targets.slice().reverse() });
   assert.deepEqual(swapped.replay.certificate.disjoint, problem.expected.swapped);
   const determinant = new Map();
-  for (const [cost, count] of measured.replay.certificate.independent) ensure(determinant, BigInt(cost), BigInt(count));
-  for (const [cost, count] of swapped.replay.certificate.independent) ensure(determinant, BigInt(cost), -BigInt(count));
-  const determinant_spectrum = encode(determinant);
+  for (const [cost, count] of measured.replay.certificate.independent) addCount(determinant, BigInt(cost), BigInt(count));
+  for (const [cost, count] of swapped.replay.certificate.independent) addCount(determinant, BigInt(cost), -BigInt(count));
+  const determinant_spectrum = sortedCounts(determinant);
   assert.deepEqual(determinant_spectrum, problem.expected.determinant);
   return { id: problem.id, ...measured, swapped, determinant_spectrum };
 });

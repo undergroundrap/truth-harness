@@ -35,3 +35,29 @@ theorem dag_cost_count_convolution (first second : List Int) (cost : Int) :
     (first.flatMap fun x => second.map (x + ·)).count cost =
       (first.map fun x => second.count (cost - x)).sum := by
   sorry
+
+inductive DagCostWalk : Nat → Nat → Type where
+  | stop (vertex : Nat) : DagCostWalk vertex vertex
+  | hop (source next : Nat) (edgeCost : Int) {target : Nat}
+      (tail : DagCostWalk next target) : DagCostWalk source target
+
+def dagOriginalCost {source target : Nat} : DagCostWalk source target → Int
+  | .stop _ => 0
+  | .hop _ _ edgeCost tail => edgeCost + dagOriginalCost tail
+
+def dagReducedCost (potential : Nat → Int) {source target : Nat} : DagCostWalk source target → Int
+  | .stop _ => 0
+  | .hop source next edgeCost tail =>
+    edgeCost + potential source - potential next + dagReducedCost potential tail
+
+theorem dag_potential_telescopes (potential : Nat → Int) {source target : Nat} (walk : DagCostWalk source target) :
+    dagReducedCost potential walk = dagOriginalCost walk + potential source - potential target := by
+  sorry
+
+theorem dag_cost_cap_convolution (first second : List Int) (cap target : Int)
+    (firstNonnegative : ∀ value, value ∈ first → 0 ≤ value)
+    (secondNonnegative : ∀ value, value ∈ second → 0 ≤ value) (kept : target ≤ cap) :
+    ((first.filter fun value => decide (value ≤ cap)).flatMap fun x =>
+      (second.filter fun value => decide (value ≤ cap)).map (x + ·)).count target =
+      (first.flatMap fun x => second.map (x + ·)).count target := by
+  sorry
