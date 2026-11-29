@@ -1,0 +1,6 @@
+{
+  "schema_version": "truth-harness.capacitated-routing-certificate.v0",
+  "query_sha256": "4693753f9ae4519e5fc288745fa1e2c01742a135c37513564ef80a6e15f4baaf",
+  "flows": ["1","0","1","1","0","0","0","0","1"],
+  "potentials": ["0","1","1","3","4","5"]
+}
