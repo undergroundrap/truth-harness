@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28",
+  "scope": "Synthetic directed acyclic routing instances with signed integer costs and finite shared capacities",
+  "provenance": "Frozen synthetic cases and responses from fresh Codex agents. All objective claims below were replayed in a separate network-disabled Linux Docker process.",
+  "claims": [
+    {
+      "id": "canal-capacity-1",
+      "statement": "With interchangeable destinations and capacity one on arc 3, Canal has optimum 9.",
+      "depends_on": [],
+      "evidence": ["suite.json", "scored.json#/results/1/original"],
+      "check": "Integral flow with exact equal lower bound, recovered routes, and independent route-family enumeration"
+    },
+    {
+      "id": "canal-capacity-2",
+      "statement": "Raising the capacity of arc 3 from one to two decreases the Canal optimum by exactly 7.",
+      "depends_on": ["canal-capacity-1"],
+      "evidence": ["scored.json#/results/1/changed", "scored.json#/results/1/delta_bound"],
+      "check": "Replay a changed flow using the same potentials and calculate the change in the exact dual bound"
+    },
+    {
+      "id": "canal-capacity-3-inherited-bound",
+      "statement": "Raising the capacity of arc 3 from two to three preserves a lower bound of -5 from the previous potentials.",
+      "depends_on": ["canal-capacity-2"],
+      "evidence": ["resume-plan.json", "resume-scored.json#/inherited_bound", "resume-scored.json#/old_potentials_rejected"],
+      "check": "Adjust the old capacity term by the arc's reduced cost of -7 and check that the old potentials fail optimality replay"
+    },
+    {
+      "id": "canal-capacity-3",
+      "statement": "At capacity three on arc 3, the previous feasible flow remains optimal at cost 2 using new potentials.",
+      "depends_on": ["canal-capacity-2"],
+      "related": ["canal-capacity-3-inherited-bound"],
+      "evidence": ["resume-answer.json", "resume-scored.json#/changed_receipt"],
+      "check": "Replay the original flow values on the changed query with a new exact lower bound of 2"
+    },
+    {
+      "id": "depot-fixed-pair-gap",
+      "statement": "Depot has fixed-pair optimum 8 and interchangeable optimum 3, so aggregate flow cannot certify the original fixed optimum.",
+      "depends_on": [],
+      "evidence": ["suite.json", "scored.json#/results/2", "scored.json#/results/3", "feedback.json"],
+      "check": "Enumerate both finite route-family sets, check feasibility of both supplied witnesses, and confirm the aggregate handoff refuses fixed pairs"
+    }
+  ]
+}

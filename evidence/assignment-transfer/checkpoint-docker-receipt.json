@@ -1,0 +1,86 @@
+{
+  "schema_version": "truth-harness.weighted-assignment-handoff-report.v1",
+  "scope": "independent-nonnegative-distances-to-square-assignment",
+  "proof_checker_backed": false,
+  "status": "replayed",
+  "query_sha256": "089d7ef25fd900fe122084cd8a940f2d56d21af5df34c2a9cb3c2a1b2221e47f",
+  "graph_sha256": "7edb03d984b2403ed2c92885534594a4d48b4eafcfeead60430f237358348ca0",
+  "submission_sha256": "55ec965f56d743b4bfa30a17c82e430a9284cf31faf0888436014c6fdf80372a",
+  "derived_problem_sha256": "7505183b21fbe47bc13637181c1a495d26c1313efdf454ffec8a98b5f0bf535b",
+  "assignment_problem": {
+    "schema_version": "truth-harness.assignment-problem.v0",
+    "size": 2,
+    "edges": [
+      [
+        0,
+        0,
+        "4"
+      ],
+      [
+        0,
+        1,
+        "5"
+      ],
+      [
+        1,
+        0,
+        "3"
+      ],
+      [
+        1,
+        1,
+        "3"
+      ]
+    ]
+  },
+  "distance_receipts": [
+    {
+      "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+      "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "request_sha256": "10f10b324f0da91a4bccc4d843dba297a0a836c648becad82741a92c4ac49f69",
+      "vertex_count": 4,
+      "edge_count": 5,
+      "source": 0,
+      "labeled_count": 3,
+      "unlabeled_count": 1
+    },
+    {
+      "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+      "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "request_sha256": "064b4c08c9db4db92b4498c923fe587dc8a9de01e2c341ecaca006567d5e8b58",
+      "vertex_count": 4,
+      "edge_count": 5,
+      "source": 1,
+      "labeled_count": 3,
+      "unlabeled_count": 1
+    }
+  ],
+  "distance_inputs": [
+    {
+      "source": 0,
+      "labels_sha256": "86dfa383d37ef19d3cf7468fc5f095c8650cd24bc8dc5ddd4eb54e3af7d974c2",
+      "request_sha256": "10f10b324f0da91a4bccc4d843dba297a0a836c648becad82741a92c4ac49f69"
+    },
+    {
+      "source": 1,
+      "labels_sha256": "9fc8d7528b98ccd1ee1656fa8685aa3639feefa50521a33a9f27f0501ab95a48",
+      "request_sha256": "064b4c08c9db4db92b4498c923fe587dc8a9de01e2c341ecaca006567d5e8b58"
+    }
+  ],
+  "assignment": {
+    "schema_version": "truth-harness.assignment-certificate-report.v0",
+    "scope": "supplied-square-assignment-with-signed-integer-costs",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "problem_sha256": "7505183b21fbe47bc13637181c1a495d26c1313efdf454ffec8a98b5f0bf535b",
+    "certificate_sha256": "d7f55daa8ae11526153e29f75bed9baa600556cc8b941bdc94dfb8622cbec5b2",
+    "size": 2,
+    "edge_count": 4,
+    "objective": "7",
+    "lower_bound": "7"
+  }
+}

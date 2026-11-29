@@ -1,0 +1,54 @@
+# Reproducible CS evidence · November 28, 2026
+
+These packets preserve two synthetic experiments on whether fresh Codex agents can connect reusable verification results on previously unseen instances. Each packet contains the original cases, frozen protocol, raw agent responses, scoring code, and offline replay output. The numerical conclusions are exact for these inputs. The runs establish no new general theorem.
+
+Publication was authorized after collection. The original protocols preserve which material was kept outside the solvers' context during each trial.
+
+## Shortest paths into assignment
+
+The reviewed weighted-assignment checkpoint replayed at **7**. Six fresh agents then solved three synthetic cases. Both arms found a routing optimum of **11**, refuted the claimed optimum **12** with a feasible cost **6**, and established that shared capacity raises the relaxed optimum from **8** to **11**. All six submissions replayed. Each arm scored 3/3 for correctness, scope, and replay and 2/3 on the manually graded discovery rubric. Both refutation explanations omitted the explicit comparison of 6 to 12 in the graded field, although the witness checker made that comparison. The independent checks kept the bad dual certificate, original cost-12 proposal, and over-capacity relaxed solution as rejected controls. [Protocol](assignment-transfer/protocol.md) · [Checkpoint receipt](assignment-transfer/checkpoint-docker-receipt.json) · [Raw trials](assignment-transfer/responses.json) · [Scores and receipts](assignment-transfer/scored-replay.json)
+
+## Routing into min-cost flow
+
+Four fresh agents had one offline verifier call during solving. The control and catalog arms each gave all four numerical answers. On Canal, both agents used one potential vector to certify the original optimum **9** and the optimum **2** after raising one arc capacity from one to two. On Depot, fixed pairs cost **8**, while interchangeable destinations cost **3**. The catalog agent explained the source-identity issue but selected aggregate flow for the original fixed problem. The verifier returned `inapplicable`. The final response retained the wrong route choice and scope field, so this row earned neither scope nor replay credit. [Protocol](capacitated-routing/protocol.md) · [First responses](capacitated-routing/first.json) · [Tool feedback](capacitated-routing/feedback.json) · [Final responses](capacitated-routing/final.json) · [Scores and receipts](capacitated-routing/scored.json)
+
+| Measure | Control | Catalog |
+| --- | ---: | ---: |
+| Correct numerical values | 4/4 | 4/4 |
+| Correct first verifier choice | 2/2 | 1/2 |
+| Assumptions matched | 2/2 | 1/2 |
+| Final cases replayed | 2/2 | 1/2 |
+| Original potentials reused across the capacity change | 1/1 | 1/1 |
+
+The sample is small and the scope explanations were reviewed by the experimenter. Both arms received the same tool interface. Solver context isolation followed the prompt protocol. The offline checks use exact integer arithmetic and run independently of the model.
+
+### Continue from evidence
+
+A fifth fresh agent received the Canal graph and the two previously accepted witness records. It computed that raising capacity to three preserves a lower bound of **−5** from the old potentials. It reused the feasible cost-2 flow, replaced the potentials, and certified that the new exact optimum remains **2**. The old potentials fail the residual check on this new instance. The continuation replay includes both the failed old certificate and the accepted replacement. This is reuse across related instances with an explicit limit on which evidence transfers. [Evidence links](capacitated-routing/lineage.json) · [Selected prompt](capacitated-routing/resume-plan.json) · [Raw response](capacitated-routing/resume-answer.json) · [Continuation replay](capacitated-routing/resume-scored.json)
+
+## Independent replay
+
+The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
+
+Run from the root of a checkout containing this evidence directory in PowerShell. Docker Desktop needs to be running in Linux mode. Only image provisioning needs internet.
+
+```powershell
+git fetch origin refs/pull/37/head
+git worktree add --detach ../truth-harness-assignment-base 077129bebe28d494a6baf5bf4d455165a6d488d3
+docker build --target dev -t truth-harness:assignment-evidence ../truth-harness-assignment-base
+docker build --target dev -t truth-harness:flow-evidence .
+
+$flags = @('run','--pull=never','--rm','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges')
+$assignment = (Resolve-Path evidence/assignment-transfer).Path
+$assignmentBinding = (Get-Content -Raw (Join-Path $assignment 'freeze.json') | ConvertFrom-Json).image
+docker @flags truth-harness:assignment-evidence node tools/weighted-assignment-handoff.mjs replay fixtures/assignments/weighted-handoff-query.json fixtures/assignments/weighted-handoff-submission-v1.json
+docker @flags --mount "type=bind,source=$assignment,target=/workspace/evidence/assignment-transfer,readonly" `
+  truth-harness:assignment-evidence node evidence/assignment-transfer/study.mjs score $assignmentBinding
+
+$flow = (Resolve-Path evidence/capacitated-routing).Path
+$flowBinding = (Get-Content -Raw (Join-Path $flow 'plan.json') | ConvertFrom-Json).image
+docker @flags truth-harness:flow-evidence node evidence/capacitated-routing/trial.mjs score $flowBinding
+docker @flags truth-harness:flow-evidence node evidence/capacitated-routing/resume.mjs score $flowBinding
+```
+
+The checked-in records preserve the frozen bytes. The capacity-change source was reviewed at commit `986bd7ea9ad80b51afe48baffb3db86753d2f94f`. The original exact assignment checker sources are part of [PR #37](https://github.com/undergroundrap/truth-harness/pull/37). The verifier checks eligible input and certificate claims. It has no kernel-backed admission for the general reductions.

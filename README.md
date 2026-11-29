@@ -66,6 +66,10 @@ lane to a four-way reduction and separately proves its critical-path cost in Lea
 The [exact assignment checker](docs/EXACT_ASSIGNMENT_CERTIFICATES.md) checks
 signed costs, forbidden pairs, and optimality certificates, with a separate
 kernel replay for the general lower bound.
+The [capacitated routing handoff](docs/CAPACITATED_ROUTING_CERTIFICATES.md) checks
+integral flow and optimality certificates for shared-capacity routes on a DAG.
+The [public evidence packets](evidence/README.md) include unseen synthetic cases,
+raw agent responses, rejected attempts, and independent offline replay commands.
 
 The project goal is not to replace WolframAlpha by rebuilding every math engine. The goal is to build the missing verification engine around AI-assisted work: problem normalization, verifier routing, receipts, trust labels, claim ledgers, replay, disclosures, benchmarks, and reports. Every answer should be backed by a replayable local tool run, proof check, cited source, counterexample search, workspace snapshot, or an explicit uncertainty label. Claude, Codex, and other frontier models can still help reason, plan, and critique, but the app is local-first: project data and artifacts stay in the local workspace unless the user explicitly sends selected context to a hosted model or network service, and that selected context plus disclosure is recorded locally.
 

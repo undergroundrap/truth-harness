@@ -1,0 +1,50 @@
+{
+  "checkpoint": "077129bebe28d494a6baf5bf4d455165a6d488d3",
+  "date": "2026-11-28",
+  "outputLimit": 2048,
+  "hashes": {
+    "suite.json": "6ee9465e127d882475312dd12f400ecc6c9136d371880452e60885aa86a6626c",
+    "protocol.md": "a48c6b066949a931819016f598d4e146a22fd6b049fd5077dcda62b5599b1a7e",
+    "study.mjs": "92fc3646f17cb73daea76c1397ed0a0bcf7fa443bade09b8d1d96a2f185d955f",
+    "../../package-lock.json": "74fec6dfdb6dea73df126f9185241aa24f54698eb5816f25694fbaa2feceaea4",
+    "../../tools/unique-json.mjs": "3944da46b5a2374e0795a19068519f9d6c9ed9075b68125b0d2ac34ca3349141",
+    "../../tools/weighted-assignment-handoff.mjs": "c8a5b32c66d85ecab472a9f5fc151bf07b6610408c0138be7100e78443c63237",
+    "../../tools/weighted-path-certificate.mjs": "e75057bd2e5a216ab5fd26daaee912ee8ecb61b41e2f1fe62e553ddea0eeab68",
+    "../../tools/assignment-certificate.mjs": "f4a45a4895b2df05a5af3f138b33fdeb9740cb87538fbec7305c0cc144e2e2b3",
+    "../../docs/examples/lean-weighted-check/Challenge.lean": "439e2f2c50260a43555b3871cb0ea4388cf90f22e90473c25112a2685e1da9c5",
+    "../../docs/examples/lean-assignment-check/Challenge.lean": "1aa3ce98b61c9679eecacfafe889898dc757074e6fa087e5d93d9b907d83ace7"
+  },
+  "trials": [
+    {
+      "case": "relay",
+      "arm": "control",
+      "prompt_sha256": "bbf285952dc48dade703fd6a3614a0ae9fe0241218f469db3db3930c463447fe"
+    },
+    {
+      "case": "relay",
+      "arm": "evidence",
+      "prompt_sha256": "95daa30e4122c90cc74071256c7dcafcaa73d3520a47f8c57c005080411de05e"
+    },
+    {
+      "case": "proposal",
+      "arm": "control",
+      "prompt_sha256": "3251cfaf047f54810b64d61a8f084040dbe232c56ef4492ae456bfb470e254fd"
+    },
+    {
+      "case": "proposal",
+      "arm": "evidence",
+      "prompt_sha256": "3d1fc1f93cd3203ad32ff33b72374d20992572f98fac65ae73d2daf5c107b475"
+    },
+    {
+      "case": "crossing",
+      "arm": "control",
+      "prompt_sha256": "cbab1c1e1c14e5950b8d4c98410715c5d73b647ce75a8992a9852c638585a4ff"
+    },
+    {
+      "case": "crossing",
+      "arm": "evidence",
+      "prompt_sha256": "bca3804e7a68284a09402e74fc982f5057a3141ccf0abe3a1fcf5b5274717eee"
+    }
+  ],
+  "image": "sha256:62735183f914668f38565e37ff6fa9c46001565b8e131e7e9f7721a58b3ca18d"
+}
