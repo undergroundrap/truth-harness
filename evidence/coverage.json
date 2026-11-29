@@ -195,9 +195,9 @@
       "id": "cs.routing.regular-language-physical-capacity",
       "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, ordered transfers, bounded independent fee changes, and multiple crossing choices. Both kernels check canonical optima through sparse reachable-state bounds and physical endpoint capacity.",
-      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md", "evidence/three-route-language-multiple-prices/README.md"],
-      "gap": "Formal replay for wider language-state products and arcs skipping blocks, fee profiles beyond the marker budget, automatic price discovery, formal multiplicities, and implementation equivalence."
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, bounded independent fee changes, and multiple crossing choices including skipped blocks. Both kernels check canonical optima through sparse bounds that track physical endpoints in transit.",
+      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md", "evidence/three-route-language-multiple-prices/README.md", "evidence/three-route-language-carried-ports/README.md"],
+      "gap": "Formal replay for wider language-state products, fee profiles beyond the marker budget, automatic price discovery, formal multiplicities, and implementation equivalence."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1471,6 +1471,37 @@
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "The bridge reorder changes the optimum to minus 9,007,199,254,741,034 and exact replay preserves 1,024 optima",
           "continuation_of": "three-route-language-multiple-prices/two-changing-fees-reset-then-increment"
+        }
+      }
+    },
+    {
+      "id": "three-route-language-carried-ports",
+      "title": "Future physical destinations survive cuts through skipped blocks",
+      "source": "evidence/three-route-language-carried-ports/scored.json",
+      "entries": "cases",
+      "cases": {
+        "five-block-carried-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "A skipped block changes the 65-vertex optimum to minus twenty-two. Both kernels check the full graph and an omitted carried destination fails export",
+          "tally": {
+            "source": "evidence/three-route-language-carried-ports/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "five-block-carried-gate",
+              "/cases/0/optimum": "-22",
+              "/cases/0/optimal_count": "64",
+              "/cases/0/kernel/status": "accepted",
+              "/cases/1/optimum": "-31",
+              "/cases/1/kernel/status": "accepted",
+              "/cases/1/false_claim/failure/condition": "physical_vertex_reused",
+              "/controls/missing_carried_port/status": "rejected"
+            }
+          }
+        },
+        "nine-block-carried-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "The 117-vertex graph closes at minus thirty-one with 512 optima. A minus-thirty-two witness reuses the future shared gate",
+          "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
         }
       }
     },

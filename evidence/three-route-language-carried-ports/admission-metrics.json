@@ -1,0 +1,12 @@
+{
+  "export_bytes": [
+    12757048,
+    12992773
+  ],
+  "missing_carried_port": {
+    "status": "rejected",
+    "stage": "export",
+    "exit": 1,
+    "receipt_produced": false
+  }
+}

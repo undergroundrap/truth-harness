@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import {
-  dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSpectrumTermLimit
+  dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSpectrumTermLimit, dagVertexLimit
 } from "./disjoint-dag-cost-spectrum.mjs";
 import { inspectThreeRouteLanguage, summarizeThreeRouteLanguageByFinalState } from "./three-route-language.mjs";
 import { liftTransformations } from "./three-route-language-series.mjs";
@@ -15,7 +15,22 @@ const report = fields => ({ schema_version: "truth-harness.three-route-multi-ser
   scope: "signed-ordered-language-spectra-through-bounded-crossing-tuples", proof_checker_backed: false, ...fields });
 class MultiSeriesLimit extends Error {}
 
-function splitRegions(query, cuts) {
+function crossingOptions(lists, letters, carried = []) {
+  const picks = lists.map((options, lane) => carried[lane] === undefined ? options : [null]);
+  const allowed = [];
+  for (const a of picks[0]) for (const b of picks[1]) for (const c of picks[2]) {
+    const arcs = [a, b, c];
+    const from = arcs.map(edge => edge?.[0] ?? null);
+    const actualOrigins = from.filter(vertex => vertex !== null);
+    const to = arcs.map((edge, lane) => edge?.[1] ?? carried[lane]);
+    if (new Set(actualOrigins).size !== actualOrigins.length || new Set(to).size !== 3) continue;
+    allowed.push({ from, to, bridgeCost: arcs.reduce((sum, edge) => sum + (edge ? BigInt(edge[2]) : 0n), 0n),
+      bridgeLetters: arcs.map(edge => edge ? letters.get(edge[4]) : null) });
+  }
+  return { allowed, tested: picks.reduce((count, options) => count * options.length, 1) };
+}
+
+function splitRegions(query, cuts, allowSkips) {
   if (!Array.isArray(cuts) || cuts.length === 0 || cuts.some((cut, i) => !Number.isInteger(cut) || cut < 0 ||
     (i > 0 && cut <= cuts[i - 1])) || Math.max(...query.sources) > cuts[0] ||
     cuts.at(-1) >= Math.min(...query.targets)) return { failure: { condition: "invalid_serial_cuts" } };
@@ -24,6 +39,7 @@ function splitRegions(query, cuts) {
   const regions = Array(query.vertex_count);
   for (const [i, { offset, last }] of blocks.entries()) for (let vertex = offset; vertex <= last; vertex++) regions[vertex] = i;
   const pending = cuts.map(() => lanes.map(() => []));
+  const spanning = [];
   for (const arc of query.edges) {
     const [u, v, fee, mask, symbol] = arc;
     const a = regions[u], b = regions[v];
@@ -32,7 +48,10 @@ function splitRegions(query, cuts) {
       block.edges.push([u - block.offset, v - block.offset, fee, mask, symbol]);
       continue;
     }
-    if (b !== a + 1) return { failure: { condition: "crossing_spans_multiple_blocks", arc: [u, v] } };
+    if (b !== a + 1) {
+      if (!allowSkips) return { failure: { condition: "crossing_spans_multiple_blocks", arc: [u, v] } };
+      spanning.push([u, v]);
+    }
     for (const lane of lanes) if (mask & (1 << lane)) pending[a][lane].push(arc);
   }
   const options = [];
@@ -40,25 +59,19 @@ function splitRegions(query, cuts) {
   const letters = new Map(query.alphabet.map((symbol, index) => [symbol, index]));
   for (const [i, lists] of pending.entries()) {
     const lengths = lists.map(arcs => arcs.length);
-    const bad = lengths.findIndex(count => count === 0 || count > crossingLimit);
+    const bad = lengths.findIndex(count => (count === 0 && !allowSkips) || count > crossingLimit);
     if (bad >= 0) return { failure: { condition: "bounded_owned_crossings_required", cut: cuts[i], lane: bad,
       available: lengths[bad], maximum: crossingLimit } };
-    const allowed = [];
-    for (const a of lists[0]) for (const b of lists[1]) for (const c of lists[2]) {
-      const arcs = [a, b, c];
-      const from = arcs.map(edge => edge[0]), to = arcs.map(edge => edge[1]);
-      if (new Set(from).size !== 3 || new Set(to).size !== 3) continue;
-      allowed.push({ from, to, bridgeCost: arcs.reduce((sum, edge) => sum + BigInt(edge[2]), 0n),
-        bridgeLetters: arcs.map(edge => letters.get(edge[4])) });
-    }
+    const { allowed } = crossingOptions(lists, letters);
     options.push(allowed);
     summaries.push({ cut: cuts[i], owned_crossings: lengths, crossing_products: lengths.reduce((n, count) => n * count, 1),
       distinct_port_tuples: allowed.length });
   }
-  return { blocks, options, summaries };
+  return { blocks, options, summaries, pending, letters, spanning };
 }
 
-export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = dagSpectrumTermLimit } = {}) {
+export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = dagSpectrumTermLimit, allowSkips = false } = {}) {
+  if (typeof allowSkips !== "boolean") return report({ status: "invalid", error: "invalid_allow_skips" });
   if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) {
     return report({ status: "invalid", error: "invalid_term_budget" });
   }
@@ -70,9 +83,9 @@ export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = da
   const { query, query_sha256 } = input;
   const reject = failure => report({ status: "rejected", query_sha256, failure });
   if (input.graph.condition) return reject(input.graph);
-  const plan = splitRegions(query, cuts);
+  const plan = splitRegions(query, cuts, allowSkips);
   if (plan.failure) return reject(plan.failure);
-  const { blocks, options, summaries } = plan;
+  const { blocks, options, summaries, pending, letters, spanning } = plan;
   const automata = query.automata.map(dfa => dfa.accepting.length === dfa.transitions.length ?
     { initial: 0, accepting: [0], transitions: [query.alphabet.map(() => 0)] } : dfa);
   const lifted = automata.map(({ transitions }) => liftTransformations(transitions));
@@ -81,7 +94,8 @@ export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = da
   const terminal = { vertices: [], states: [] };
   const cap = atMost === undefined ? undefined : BigInt(atMost);
   const work = { term_budget: termBudget, block_replays: 0, block_coefficient_updates: 0, cut_branch_checks: 0,
-    suffix_probes: 0, boundary_states: 0, coefficients: 0, peak_pending_coefficients: 0 };
+    suffix_probes: 0, boundary_states: 0, coefficients: 0, peak_pending_coefficients: 0,
+    ...(allowSkips ? { carried_port_contexts: 0, carrying_options_tested: 0 } : {}) };
   const cache = new Map();
   const boundLayers = Array.from({ length: blocks.length }, () => new Map());
   let total = 0;
@@ -92,9 +106,12 @@ export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = da
   }
   function resolve(index, current, cut) {
     const { offset, last, edges } = blocks[index];
+    let vertexCount = last - offset + 1;
+    const sources = current.vertices.map(vertex => vertex <= last ? vertex - offset : vertexCount++);
     const targets = cut?.from ?? query.targets;
-    const local = { ...query, vertex_count: last - offset + 1, edges,
-      sources: current.vertices.map(v => v - offset), targets: targets.map(v => v - offset),
+    if (vertexCount > dagVertexLimit) throw new MultiSeriesLimit("local_placeholder_vertex_budget");
+    const local = { ...query, vertex_count: vertexCount, edges,
+      sources, targets: targets.map((v, lane) => v === null ? sources[lane] : v - offset),
       automata: reusable ?? automata.map(({ transitions, accepting }, lane) => ({ initial: current.states[lane],
         accepting: cut ? transitions.map((_, state) => state) : accepting, transitions })) };
     const canonicalQuery = canonical(local);
@@ -115,14 +132,24 @@ export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = da
     work.boundary_states++;
     let bound;
     const usable = [];
-    for (const cut of options[index] ?? [null]) {
+    let choices = options[index] ?? [null];
+    if (allowSkips && pending[index]) {
+      const carried = current.vertices.map(vertex => vertex > blocks[index].last ? vertex : undefined);
+      if (carried.some(vertex => vertex !== undefined)) {
+        const { allowed, tested } = crossingOptions(pending[index], letters, carried);
+        work.carried_port_contexts++;
+        spend("carrying_options_tested", tested);
+        choices = allowed;
+      }
+    }
+    for (const cut of choices) {
       spend("cut_branch_checks");
       for (const [signature, terms] of resolve(index, current, cut)) {
         spend("suffix_probes");
         const finishStates = reusable ? signature.map((id, lane) => lifted[lane].maps[id][current.states[lane]]) : signature;
         if (!cut && !finishStates.every((state, lane) => automata[lane].accepting.includes(state))) continue;
         const next = cut ? { vertices: cut.to, states: finishStates.map((state, lane) =>
-          automata[lane].transitions[state][cut.bridgeLetters[lane]]) } : terminal;
+          cut.bridgeLetters[lane] === null ? state : automata[lane].transitions[state][cut.bridgeLetters[lane]]) } : terminal;
         const suffix = finish(index + 1, next).bound;
         if (suffix === undefined) continue;
         const charge = cut?.bridgeCost ?? 0n;
@@ -170,6 +197,7 @@ export function replayThreeRouteMultiSeries(raw, { cuts, atMost, termBudget = da
   if (Buffer.byteLength(bytes) > dagPacketByteLimit) return report({ status: "limited", query_sha256, reason: "certificate_byte_budget", work });
   const best = disjoint[0];
   return report({ status: "accepted", query_sha256, separators: summaries, work, reused_word_transformations: Boolean(reusable),
+    ...(allowSkips ? { scope: "signed-ordered-language-spectra-with-carried-ports", spanning_arcs: spanning } : {}),
     ...(root === undefined ? {} : { suffix_floor: String(root) }), certificate, certificate_sha256: hash(bytes),
     ...(best ? { conclusion: "optimal", objective: best[0], optimal_count: best[1] } : cap === undefined ?
       { conclusion: "infeasible" } : { conclusion: "no-triple-at-or-below", lower_bound: String(cap + 1n) }) });

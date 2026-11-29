@@ -11,7 +11,7 @@ The suffix table lists only the boundary states needed from the root. Every outg
 | 52 vertices | 1, 6, 9, 9, 1 | 270 | 663 | 12,291,733 |
 | 117 vertices | 1, 6, 9, 9, 9, 9, 9, 9, 9, 1 | 675 | 2,418 | 12,614,361 |
 
-The table preparer supplies hints. The kernels replay the sparse inequalities against graph-derived moves. The exact frontier supplies the counts. Wider automata and routes whose bridges skip whole blocks remain open in this proof lane.
+The table preparer supplies hints. The kernels replay the sparse inequalities against graph-derived moves. The exact frontier supplies the counts. A follow-up applies the method to arcs that skip whole blocks. Wider automata remain open in this proof lane. [Carried-port proof](../three-route-language-carried-ports/README.md)
 
 ## Replay
 

@@ -1,0 +1,62 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "physical-port-carried-over-a-skipped-block",
+  "provenance": "Use the shared-gate serial parity graph and add one signed lane-zero shortcut to the shared entry gate two blocks ahead. The shortcut emits a and costs minus twenty. The intervening block has no lane-zero path. A lane-one alternative from the intervening block would later arrive at the same shared gate.",
+  "base": "evidence/three-route-language-multiple-crossings/suite.json",
+  "shortcut_fee": "-20",
+  "shortcut_letter": "a",
+  "cases": [
+    {
+      "id": "five-block-carried-gate",
+      "blocks": 5,
+      "expected_vertices": 65,
+      "shortcut_cut": 1,
+      "shortcut": [
+        23,
+        39
+      ],
+      "optimum": "-22",
+      "optimal_count": "64",
+      "no_shortcut_optimum": "-8",
+      "lane_zero_uses": [
+        0
+      ],
+      "lane_one_uses": [
+        1,
+        3
+      ],
+      "bad_capacity_claim": "-23"
+    },
+    {
+      "id": "nine-block-carried-gate",
+      "blocks": 9,
+      "expected_vertices": 117,
+      "shortcut_cut": 4,
+      "shortcut": [
+        62,
+        78
+      ],
+      "optimum": "-31",
+      "optimal_count": "512",
+      "no_shortcut_optimum": "-14",
+      "lane_zero_uses": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "lane_one_uses": [
+        4
+      ],
+      "bad_capacity_claim": "-32"
+    }
+  ],
+  "reasoning": "The skipped block's two active lanes cost two. The shortcut and one nearby second-lane alternative contribute minus twenty-one. At the next cut the carried destination blocks the second-lane alternative. The five-block accepting word uses one first-lane alternative among two remaining cuts. The nine-block accepting word uses all six available first-lane alternatives. Any additional first-lane alternative in the smaller graph requires a local fallback switch costing at least three. Each cheapest local shape has two compatible choices.",
+  "controls": {
+    "reject_without_crossing_support": "crossing_spans_multiple_blocks",
+    "shared_future_vertex": "physical_vertex_reused",
+    "below_optimum": "empty"
+  }
+}

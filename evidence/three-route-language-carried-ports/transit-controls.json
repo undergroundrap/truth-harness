@@ -1,0 +1,67 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "simultaneous-transit-ports",
+  "base_case": "five-block-carried-gate",
+  "second_shortcut_origin": 24,
+  "second_shortcut_fee": "-19",
+  "second_shortcut_letter": "b",
+  "cases": [
+    {
+      "id": "two-shortcuts-shared-destination",
+      "second_destination": 39,
+      "optimum": "-23",
+      "optimal_count": "64",
+      "reasoning": "At most one shortcut can use the common future gate. Skipping lane one leaves a cheapest cost of one in the intervening block. Two accepting first-lane alternatives and one second-lane alternative cost minus five. The minus-nineteen shortcut gives minus twenty-three."
+    },
+    {
+      "id": "two-shortcuts-distinct-destinations",
+      "second_destination": 41,
+      "optimum": "-38",
+      "optimal_count": "64",
+      "reasoning": "Both shortcuts can coexist. The only path in the skipped region is lane two at cost four. Choosing one first-lane and one second-lane alternative on the two ordinary cuts costs minus three. The shortcuts cost minus thirty-nine."
+    }
+  ],
+  "all_lanes_in_transit": {
+    "vertex_count": 9,
+    "sources": [
+      0,
+      1,
+      2
+    ],
+    "targets": [
+      6,
+      7,
+      8
+    ],
+    "cuts": [
+      2,
+      5
+    ],
+    "arcs": [
+      [
+        0,
+        6,
+        "-6",
+        1,
+        "a"
+      ],
+      [
+        1,
+        7,
+        "4",
+        2,
+        "a"
+      ],
+      [
+        2,
+        8,
+        "-1",
+        4,
+        "a"
+      ]
+    ],
+    "optimum": "-3",
+    "optimal_count": "1",
+    "reasoning": "The middle block has no physical path or new crossing and carries all three destinations."
+  }
+}
