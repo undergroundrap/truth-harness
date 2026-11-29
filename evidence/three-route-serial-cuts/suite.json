@@ -1,0 +1,19 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "serial-parity-blocks",
+  "continuation_of": "three-pair-marginals/consistent-three-pair-spectra",
+  "derivation": "Join two vertex-disjoint copies of the parity fallback graph by three private zero-cost connectors. Each route completes one choice in each block. Fixing a feasible family in the cut's block leaves the other block's relaxed price-ceiling mixture intact.",
+  "block_vertex_count": 12,
+  "selected_cuts": [0, 12],
+  "expected": {
+    "vertex_count": 24,
+    "independent_count": "729",
+    "feasible_count": "169",
+    "optimum": "0",
+    "optimal_count": "4",
+    "whole_graph_price_ceiling": "-2",
+    "every_single_cut_has_obstructed_branch_ceiling": "-1",
+    "joint_branch_bounds": ["6", "6", "3", "6", "6", "3", "3", "3", "0"]
+  },
+  "controls": ["omit_a_corner_branch_rejects", "wrong_mask_in_promised_leaf_rejects", "single_cut_stays_open"]
+}

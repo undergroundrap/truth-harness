@@ -1,0 +1,539 @@
+{
+  "status": "replayed",
+  "suite_sha256": "059b719830a6c9c10f4a6bd3b05b141f543eb0a81cfb214c29fcf61ef668c080",
+  "cases": [
+    {
+      "id": "serial-parity-blocks",
+      "optimum": "0",
+      "independent_count": "729",
+      "feasible_count": "169",
+      "optimal_count": "4",
+      "whole": {
+        "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+        "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "86c9c539a4c3afe794b7a203de2ef525c641ebaafda0cbb809e8b66e37c0aac7",
+        "mixture_sha256": "b54c086ada58b3d01a292da766fed108926717257929f9e5854c235462ee90e2",
+        "ceiling": {
+          "numerator": "-4",
+          "denominator": "2"
+        },
+        "integer_price_ceiling": "-2",
+        "arrival_usage": [
+          [
+            3,
+            "2"
+          ],
+          [
+            4,
+            "2"
+          ],
+          [
+            5,
+            "2"
+          ],
+          [
+            6,
+            "2"
+          ],
+          [
+            7,
+            "2"
+          ],
+          [
+            8,
+            "2"
+          ],
+          [
+            9,
+            "2"
+          ],
+          [
+            10,
+            "2"
+          ],
+          [
+            11,
+            "2"
+          ],
+          [
+            12,
+            "2"
+          ],
+          [
+            13,
+            "2"
+          ],
+          [
+            14,
+            "2"
+          ],
+          [
+            15,
+            "2"
+          ],
+          [
+            16,
+            "2"
+          ],
+          [
+            17,
+            "2"
+          ],
+          [
+            18,
+            "2"
+          ],
+          [
+            19,
+            "2"
+          ],
+          [
+            20,
+            "2"
+          ],
+          [
+            21,
+            "2"
+          ],
+          [
+            22,
+            "2"
+          ],
+          [
+            23,
+            "2"
+          ]
+        ],
+        "families": [
+          {
+            "weight": "1",
+            "cost": "-2",
+            "arcs_checked": 21
+          },
+          {
+            "weight": "1",
+            "cost": "-2",
+            "arcs_checked": 21
+          }
+        ]
+      },
+      "obstructed_single_cuts": [
+        {
+          "cut": 0,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "42c2599b2129c6f4050050a0ef5f3bc396db35aa10cdf17ffed4d787c53ae34d",
+          "mixture_sha256": "8a55baa54f84b6eb3d86794fc0465b72b4ffba01af023b37eba92f225eecbff9"
+        },
+        {
+          "cut": 1,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "42c2599b2129c6f4050050a0ef5f3bc396db35aa10cdf17ffed4d787c53ae34d",
+          "mixture_sha256": "8a55baa54f84b6eb3d86794fc0465b72b4ffba01af023b37eba92f225eecbff9"
+        },
+        {
+          "cut": 2,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "42c2599b2129c6f4050050a0ef5f3bc396db35aa10cdf17ffed4d787c53ae34d",
+          "mixture_sha256": "8a55baa54f84b6eb3d86794fc0465b72b4ffba01af023b37eba92f225eecbff9"
+        },
+        {
+          "cut": 3,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "5138c8e50ef149351fd485e219edd5ee3fbf4eef4e3d810886eeb2d7762a07d6",
+          "mixture_sha256": "564e9618cc9fc7b9cebd58d911bf9b79c9698a7588b6c4040f4db3acf9bf58da"
+        },
+        {
+          "cut": 4,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "6cad5965f9f92f02590c1deb5311f545ecdade2e5268431e89ce112a8aed9cfa",
+          "mixture_sha256": "fb3b7e0a87366cdf0a66eaea008c1a45c2309689960bbac15c49dffc58173adf"
+        },
+        {
+          "cut": 5,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "1da0be5a206e76ce6a909e97ef594f8418bb84d87a79b0de1b53536288c57391",
+          "mixture_sha256": "d9a59cca99f3e291d4cca2c342a29cecf17721996836b53d3e4b0b8ba1ced51a"
+        },
+        {
+          "cut": 6,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "6b35796d6399ee15aa3c3bb57246b26209143d5ed32b445c3ef64c5c8ef25ce3",
+          "mixture_sha256": "ca9bc914c3569f8d2cf2b75555fcc9ac0d30e8fbc04acd58f07267c3f4b1c05d"
+        },
+        {
+          "cut": 7,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "6b35796d6399ee15aa3c3bb57246b26209143d5ed32b445c3ef64c5c8ef25ce3",
+          "mixture_sha256": "ca9bc914c3569f8d2cf2b75555fcc9ac0d30e8fbc04acd58f07267c3f4b1c05d"
+        },
+        {
+          "cut": 8,
+          "pivot": [
+            0,
+            9
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "6b35796d6399ee15aa3c3bb57246b26209143d5ed32b445c3ef64c5c8ef25ce3",
+          "mixture_sha256": "ca9bc914c3569f8d2cf2b75555fcc9ac0d30e8fbc04acd58f07267c3f4b1c05d"
+        },
+        {
+          "cut": 9,
+          "pivot": [
+            9,
+            12
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "86c9c539a4c3afe794b7a203de2ef525c641ebaafda0cbb809e8b66e37c0aac7",
+          "mixture_sha256": "405bafe076e68d8d4e53f3f3f8b65be7f36c7135265e160b0030820c61bc1971"
+        },
+        {
+          "cut": 10,
+          "pivot": [
+            9,
+            12
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "86c9c539a4c3afe794b7a203de2ef525c641ebaafda0cbb809e8b66e37c0aac7",
+          "mixture_sha256": "405bafe076e68d8d4e53f3f3f8b65be7f36c7135265e160b0030820c61bc1971"
+        },
+        {
+          "cut": 11,
+          "pivot": [
+            9,
+            12
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "86c9c539a4c3afe794b7a203de2ef525c641ebaafda0cbb809e8b66e37c0aac7",
+          "mixture_sha256": "405bafe076e68d8d4e53f3f3f8b65be7f36c7135265e160b0030820c61bc1971"
+        },
+        {
+          "cut": 12,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "c4f47a483c91235a4b29c43fc8db0bfcc6f67f9c6b60d1e610590ea0bde806fc",
+          "mixture_sha256": "6e90a9c72040316fcba4ed4351b3b12321c1767858b52682951fb99e1cd115b0"
+        },
+        {
+          "cut": 13,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "c4f47a483c91235a4b29c43fc8db0bfcc6f67f9c6b60d1e610590ea0bde806fc",
+          "mixture_sha256": "6e90a9c72040316fcba4ed4351b3b12321c1767858b52682951fb99e1cd115b0"
+        },
+        {
+          "cut": 14,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "c4f47a483c91235a4b29c43fc8db0bfcc6f67f9c6b60d1e610590ea0bde806fc",
+          "mixture_sha256": "6e90a9c72040316fcba4ed4351b3b12321c1767858b52682951fb99e1cd115b0"
+        },
+        {
+          "cut": 15,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "2216f8b2dca5adcab524957661b949dbaaffb9187eea9dec23fa2adfa7a5affd",
+          "mixture_sha256": "0f13cdb7129d926d87d674d19707b14013c3d3c39759246663391f4f0bd8a65c"
+        },
+        {
+          "cut": 16,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "0e95754c623dc81913104a34262f29fa2493cb00403300158bf688a6247b1a51",
+          "mixture_sha256": "be5510e88903e4f5dcad2e34678b9fa3a7c2f1a327d369bab35e6b185faaf53c"
+        },
+        {
+          "cut": 17,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "e834234a00146f5cd5a54c00de6d46d35873d2b2c1a45d721360370993edbc7f",
+          "mixture_sha256": "03f0971b9f4276d07c89fe2d638878ef734d04c95a520510197779063f554348"
+        },
+        {
+          "cut": 18,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "a1866d966ac2f987a6f17d44e303df64ab59b2161a0503c84aa664f934f6d86f",
+          "mixture_sha256": "f474d1a67a832d03f719c23766a4ebd9d2d10c14e4a6dc5dd0c001d5d28fa899"
+        },
+        {
+          "cut": 19,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "a1866d966ac2f987a6f17d44e303df64ab59b2161a0503c84aa664f934f6d86f",
+          "mixture_sha256": "f474d1a67a832d03f719c23766a4ebd9d2d10c14e4a6dc5dd0c001d5d28fa899"
+        },
+        {
+          "cut": 20,
+          "pivot": [
+            12,
+            21
+          ],
+          "status": "accepted",
+          "ceiling": "-1",
+          "query_sha256": "a1866d966ac2f987a6f17d44e303df64ab59b2161a0503c84aa664f934f6d86f",
+          "mixture_sha256": "f474d1a67a832d03f719c23766a4ebd9d2d10c14e4a6dc5dd0c001d5d28fa899"
+        }
+      ],
+      "proof": {
+        "schema_version": "truth-harness.three-route-two-cut-optimum-report.v0",
+        "scope": "typed-proof-preparation-for-two-complete-cuts-of-commodity-zero",
+        "status": "prepared",
+        "query_sha256": "86c9c539a4c3afe794b7a203de2ef525c641ebaafda0cbb809e8b66e37c0aac7",
+        "witness_sha256": "a8295da811d97e2f05697329ff9ab858245780da54a4f6eb26a67485a7d5cb06",
+        "two_cut_prices_sha256": "d51285fde443e6c7a1469b3bd789ab7b2735008d2e4d3cfdfdef9b7a93c389b8",
+        "cuts": [
+          0,
+          12
+        ],
+        "leaf_bounds": [
+          {
+            "arcs": [
+              [
+                0,
+                3
+              ],
+              [
+                12,
+                15
+              ]
+            ],
+            "lower_bound": "6"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                3
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "lower_bound": "6"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                3
+              ],
+              [
+                12,
+                21
+              ]
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                4
+              ],
+              [
+                12,
+                15
+              ]
+            ],
+            "lower_bound": "6"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                4
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "lower_bound": "6"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                4
+              ],
+              [
+                12,
+                21
+              ]
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                9
+              ],
+              [
+                12,
+                15
+              ]
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                9
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arcs": [
+              [
+                0,
+                9
+              ],
+              [
+                12,
+                21
+              ]
+            ],
+            "lower_bound": "0"
+          }
+        ],
+        "theorem": "three_wire_two_cut_optimum",
+        "lower_bound": "0",
+        "upper_bound": "0",
+        "challenge_sha256": "3082933c05f2131e3facf3a6a3ba5a0e41fb3201f575b6e285ae46a2b16d65b8",
+        "solution_sha256": "40621d6783ec96aa3f812c51565f9f1f19176c76eb80f0a1e91588480e62f3df"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_two_cut_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "3082933c05f2131e3facf3a6a3ba5a0e41fb3201f575b6e285ae46a2b16d65b8",
+        "submitted_source_sha256": "40621d6783ec96aa3f812c51565f9f1f19176c76eb80f0a1e91588480e62f3df",
+        "challenge_export_sha256": "13fea7b4b39389a6dc6109ed9d2785368bd6af0b7058f7072b14d7679f3bf40a",
+        "solution_export_sha256": "1d5fe4d2e504a48e62fb4424cbda6026480b63bd48474af9715f74c27ed19b7d",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        32076,
+        45205
+      ]
+    }
+  ],
+  "controls": {
+    "missing_leaf": {
+      "condition": "incomplete_two_cut_cover",
+      "expected": 9,
+      "supplied": 8
+    },
+    "wrong_commodity": {
+      "condition": "unowned_or_noncrossing_leaf_arc",
+      "arcs": [
+        [
+          0,
+          3
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    }
+  }
+}
