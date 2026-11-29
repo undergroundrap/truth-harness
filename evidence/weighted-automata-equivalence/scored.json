@@ -1,0 +1,392 @@
+{
+  "status": "replayed",
+  "suite_sha256": "f62d0f450a5b39ab291e35832ba9e099e57667af7ee92054492fb3e7db3ad95b",
+  "cases": [
+    {
+      "id": "hidden-rational-split",
+      "found": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+        "certificate": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "-1/3",
+              "-2/3",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "-7/36",
+              "-11/36",
+              "-1/2"
+            ],
+            [
+              "1",
+              "0",
+              "-5/12",
+              "-7/12",
+              "0"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "-7/36",
+                "3/2",
+                "-11/36"
+              ],
+              [
+                "-1/12",
+                "1",
+                "1/12"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "-5/9",
+                "1/3",
+                "11/9"
+              ],
+              [
+                "-1/2",
+                "0",
+                "3/2"
+              ]
+            ]
+          ]
+        },
+        "verification": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+          "certificate_sha256": "fc3d294c2e3628920ea35c95fa62613acf7f08bf2a4aa44d0789d22477a1c322",
+          "conclusion": "equivalent",
+          "basis_rows": 3,
+          "closure_equalities": 6,
+          "work": {
+            "scalar_operations": 196,
+            "largest_scalar_digits": 6
+          }
+        },
+        "work": {
+          "scalar_operations": 619,
+          "largest_scalar_digits": 6,
+          "words_examined": 7
+        }
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+        "certificate_sha256": "fc3d294c2e3628920ea35c95fa62613acf7f08bf2a4aa44d0789d22477a1c322",
+        "conclusion": "equivalent",
+        "basis_rows": 3,
+        "closure_equalities": 6,
+        "work": {
+          "scalar_operations": 196,
+          "largest_scalar_digits": 6
+        }
+      },
+      "certificate_bytes": 463,
+      "oracle": {
+        "horizon": 4,
+        "words_examined": 31,
+        "first_mismatch": null
+      }
+    },
+    {
+      "id": "two-letter-weight-mismatch",
+      "found": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "bc23693cba21db68e822af29686785396c22c6420794b95cd91fa0048dd2914f",
+        "certificate": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "bc23693cba21db68e822af29686785396c22c6420794b95cd91fa0048dd2914f",
+          "kind": "word",
+          "word": [
+            "a",
+            "b"
+          ]
+        },
+        "verification": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "bc23693cba21db68e822af29686785396c22c6420794b95cd91fa0048dd2914f",
+          "certificate_sha256": "63d9dca9a5273360954a7a9099397fa6882010ad5d6f9b32d532b1b5f2b12150",
+          "conclusion": "inequivalent",
+          "word": [
+            "a",
+            "b"
+          ],
+          "left_value": "1/6",
+          "right_value": "1/4",
+          "work": {
+            "scalar_operations": 40,
+            "largest_scalar_digits": 5
+          }
+        },
+        "work": {
+          "scalar_operations": 191,
+          "largest_scalar_digits": 6,
+          "words_examined": 5
+        }
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "bc23693cba21db68e822af29686785396c22c6420794b95cd91fa0048dd2914f",
+        "certificate_sha256": "63d9dca9a5273360954a7a9099397fa6882010ad5d6f9b32d532b1b5f2b12150",
+        "conclusion": "inequivalent",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "1/6",
+        "right_value": "1/4",
+        "work": {
+          "scalar_operations": 40,
+          "largest_scalar_digits": 5
+        }
+      },
+      "certificate_bytes": 192,
+      "oracle": {
+        "horizon": 4,
+        "words_examined": 31,
+        "first_mismatch": {
+          "word": [
+            "a",
+            "b"
+          ],
+          "left_value": "1/6",
+          "right_value": "1/4"
+        }
+      }
+    }
+  ],
+  "reused_initial": {
+    "certificate": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+      "query_sha256": "f3aeb711a6a95ab78b220d5e6be2ceae3a123175d47a66d2dc0d7a0688895ac2",
+      "kind": "span",
+      "basis": [
+        [
+          "1",
+          "0",
+          "-1/3",
+          "-2/3",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2",
+          "-7/36",
+          "-11/36",
+          "-1/2"
+        ],
+        [
+          "1",
+          "0",
+          "-5/12",
+          "-7/12",
+          "0"
+        ]
+      ],
+      "initial_coordinates": [
+        "2",
+        "0",
+        "-1"
+      ],
+      "transition_coordinates": [
+        [
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "-7/36",
+            "3/2",
+            "-11/36"
+          ],
+          [
+            "-1/12",
+            "1",
+            "1/12"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "-5/9",
+            "1/3",
+            "11/9"
+          ],
+          [
+            "-1/2",
+            "0",
+            "3/2"
+          ]
+        ]
+      ]
+    },
+    "rebase": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "f3aeb711a6a95ab78b220d5e6be2ceae3a123175d47a66d2dc0d7a0688895ac2",
+      "certificate_sha256": "7fc875ccfece2fe36b81b4ab3ee97b4a0a9c3fc97b2d7c79068d9d70aff6a21c",
+      "conclusion": "equivalent",
+      "basis_rows": 3,
+      "closure_equalities": 6,
+      "work": {
+        "scalar_operations": 202,
+        "largest_scalar_digits": 6
+      }
+    },
+    "oracle": {
+      "horizon": 4,
+      "words_examined": 31,
+      "first_mismatch": null
+    },
+    "stale": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "f3aeb711a6a95ab78b220d5e6be2ceae3a123175d47a66d2dc0d7a0688895ac2",
+      "certificate_sha256": "fc3d294c2e3628920ea35c95fa62613acf7f08bf2a4aa44d0789d22477a1c322",
+      "failure": {
+        "condition": "query_digest_mismatch"
+      }
+    }
+  },
+  "rejections": {
+    "wrong_query": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "bc23693cba21db68e822af29686785396c22c6420794b95cd91fa0048dd2914f",
+      "certificate_sha256": "fc3d294c2e3628920ea35c95fa62613acf7f08bf2a4aa44d0789d22477a1c322",
+      "failure": {
+        "condition": "query_digest_mismatch"
+      }
+    },
+    "false_word": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+      "certificate_sha256": "df45db00ce7241aa3a8fc3e5d52cfb49f3a1936f92ffbbc1d5b8cfe9025d7053",
+      "failure": {
+        "condition": "word_does_not_distinguish",
+        "left_value": "1/6",
+        "right_value": "1/6"
+      },
+      "work": {
+        "scalar_operations": 40,
+        "largest_scalar_digits": 5
+      }
+    },
+    "initial_span": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+      "certificate_sha256": "429848c54ea2e9337aaf2173420e5e827a26b181d28a9d65f36857bab096380e",
+      "failure": {
+        "condition": "initial_span"
+      },
+      "work": {
+        "scalar_operations": 0,
+        "largest_scalar_digits": 0
+      }
+    },
+    "transition_closure": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+      "certificate_sha256": "b88f1c7ddf6018982bf1ee377696c18ea2a736c5335af345d7fa965b35fad7ac",
+      "failure": {
+        "condition": "transition_closure",
+        "symbol": "a",
+        "row": 0
+      },
+      "work": {
+        "scalar_operations": 26,
+        "largest_scalar_digits": 5
+      }
+    },
+    "output_annihilation": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "b4396dc3699463fe22b0cc122ca1b182540e645e0686a6816ab0581219e29f48",
+      "certificate_sha256": "6687f00b4afd62992b29f451328d758d7e5bcf310d9b21ac24d1660f6b630395",
+      "failure": {
+        "condition": "output_annihilation",
+        "row": 3
+      },
+      "work": {
+        "scalar_operations": 12,
+        "largest_scalar_digits": 3
+      }
+    },
+    "transition_shape": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "6e54cdaff19fa323815840716271df1537ccf822d46ab6feffbeb339a932b268",
+      "failure": {
+        "condition": "transition_shape",
+        "side": "right"
+      }
+    }
+  }
+}

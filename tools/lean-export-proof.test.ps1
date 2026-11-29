@@ -270,3 +270,13 @@ $canonicalArgs.Packet = Join-Path $work 'canonical-dag-changed-input'
 Require-Rejection 'changed canonical graph bytes' 'Proof stage failed (compare,' {
   & $runner @canonicalArgs -Solution $canonicalSolution
 }
+
+$weighted = Join-Path $root 'docs/examples/lean-weighted-automata-equivalence'
+$weightedArgs = @{ Docker = $Docker; Image = $Image; Challenge = (Join-Path $weighted 'Challenge.lean')
+  Theorem = 'rational_weighted_automata_equivalent'; Packet = (Join-Path $work 'weighted-automata-span') }
+$weightedChecked = & $runner @weightedArgs -Solution (Join-Path $weighted 'Solution.lean')
+$weightedReplayed = & $runner @weightedArgs -Replay
+if (($weightedChecked | ConvertFrom-Json).trust -cne 'proved' -or $weightedChecked -cne $weightedReplayed) {
+  throw 'The weighted automata equivalence theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS weighted automata equivalence and identical offline replay'
