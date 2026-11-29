@@ -190,6 +190,14 @@
       "gap": "Separators with multiple ports, discovery of deeper cut proofs, kernel-checked spectrum convolution, executable checker equivalence, and more than three pairs."
     },
     {
+      "id": "cs.routing.regular-language-physical-capacity",
+      "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
+      "kinds": ["exact-replay", "kernel-replay"],
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact frontier spectra classify physical collisions. Both kernels check a physical-price optimum against canonical graph, automata and witness bytes.",
+      "evidence": ["evidence/three-route-language/README.md"],
+      "gap": "Verifier equivalence for the spectrum frontier, automatic price discovery, regular-language cut composition, and nondeterministic automata."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -1186,6 +1194,35 @@
           "family": "cs.routing.three-route-signed-spectrum",
           "outcome": "Four distinct blocks reproduce the flat spectrum in 3,827 updates and prove optimum 624 with twelve local bounds",
           "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        }
+      }
+    },
+    {
+      "id": "three-route-language",
+      "title": "Transfer automata checks to physical-capacity signed routing",
+      "source": "evidence/three-route-language/scored.json",
+      "entries": "cases",
+      "cases": {
+        "three-distinct-automaton-states-at-one-physical-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "Physical occupancy restores optimum six where state-copy occupancy reports minus twelve. Both kernels check the shared price bound",
+          "tally": {
+            "source": "evidence/three-route-language/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "three-distinct-automaton-states-at-one-physical-gate",
+              "/cases/0/spectrum/objective": "6",
+              "/cases/0/proof/lower_bound": "6",
+              "/cases/0/kernel/status": "accepted",
+              "/controls/product_only_optimum": "-12",
+              "/equivalence/conclusion": "equivalent"
+            }
+          }
+        },
+        "wide-language-frontier-with-signed-private-prefixes": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "The 71-vertex continuation counts 1,048,576 feasible triples using a small exact frontier and replays the optimum in both kernels",
+          "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate"
         }
       }
     },
