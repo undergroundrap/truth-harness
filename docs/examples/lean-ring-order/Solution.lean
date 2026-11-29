@@ -665,3 +665,81 @@ theorem triple_agreement_iff_anchored {count : Nat} (width : Int)
         forward_offset_comparison width (t a) (t b) (t c) (tRange a) (tRange b) (tRange c)]
       omega
     simpa only [s, t, forward_offset_translate] using comparison
+
+def ringArcDeviates {width : Nat} (arc : RingArc width) : Bool :=
+  (ringArcSurplus 0 arc).isSome
+
+def ringRouteCandidates {width : Nat} (arcs : List (RingArc width))
+    (previous : Fin width → Bool → Option Int) (destination : Fin width) (deviated : Bool) : List Int :=
+  [false, true].flatMap fun before =>
+    arcs.filterMap fun arc =>
+      if arc.destination = destination ∧ (before || ringArcDeviates arc) = deviated
+      then (previous arc.origin before).map (· + arc.cost)
+      else none
+
+def ringRouteMin {width length : Nat} (graph : Fin length → List (RingArc width))
+    (source : Fin width) : Nat → Fin width → Bool → Option Int
+  | 0, destination, deviated => if destination = source ∧ deviated = false then some 0 else none
+  | layer + 1, destination, deviated =>
+    (ringRouteCandidates (ringArcLayer graph layer) (ringRouteMin graph source layer) destination deviated).min?
+
+def ringPaidPrefix {width length routes : Nat} {graph : Fin length → List (RingArc width)}
+    (paths : RingPathFamily (routes := routes) graph) (label : Fin routes) : Nat → Int × Bool
+  | 0 => (0, false)
+  | layer + 1 =>
+    let prior := ringPaidPrefix paths label layer
+    if inside : layer < length then
+      let arc := paths.move ⟨layer, inside⟩ label
+      (prior.1 + arc.cost, prior.2 || ringArcDeviates arc)
+    else prior
+
+theorem ring_route_category_lower_bound {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (label : Fin routes) (layer : Nat) (inside : layer ≤ length) :
+    ∃ lower, ringRouteMin graph (paths.positions 0 label) layer (paths.positions layer label)
+      (ringPaidPrefix paths label layer).2 = some lower ∧ lower ≤ (ringPaidPrefix paths label layer).1 := by
+  induction layer with
+  | zero =>
+    exact ⟨0, by simp [ringRouteMin, ringPaidPrefix], by simp [ringPaidPrefix]⟩
+  | succ layer previous =>
+    have beforeEnd : layer < length := by omega
+    let step : Fin length := ⟨layer, beforeEnd⟩
+    let arc := paths.move step label
+    let prior := ringPaidPrefix paths label layer
+    let source := paths.positions 0 label
+    let destination := paths.positions (layer + 1) label
+    obtain ⟨lower, calculated, below⟩ := previous (by omega)
+    have listed := (paths.legal step label).1
+    have origin := (paths.legal step label).2.1
+    have arrives := (paths.legal step label).2.2
+    have newPrefix : ringPaidPrefix paths label (layer + 1) =
+        (prior.1 + arc.cost, prior.2 || ringArcDeviates arc) := by
+      simp [ringPaidPrefix, beforeEnd, prior, arc, step]
+    rw [newPrefix, ringRouteMin]
+    let candidates := ringRouteCandidates (ringArcLayer graph layer) (ringRouteMin graph source layer)
+      destination (prior.2 || ringArcDeviates arc)
+    have candidate : lower + arc.cost ∈ candidates := by
+      dsimp [candidates, ringRouteCandidates]
+      apply List.mem_flatMap.mpr
+      refine ⟨prior.2, ?_, ?_⟩
+      · cases prior.2 <;> simp
+      · apply List.mem_filterMap.mpr
+        refine ⟨arc, ?_, ?_⟩
+        · simpa [ringArcLayer, beforeEnd, arc, step] using listed
+        · change (paths.move step label).origin = paths.positions layer label at origin
+          change (paths.move step label).destination = destination at arrives
+          have through : ringRouteMin graph source layer arc.origin prior.2 = some lower := by
+            change ringRouteMin graph source layer (paths.move step label).origin prior.2 = some lower
+            rw [origin]
+            exact calculated
+          have valid : arc.destination = destination := arrives
+          simp [valid, through]
+    change ∃ bound, candidates.min? = some bound ∧ bound ≤ prior.1 + arc.cost
+    cases scanned : candidates.min? with
+    | none =>
+      have empty := List.min?_eq_none_iff.mp scanned
+      simp [empty] at candidate
+    | some bound =>
+      have atMost := (List.min?_eq_some_iff.mp scanned).2 _ candidate
+      exact ⟨bound, rfl, Int.le_trans atMost (Int.add_le_add_right below arc.cost)⟩

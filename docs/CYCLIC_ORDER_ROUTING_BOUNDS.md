@@ -66,7 +66,7 @@ $packet = '.truth-harness/proofs/ring-graph-example'
 ## Replay
 
 ```text
-node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] <query.json> [witness.json]
+node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] <query.json> [witness.json]
 ```
 
 The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256` for the exact UTF-8 query bytes and `paths`, one array of layer positions per pair in source order. Replay checks the endpoints, arc existence, per-layer disjointness, and exact total cost. Each input is limited to 64 KiB. One input may be `-` for stdin.
@@ -124,4 +124,19 @@ foreach ($theorem in @('changed_projected_triple_has_deviation', 'triple_agreeme
   ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem $theorem -Packet $packet
   ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem $theorem -Packet $packet
 }
+```
+
+## Whole-route surcharges
+
+Use `--route-cost-surcharge` to run an independent shortest-path calculation for each label on the layered graph. At each vertex the two states track the least cost of an ordinary-only prefix and the least cost of a prefix that has used at least one deviation. Both states use exact signed integers. A label's base is the smaller finite target cost. Its deviation penalty is the deviating target cost minus that base, or unavailable when no deviating path reaches the target. A label with neither category has no independent route and certifies infeasibility.
+
+The bound sums all label bases and adds the same minimum-weight cyclic deletion cost using the new penalties. A feasible family pays each base, and each deviating label pays at least its penalty above that base. Their labels still hit every changed triple. This mode also checks same-order queries, for which a cover of weight zero is sufficient. The receipt records both route categories per label, the number of edge relaxations, and the chosen deletion bound. It counts zero joint routing states. [Frozen comparisons and controls](../evidence/ring-route-cost/README.md)
+
+The typed route theorem shows that every paid prefix has a computed minimum in its own state and that this minimum is no greater than the prefix's actual cost. Lean and NanoDa replay the theorem. The JavaScript implementation additionally checks signed route minima against exhaustive individual paths on the frozen cases. It relaxes inter-route collisions when producing the lower bound and checks collisions explicitly in the optional upper witness. [Acceptance receipt](../evidence/ring-route-cost/kernel-route-category-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-route-category'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_route_category_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_route_category_lower_bound -Packet $packet
 ```

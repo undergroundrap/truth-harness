@@ -180,3 +180,12 @@ foreach ($theorem in @('changed_projected_triple_has_deviation', 'triple_agreeme
   }
   Write-Output "PASS $theorem and identical offline replay"
 }
+
+$ringArgs.Theorem = 'ring_route_category_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-route-category'
+$routeChecked = & $runner @ringArgs -Solution $ringSolution
+$routeReplayed = & $runner @ringArgs -Replay
+if (($routeChecked | ConvertFrom-Json).trust -cne 'proved' -or $routeChecked -cne $routeReplayed) {
+  throw 'The whole-route category theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS whole-route category bound and identical offline replay'

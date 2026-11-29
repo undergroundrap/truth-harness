@@ -182,3 +182,30 @@ it("replays the weighted holdouts, continuation, rejection, and independent hitt
   expect(scored.continuation.weighted.objective).toBe("20");
   expect(scored.rejected_witness.failure).toEqual({ condition: "witness_positions", layer: 1 });
 });
+
+it("uses whole-route costs through the CLI for a signed same-order query", () => {
+  const checker = fileURLToPath(new URL("./cyclic-order-routing-bound.mjs", import.meta.url));
+  const raw = JSON.stringify({ ...model, widths: [2, 2], sources: [0], targets: [0],
+    transitions: [[[0, 0, "-5"]]] });
+  const run = spawnSync(process.execPath, [checker, "--route-cost-surcharge", "-"], { input: raw, encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(JSON.parse(run.stdout)).toMatchObject({
+    status: "accepted", conclusion: "lower-bound", cost_floor: "-5", lower_bound: "-5",
+    route_costs: { label_minima: [{ ordinary: "-5", deviating: null }], arc_relaxations: 1 },
+    weighted_surcharge: { deletion_cost: "0" }
+  });
+});
+
+it("replays the whole-route holdouts and their disconnected and colliding controls", () => {
+  const root = new URL("../evidence/ring-route-cost/", import.meta.url);
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("replay.mjs", root))], { encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toBe(readFileSync(new URL("scored.json", root), "utf8"));
+  const scored = JSON.parse(run.stdout);
+  expect(scored.cases.map(entry => [entry.weighted_arcs.lower_bound, entry.whole_route.objective]))
+    .toEqual([["2", "7"], ["7", "11"]]);
+  expect(scored.disconnected_control.whole_route).toMatchObject({
+    status: "accepted", conclusion: "infeasible", reason: "no_independent_route", label: 2
+  });
+  expect(scored.rejected_witness.failure).toEqual({ condition: "witness_positions", layer: 4 });
+});

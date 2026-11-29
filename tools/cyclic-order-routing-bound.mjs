@@ -5,6 +5,7 @@ import { z } from "zod";
 import { boundedInput } from "./pit-witness.mjs";
 import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
 import { minimumCyclicDeletion } from "./ring-cyclic-deletion.mjs";
+import { ringArcDeviates, routeCategoryCosts } from "./ring-route-cost.mjs";
 
 const witnessSchema = z.strictObject({
   schema_version: z.literal("truth-harness.layered-routing-witness.v0"),
@@ -69,6 +70,59 @@ function minimum(current, candidate) {
   return current === undefined || candidate < current ? candidate : current;
 }
 
+function weightedDeletion(bounds, labelMinima) {
+  const { penalty, keptLabels, states, rankComparisons } =
+    minimumCyclicDeletion(bounds.source_order, bounds.target_order, labelMinima);
+  bounds.weighted_surcharge = {
+    kept_labels: keptLabels,
+    deletion_cost: penalty?.toString() ?? null,
+    anchored_states: states,
+    rank_comparisons: rankComparisons
+  };
+  return penalty;
+}
+
+function checkCostInterval(bounds, numeric, arcsChecked, lower, upper) {
+  if (upper === undefined) return report({
+    status: "accepted", ...bounds, ...numeric, conclusion: "lower-bound", arcs_checked: arcsChecked
+  });
+  if (upper < lower) return report({
+    status: "invalid", ...bounds, ...numeric, upper_bound: String(upper), error: "inconsistent_bounds"
+  });
+  return report({
+    status: "accepted", ...bounds, ...numeric, upper_bound: String(upper), arcs_checked: arcsChecked,
+    ...(lower === upper ? { conclusion: "optimal", objective: String(upper) } : { conclusion: "bounded" })
+  });
+}
+
+function checkWholeRouteCost(query, outgoing, width, bounds, upper) {
+  const profiles = query.sources.map((source, label) =>
+    routeCategoryCosts(outgoing, width, source, query.targets[label]));
+  const arcsChecked = query.transitions.reduce((sum, arcs) => sum + arcs.length, 0);
+  bounds.route_costs = {
+    label_minima: profiles.map(({ ordinary, deviating }) => ({
+      ordinary: ordinary?.toString() ?? null,
+      deviating: deviating?.toString() ?? null
+    })),
+    arc_relaxations: profiles.reduce((sum, profile) => sum + profile.relaxations, 0)
+  };
+  const unreachable = profiles.findIndex(({ ordinary, deviating }) => ordinary === undefined && deviating === undefined);
+  if (unreachable >= 0) return report({
+    status: "accepted", ...bounds, conclusion: "infeasible", reason: "no_independent_route", label: unreachable,
+    arcs_checked: arcsChecked
+  });
+  const minima = profiles.map(({ ordinary, deviating }) =>
+    deviating === undefined ? ordinary : minimum(ordinary, deviating));
+  const floor = minima.reduce((sum, cost) => sum + cost, 0n);
+  const costs = profiles.map(({ deviating }, label) => deviating === undefined ? undefined : deviating - minima[label]);
+  const premium = weightedDeletion(bounds, costs);
+  if (premium === undefined) return report({
+    status: "accepted", ...bounds, conclusion: "infeasible", reason: "no_eligible_deviation_cover", arcs_checked: arcsChecked
+  });
+  const lower = floor + premium;
+  return checkCostInterval(bounds, { cost_floor: String(floor), lower_bound: String(lower) }, arcsChecked, lower, upper);
+}
+
 function checkWitness(query, outgoing, paths) {
   const { widths, sources, targets } = query;
   if (paths.length !== sources.length || paths.some((path, pair) =>
@@ -93,7 +147,7 @@ function checkWitness(query, outgoing, paths) {
 }
 
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
-  tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false
+  tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false, routeCostSurcharge = false
 } = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
@@ -106,7 +160,8 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   }
   const source_order = cyclicOrder(sources, width);
   const target_order = cyclicOrder(targets, width);
-  if (!ordersDiffer(source_order, target_order)) {
+  const orderChanged = ordersDiffer(source_order, target_order);
+  if (!orderChanged && !routeCostSurcharge) {
     return report({ status: "inapplicable", ...context, reason: "same_cyclic_order", source_order, target_order });
   }
   let upper;
@@ -122,9 +177,10 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   }
 
   const bounds = { ...context, source_order, target_order, joint_states_enumerated: 0 };
-  if (tripleProjection && sources.length === 4) {
+  if (tripleProjection && sources.length === 4 && orderChanged) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
+  if (routeCostSurcharge) return checkWholeRouteCost(query, outgoing, width, bounds, upper);
   const reachability = reachableSurcharge || weightedSurcharge
     ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))
     : undefined;
@@ -144,7 +200,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
     }, BigInt(arcs[0][2]));
     floorTotal += floor * BigInt(sources.length);
     for (const [from, to, rawCost] of arcs) {
-      if (to === from || to === (from + 1) % width) continue;
+      if (!ringArcDeviates(from, to, width)) continue;
       const difference = BigInt(rawCost) - floor;
       if (reachability) {
         let eligible = false;
@@ -178,13 +234,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   const deviations = bounds.triple_projection?.required_distinct_deviating_labels ?? 1;
   let extra = BigInt(deviations) * surcharge;
   if (weightedSurcharge) {
-    const { penalty, keptLabels, states, rankComparisons } = minimumCyclicDeletion(source_order, target_order, labelMinima);
-    bounds.weighted_surcharge = {
-      kept_labels: keptLabels,
-      deletion_cost: penalty?.toString() ?? null,
-      anchored_states: states,
-      rank_comparisons: rankComparisons
-    };
+    const penalty = weightedDeletion(bounds, labelMinima);
     if (penalty === undefined) return report({
       status: "accepted", ...bounds, conclusion: "infeasible", reason: "no_eligible_deviation_cover", arcs_checked: arcsChecked
     });
@@ -192,16 +242,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   }
   const lower = floorTotal + extra;
   const numeric = { cost_floor: String(floorTotal), change_surcharge: String(surcharge), lower_bound: String(lower) };
-  if (upper === undefined) return report({
-    status: "accepted", ...bounds, ...numeric, conclusion: "lower-bound", arcs_checked: arcsChecked
-  });
-  if (upper < lower) return report({
-    status: "invalid", ...bounds, ...numeric, upper_bound: String(upper), error: "inconsistent_bounds"
-  });
-  return report({
-    status: "accepted", ...bounds, ...numeric, upper_bound: String(upper), arcs_checked: arcsChecked,
-    ...(lower === upper ? { conclusion: "optimal", objective: String(upper) } : { conclusion: "bounded" })
-  });
+  return checkCostInterval(bounds, numeric, arcsChecked, lower, upper);
 }
 
 const main = import.meta.main ?? (process.argv[1] &&
@@ -211,7 +252,8 @@ if (main) {
   const flags = new Map([
     ["--triple-projection", "tripleProjection"],
     ["--reachable-surcharge", "reachableSurcharge"],
-    ["--weighted-surcharge", "weightedSurcharge"]
+    ["--weighted-surcharge", "weightedSurcharge"],
+    ["--route-cost-surcharge", "routeCostSurcharge"]
   ]);
   const options = {};
   while (flags.has(args[0]) && !options[flags.get(args[0])]) {
@@ -221,7 +263,7 @@ if (main) {
   if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
     result = report({
       status: "invalid",
-      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] <query.json|-> [witness.json|-]"
+      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] <query.json|-> [witness.json|-]"
     });
   } else {
     try {
