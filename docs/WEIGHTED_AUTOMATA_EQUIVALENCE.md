@@ -119,3 +119,7 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 ```
 
 Preparation supplies the generated source and its digest. Use the [offline proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) for kernel acceptance. The statement binds the canonical query bytes and proves equality for every word. The span is checked through typed rational equations. The receipt records the accepted source digest. The raw certificate bytes are covered by exact checker replay. [Frozen example, assumptions and commands](../evidence/weighted-automata-compiler/README.md)
+
+## Reconstruct wide spans from prefix links
+
+When a dense certificate exceeds the packet limit, the producer can emit a `reachable-span`. Each basis row is either the initial signed row or a prior row extended by a single letter. The exact checker reconstructs every row and checks the same closure equations and zero outputs used by dense spans. [16-row input, independent conjugacy oracle and rejected controls](../evidence/weighted-automata-compact/README.md)

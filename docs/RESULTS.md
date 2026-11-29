@@ -80,6 +80,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Noncommutative word expressions | The factored and expanded expressions agree on every word. Reversing one term gives **2/21** and **0** on `ab` while preserving the commutative projection. [Exact compilation and controls](../evidence/weighted-automata-cauchy/README.md) |
 | Proper weighted repetition | Exact cancellation makes the operand proper. A two-row span verifies the resulting expression on every word. [Frozen cases and controls](../evidence/weighted-automata-star/README.md) |
 | Canonical word expression proof | The exact frozen input produces a kernel-checked unfolding identity. Editing the leading coefficient yields an accepted distinction and rejects the old kernel proof. [Inputs and controls](../evidence/weighted-automata-compiler/README.md) |
+| Wide rational automata | A 16-row span fits in **3,408 bytes** through prefix links. The 240,614-byte dense serialization exceeds the packet cap. [Size, work, oracle and controls](../evidence/weighted-automata-compact/README.md) |
 
 ## What agents demonstrated
 

@@ -1,0 +1,32 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a"
+  ],
+  "id": "wide-conjugate-cycle",
+  "construction": "Let n=16, u all ones, v_j=(-1)^j, B=I+uv^T, and C the permutation shift i→i+1 modulo n. The two models use lambda C and lambda (C+2uv^T). The respective initial rows are e0 and e0 B. The final columns are e0 and B^-1 e0.",
+  "dimension": 16,
+  "lambda": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007",
+  "expected": {
+    "combined_dimension": 32,
+    "basis_rows": 16,
+    "dense_exceeds_bytes": 65536,
+    "compact_fits_bytes": 8192,
+    "conclusion": "equivalent"
+  },
+  "edit": {
+    "right_final_nonzero": [
+      0,
+      15
+    ],
+    "first_distinguishing_length": 15,
+    "left_value": "0",
+    "right_power": 15
+  },
+  "rejections": [
+    "forward_basis_link",
+    "unknown_basis_symbol",
+    "wrong_closure",
+    "stale_basis_binding"
+  ]
+}

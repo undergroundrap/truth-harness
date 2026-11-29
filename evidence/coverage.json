@@ -87,8 +87,8 @@
       "problem_type": "Equivalence and refutation of rational weighted automata",
       "kinds": ["exact-replay", "kernel-replay"],
       "scope": "Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem.",
-      "evidence": ["docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md", "evidence/weighted-automata-equivalence/README.md"],
-      "gap": "Concrete serialized input-to-kernel binding and unrestricted matrix sizes."
+      "evidence": ["docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md", "evidence/weighted-automata-equivalence/README.md", "evidence/weighted-automata-compact/README.md"],
+      "gap": "Prefix-linked invariant replay handles dense-certificate overflow. The parser and link reconstruction remain exact replay, and matrix sizes are capped."
     },
     {
       "id": "cs.automata.rational-weighted-least-cost",
@@ -797,6 +797,28 @@
         "reversed-star-chunk": {
           "family": "cs.automata.weighted-word-expressions",
           "outcome": "The ordered word ab distinguishes the reversed repeated chunk with outputs −2/15 and zero"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-compact",
+      "title": "Wide rational automata with reconstructed spans",
+      "source": "evidence/weighted-automata-compact/scored.json",
+      "entries": "cases",
+      "cases": {
+        "wide-conjugate-cycle": {
+          "family": "cs.automata.rational-weighted-equivalence",
+          "outcome": "Two 16-state models share the same series with a compact 16-row invariant; the dense certificate exceeds the byte cap",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "wide-conjugate-cycle",
+              "/cases/0/replay/conclusion": "equivalent",
+              "/cases/0/replay/basis_rows": 16,
+              "/cases/0/compact_bytes": 3408
+            },
+            "source": "evidence/weighted-automata-compact/scored.json"
+          }
         }
       }
     },
