@@ -1,0 +1,1 @@
+{"schema_version":"truth-harness.weighted-automata-equivalence-certificate.v0","query_sha256":"f46b5ac4efcaa9742b1f46c012d19bd7f043c2018fefd34256a39f224155d352","kind":"cost-word","word":["x","y"],"cost":"3","tags":["0","0"],"basis":[["1","1","0","-1"],["1","1","1","-1"]],"initial_coordinates":["1","0"],"transition_coordinates":[[["0","1"],["-1","2"]],[null,null],[null,null]]}

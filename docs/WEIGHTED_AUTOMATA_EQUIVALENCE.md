@@ -72,3 +72,15 @@ node tools/weighted-automata-equivalence.mjs check-minimum model.json improved-c
 ```
 
 With a nonnegative certificate as its second argument, `minimize` first replays uniform trace weights on the chosen words. For the normalized crossed-product matrix Q, it uses exact elimination to solve Qw = 1. A nonnegative solution proposes weights for the same block. The command returns the candidate only when standalone replay verifies a stronger quotient than uniform. Singular systems, negative solutions, and exhausted arithmetic retain the checked uniform result. The output identifies which weights it selected and why. Save the returned `certificate` to replay independently. [Two-stage example and controls](../evidence/weighted-automata-trace-discovery/README.md)
+
+## Prove a canonical cost query
+
+The preparation tool accepts canonical cost queries and their replayed `cost-word` certificates. It renders a trusted statement and a candidate proof. The statement requires the independent Lean encoder to reproduce both exact input strings and proves the witness values and minimum cost. It binds the query and certificate contents directly, with the digest retained as a certificate field.
+
+Use the ordered query fields `schema_version`, `alphabet`, `left`, `right`, and `letter_costs`. Each model lists `initial`, `transitions`, and `final` in that order. Weights use reduced rational strings, with denominator one omitted. Both files are compact JSON ending with one LF. The cost certificate uses the field order printed by `find`.
+
+```text
+node tools/weighted-automata-kernel-input.mjs canonical-query.json canonical-certificate.json
+```
+
+A `prepared` result supplies `challenge_source` and `solution_source` plus their digests. Write those strings exactly, run the Lean proof admission command, and replay the resulting packet. The concrete route supports the canonical cost format and the pinned proof budgets. Other serialization formats and concrete all-word span and state-minimality bindings remain separate proof targets. [Sample bytes, proof sources, and replay](../evidence/weighted-automata-wire/README.md)

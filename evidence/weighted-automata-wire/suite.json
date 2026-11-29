@@ -1,0 +1,136 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "free-cancellation-canonical",
+  "query": {
+    "schema_version": "truth-harness.weighted-automata-equivalence.v0",
+    "alphabet": [
+      "x",
+      "y",
+      "z"
+    ],
+    "left": {
+      "initial": [
+        "1",
+        "1",
+        "0"
+      ],
+      "transitions": [
+        [
+          [
+            "1/2",
+            "1/2",
+            "1"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1/7",
+            "1/7",
+            "0"
+          ],
+          [
+            "1/7",
+            "1/7",
+            "0"
+          ],
+          [
+            "2/5",
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "final": [
+        "1",
+        "-1",
+        "0"
+      ]
+    },
+    "right": {
+      "initial": [
+        "1"
+      ],
+      "transitions": [
+        [
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ]
+        ]
+      ],
+      "final": [
+        "0"
+      ]
+    },
+    "letter_costs": [
+      "0",
+      "3",
+      "7"
+    ]
+  },
+  "expected": {
+    "minimum_cost": "3",
+    "word": [
+      "x",
+      "y"
+    ],
+    "left_value": "2/5",
+    "right_value": "0",
+    "basis_rows": 2
+  },
+  "control": {
+    "symbol": "x",
+    "row": 0,
+    "col": 0,
+    "weight": "9007199254740995/18014398509481986",
+    "minimum_cost": "0",
+    "word": [
+      "x"
+    ],
+    "left_value": "1/9007199254740993",
+    "right_value": "0"
+  },
+  "rejections": [
+    "wrong_witness_cost",
+    "changed_matrix_receipt",
+    "noncanonical_query_bytes",
+    "noncanonical_certificate_bytes",
+    "unpriced_equivalence"
+  ]
+}
