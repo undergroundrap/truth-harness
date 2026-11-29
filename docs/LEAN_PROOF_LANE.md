@@ -59,6 +59,44 @@ with `--bfs` (use `--bfs --self-test` for the negative controls). Its theorem
 is separate from the JavaScript certificate checker. It does not change the
 prefix proof's invocation or receipt format.
 
+## Split-export Docker compatibility
+
+On November 29, 2026, separate non-root Linux containers compiled and
+exported the reviewed prefix-range fixtures with the pinned Lean 4.36.0
+toolchain. The exported theorem, permitted axioms, and primitive declarations
+matched the [export roots used by this Comparator version](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Check.lean#L437-L497).
+SHA-256 matched on each side of the byte transfer:
+
+| Reviewed fixture export | SHA-256 |
+| --- | --- |
+| Challenge | `bd3176a5e27d8b47328ffde83ddf79480df15f5ab23fda146dd4a07dd92a2ae3` |
+| Solution | `98b342e71d000e11bbaaf3aa19879830a0fa02903611c55e64be82f350eef722` |
+
+A fresh container received the two exports and a trusted Comparator
+configuration read-only. With `--challenge-from-export` and
+`--solution-from-export`, Comparator reached the NanoDa and Lean kernel
+launches. Bubblewrap reported `No permissions to create new namespace`
+for both, and Comparator exited 1. Both kernels returned 0 when invoked
+individually on the reviewed solution export in separate hardened containers.
+General proof admission remains `unverified`.
+
+To check the namespace prerequisite on Docker Desktop before provisioning
+the proof toolchain, run this from PowerShell:
+
+```powershell
+@'
+FROM node:22-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap && rm -rf /var/lib/apt/lists/*
+USER node
+'@ | docker build -t truth-harness:bwrap-probe -
+docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 256m --cpus 1 truth-harness:bwrap-probe bwrap --unshare-user --ro-bind / / -- /usr/bin/true
+```
+
+An admission run needs statement matching, axiom auditing, and both kernel
+verdicts within a verified isolation boundary. Compiler and exporter output
+is untrusted data. The verdict attaches to the accepted export and exact
+trusted statement, with submitted source recorded as build provenance.
+
 ## Why Lean Belongs Here
 
 Truth Harness should use mature engines instead of pretending one AI model can be the engine. Lean is the right kind of dependency because it supplies a hard boundary that chat models, CAS output, notebooks, and simulations do not provide: a small-kernel proof checker with replayable source artifacts.
