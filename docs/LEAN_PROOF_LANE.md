@@ -65,7 +65,7 @@ On November 29, 2026, separate non-root Linux containers compiled and
 exported the reviewed prefix-range fixtures with the pinned Lean 4.36.0
 toolchain. The exported theorem, permitted axioms, and primitive declarations
 matched the [export roots used by this Comparator version](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Check.lean#L437-L497).
-SHA-256 matched on each side of the byte transfer:
+The SHA-256 digests below matched on both sides of the transfer.
 
 | Reviewed fixture export | SHA-256 |
 | --- | --- |
