@@ -21,13 +21,14 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | --- | --- |
 | Shortest paths into assignment | The weighted checkpoint replays at **7**. On held-out cases, the optimum is **11**, a claimed **12** is refuted by a feasible **6**, and shared capacity separates the relaxed **8** from the constrained **11**. [Checkpoint](../evidence/assignment-transfer/checkpoint-docker-receipt.json) · [Held-out replays](../evidence/assignment-transfer/scored-replay.json) |
 | Shared-capacity routing | The signed-cost checker verifies integral flow, objective, lower bound, and recovered routes. On the public capacity-change case, exact optima are **9**, **2**, and **2** at successive capacities. [Verifier](CAPACITATED_ROUTING_CERTIFICATES.md) · [Linked replays](../evidence/capacitated-routing/lineage.json) |
-| Fixed source-to-destination pairs | Finite enumeration verifies **8** for the fixed-pair problem and **3** for its interchangeable-destination relaxation. The aggregate flow checker refuses the fixed-pair query. [Witnesses and scope receipt](../evidence/capacitated-routing/scored.json) |
+| Fixed source-to-destination pairs | A bound join establishes an exact optimum of **6** on one new instance and an interval **[6, 7]** on another. The earlier scope control found an optimum of **8** and a relaxed optimum of **3**. [Bound composition](../evidence/fixed-routing-composition/README.md) · [Earlier scope control](../evidence/capacitated-routing/scored.json) |
 
 ## What agents demonstrated
 
 - **Transfer to unseen inputs.** Both arms solved the three held-out shortest-path and assignment cases. All six witnesses replayed. Both arms earned the same scores. [Trials and replay](../evidence/README.md#shortest-paths-into-assignment)
 - **Reuse across related inputs.** Both arms reused a potential vector across a capacity change. A fresh agent then started from the saved evidence, recognized that the inherited bound had become loose, and repaired the certificate for the next instance. [Continuation record](../evidence/README.md#continue-from-evidence)
 - **A scope failure caught by the tool.** One agent recognized the fixed-pair issue in its explanation and still selected aggregate flow. The verifier rejected the choice. [Trial call and response](../evidence/capacitated-routing/feedback.json) · [Scored outcome](../evidence/capacitated-routing/scored.json)
+- **Modular reasoning.** Separate agents established lower and upper bounds. A fresh agent used their checked summaries to distinguish an exact closure from an open optimality gap. [Composition experiment](../evidence/fixed-routing-composition/README.md)
 
 ## Find a problem or gap
 

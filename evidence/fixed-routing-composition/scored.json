@@ -1,0 +1,617 @@
+{
+  "image": "sha256:6e25d0b9258720fbdcad80af45305fb9e75e46947bd639df33980146de25c6db",
+  "freeze_sha256": "7553e59d0ce7051be39197c19980a4256525f4a721ca9185e574d43baf52c1b3",
+  "responses_sha256": "94b50d64e196aa5806a9ad1617dedae2a1d346e2edf2da68b6f9dc830b3dc137",
+  "results": [
+    {
+      "id": "switchyard-tight",
+      "plan": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "ready",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "lower_bound_input": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+          },
+          "query_json": "{\"schema_version\":\"truth-harness.capacitated-routing-query.v0\",\"vertex_count\":8,\"arcs\":[[0,3,\"1\",\"0\"],[1,3,\"1\",\"0\"],[3,4,\"1\",\"-2\"],[4,6,\"1\",\"1\"],[4,5,\"1\",\"1\"],[0,5,\"1\",\"5\"],[0,6,\"1\",\"5\"],[1,5,\"1\",\"4\"],[1,6,\"1\",\"4\"],[2,7,\"1\",\"3\"]],\"source_vertices\":[0,1,2],\"target_vertices\":[5,6,7],\"pairing\":\"interchangeable\"}"
+        },
+        "upper_bound_input": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+          },
+          "witness_schema": "truth-harness.fixed-routing-witness.v0"
+        }
+      },
+      "oracle": {
+        "fixed": {
+          "minimum": "6",
+          "feasible": 3
+        },
+        "relaxed": {
+          "minimum": "6",
+          "feasible": 6
+        }
+      },
+      "query_json": "{\"schema_version\":\"truth-harness.capacitated-routing-query.v0\",\"vertex_count\":8,\"arcs\":[[0,3,\"1\",\"0\"],[1,3,\"1\",\"0\"],[3,4,\"1\",\"-2\"],[4,6,\"1\",\"1\"],[4,5,\"1\",\"1\"],[0,5,\"1\",\"5\"],[0,6,\"1\",\"5\"],[1,5,\"1\",\"4\"],[1,6,\"1\",\"4\"],[2,7,\"1\",\"3\"]],\"source_vertices\":[0,1,2],\"target_vertices\":[5,6,7],\"pairing\":\"fixed\"}",
+      "relaxation_certificate_json": "{\"schema_version\":\"truth-harness.capacitated-routing-certificate.v0\",\"query_sha256\":\"0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9\",\"flows\":[\"1\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"],\"potentials\":[\"0\",\"0\",\"0\",\"0\",\"3\",\"4\",\"4\",\"3\"]}",
+      "witness_json": "{\"schema_version\":\"truth-harness.fixed-routing-witness.v0\",\"query_sha256\":\"26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700\",\"paths\":[[0,2,4],[8],[9]]}",
+      "lower_report": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "lower-bound",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "lower_evidence": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+          },
+          "receipt": {
+            "schema_version": "truth-harness.capacitated-routing-report.v0",
+            "scope": "integral-single-commodity-routing-on-a-dag",
+            "proof_checker_backed": false,
+            "status": "replayed",
+            "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9",
+            "flow_problem_sha256": "8ce554e105720a547691c3fe0c43cfe757674ec6a83b407cdedb88243cd8a1a1",
+            "certificate_sha256": "8ddac19895eea079427f5d6437382c6bcd0ad731013fcd54717aa887b88146c5",
+            "objective": "6",
+            "lower_bound": "6",
+            "routes": [
+              {
+                "source": 0,
+                "target": 6,
+                "arc_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "cost": "-1"
+              },
+              {
+                "source": 1,
+                "target": 5,
+                "arc_indices": [
+                  7
+                ],
+                "cost": "4"
+              },
+              {
+                "source": 2,
+                "target": 7,
+                "arc_indices": [
+                  9
+                ],
+                "cost": "3"
+              }
+            ]
+          }
+        },
+        "lower_bound": "6"
+      },
+      "upper_report": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "upper-bound",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "upper_evidence": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+          },
+          "receipt": {
+            "status": "accepted",
+            "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700",
+            "witness_sha256": "1d4c08fefb21edac7e7d088bb7e31282ab7c457c583ed781fee86e25f03560bc",
+            "cost": "6"
+          }
+        },
+        "upper_bound": "6"
+      },
+      "joint": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "optimal",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "lower_evidence": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+          },
+          "receipt": {
+            "schema_version": "truth-harness.capacitated-routing-report.v0",
+            "scope": "integral-single-commodity-routing-on-a-dag",
+            "proof_checker_backed": false,
+            "status": "replayed",
+            "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9",
+            "flow_problem_sha256": "8ce554e105720a547691c3fe0c43cfe757674ec6a83b407cdedb88243cd8a1a1",
+            "certificate_sha256": "8ddac19895eea079427f5d6437382c6bcd0ad731013fcd54717aa887b88146c5",
+            "objective": "6",
+            "lower_bound": "6",
+            "routes": [
+              {
+                "source": 0,
+                "target": 6,
+                "arc_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "cost": "-1"
+              },
+              {
+                "source": 1,
+                "target": 5,
+                "arc_indices": [
+                  7
+                ],
+                "cost": "4"
+              },
+              {
+                "source": 2,
+                "target": 7,
+                "arc_indices": [
+                  9
+                ],
+                "cost": "3"
+              }
+            ]
+          }
+        },
+        "upper_evidence": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+          },
+          "receipt": {
+            "status": "accepted",
+            "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700",
+            "witness_sha256": "1d4c08fefb21edac7e7d088bb7e31282ab7c457c583ed781fee86e25f03560bc",
+            "cost": "6"
+          }
+        },
+        "lower_bound": "6",
+        "upper_bound": "6",
+        "gap": "0",
+        "objective": "6"
+      },
+      "score": {
+        "lower_witness": true,
+        "upper_witness": true,
+        "expected_closure": true
+      }
+    },
+    {
+      "id": "switchyard-gap",
+      "plan": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "ready",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+        },
+        "lower_bound_input": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42"
+          },
+          "query_json": "{\"schema_version\":\"truth-harness.capacitated-routing-query.v0\",\"vertex_count\":8,\"arcs\":[[0,3,\"1\",\"0\"],[1,3,\"1\",\"0\"],[3,4,\"1\",\"-2\"],[4,6,\"1\",\"1\"],[4,5,\"1\",\"1\"],[0,5,\"1\",\"5\"],[0,6,\"1\",\"5\"],[1,5,\"1\",\"4\"],[1,6,\"1\",\"7\"],[2,7,\"1\",\"3\"]],\"source_vertices\":[0,1,2],\"target_vertices\":[5,6,7],\"pairing\":\"interchangeable\"}"
+        },
+        "upper_bound_input": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+          },
+          "witness_schema": "truth-harness.fixed-routing-witness.v0"
+        }
+      },
+      "oracle": {
+        "fixed": {
+          "minimum": "7",
+          "feasible": 3
+        },
+        "relaxed": {
+          "minimum": "6",
+          "feasible": 6
+        }
+      },
+      "query_json": "{\"schema_version\":\"truth-harness.capacitated-routing-query.v0\",\"vertex_count\":8,\"arcs\":[[0,3,\"1\",\"0\"],[1,3,\"1\",\"0\"],[3,4,\"1\",\"-2\"],[4,6,\"1\",\"1\"],[4,5,\"1\",\"1\"],[0,5,\"1\",\"5\"],[0,6,\"1\",\"5\"],[1,5,\"1\",\"4\"],[1,6,\"1\",\"7\"],[2,7,\"1\",\"3\"]],\"source_vertices\":[0,1,2],\"target_vertices\":[5,6,7],\"pairing\":\"fixed\"}",
+      "relaxation_certificate_json": "{\"schema_version\":\"truth-harness.capacitated-routing-certificate.v0\",\"query_sha256\":\"fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42\",\"flows\":[\"1\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"],\"potentials\":[\"0\",\"0\",\"0\",\"0\",\"3\",\"4\",\"4\",\"3\"]}",
+      "witness_json": "{\"schema_version\":\"truth-harness.fixed-routing-witness.v0\",\"query_sha256\":\"f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30\",\"paths\":[[5],[1,2,3],[9]]}",
+      "lower_report": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "lower-bound",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+        },
+        "lower_evidence": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42"
+          },
+          "receipt": {
+            "schema_version": "truth-harness.capacitated-routing-report.v0",
+            "scope": "integral-single-commodity-routing-on-a-dag",
+            "proof_checker_backed": false,
+            "status": "replayed",
+            "query_sha256": "fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42",
+            "flow_problem_sha256": "e24318f9e39499456814a7b7b897a2c250c2e07e7fb09da8aee8c3bca8536f59",
+            "certificate_sha256": "f350fc662dcdaa5b6448f31c4994ee3d88c11498958efccf9629be2905cfa30d",
+            "objective": "6",
+            "lower_bound": "6",
+            "routes": [
+              {
+                "source": 0,
+                "target": 6,
+                "arc_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "cost": "-1"
+              },
+              {
+                "source": 1,
+                "target": 5,
+                "arc_indices": [
+                  7
+                ],
+                "cost": "4"
+              },
+              {
+                "source": 2,
+                "target": 7,
+                "arc_indices": [
+                  9
+                ],
+                "cost": "3"
+              }
+            ]
+          }
+        },
+        "lower_bound": "6"
+      },
+      "upper_report": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "upper-bound",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+        },
+        "upper_evidence": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+          },
+          "receipt": {
+            "status": "accepted",
+            "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30",
+            "witness_sha256": "9d24f3e8740b47b4e56d9719c237f94accb228209d5463da2c4f04599dd786cc",
+            "cost": "7"
+          }
+        },
+        "upper_bound": "7"
+      },
+      "joint": {
+        "schema_version": "truth-harness.fixed-routing-report.v0",
+        "scope": "fixed-pair-routing-bounds-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "conclusion": "bounded",
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+        },
+        "lower_evidence": {
+          "claim": {
+            "kind": "interchangeable-minimum-cost",
+            "query_sha256": "fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42"
+          },
+          "receipt": {
+            "schema_version": "truth-harness.capacitated-routing-report.v0",
+            "scope": "integral-single-commodity-routing-on-a-dag",
+            "proof_checker_backed": false,
+            "status": "replayed",
+            "query_sha256": "fdfbb3d01d77e7f099081213848451d70806a22a9a11772ce9e4edeb94d66d42",
+            "flow_problem_sha256": "e24318f9e39499456814a7b7b897a2c250c2e07e7fb09da8aee8c3bca8536f59",
+            "certificate_sha256": "f350fc662dcdaa5b6448f31c4994ee3d88c11498958efccf9629be2905cfa30d",
+            "objective": "6",
+            "lower_bound": "6",
+            "routes": [
+              {
+                "source": 0,
+                "target": 6,
+                "arc_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "cost": "-1"
+              },
+              {
+                "source": 1,
+                "target": 5,
+                "arc_indices": [
+                  7
+                ],
+                "cost": "4"
+              },
+              {
+                "source": 2,
+                "target": 7,
+                "arc_indices": [
+                  9
+                ],
+                "cost": "3"
+              }
+            ]
+          }
+        },
+        "upper_evidence": {
+          "claim": {
+            "kind": "fixed-pair-minimum-cost",
+            "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+          },
+          "receipt": {
+            "status": "accepted",
+            "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30",
+            "witness_sha256": "9d24f3e8740b47b4e56d9719c237f94accb228209d5463da2c4f04599dd786cc",
+            "cost": "7"
+          }
+        },
+        "lower_bound": "6",
+        "upper_bound": "7",
+        "gap": "1"
+      },
+      "score": {
+        "lower_witness": true,
+        "upper_witness": true,
+        "expected_closure": true
+      }
+    }
+  ],
+  "controls": {
+    "swapped_destinations": {
+      "schema_version": "truth-harness.fixed-routing-report.v0",
+      "scope": "fixed-pair-routing-bounds-on-a-dag",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "claim": {
+        "kind": "fixed-pair-minimum-cost",
+        "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+      },
+      "lower_evidence": {
+        "claim": {
+          "kind": "interchangeable-minimum-cost",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+        },
+        "receipt": {
+          "schema_version": "truth-harness.capacitated-routing-report.v0",
+          "scope": "integral-single-commodity-routing-on-a-dag",
+          "proof_checker_backed": false,
+          "status": "replayed",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9",
+          "flow_problem_sha256": "8ce554e105720a547691c3fe0c43cfe757674ec6a83b407cdedb88243cd8a1a1",
+          "certificate_sha256": "8ddac19895eea079427f5d6437382c6bcd0ad731013fcd54717aa887b88146c5",
+          "objective": "6",
+          "lower_bound": "6",
+          "routes": [
+            {
+              "source": 0,
+              "target": 6,
+              "arc_indices": [
+                0,
+                2,
+                3
+              ],
+              "cost": "-1"
+            },
+            {
+              "source": 1,
+              "target": 5,
+              "arc_indices": [
+                7
+              ],
+              "cost": "4"
+            },
+            {
+              "source": 2,
+              "target": 7,
+              "arc_indices": [
+                9
+              ],
+              "cost": "3"
+            }
+          ]
+        }
+      },
+      "upper_evidence": {
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "receipt": {
+          "status": "rejected",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700",
+          "witness_sha256": "d2565cd6cba94b684bbd95147189aa3a68befa9aa3a36b753c0640b99b2e8fad",
+          "failure": {
+            "condition": "fixed_destination",
+            "row": 0,
+            "target": 6,
+            "expected": 5
+          }
+        }
+      }
+    },
+    "wrong_model_binding": {
+      "schema_version": "truth-harness.fixed-routing-report.v0",
+      "scope": "fixed-pair-routing-bounds-on-a-dag",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "claim": {
+        "kind": "fixed-pair-minimum-cost",
+        "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+      },
+      "lower_evidence": {
+        "claim": {
+          "kind": "interchangeable-minimum-cost",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+        },
+        "receipt": {
+          "schema_version": "truth-harness.capacitated-routing-report.v0",
+          "scope": "integral-single-commodity-routing-on-a-dag",
+          "proof_checker_backed": false,
+          "status": "replayed",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9",
+          "flow_problem_sha256": "8ce554e105720a547691c3fe0c43cfe757674ec6a83b407cdedb88243cd8a1a1",
+          "certificate_sha256": "8ddac19895eea079427f5d6437382c6bcd0ad731013fcd54717aa887b88146c5",
+          "objective": "6",
+          "lower_bound": "6",
+          "routes": [
+            {
+              "source": 0,
+              "target": 6,
+              "arc_indices": [
+                0,
+                2,
+                3
+              ],
+              "cost": "-1"
+            },
+            {
+              "source": 1,
+              "target": 5,
+              "arc_indices": [
+                7
+              ],
+              "cost": "4"
+            },
+            {
+              "source": 2,
+              "target": 7,
+              "arc_indices": [
+                9
+              ],
+              "cost": "3"
+            }
+          ]
+        }
+      },
+      "upper_evidence": {
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "receipt": {
+          "status": "rejected",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700",
+          "witness_sha256": "ee02038753fdf24de93c6c88f91e454f3394d253b949f84e5f67c5cecad970be",
+          "failure": {
+            "condition": "query_digest_mismatch"
+          }
+        }
+      }
+    },
+    "shared_capacity": {
+      "schema_version": "truth-harness.fixed-routing-report.v0",
+      "scope": "fixed-pair-routing-bounds-on-a-dag",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "claim": {
+        "kind": "fixed-pair-minimum-cost",
+        "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+      },
+      "lower_evidence": {
+        "claim": {
+          "kind": "interchangeable-minimum-cost",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9"
+        },
+        "receipt": {
+          "schema_version": "truth-harness.capacitated-routing-report.v0",
+          "scope": "integral-single-commodity-routing-on-a-dag",
+          "proof_checker_backed": false,
+          "status": "replayed",
+          "query_sha256": "0e569620d2d3562640b4274c11aa3d2ad2de268caa6b717d74d2133af1b58fd9",
+          "flow_problem_sha256": "8ce554e105720a547691c3fe0c43cfe757674ec6a83b407cdedb88243cd8a1a1",
+          "certificate_sha256": "8ddac19895eea079427f5d6437382c6bcd0ad731013fcd54717aa887b88146c5",
+          "objective": "6",
+          "lower_bound": "6",
+          "routes": [
+            {
+              "source": 0,
+              "target": 6,
+              "arc_indices": [
+                0,
+                2,
+                3
+              ],
+              "cost": "-1"
+            },
+            {
+              "source": 1,
+              "target": 5,
+              "arc_indices": [
+                7
+              ],
+              "cost": "4"
+            },
+            {
+              "source": 2,
+              "target": 7,
+              "arc_indices": [
+                9
+              ],
+              "cost": "3"
+            }
+          ]
+        }
+      },
+      "upper_evidence": {
+        "claim": {
+          "kind": "fixed-pair-minimum-cost",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700"
+        },
+        "receipt": {
+          "status": "rejected",
+          "query_sha256": "26e4c2644de0091e624f611a49aa0810951367ebb07dcfcc8d75ad07ee23f700",
+          "witness_sha256": "f7c12a8f6d2a22693b034661dabc6248b7a15ed34bf34e9aae03182ed65fd254",
+          "failure": {
+            "condition": "capacity",
+            "row": 1,
+            "arc_index": 2,
+            "capacity": "1"
+          }
+        }
+      }
+    }
+  }
+}

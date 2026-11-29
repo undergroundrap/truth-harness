@@ -8,7 +8,7 @@ Use this handoff for a directed acyclic graph with finite integer arc capacities
 | --- | --- | --- |
 | Independent nonnegative shortest route costs and distinct destinations | A shortest-path certificate establishes each reachable pair cost. An assignment certificate handles destination uniqueness. | [Weighted assignment handoff](EXACT_ASSIGNMENT_CERTIFICATES.md#replay-a-weighted-path-handoff) |
 | Shared arc capacity and interchangeable destinations on a DAG | Count how many routes use each arc. The counts are an integral flow whose capacities, balance, and total cost can be checked together. | This handoff |
-| Shared arc capacity and fixed source-destination pairs | The same aggregate flow can deliver the right totals while swapping the intended destinations. The source identity condition remains open. | Check a source-specific route family or use a verifier that retains the prescribed pairs. |
+| Shared arc capacity and fixed source-destination pairs | The aggregate optimum supplies a lower bound. A separately checked fixed route family supplies an upper bound. | [Fixed-pair routing handoff](FIXED_ROUTING_BOUNDS.md) |
 
 ## Replay offline
 

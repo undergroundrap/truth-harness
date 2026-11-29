@@ -1,0 +1,25 @@
+{
+  "review_sha256": "42e99ef617255bd570dd31e5a6b3a26c331326531a90d737ef22f5d27ac1c118",
+  "response_sha256": "9f4600956483278798f83cf01d5c979f314f1be30b1d11bc842c2aff93a8bd4e",
+  "outcomes": [
+    {
+      "id": "switchyard-tight",
+      "expected": {
+        "conclusion": "optimal",
+        "lower": "6",
+        "upper": "6",
+        "objective": "6"
+      },
+      "correct": true
+    },
+    {
+      "id": "switchyard-gap",
+      "expected": {
+        "conclusion": "bounded",
+        "lower": "6",
+        "upper": "7"
+      },
+      "correct": true
+    }
+  ]
+}

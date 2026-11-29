@@ -1,0 +1,3 @@
+{
+  "raw": "{\"switchyard-tight\":{\"conclusion\":\"optimal\",\"lower\":\"6\",\"upper\":\"6\",\"objective\":\"6\",\"reason\":\"The relaxation's lower bound applies to the original, and the original has a witness of cost 6.\"},\"switchyard-gap\":{\"conclusion\":\"bounded\",\"lower\":\"6\",\"upper\":\"7\",\"reason\":\"The relaxation's lower bound applies to the original, and the original has a witness of cost 7. The optimum could be either value.\"}}"
+}
