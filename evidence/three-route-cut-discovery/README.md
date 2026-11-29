@@ -28,4 +28,4 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 node tools/three-route-cut-discovery.mjs --max-solver-queries 4 query.json witness.json mixture.json
 ```
 
-Rebuild the accepted sources using the saved [cut-price packet](cut-prices.json) and the [cut proof commands](../three-route-cut-optimum/README.md#replay). The live solver may select another valid set of prices. The saved sources regenerate and replay the tested proof. A graph whose every single cut leaves a gap requires a different proof composition.
+Rebuild the accepted sources using the saved [cut-price packet](cut-prices.json) and the [cut proof commands](../three-route-cut-optimum/README.md#replay). The live solver may select another valid set of prices. The saved sources regenerate and replay the tested proof. A follow-up checks a graph whose every single cut leaves a gap and closes it using two cuts. [Serial bottlenecks](../three-route-serial-cuts/README.md)
