@@ -49,3 +49,14 @@ it("binds cut proofs to the same graph and rejects duplicate or out-of-range ver
   expect(() => prepareBFlowProof(raw, JSON.stringify({ ...cut, cut: [0, 0] }))).toThrow("Invalid flow cut");
   expect(() => prepareBFlowProof(raw, JSON.stringify({ ...cut, cut: [2] }))).toThrow("Invalid flow cut");
 });
+
+it("binds signed canonical bytes and rejects a whitespace variant in exact binding mode", () => {
+  const result = prepareBFlowProof(graph, JSON.stringify(certificate), { bindInput: true });
+  expect(result.theorem).toBe("library_checker_bflow_optimum_on_original_input");
+  expect(result.canonical_input_bound).toBe(true);
+  expect(result.challenge_source).toContain("bflowWireText publishedVertices publishedArcs publishedBalances = publishedWire");
+  const variant = graph.replace("2 3", "2  3");
+  const cert = JSON.stringify({ ...certificate, query_sha256: digest(variant) });
+  expect(prepareBFlowProof(variant, cert).status).toBe("prepared");
+  expect(() => prepareBFlowProof(variant, cert, { bindInput: true })).toThrow("canonical decimal rows");
+});

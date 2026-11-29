@@ -137,6 +137,8 @@ The reusable min-cost flow proof generator checks arbitrary submitted witnesses 
 
 The same flow lower bound checks infeasibility after costs are set to zero. Both kernels certify two published cut cases and a signed in-house case where all singleton bounds pass. An existing Hall witness transfers to a flow cut with the same deficit. [Cut proofs and replay](../evidence/min-cost-flow-cuts/README.md)
 
+The optional exact input binding places the original canonical bytes and the flow claim in one formal statement. Both kernels replay the equality to the 7,800-byte Library Checker input. An edited candidate header fails before a proof receipt. [Source binding proof and controls](../evidence/min-cost-flow-wire/README.md)
+
 ## From a research question to a publication
 
 For a computer science research candidate, state the exact problem and proposed advance before investing in a proof. Search current papers, preprints, and references for equivalent formulations and the closest result. Record the search date, sources, assumptions, and best known bound. Use an existing solution as a reproduction exercise when it can strengthen the harness. Label an original benchmark as a constructed instance.

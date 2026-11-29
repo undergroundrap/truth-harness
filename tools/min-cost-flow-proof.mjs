@@ -12,6 +12,7 @@ const integer = /^(?:0|-?[1-9]\d{0,31})$/u;
 const hash = raw => createHash("sha256").update(raw).digest("hex");
 const modelPath = new URL("../docs/examples/lean-min-cost-flow/Model.lean", import.meta.url);
 const cutPath = new URL("../docs/examples/lean-min-cost-flow/Cut.lean", import.meta.url);
+const wirePath = new URL("../docs/examples/lean-min-cost-flow/Wire.lean", import.meta.url);
 const arcChunkSize = 16;
 const int = n => BigInt(n) < 0n ? `(${n})` : String(n);
 const list = items => `[${items.join(", ")}]`;
@@ -75,7 +76,7 @@ function readCertificate(raw, queryHash, { vertices, arcs }) {
   return certificate;
 }
 
-export function prepareBFlowProof(queryRaw, certificateRaw) {
+export function prepareBFlowProof(queryRaw, certificateRaw, { bindInput = false } = {}) {
   const query = parseBFlowProblem(queryRaw);
   const query_sha256 = hash(queryRaw);
   const certificate = readCertificate(certificateRaw, query_sha256, query);
@@ -83,14 +84,23 @@ export function prepareBFlowProof(queryRaw, certificateRaw) {
   const readModel = path => readFileSync(path, "utf8").replace(/\r\n/gu, "\n").trimEnd();
   const theorem = cut ? "library_checker_bflow_infeasible" : "library_checker_bflow_optimum";
   const model = readModel(modelPath) + (cut ? "\n\n" + readModel(cutPath) : "");
-  const { declarations, statement, before, proof, cutGap } = cut
+  const { declarations, statement, before, proof, cutGap, claim } = cut
     ? chunkedCutProof(query, cut, direction, theorem)
     : chunkedProof({ ...query, optimum: objective, flows, potentials, theorem });
   const common = model + "\n\n" + declarations + "\n";
-  const challenge_source = common + statement + "  sorry\n";
-  const solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") + before + "\n" + proof;
-  return { status: "prepared", proof_checker_backed: false, theorem, query_sha256,
+  let challenge_source = common + statement + "  sorry\n";
+  let solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") + before + "\n" + proof;
+  let exportedTheorem = theorem;
+  if (bindInput) {
+    const bound = wireProof(queryRaw, query, claim, theorem);
+    const rawModel = "\n" + readModel(wirePath) + "\n\n" + bound.declarations + "\n";
+    challenge_source = common + rawModel + bound.statement + "  sorry\n";
+    solution_source += rawModel + bound.checks + "\n" + bound.statement + bound.proof;
+    exportedTheorem = bound.theorem;
+  }
+  return { status: "prepared", proof_checker_backed: false, theorem: exportedTheorem, query_sha256,
     ...(cut ? { claim: "infeasible", cut_gap: cutGap } : { objective }),
+    ...(bindInput ? { canonical_input_bound: true } : {}),
     challenge_sha256: hash(challenge_source), solution_sha256: hash(solution_source), challenge_source, solution_source };
 }
 
@@ -99,11 +109,13 @@ const main = import.meta.main ?? (process.argv[1] &&
 if (main) {
   try {
     const args = process.argv.slice(2);
+    const bindInput = args[0] === "--bind-input";
+    if (bindInput) args.shift();
     if (args.length !== 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
-      throw new Error("Usage: min-cost-flow-proof.mjs <query.in|-> <certificate.json|->");
+      throw new Error("Usage: min-cost-flow-proof.mjs [--bind-input] <query.in|-> <certificate.json|->");
     }
     const [query, certificate] = await Promise.all(args.map(boundedInput));
-    console.log(JSON.stringify(prepareBFlowProof(query, certificate)));
+    console.log(JSON.stringify(prepareBFlowProof(query, certificate, { bindInput })));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 2;
@@ -130,11 +142,11 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
   const { chunks, names } = graph;
   const declarations = graph.declarations + "def publishedOptimum : Int := " + int(optimum) + "\n";
   const join = (items, prefix, fallback = "[]") => items.length ? items.map(i => prefix + i).join(" ++ ") : fallback;
-  const statement = [
-    "theorem " + theorem + " :",
+  const claim = [
     "    (∃ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow ∧ bflowCost flow = publishedOptimum) ∧",
-    "      (∀ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow → publishedOptimum ≤ bflowCost flow) := by"
-  ].join("\n") + "\n";
+    "      (∀ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow → publishedOptimum ≤ bflowCost flow)"
+  ].join("\n");
+  const statement = "theorem " + theorem + " :\n" + claim + " := by\n";
   const value = (chunk, f) => chunk.reduce((total, arc, i) => total + f(arc, i), 0n);
   const command = (prefix, suffix = []) => [...prefix, ...suffix].join(", ");
   const interval = "fun row => decide (row.1.lower ≤ row.2 ∧ row.2 ≤ row.1.upper)";
@@ -180,7 +192,7 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
   const proof = statement +
     "  exact bflow_certified_optimum publishedArcs publishedVertices publishedBalance prices scope winner\n" +
     "    packedFeasible publishedOptimum winnerCost floorCost\n";
-  return { declarations, statement, before, proof };
+  return { declarations, statement, before, proof, claim };
 }
 
 function chunkedCutProof(query, cut, direction, theorem) {
@@ -190,8 +202,8 @@ function chunkedCutProof(query, cut, direction, theorem) {
   const potentials = query.vertices.map(vertex => side.has(vertex) ? mark : 0);
   const floorChunks = chunks.map(group => group.reduce((sum, arc) => sum + lowerContribution(arc, potentials, 0n), 0n));
   const bill = charge(query.balances, potentials);
-  const statement = "theorem " + theorem + " :\n" +
-    "    ¬ ∃ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow := by\n";
+  const claim = "    ¬ ∃ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow";
+  const statement = "theorem " + theorem + " :\n" + claim + " := by\n";
   const before = [
     "set_option maxRecDepth 16384",
     "set_option maxHeartbeats 4000000",
@@ -206,5 +218,34 @@ function chunkedCutProof(query, cut, direction, theorem) {
   ].join("\n") + "\n";
   const proof = statement + "  exact bflow_infeasible_from_floor publishedArcs publishedVertices publishedBalance prices scope deficit\n";
   const cutGap = String(floorChunks.reduce((sum, value) => sum + value, 0n) - bill);
-  return { declarations, statement, before, proof, cutGap };
+  return { declarations, statement, before, proof, cutGap, claim };
+}
+
+function wireProof(raw, query, claim, checkedTheorem) {
+  const { arcs, balances, vertices } = query;
+  const header = [`${vertices.length} ${arcs.length}\n`, ...balances.map(balance => balance + "\n")];
+  const lines = arcs.map(({ source, target, lower, upper, cost }) => `${source} ${target} ${lower} ${upper} ${cost}\n`);
+  if (header.join("") + lines.join("") !== raw) {
+    throw new Error("Exact input binding requires canonical decimal rows and LF line endings");
+  }
+  const { chunks, names } = chunkedGraph(query);
+  const declarations = [
+    "def publishedWireHead : List String := " + list(header.map(line => JSON.stringify(line))),
+    ...chunks.map((group, i) => "def publishedWireChunk" + i + " : List String := " +
+      list(lines.slice(i * arcChunkSize, i * arcChunkSize + group.length).map(line => JSON.stringify(line)))),
+    "def publishedWire : String := String.join (publishedWireHead ++ " + names.map(i => "publishedWireChunk" + i).join(" ++ ") + ")",
+  ].join("\n") + "\n";
+  const theorem = checkedTheorem + "_on_original_input";
+  const property = "bflowWireText publishedVertices publishedArcs publishedBalances = publishedWire";
+  const statement = "theorem " + theorem + " :\n    " + property + " ∧\n    (" + claim.trim() + ") := by\n";
+  const checks = [
+    decision("wireHead", "bflowWireHeader publishedVertices.length publishedArcs.length publishedBalances = publishedWireHead"),
+    ...names.map(i => decision("wireChunk" + i, "edgeChunk" + i + ".map bflowWireArc = publishedWireChunk" + i)),
+    "private theorem wireMatches : " + property + " := by",
+    "  unfold bflowWireText publishedWire",
+    "  rw [wireHead]",
+    "  simp only [" + ["publishedArcs", "List.map_append", "List.append_assoc", ...names.map(i => "wireChunk" + i)].join(", ") + "]",
+  ].join("\n") + "\n";
+  const proof = "  exact ⟨wireMatches, " + checkedTheorem + "⟩\n";
+  return { declarations, statement, checks, theorem, proof };
 }

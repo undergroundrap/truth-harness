@@ -47,3 +47,5 @@ A candidate can be regenerated offline with the same image. Omit `--cancel-cycle
 ```powershell
 docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges truth-harness:min-cost-flow node "$e/solve.mjs" handmade_03 --cancel-cycles
 ```
+
+Use `--bind-input` to check equality to the original canonical bytes in the same formal statement. [Canonical input binding](../min-cost-flow-wire/README.md)
