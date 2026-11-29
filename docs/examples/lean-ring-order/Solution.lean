@@ -916,3 +916,44 @@ theorem ring_vertex_split_tree_lower_bound {width routes : Nat}
       cases ringSplitLower visit with
       | none => exact ⟨low, rfl, le⟩
       | some other => exact ⟨min other low, rfl, Int.le_trans (Int.min_le_right other low) le⟩
+
+def ringPaidRows {width length routes : Nat} {graph : Fin length → List (RingArc width)}
+    (paths : RingPathFamily (routes := routes) graph) : List Int :=
+  List.ofFn fun t => (List.ofFn fun label => (paths.move t label).cost).sum
+
+theorem ring_forced_separator_lower_bound {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (cut : Fin length) (interior : 0 < cut.val)
+    (candidate : Fin routes → Fin width)
+    (unique : ∀ label vertex,
+      ringForwardReach graph (paths.positions 0 label) cut.val vertex = true →
+      ringBackwardReach graph (paths.positions length label) (length - cut.val) cut.val vertex = true →
+      vertex = candidate label)
+    (prefixLower suffixLower : Int)
+    (prefixSound : (∀ label, paths.positions cut.val label = candidate label) →
+      prefixLower ≤ ((ringPaidRows paths).take cut.val).sum)
+    (suffixSound : (∀ label, paths.positions cut.val label = candidate label) →
+      suffixLower ≤ ((ringPaidRows paths).drop cut.val).sum) :
+    (∀ label, paths.positions cut.val label = candidate label) ∧
+      prefixLower + suffixLower ≤ ringPaidCost paths := by
+  have atCut (label : Fin routes) : paths.positions cut.val label = candidate label := by
+    have forward := (ring_paid_arc_passes_reachability graph paths cut label).1
+    rw [(paths.legal cut label).2.1] at forward
+    let prior : Fin length := ⟨cut.val - 1, by have within := cut.isLt; omega⟩
+    have next : prior.val + 1 = cut.val := by
+      dsimp [prior]
+      omega
+    have backward := (ring_paid_arc_passes_reachability graph paths prior label).2
+    rw [(paths.legal prior label).2.2, next] at backward
+    exact unique label _ forward backward
+  refine ⟨atCut, ?_⟩
+  let rows := ringPaidRows paths
+  have paid : (rows.take cut.val).sum + (rows.drop cut.val).sum = ringPaidCost paths := by
+    rw [← List.sum_append, List.take_append_drop]
+    rfl
+  have prefixBound := prefixSound atCut
+  have suffixBound := suffixSound atCut
+  change prefixLower ≤ (rows.take cut.val).sum at prefixBound
+  change suffixLower ≤ (rows.drop cut.val).sum at suffixBound
+  omega

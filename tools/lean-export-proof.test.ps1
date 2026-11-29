@@ -216,3 +216,12 @@ if (($splitChecked | ConvertFrom-Json).trust -cne 'proved' -or $splitChecked -cn
   throw 'The vertex split tree theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS vertex split tree bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_forced_separator_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-forced-separator'
+$separatorChecked = & $runner @ringArgs -Solution $ringSolution
+$separatorReplayed = & $runner @ringArgs -Replay
+if (($separatorChecked | ConvertFrom-Json).trust -cne 'proved' -or $separatorChecked -cne $separatorReplayed) {
+  throw 'The forced separator theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS forced separator bound and identical offline replay'

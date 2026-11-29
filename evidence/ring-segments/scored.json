@@ -1,0 +1,500 @@
+{
+  "status": "replayed",
+  "suite_sha256": "5ca46adf276316a9e02cb0b8644c206503fd5ca52b423dbf8fddf6ef1e459b94",
+  "cases": [
+    {
+      "id": "three-crossing-blocks",
+      "frontier_state_entries": 190,
+      "frontier_certificate_bytes": 3299,
+      "segment_certificate_bytes": 392,
+      "witness_bytes": 313,
+      "flat_certificate_bytes": 366,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+        "certificate_sha256": "c5768c262684858f3e8d09b22420ed92d10a9f95f4beeb41758b30dd5818f10d",
+        "frontier_sizes": [
+          1,
+          4,
+          5,
+          5,
+          5,
+          6,
+          2,
+          8,
+          10,
+          10,
+          10,
+          12,
+          4,
+          16,
+          20,
+          20,
+          20,
+          24,
+          8
+        ],
+        "conclusion": "optimal",
+        "objective": "22",
+        "lower_bound": "22"
+      },
+      "unconditioned": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+        "witness_sha256": "a01c41f487105fccee62ea7e39e3e5127c9b598ccca77411bc3357ab02264e78",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": "0",
+              "deviating": "0"
+            },
+            {
+              "ordinary": null,
+              "deviating": "0"
+            },
+            {
+              "ordinary": null,
+              "deviating": "0"
+            },
+            {
+              "ordinary": null,
+              "deviating": "0"
+            }
+          ],
+          "arc_relaxations": 315
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0
+          ],
+          "deletion_cost": "0",
+          "anchored_states": 16,
+          "rank_comparisons": 12
+        },
+        "cost_floor": "0",
+        "lower_bound": "0",
+        "upper_bound": "22",
+        "arcs_checked": 123,
+        "conclusion": "bounded"
+      },
+      "flat": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+        "vertex_split_sha256": "60af54dfa6728f49938bdc55b94096bdd8f5e3660cd846240b7cf1a479580157",
+        "witness_sha256": "a01c41f487105fccee62ea7e39e3e5127c9b598ccca77411bc3357ab02264e78",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "joint_states_enumerated": 0,
+        "vertex_splits": {
+          "splits": 15,
+          "leaves": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "22"
+          ],
+          "arc_relaxations": 2981
+        },
+        "lower_bound": "22",
+        "upper_bound": "22",
+        "arcs_checked": 123,
+        "conclusion": "optimal",
+        "objective": "22"
+      },
+      "segmented": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+        "vertex_split_sha256": "78b3f2b6e065847da1d24d06ad7fad8590fd1f526506a909423704ea5856d012",
+        "witness_sha256": "a01c41f487105fccee62ea7e39e3e5127c9b598ccca77411bc3357ab02264e78",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "joint_states_enumerated": 0,
+        "segmented_vertex_splits": {
+          "cuts": [
+            {
+              "layer": 6,
+              "positions": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "layer": 12,
+              "positions": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "reachability_arc_checks": 984,
+          "arc_relaxations": 567,
+          "segments": [
+            {
+              "from_layer": 0,
+              "to_layer": 6,
+              "lower_bound": "8",
+              "splits": 5,
+              "leaves": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "8"
+              ],
+              "arc_relaxations": 189
+            },
+            {
+              "from_layer": 6,
+              "to_layer": 12,
+              "lower_bound": "5",
+              "splits": 5,
+              "leaves": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "5"
+              ],
+              "arc_relaxations": 189
+            },
+            {
+              "from_layer": 12,
+              "to_layer": 18,
+              "lower_bound": "9",
+              "splits": 5,
+              "leaves": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "9"
+              ],
+              "arc_relaxations": 189
+            }
+          ]
+        },
+        "lower_bound": "22",
+        "upper_bound": "22",
+        "arcs_checked": 123,
+        "conclusion": "optimal",
+        "objective": "22"
+      }
+    },
+    {
+      "id": "cycle-can-change-cut",
+      "frontier_state_entries": 404,
+      "frontier_certificate_bytes": 6864,
+      "segment_certificate_bytes": 467,
+      "witness_bytes": 361,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "ccfdf67e88fb4033b3826a7148a8b9a9f5f80b07bb0fa3d9a3cc851e2d0937fb",
+        "certificate_sha256": "ae73621f14d470b097dcb6caf26e7771b0a5d627212b7b607ed8221ce86fc37d",
+        "frontier_sizes": [
+          1,
+          4,
+          5,
+          5,
+          5,
+          6,
+          2,
+          8,
+          10,
+          10,
+          10,
+          12,
+          4,
+          16,
+          20,
+          20,
+          20,
+          24,
+          8,
+          32,
+          40,
+          40,
+          40,
+          48,
+          14
+        ],
+        "conclusion": "optimal",
+        "objective": "25",
+        "lower_bound": "25"
+      },
+      "segmented": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "ccfdf67e88fb4033b3826a7148a8b9a9f5f80b07bb0fa3d9a3cc851e2d0937fb",
+        "vertex_split_sha256": "5e58eb2becccec5546637f49eb323477d864b84659115fde1a3cc409db9b149e",
+        "failure": {
+          "condition": "split_cut_not_forced",
+          "layer": 6,
+          "label": 0,
+          "possible": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "price_at_cut": {
+    "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+    "scope": "fixed-pair-layered-routing-cyclic-order-change",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+    "price_sha256": "d26d6787b7491387d3b9fc82743600c934758e0203dd794902f2ac7ed9f580a5",
+    "vertex_split_sha256": "78b3f2b6e065847da1d24d06ad7fad8590fd1f526506a909423704ea5856d012",
+    "witness_sha256": "a01c41f487105fccee62ea7e39e3e5127c9b598ccca77411bc3357ab02264e78",
+    "source_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "target_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "joint_states_enumerated": 0,
+    "segmented_vertex_splits": {
+      "cuts": [
+        {
+          "layer": 6,
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "layer": 12,
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reachability_arc_checks": 984,
+      "arc_relaxations": 567,
+      "segments": [
+        {
+          "from_layer": 0,
+          "to_layer": 6,
+          "lower_bound": "8",
+          "splits": 5,
+          "leaves": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "8"
+          ],
+          "arc_relaxations": 189
+        },
+        {
+          "from_layer": 6,
+          "to_layer": 12,
+          "lower_bound": "5",
+          "splits": 5,
+          "leaves": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "5"
+          ],
+          "arc_relaxations": 189
+        },
+        {
+          "from_layer": 12,
+          "to_layer": 18,
+          "lower_bound": "9",
+          "splits": 5,
+          "leaves": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "9"
+          ],
+          "arc_relaxations": 189
+        }
+      ]
+    },
+    "lower_bound": "22",
+    "upper_bound": "22",
+    "arcs_checked": 123,
+    "conclusion": "optimal",
+    "objective": "22"
+  },
+  "rejections": {
+    "wrong_digest": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "8b6e97e55b61860bdb1fe22f0dc28e328c5644aaac91613a9b14460f73986769",
+      "failure": {
+        "condition": "split_query_digest_mismatch"
+      }
+    },
+    "unsorted_cuts": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "00db877e2b90741c0de57536cc73cb5c74a97a57efa4239ee6ad86d2636a008c",
+      "failure": {
+        "condition": "split_cut_order",
+        "layer": 6
+      }
+    },
+    "endpoint_cut": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "400286083a55b675b742b9625b538c1a12ed339b1e37e5a7f5aed2d30b8299ba",
+      "failure": {
+        "condition": "split_interior_cut",
+        "layer": 0
+      }
+    },
+    "nonforced_cut": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "ccfdf67e88fb4033b3826a7148a8b9a9f5f80b07bb0fa3d9a3cc851e2d0937fb",
+      "vertex_split_sha256": "5e58eb2becccec5546637f49eb323477d864b84659115fde1a3cc409db9b149e",
+      "failure": {
+        "condition": "split_cut_not_forced",
+        "layer": 6,
+        "label": 0,
+        "possible": [
+          0,
+          1
+        ]
+      }
+    },
+    "missing_tree": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "73501c295529aca98957167daf31d8b0609ff16c715d63fd96bef647d0391fb1",
+      "failure": {
+        "condition": "split_segment_count"
+      }
+    },
+    "invalid_local_split": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "2879932289d4806de931c92e57bb5cc547269529444983598f0225cb80668f71",
+      "failure": {
+        "condition": "split_interior_layer",
+        "index": 0,
+        "segment": 0
+      }
+    },
+    "colliding_witness": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "fd5e94e9b159671816637eb4a836e6f06ffe978eabb5d968fb4ab725e7300380",
+      "vertex_split_sha256": "78b3f2b6e065847da1d24d06ad7fad8590fd1f526506a909423704ea5856d012",
+      "witness_sha256": "90c12e79c4f78afc53254bc99164a5620767555ba076733811ede437848f1b33",
+      "failure": {
+        "condition": "witness_positions",
+        "layer": 2
+      }
+    }
+  }
+}
