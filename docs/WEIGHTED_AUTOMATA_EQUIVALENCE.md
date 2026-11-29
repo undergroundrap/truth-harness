@@ -155,3 +155,9 @@ For the typed arguments, assemble the base [automata sources](examples/lean-weig
 ## Reconstruct tagged spans for wide least-cost witnesses
 
 The `reachable-cost-word` certificate carries the concrete witness, tags, closure coordinates and prefix links needed to reconstruct the lower-bound span. The earlier cost-tagged proof rule applies once the rows are reconstructed. The producer selects the prefix-linked form when dense rows exceed 64 KiB. The canonical cost bridge accepts the dense form. [Wide test, exact replay and negative controls](../evidence/weighted-automata-compact-cost/README.md)
+
+## Calibrate shifted traces with a weighted growth bound
+
+Set `transition_trace.growth` to a positive rational `rate` and a strictly positive `potential` vector over the upper witness’s states. Each transition matrix must map the potential to a rowwise value at most the rate times the potential. This scales the per-state correction of a length-`k` shift to `rate^k`. Check one of the `bounded` and `growth` modes. [Frozen calibrated case and controls](../evidence/weighted-automata-growth-trace/README.md)
+
+For `rational_weighted_growth_output_bound`, append the growth fragments to the base automata, minimization, and nonnegative proof files. For `rational_growth_bounds_useful_transition`, use base, minimization, nonnegative, scaled trace, shifted trace, bounded trace, weighted growth, then the `Useful` fragments. The regression script gives the exact source assembly. [Proof lane commands](LEAN_PROOF_LANE.md#replay-an-exported-proof)

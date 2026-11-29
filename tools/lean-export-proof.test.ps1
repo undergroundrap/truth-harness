@@ -533,3 +533,33 @@ foreach ($graphProof in @(
   }
   Write-Output "PASS $($graphProof.Name) and identical offline replay"
 }
+
+$growthTrace = Join-Path $root 'evidence/weighted-automata-growth-trace'
+$growthChallenge = Fixture 'weighted-output-growth-challenge' (
+  [IO.File]::ReadAllText($nonnegativeChallenge) + [IO.File]::ReadAllText((Join-Path $growthTrace 'Challenge.lean.inc')))
+$growthSolution = Fixture 'weighted-output-growth-solution' (
+  [IO.File]::ReadAllText($nonnegativeSolution) + [IO.File]::ReadAllText((Join-Path $growthTrace 'Solution.lean.inc')))
+$weightedArgs.Challenge = $growthChallenge
+$weightedArgs.Theorem = 'rational_weighted_growth_output_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-output-growth'
+$growthChecked = & $runner @weightedArgs -Solution $growthSolution
+$growthReplay = & $runner @weightedArgs -Replay
+if (($growthChecked | ConvertFrom-Json).trust -cne 'proved' -or $growthChecked -cne $growthReplay) {
+  throw 'The weighted output growth theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS weighted output growth and identical offline replay'
+$usefulGrowthChallenge = Fixture 'weighted-useful-growth-challenge' (
+  [IO.File]::ReadAllText($shiftChallenge) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'Challenge.lean.inc')) +
+  [IO.File]::ReadAllText((Join-Path $growthTrace 'Challenge.lean.inc')) + [IO.File]::ReadAllText((Join-Path $growthTrace 'UsefulChallenge.lean.inc')))
+$usefulGrowthSolution = Fixture 'weighted-useful-growth-solution' (
+  [IO.File]::ReadAllText($shiftSolution) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'Solution.lean.inc')) +
+  [IO.File]::ReadAllText((Join-Path $growthTrace 'Solution.lean.inc')) + [IO.File]::ReadAllText((Join-Path $growthTrace 'UsefulSolution.lean.inc')))
+$weightedArgs.Challenge = $usefulGrowthChallenge
+$weightedArgs.Theorem = 'rational_growth_bounds_useful_transition'
+$weightedArgs.Packet = Join-Path $work 'weighted-useful-growth'
+$usefulGrowthChecked = & $runner @weightedArgs -Solution $usefulGrowthSolution
+$usefulGrowthReplay = & $runner @weightedArgs -Replay
+if (($usefulGrowthChecked | ConvertFrom-Json).trust -cne 'proved' -or $usefulGrowthChecked -cne $usefulGrowthReplay) {
+  throw 'The useful-transition growth theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS useful transition growth and identical offline replay'

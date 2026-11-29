@@ -1,0 +1,50 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "half-rate-six-phase-tail",
+  "half_period": 3,
+  "low": "1/4",
+  "phase_factor": "1/2",
+  "exponential": {
+    "initial": "1",
+    "transition": "1/4",
+    "final": "1/8"
+  },
+  "shift": [
+    "a",
+    "a",
+    "a"
+  ],
+  "growth_rate": "1/2",
+  "potential": [
+    "1",
+    "4",
+    "1",
+    "4",
+    "1",
+    "4",
+    "2"
+  ],
+  "construction": "Scale the six-phase model by one half per symbol and retain a scalar tail at one quarter. Check the same coefficients in a diagonally skewed positive realization and provide the positive diagonal as a norm potential.",
+  "expected": {
+    "rank": 5,
+    "trace": "-15/64",
+    "uniform": [
+      6,
+      7
+    ],
+    "weighted": [
+      7,
+      7
+    ],
+    "verified_shift_growth": "1/8",
+    "deficit": "15/8"
+  },
+  "controls": {
+    "raw_skew_unit": "upper_transition_not_substochastic",
+    "wrong_shape": "growth_potential_dimension",
+    "zero_entry": "nonpositive_growth_potential",
+    "unit_mass": "upper_transition_exceeds_growth",
+    "underestimated_growth": "upper_transition_exceeds_growth",
+    "conflicting": "conflicting_trace_growth_modes"
+  }
+}

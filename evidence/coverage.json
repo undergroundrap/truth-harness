@@ -133,9 +133,10 @@
         "evidence/weighted-automata-trace/README.md",
         "evidence/weighted-automata-trace-discovery/README.md",
         "evidence/weighted-automata-shift/README.md",
-        "evidence/weighted-automata-bounded-trace/README.md"
+        "evidence/weighted-automata-bounded-trace/README.md",
+        "evidence/weighted-automata-growth-trace/README.md"
       ],
-      "gap": "Shifted traces can rule out extra states for uniformly bounded outputs. The observable projection replays in both kernels. The block trace and spectral modulus arguments need typed admission."
+      "gap": "Calibrated growth can rule out extra states when the positive potential checks. The output and useful entry growth arguments and the observable projection replay in both kernels. The block trace and spectral modulus arguments need typed admission."
     },
     {
       "id": "cs.automata.weighted-word-expressions",
@@ -939,6 +940,19 @@
           "family": "cs.automata.rational-weighted-least-cost",
           "outcome": "The prefix-linked certificate fits the packet limit and confirms least cost 31 for the signed conjugate model",
           "continuation_of": "weighted-automata-horizon/dimension-tight-distinguishing-length"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-growth-trace",
+      "title": "Calibrated growth in nonnegative realization",
+      "source": "evidence/weighted-automata-growth-trace/scored.json",
+      "entries": "cases",
+      "cases": {
+        "half-rate-six-phase-tail": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A weighted growth potential certifies one eighth for the shift and closes the previous lower interval at seven",
+          "continuation_of": "weighted-automata-bounded-trace/decaying-six-phase-plus-tail"
         }
       }
     },

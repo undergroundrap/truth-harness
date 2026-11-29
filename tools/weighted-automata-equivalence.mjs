@@ -82,7 +82,8 @@ const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion),
     trace_weights: vector.max(maxStates).optional(),
     transition_trace: z.strictObject({ word: z.array(symbolSchema).min(1).max(maxStates), inverse: matrix,
-      bounded: z.literal(true).optional() }).optional() })
+      bounded: z.literal(true).optional(),
+      growth: z.strictObject({ rate: entry, potential: vector }).optional() }).optional() })
 ]);
 
 const zero = Rational.integer(0);
@@ -521,10 +522,29 @@ function checkMinor(problem, certificate, ops) {
     minimum_states: minimized.initial.length, hankel_minor_order: rank };
 }
 
+function checkTraceGrowth(model, growth, shiftLength, ops) {
+  const potential = decodeVector(growth.potential);
+  if (potential.length !== model.size) return { failure: { condition: "growth_potential_dimension" } };
+  if (potential.some(value => value.numerator <= 0n)) return { failure: { condition: "nonpositive_growth_potential" } };
+  const [rate] = decodeVector([growth.rate]);
+  if (rate.numerator <= 0n) return { failure: { condition: "nonpositive_growth_rate" } };
+  for (const [symbol, transition] of model.transitions.entries()) {
+    for (const [row, entries] of transition.entries()) {
+      if (ops.multiply(rate, potential[row]).lessThan(dot(entries, potential, ops))) {
+        return { failure: { condition: "upper_transition_exceeds_growth", symbol, row } };
+      }
+    }
+  }
+  let power = one;
+  for (let step = 0; step < shiftLength; step++) power = ops.multiply(power, rate);
+  return { rate, power };
+}
+
 function shiftedTraceBound(problem, certificate, model, ops) {
   const upperBound = model.size;
   const rank = certificate.prefixes.length;
-  const { word, inverse, bounded } = certificate.transition_trace;
+  const { word, inverse, bounded, growth } = certificate.transition_trace;
+  if (bounded && growth) return { failure: { condition: "conflicting_trace_growth_modes" } };
   if (rank >= upperBound || rank > problem.model.size || inverse.length !== rank ||
       inverse.some(row => row.length !== rank)) return { failure: { condition: "obstruction_dimensions" } };
 
@@ -542,20 +562,32 @@ function shiftedTraceBound(problem, certificate, model, ops) {
   if (trace.numerator >= 0n) {
     return { failure: { condition: "shifted_trace_nonnegative", trace: trace.toString() } };
   }
-  if (bounded) {
+  if (bounded || growth) {
     if (rank !== problem.model.size) return { failure: { condition: "full_signed_rank_required" } };
-    for (const [symbol, transition] of model.transitions.entries()) {
-      for (const [row, entries] of transition.entries()) {
-        if (one.lessThan(entries.reduce(ops.add, zero))) {
-          return { failure: { condition: "upper_transition_not_substochastic", symbol, row } };
+    let deficit = trace.negate();
+    let growthFields;
+    if (growth) {
+      const checkedGrowth = checkTraceGrowth(model, growth, word.length, ops);
+      if (checkedGrowth.failure) return checkedGrowth;
+      const { rate, power } = checkedGrowth;
+      deficit = ops.divide(deficit, power);
+      growthFields = { growth_rate: rate.toString(), shift_growth: power.toString(),
+        normalized_deficit: deficit.toString() };
+    } else {
+      for (const [symbol, transition] of model.transitions.entries()) {
+        for (const [row, entries] of transition.entries()) {
+          if (one.lessThan(entries.reduce(ops.add, zero))) {
+            return { failure: { condition: "upper_transition_not_substochastic", symbol, row } };
+          }
         }
       }
     }
-    const correction = (-trace.numerator + trace.denominator - 1n) / trace.denominator;
+    const correction = (deficit.numerator + deficit.denominator - 1n) / deficit.denominator;
     if (correction > BigInt(upperBound - rank)) return { failure: { condition: "trace_exceeds_upper_dimension" } };
     return nonnegativeBounds({ lower_bound: rank + Number(correction), upper_bound: upperBound,
-      bound_method: "bounded-shifted-transition-trace", signed_lower_bound: rank,
-      transition_trace: trace.toString(), trace_correction: Number(correction) });
+      bound_method: growth ? "weighted-growth-shifted-transition-trace" : "bounded-shifted-transition-trace",
+      signed_lower_bound: rank, transition_trace: trace.toString(),
+      trace_correction: Number(correction), ...growthFields });
   }
   return nonnegativeBounds({ lower_bound: rank + 1, upper_bound: upperBound,
     bound_method: "shifted-transition-trace", signed_lower_bound: rank, transition_trace: trace.toString() });
