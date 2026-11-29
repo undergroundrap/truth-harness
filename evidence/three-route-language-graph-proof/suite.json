@@ -1,0 +1,62 @@
+{
+  "frozen_on": "2026-11-29",
+  "provenance": "Reuse the previously frozen four-block cyclic graph and eight distinct signed blocks, including the edited bridge. Their existing exact outcomes are inputs to this admission experiment.",
+  "counted_problem": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "cases": [
+    {
+      "id": "four-block-graph-optimum",
+      "query": "../three-route-language-series/query.json",
+      "witness": "../three-route-language-series/witness.json",
+      "receipt": "kernel-48.json",
+      "cuts": [
+        11,
+        23,
+        35
+      ],
+      "vertices": 48,
+      "optimum": "5",
+      "optima": "192"
+    },
+    {
+      "id": "eight-block-graph-optimum",
+      "query": "../three-route-language-residue-bound/query.json",
+      "witness": "witness-96.json",
+      "receipt": "kernel-96.json",
+      "cuts": [
+        11,
+        23,
+        35,
+        47,
+        59,
+        71,
+        83
+      ],
+      "vertices": 96,
+      "optimum": "1",
+      "optima": "768"
+    },
+    {
+      "id": "eight-block-graph-optimum-after-a-bridge-edit",
+      "query": "../three-route-language-residue-bound/bridge-query.json",
+      "witness": "witness-96-edited.json",
+      "receipt": "kernel-96-edited.json",
+      "cuts": [
+        11,
+        23,
+        35,
+        47,
+        59,
+        71,
+        83
+      ],
+      "vertices": 96,
+      "optimum": "-14",
+      "optima": "256"
+    }
+  ],
+  "controls": [
+    "Lower the first graph's submitted Bellman root from 5 to 4 against the same trusted statement.",
+    "Submit the accepted 96-vertex original solution against the edited trusted graph and witness.",
+    "Ask the preparer for a nonmandatory crossing."
+  ]
+}

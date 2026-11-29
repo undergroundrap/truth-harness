@@ -81,7 +81,7 @@ const theorem = [
   "      witness.cost = canonicalRegularCost ∧ RegularWireOptimal query witness := by"
 ].join("\n");
 
-function render({ query, witness, routeCosts, finalStates, prices, potentials, floors }) {
+export function renderRegularWireOptimumInputs({ query, witness, routeCosts, finalStates }) {
   const j = JSON.stringify;
   const pathParts = path => ["[", ...path.flatMap((vertex, index) => index ? [",", String(vertex)] : [String(vertex)]), "]"];
   const queryParts = ["{\"schema_version\":\"" + query.schema_version + "\",\"vertex_count\":", String(query.vertex_count),
@@ -110,10 +110,7 @@ function render({ query, witness, routeCosts, finalStates, prices, potentials, f
     "private def regularQuery : RegularWireQuery := ⟨" + [query.vertex_count, ...query.sources, ...query.targets,
       leanList(query.alphabet.map(j)), ...dfas, leanList(arcs)].join(", ") + "⟩",
     "private def regularWitness : MaskedWireWitness := ⟨" + [j(witness.query_sha256), leanInt(witness.cost),
-      ...witness.paths.map(leanList)].join(", ") + "⟩",
-    "private def regularFees : List (Nat × Int) := " + leanList(prices.map(([vertex, fee]) => "(" + vertex + ", " + leanInt(fee) + ")")),
-    ...potentials.map((row, lane) => "private def regularD" + lane + " (vertex state : Nat) : Int := (((" +
-      leanList(row.map(states => leanList(states.map(leanInt)))) + " : List (List Int))[vertex]?).getD [])[state]?.getD 0")
+      ...witness.paths.map(leanList)].join(", ") + "⟩"
   ];
   const proof = [
     "  have graphParts : rwQueryParts regularQuery = canonicalRegularQueryParts := by decide",
@@ -125,11 +122,23 @@ function render({ query, witness, routeCosts, finalStates, prices, potentials, f
       "    · refine ⟨" + finalStates[lane] + ", by decide, ?_⟩",
       "      exact rw_path_cost_sound regularQuery.edges regularQuery.alphabet regularQuery.dfa" + lane + " " + lane +
         " regularWitness.path" + lane + " regularQuery.dfa" + lane + ".initial " + finalStates[lane] + " " + leanInt(routeCosts[lane]) + " (by decide)"
-    ]),
+    ])
+  ];
+  return { trusted, decoded, proof };
+}
+
+function render({ query, witness, routeCosts, finalStates, prices, potentials, floors }) {
+  const { trusted, decoded, proof } = renderRegularWireOptimumInputs({ query, witness, routeCosts, finalStates });
+  decoded.push(
+    "private def regularFees : List (Nat × Int) := " + leanList(prices.map(([vertex, fee]) => "(" + vertex + ", " + leanInt(fee) + ")")),
+    ...potentials.map((row, lane) => "private def regularD" + lane + " (vertex state : Nat) : Int := (((" +
+      leanList(row.map(states => leanList(states.map(leanInt)))) + " : List (List Int))[vertex]?).getD [])[state]?.getD 0")
+  );
+  proof.push(
     "  · exact rw_priced_lower regularQuery regularFees regularD0 regularD1 regularD2 " + floors.map(leanInt).join(" "),
     "      (mw_fee_check_sound regularFees (by decide)) (by decide) (by decide) (by decide)",
     "      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)"
-  ];
+  );
   const common = ["Model.lean", "Regular.lean"].map(file =>
     readFileSync(new URL(file, models), "utf8").replace(/\r\n/gu, "\n").trimEnd()).join("\n\n") +
     "\n\n" + trusted.join("\n") + "\n\n";
@@ -137,11 +146,11 @@ function render({ query, witness, routeCosts, finalStates, prices, potentials, f
     solution_source: common + decoded.join("\n") + "\n\n" + theorem + "\n" + proof.join("\n") + "\n" };
 }
 
-export function prepareThreeRouteLanguageOptimum(queryRaw, witnessRaw, pricesRaw) {
+export function inspectRegularWireOptimumInputs(queryRaw, witnessRaw) {
   const input = inspectThreeRouteLanguage(queryRaw);
-  if (input.error) return report({ status: "rejected", failure: { condition: input.error } });
+  if (input.error) return { failure: { condition: input.error } };
   const { query, query_sha256, graph } = input;
-  const reject = failure => report({ status: "rejected", query_sha256, failure });
+  const reject = failure => ({ query_sha256, failure });
   if (graph.condition) return reject(graph);
   if (queryRaw !== canonical(query)) return reject({ condition: "canonical_query_bytes_required" });
   const witness = readDagReplayPacket(witnessRaw, witnessSchema);
@@ -149,6 +158,15 @@ export function prepareThreeRouteLanguageOptimum(queryRaw, witnessRaw, pricesRaw
   if (witness.query_sha256 !== query_sha256) return reject({ condition: "witness_query_digest_mismatch" });
   const checked = validateWitness(query, graph.rows, witness);
   if (checked.failure) return reject(checked.failure);
+  return { query, query_sha256, graph, witness, ...checked };
+}
+
+export function prepareThreeRouteLanguageOptimum(queryRaw, witnessRaw, pricesRaw) {
+  const { failure, query, query_sha256, graph, witness, routeCosts, finalStates } =
+    inspectRegularWireOptimumInputs(queryRaw, witnessRaw);
+  if (query_sha256 === undefined) return report({ status: "rejected", failure });
+  const reject = failure => report({ status: "rejected", query_sha256, failure });
+  if (failure) return reject(failure);
   const hint = readDagReplayPacket(pricesRaw, priceSchema);
   if (!hint || hint.query_sha256 !== query_sha256) return reject({ condition: "query_bound_physical_prices_required" });
   const priced = vertexPrices(query, hint.prices);
@@ -161,10 +179,10 @@ export function prepareThreeRouteLanguageOptimum(queryRaw, witnessRaw, pricesRaw
   const lower_bound = String(floors.reduce((sum, floor) => sum + floor, 0n) - priced.total);
   const upper_bound = witness.cost;
   const context = { query_sha256, witness_sha256: hash(witnessRaw), prices_sha256: hash(pricesRaw), lower_bound, upper_bound,
-    lane_floors: floors.map(String), final_states: checked.finalStates };
+    lane_floors: floors.map(String), final_states: finalStates };
   if (BigInt(lower_bound) > BigInt(upper_bound)) return reject({ condition: "inconsistent_optimum_bounds" });
   if (lower_bound !== upper_bound) return report({ status: "bounded", ...context });
-  const proof = render({ query, witness, ...checked, prices: hint.prices, potentials, floors });
+  const proof = render({ query, witness, routeCosts, finalStates, prices: hint.prices, potentials, floors });
   return report({ status: "prepared", ...context, theorem: "three_wire_language_optimum",
     challenge_sha256: hash(proof.challenge_source), solution_sha256: hash(proof.solution_source), ...proof });
 }
