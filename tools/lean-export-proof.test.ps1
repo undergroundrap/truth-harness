@@ -325,3 +325,18 @@ if (($nonnegativeChecked | ConvertFrom-Json).trust -cne 'proved' -or $nonnegativ
   throw 'The nonnegative realization theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational nonnegative state bound and identical offline replay'
+
+$trace = Join-Path $root 'evidence/weighted-automata-trace'
+$traceChallenge = Fixture 'weighted-trace-challenge' (
+  [IO.File]::ReadAllText($nonnegativeChallenge) + [IO.File]::ReadAllText((Join-Path $trace 'Challenge.lean.inc')))
+$traceSolution = Fixture 'weighted-trace-solution' (
+  [IO.File]::ReadAllText($nonnegativeSolution) + [IO.File]::ReadAllText((Join-Path $trace 'Solution.lean.inc')))
+$weightedArgs.Challenge = $traceChallenge
+$weightedArgs.Theorem = 'rational_automata_trace_state_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-trace-lower'
+$traceChecked = & $runner @weightedArgs -Solution $traceSolution
+$traceReplayed = & $runner @weightedArgs -Replay
+if (($traceChecked | ConvertFrom-Json).trust -cne 'proved' -or $traceChecked -cne $traceReplayed) {
+  throw 'The rational trace theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational trace state bound and identical offline replay'

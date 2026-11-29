@@ -110,3 +110,22 @@ describe("nonnegative realization bounds", () => {
     expect(receipt.minimum_nonnegative_states).toBeUndefined();
   });
 });
+
+describe("trace bounds for nonnegative realizations", () => {
+  test("closes a state count after the strict crossed-entry argument rejects", () => {
+    const { query, certificate } = preparePeriodicRealization(["a"], 2, "1/7");
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(certificate))).toMatchObject({
+      status: "rejected", failure: { condition: "cross_product_bound" } });
+    certificate.trace_weights = ["1", "1", "1", "1"];
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(certificate))).toMatchObject({
+      status: "accepted", minimum_nonnegative_states: 4, trace_quotient: "49/16" });
+  });
+
+  test("keeps an interval for a weak trace certificate", () => {
+    const { query, certificate } = preparePeriodicRealization(["a"], 2, "1/4");
+    certificate.trace_weights = ["1", "1", "1", "1"];
+    const receipt = replayWeightedAutomataMinimum(query, JSON.stringify(certificate));
+    expect(receipt).toMatchObject({ status: "accepted", lower_bound: 3, upper_bound: 4, trace_quotient: "64/25" });
+    expect(receipt.minimum_nonnegative_states).toBeUndefined();
+  });
+});

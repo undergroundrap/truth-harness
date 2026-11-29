@@ -65,7 +65,8 @@ const minimumCertificateFields = {
 };
 const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(minimumCertificateVersion), inverse: matrix }),
-  z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion) })
+  z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion),
+    trace_weights: vector.max(maxStates).optional() })
 ]);
 
 const zero = Rational.integer(0);
@@ -459,11 +460,40 @@ function checkMinor(problem, certificate, ops) {
     minimum_states: minimized.initial.length, hankel_minor_order: rank };
 }
 
+function traceLowerBound(values, rawWeights, upperBound, ops) {
+  const count = values.length;
+  if (rawWeights.length !== count) return { failure: { condition: "trace_weight_dimension" } };
+  const weights = decodeVector(rawWeights);
+  if (weights.some(value => value.numerator < 0n)) return { failure: { condition: "negative_trace_weight" } };
+  const mass = weights.reduce(ops.add, zero);
+  if (isZero(mass)) return { failure: { condition: "zero_trace_weight" } };
+
+  const scales = weights.map((value, i) => ops.divide(value, values[i][i]));
+  let traceSquare = zero;
+  for (const [i, row] of values.entries()) {
+    traceSquare = ops.add(traceSquare, ops.multiply(weights[i], weights[i]));
+    for (let j = i + 1; j < count; j++) {
+      const product = ops.multiply(ops.multiply(scales[i], row[j]), ops.multiply(scales[j], values[j][i]));
+      traceSquare = ops.add(traceSquare, ops.add(product, product));
+    }
+  }
+  const quotient = ops.divide(ops.multiply(mass, mass), traceSquare);
+  const bound = (quotient.numerator + quotient.denominator - 1n) / quotient.denominator;
+  if (bound > BigInt(upperBound)) return { failure: { condition: "trace_exceeds_upper_dimension" } };
+  return { lower_bound: Number(bound), upper_bound: upperBound, bound_method: "trace",
+    trace_diagonal_sum: mass.toString(), trace_square: traceSquare.toString(), trace_quotient: quotient.toString() };
+}
+
+function nonnegativeBounds(bounds) {
+  if (bounds.lower_bound < bounds.upper_bound) return { conclusion: "bounded_nonnegative_model", ...bounds };
+  return { conclusion: "minimal_nonnegative_model", ...bounds, minimum_nonnegative_states: bounds.lower_bound };
+}
+
 function checkNonnegativeBound(problem, certificate, ops) {
-  const { prefixes, suffixes, minimized } = certificate;
+  const { prefixes, suffixes, minimized, trace_weights } = certificate;
   const count = prefixes.length;
   const upper_bound = minimized.initial.length;
-  if (!count || suffixes.length !== count || count > upper_bound) {
+  if (!count || suffixes.length !== count || (!trace_weights && count > upper_bound)) {
     return { failure: { condition: "nonnegative_bound_dimensions" } };
   }
   const model = inspectModel(minimized, problem.alphabet);
@@ -474,11 +504,16 @@ function checkNonnegativeBound(problem, certificate, ops) {
   const block = hankelRows(problem, certificate, ops);
   if (block.failure) return block;
   const values = [...block.rows()];
-  const factor = Rational.integer((count - 1) ** 2);
   for (const [row, entries] of values.entries()) {
     if (entries[row].numerator <= 0n) return { failure: { condition: "nonpositive_hankel_diagonal", row } };
     if (entries.some(value => value.numerator < 0n)) return { failure: { condition: "negative_hankel_entry", row } };
   }
+  if (trace_weights) {
+    const traced = traceLowerBound(values, trace_weights, upper_bound, ops);
+    return traced.failure ? traced : nonnegativeBounds(traced);
+  }
+
+  const factor = Rational.integer((count - 1) ** 2);
   let largest = zero;
   for (const [row, entries] of values.entries()) {
     for (let column = row + 1; column < count; column++) {
@@ -490,10 +525,8 @@ function checkNonnegativeBound(problem, certificate, ops) {
       if (largest.lessThan(cross)) largest = cross;
     }
   }
-  const bounds = { lower_bound: count, upper_bound,
-    support_zeros: values.flat().filter(isZero).length, largest_cross_product: largest.toString() };
-  if (count < upper_bound) return { conclusion: "bounded_nonnegative_model", ...bounds };
-  return { conclusion: "minimal_nonnegative_model", ...bounds, minimum_nonnegative_states: count };
+  return nonnegativeBounds({ lower_bound: count, upper_bound,
+    support_zeros: values.flat().filter(isZero).length, largest_cross_product: largest.toString() });
 }
 
 export function replayWeightedAutomataMinimum(queryRaw, certificateRaw) {
