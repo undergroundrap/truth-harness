@@ -1,0 +1,153 @@
+{
+  "status": "replayed",
+  "frozen_sha256": "08424bc5a09dd9eaa7cf3ebea4e51eec5450bd2bba0058d87a571fe39c0dce21",
+  "cases": [
+    {
+      "id": "aizu-grl-6-b-sample",
+      "source": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_6_B&lang=en",
+      "original_vertices": 4,
+      "original_arcs": 5,
+      "unit_terminal_leaves": 4,
+      "objective": "6",
+      "flow": [
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "plan_status": "ready",
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_flow_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "373f4361cb69c682e20a46be0c56ee353b6a6139fb6c2c235c2b6b5ec99ca9e9",
+        "submitted_source_sha256": "aa9627983d3cd51991ebab842bc3a2d1bd92886d8c43ea38097104ea5f980419",
+        "challenge_export_sha256": "b1e1b48552a8b5ccbfee9d668a4279f26820acb6cca318830d29e3e9e7577fe0",
+        "solution_export_sha256": "952d202c18c3b464e7dcc4edc0077130189a9a4fcc9c9ac734f2689330184016",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "proof_bytes": [
+        676,
+        888
+      ],
+      "export_bytes": 4416689,
+      "dag_replay": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "replayed",
+        "query_sha256": "f5caed839c7c4f6b41cffcbb5d2a773b72f53457fc03fa58d0c2ba689521255e",
+        "flow_problem_sha256": "d4b8040d6df2acd2d44cb522e2f7bbe42c9266116d62f2b0f730b85cd77fa794",
+        "certificate_sha256": "83835ba43011788c91f1e053a8712328b856da47f2e348b80ad915472bab9762",
+        "objective": "6",
+        "lower_bound": "6",
+        "routes": [
+          {
+            "source": 4,
+            "target": 6,
+            "arc_indices": [
+              5,
+              0,
+              2,
+              4,
+              7
+            ],
+            "cost": "3"
+          },
+          {
+            "source": 5,
+            "target": 7,
+            "arc_indices": [
+              6,
+              1,
+              4,
+              8
+            ],
+            "cost": "3"
+          }
+        ]
+      },
+      "suboptimal_flow": {
+        "schema_version": "truth-harness.capacitated-routing-report.v0",
+        "scope": "integral-single-commodity-routing-on-a-dag",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "f5caed839c7c4f6b41cffcbb5d2a773b72f53457fc03fa58d0c2ba689521255e",
+        "flow_problem_sha256": "d4b8040d6df2acd2d44cb522e2f7bbe42c9266116d62f2b0f730b85cd77fa794",
+        "certificate_sha256": "2f18dd4c77fde49a43b118e415c327ec547561e108f721ef31361fe6b5c29da8",
+        "failure": {
+          "condition": "residual_cost",
+          "arc_index": 3,
+          "direction": "reverse",
+          "reduced_cost": "-1"
+        }
+      },
+      "wrong_witness": {
+        "stage": "export",
+        "exit": 1,
+        "receipt_produced": false
+      }
+    },
+    {
+      "id": "pdnet-test-min",
+      "source": "https://mauricio.resende.info/doc/pdnetsubr.pdf#page=14",
+      "original_vertices": 4,
+      "original_arcs": 5,
+      "unit_terminal_leaves": 12,
+      "objective": "-32",
+      "flow": [
+        8,
+        6,
+        10,
+        6,
+        0
+      ],
+      "plan_status": "inapplicable",
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_flow_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "8084e3a42757dde6fe2da85160a87e7f72ad270d410fcae2c434ccd82c49f259",
+        "submitted_source_sha256": "d99366151d7ae8a39ea6ae80380e547f9c4f653705622667ef40501eb162f42d",
+        "challenge_export_sha256": "b024cd50058a4772e9e5215b072b7b3c15084d2105d136b89f43231a11f076d0",
+        "solution_export_sha256": "0c96985d89728a62d4d6da8677ccee9a0906b0398f30d9fb69c68d659174996a",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "proof_bytes": [
+        690,
+        903
+      ],
+      "export_bytes": 4436797,
+      "plan_error": "routing_graph_is_cyclic",
+      "no_cheaper_flow": {
+        "z3": "unsat",
+        "cvc5": "unsat"
+      }
+    }
+  ]
+}

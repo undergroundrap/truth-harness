@@ -7,15 +7,19 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 61 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 63 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
 
 | Source | Count |
 | --- | ---: |
-| Public math probes | 7 |
-| Published synthetic experiment cases | 54 |
+| In-house synthetic experiment cases | 54 |
+| Known public math probes | 7 |
+| Externally published benchmark instances | 2 |
+| Publicly open research problems with a checked resolution | 0 |
+
+The research watchlist tracks 6 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -38,7 +42,8 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.assignment.optimality` | Minimum-cost assignment | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | Square one-to-one assignment with signed integer costs and optional forbidden pairs. Check a matching and dual potentials. | Formal binding from a supplied routing or scheduling problem into the assignment model. |
 | `cs.assignment.infeasibility` | Assignment infeasibility | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | A submitted Hall-deficient row set with its neighbor set recomputed from the allowed edges. | A witness path for infeasibility when the model has shared route capacities. |
 | `cs.routing.independent-assignment` | Independent routes into assignment | `exact-replay`, `agent-trial` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md), [scored replay](../evidence/assignment-transfer/scored-replay.json) | Nonnegative shortest pair costs with additive charges, free edge sharing, and distinct destinations. | A kernel-checked composition for the full original routing claim. |
-| `cs.routing.capacitated-flow` | Shared-capacity routing and capacity changes | `exact-replay`, `agent-trial` · [Exact capacitated routing certificates](../docs/CAPACITATED_ROUTING_CERTIFICATES.md), [lineage](../evidence/capacitated-routing/lineage.json), [resume scored](../evidence/capacitated-routing/resume-scored.json) | Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes. | Typed admission of an accepted routing receipt into the general claim ledger. |
+| `cs.routing.capacitated-flow` | Shared-capacity routing and capacity changes | `exact-replay`, `agent-trial` · [Exact capacitated routing certificates](../docs/CAPACITATED_ROUTING_CERTIFICATES.md), [lineage](../evidence/capacitated-routing/lineage.json), [resume scored](../evidence/capacitated-routing/resume-scored.json), [Flow proof transfer on published inputs](../evidence/published-flow-transfer/README.md) | Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes. | Typed admission of an accepted routing receipt into the general claim ledger. |
+| `cs.flow.cyclic-min-cost` | Integral minimum-cost flow on a cyclic graph | `kernel-replay`, `engine-replay`, `gap` · [Flow proof transfer on published inputs](../evidence/published-flow-transfer/README.md) | Both kernels check an attaining flow and the universal integer lower bound on a published signed-cost cyclic network. | Reusable admission for cyclic min-cost flow certificates at broader instance sizes. |
 | `cs.routing.fixed-pairs` | Shared-capacity routing with fixed pairs | `exact-replay`, `agent-trial`, `gap` · [Fixed-pair routing evidence](../docs/FIXED_ROUTING_BOUNDS.md), [Bottleneck branch bounds for fixed routing](../docs/BOTTLENECK_ROUTING_BOUNDS.md), [Two-bottleneck branch bounds for fixed routing](../docs/TWO_BOTTLENECK_ROUTING_BOUNDS.md), [scored](../evidence/interacting-bottlenecks/scored.json) | For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or one or two capacity-one arcs. Equal bounds close the original optimum. | Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility. |
 | `cs.routing.layered-shortest-paths` | Fixed-pair vertex-disjoint routing on layered DAGs | `exact-replay`, `kernel-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md), [Exact layered routing certificates](../docs/LAYERED_ROUTING_CERTIFICATES.md), [Rotation Lock · November 29, 2026](../evidence/layered-routing-frontiers/README.md), [Cyclic-order bounds for layered routing](../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md), [Ring with Vacancies · November 29, 2026](../evidence/cyclic-order-routing/README.md), [Four-Label Reversal · November 29, 2026](../evidence/ring-triple-projection/README.md), [Reachable deviation surcharges · November 29, 2026](../evidence/ring-reachable-surcharge/README.md), [Weighted cyclic-order surcharges · November 29, 2026](../evidence/ring-weighted-surcharge/README.md), [Whole-route deviation costs · November 29, 2026](../evidence/ring-route-cost/README.md), [Vertex price certificates · November 29, 2026](../evidence/ring-vertex-prices/README.md), [Vertex price discovery · November 29, 2026](../evidence/ring-price-discovery/README.md), [Four-Crossing Price Gap · November 29, 2026](../evidence/ring-price-ceiling/README.md), [Vertex-split routing certificates](../evidence/ring-vertex-splits/README.md), [Routing bounds across forced separators](../evidence/ring-segments/README.md), [Routing bounds across ambiguous separators](../evidence/ring-separator-tables/README.md), [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, reachability, route recurrence, prices, vertex-split trees, and separator composition. Exact replay checks graph bounds, interface tables, and witnesses. | Verification of the JSON-to-Lean conversion and weighted dynamic program, finding and compressing wide separators, and small certificates for arbitrary DAGs. |
 | `cs.routing.disjoint-dag-cost-spectrum` | Signed cost counts for two fixed vertex-disjoint DAG routes | `exact-replay`, `kernel-replay` · [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md), [First-collision replay on signed DAGs](../evidence/disjoint-dag-cost-spectrum/README.md), [Low-cost replay for a signed DAG](../evidence/disjoint-dag-cost-cap/README.md), [Recover a path pair from an exact cost count](../evidence/disjoint-dag-witness/README.md), [A concrete signed DAG optimum in Lean and NanoDa](../evidence/disjoint-dag-kernel-input/README.md) | Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cutoffs, and path witnesses. Both kernels also replay concrete canonical inputs when a single price closes the signed optimum. | Concrete optimum proofs when a single price leaves a gap, broader serialized graph encodings, and reducing searches on dense tied optima. |
@@ -95,6 +100,15 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `millennium/millennium-hodge-conjecture` | `algebraic-geometry` | unsupported-adapter-gap | — |
 | `millennium/millennium-yang-mills-mass-gap` | `mathematical-physics` | unsupported-adapter-gap | — |
 | `millennium/millennium-poincare-conjecture` | `geometric-topology-known-solved` | external-review-needed | — |
+
+### Externally published min-cost flow examples
+
+[Source collection](../evidence/published-flow-transfer/freeze.json) · [Replay results](../evidence/published-flow-transfer/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `published-flow-transfer/aizu-grl-6-b-sample` | `cs.routing.capacitated-flow` | The unit-terminal DAG encoding and both kernels certify the published minimum cost of six. The feasible cost-seven flow fails both submission paths | [Counted](../evidence/published-flow-transfer/scored.json) |
+| `published-flow-transfer/pdnet-test-min` | `cs.flow.cyclic-min-cost` | The DAG checker refuses the published cyclic instance. Both kernels verify the signed optimum of minus thirty-two on the source graph | [Counted](../evidence/published-flow-transfer/scored.json) |
 
 ### Held-out shortest paths into assignment
 

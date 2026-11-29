@@ -129,7 +129,9 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 
 The [coverage key](../evidence/COVERAGE.md) lists stable problem-family IDs, evidence kinds, checked assumptions, and open gaps. It also lists IDs and outcomes from the [public math catalog](../packages/benchmarks/catalog/public-math-problem-catalog.json), [Millennium stress catalog](../packages/benchmarks/catalog/millennium-stress-test-catalog.json), and public trial packets. The [machine-readable index](../evidence/coverage.json) links to these sources for agents and other tools.
 
-The [Ocean Bennett / Truth Harness tally](../evidence/COVERAGE.md#solved-problem-tally) counts distinct published problems with checked answers or refutations. Each counted problem links to its evidence. Follow-up replays share the canonical problem key.
+The tally counts distinct published problems with checked answers or refutations. It shows in-house experiments, known public math probes, externally published benchmarks, and publicly open research problems with checked resolutions. Each counted problem links to its evidence. Follow-up replays share the canonical problem key. [Ocean Bennett / Truth Harness tally](../evidence/COVERAGE.md#solved-problem-tally)
+
+The published flow transfer keeps the original numeric data from Aizu Online Judge and a minimum-cost flow research paper. The exact DAG checker and both proof kernels agree on the Aizu optimum of 6. The cyclic example reaches −32 through the same formal arithmetic template and is outside the DAG checker's scope. [Published flow examples and controls](../evidence/published-flow-transfer/README.md)
 
 ## From a research question to a publication
 

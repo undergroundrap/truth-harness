@@ -1,0 +1,13 @@
+{
+  "aizu-grl-6-b-sample": {
+    "objective": "6",
+    "flow": [1, 1, 1, 0, 2],
+    "potential": [0, 1, 2, 3],
+    "export_bytes": 4416689
+  },
+  "pdnet-test-min": {
+    "objective": "-32",
+    "flow": [8, 6, 10, 6, 0],
+    "export_bytes": 4436797
+  }
+}
