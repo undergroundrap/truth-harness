@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 import { replayCyclicOrderRouting } from "./cyclic-order-routing-bound.mjs";
@@ -208,4 +210,44 @@ it("replays the whole-route holdouts and their disconnected and colliding contro
     status: "accepted", conclusion: "infeasible", reason: "no_independent_route", label: 2
   });
   expect(scored.rejected_witness.failure).toEqual({ condition: "witness_positions", layer: 4 });
+});
+
+it("reads a query-bound vertex price certificate through the CLI", () => {
+  const checker = fileURLToPath(new URL("./cyclic-order-routing-bound.mjs", import.meta.url));
+  const suite = JSON.parse(readFileSync(new URL("../evidence/ring-vertex-prices/suite.json", import.meta.url), "utf8"));
+  const { query, prices } = suite.cases[0];
+  const raw = JSON.stringify(query);
+  const packet = JSON.stringify({
+    schema_version: "truth-harness.layered-routing-vertex-prices.v0",
+    query_sha256: createHash("sha256").update(raw).digest("hex"),
+    prices
+  });
+  const dir = mkdtempSync(join(tmpdir(), "truth-harness-vertex-prices-"));
+  const input = join(dir, "query.json");
+  try {
+    writeFileSync(input, raw);
+    const run = spawnSync(process.execPath, [checker, "--vertex-prices", "-", input], { input: packet, encoding: "utf8" });
+    expect(run.status, run.stderr).toBe(0);
+    expect(JSON.parse(run.stdout)).toMatchObject({
+      status: "accepted", conclusion: "lower-bound", cost_floor: "0", lower_bound: "5",
+      vertex_prices: { entries: 1, total_price: "4", priced_independent_cost: "4" },
+      weighted_surcharge: { deletion_cost: "5" }
+    });
+    const duplicateStdin = spawnSync(process.execPath, [checker, "--vertex-prices", "-", "-"], { encoding: "utf8" });
+    expect(duplicateStdin.status, duplicateStdin.stderr).toBe(2);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
+it("replays the priced routes and checks altered price and witness packets", () => {
+  const root = new URL("../evidence/ring-vertex-prices/", import.meta.url);
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("replay.mjs", root))], { encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toBe(readFileSync(new URL("scored.json", root), "utf8"));
+  const scored = JSON.parse(run.stdout);
+  expect(scored.cases.map(entry => [entry.whole_route.lower_bound, entry.priced.cost_floor, entry.priced.objective]))
+    .toEqual([["1", "0", "5"], ["0", "5", "5"]]);
+  expect(Object.values(scored.rejected_prices).map(entry => entry.status)).toEqual(["rejected", "invalid", "rejected", "rejected"]);
+  expect(scored.rejected_witness.failure).toEqual({ condition: "witness_positions", layer: 1 });
 });

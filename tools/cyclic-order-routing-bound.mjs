@@ -6,6 +6,7 @@ import { boundedInput } from "./pit-witness.mjs";
 import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
 import { minimumCyclicDeletion } from "./ring-cyclic-deletion.mjs";
 import { ringArcDeviates, routeCategoryCosts } from "./ring-route-cost.mjs";
+import { readVertexPrices } from "./ring-vertex-prices.mjs";
 
 const witnessSchema = z.strictObject({
   schema_version: z.literal("truth-harness.layered-routing-witness.v0"),
@@ -95,9 +96,9 @@ function checkCostInterval(bounds, numeric, arcsChecked, lower, upper) {
   });
 }
 
-function checkWholeRouteCost(query, outgoing, width, bounds, upper) {
+function checkWholeRouteCost(query, outgoing, width, bounds, upper, prices) {
   const profiles = query.sources.map((source, label) =>
-    routeCategoryCosts(outgoing, width, source, query.targets[label]));
+    routeCategoryCosts(outgoing, width, source, query.targets[label], prices?.table));
   const arcsChecked = query.transitions.reduce((sum, arcs) => sum + arcs.length, 0);
   bounds.route_costs = {
     label_minima: profiles.map(({ ordinary, deviating }) => ({
@@ -113,7 +114,15 @@ function checkWholeRouteCost(query, outgoing, width, bounds, upper) {
   });
   const minima = profiles.map(({ ordinary, deviating }) =>
     deviating === undefined ? ordinary : minimum(ordinary, deviating));
-  const floor = minima.reduce((sum, cost) => sum + cost, 0n);
+  const pricedFloor = minima.reduce((sum, cost) => sum + cost, 0n);
+  const floor = pricedFloor - (prices?.total ?? 0n);
+  if (prices) {
+    bounds.vertex_prices = {
+      entries: prices.count,
+      total_price: String(prices.total),
+      priced_independent_cost: String(pricedFloor)
+    };
+  }
   const costs = profiles.map(({ deviating }, label) => deviating === undefined ? undefined : deviating - minima[label]);
   const premium = weightedDeletion(bounds, costs);
   if (premium === undefined) return report({
@@ -147,7 +156,8 @@ function checkWitness(query, outgoing, paths) {
 }
 
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
-  tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false, routeCostSurcharge = false
+  tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false, routeCostSurcharge = false,
+  vertexPricesRaw
 } = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
@@ -158,10 +168,18 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (widths.some(layerWidth => layerWidth !== width)) {
     return report({ status: "inapplicable", ...context, reason: "variable_layer_width" });
   }
+  let prices;
+  if (vertexPricesRaw !== undefined) {
+    prices = readVertexPrices(vertexPricesRaw, query, query_sha256);
+    if ("error" in prices) return report({ status: "invalid", ...context, error: prices.error });
+    context.price_sha256 = prices.price_sha256;
+    if ("failure" in prices) return report({ status: "rejected", ...context, failure: prices.failure });
+  }
+  const wholeRoute = routeCostSurcharge || prices !== undefined;
   const source_order = cyclicOrder(sources, width);
   const target_order = cyclicOrder(targets, width);
   const orderChanged = ordersDiffer(source_order, target_order);
-  if (!orderChanged && !routeCostSurcharge) {
+  if (!orderChanged && !wholeRoute) {
     return report({ status: "inapplicable", ...context, reason: "same_cyclic_order", source_order, target_order });
   }
   let upper;
@@ -180,7 +198,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (tripleProjection && sources.length === 4 && orderChanged) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
-  if (routeCostSurcharge) return checkWholeRouteCost(query, outgoing, width, bounds, upper);
+  if (wholeRoute) return checkWholeRouteCost(query, outgoing, width, bounds, upper, prices);
   const reachability = reachableSurcharge || weightedSurcharge
     ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))
     : undefined;
@@ -256,17 +274,27 @@ if (main) {
     ["--route-cost-surcharge", "routeCostSurcharge"]
   ]);
   const options = {};
-  while (flags.has(args[0]) && !options[flags.get(args[0])]) {
-    options[flags.get(args.shift())] = true;
+  let pricePath;
+  while (args[0]?.startsWith("--")) {
+    const flag = args[0];
+    if (flag === "--vertex-prices" && pricePath === undefined) {
+      args.shift();
+      pricePath = args.shift() ?? "";
+    } else if (flags.has(flag) && !options[flags.get(flag)]) {
+      options[flags.get(args.shift())] = true;
+    } else break;
   }
   let result;
-  if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
+  const paths = pricePath === undefined ? args : [pricePath, ...args];
+  if (args.length < 1 || args.length > 2 || paths.some(arg => !arg || arg.startsWith("--")) ||
+    paths.filter(arg => arg === "-").length > 1) {
     result = report({
       status: "invalid",
-      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] <query.json|-> [witness.json|-]"
+      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] [--vertex-prices prices.json|-] <query.json|-> [witness.json|-]"
     });
   } else {
     try {
+      if (pricePath !== undefined) options.vertexPricesRaw = await boundedInput(pricePath);
       result = replayCyclicOrderRouting(await boundedInput(args[0]),
         args.length === 2 ? await boundedInput(args[1]) : undefined, options);
     } catch {

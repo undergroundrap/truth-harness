@@ -1,0 +1,316 @@
+{
+  "status": "replayed",
+  "suite_sha256": "6e659aaadb97ec09a45ce09a7cea75565e70e2a7ba7f0742b14a982b9d93e0d2",
+  "cases": [
+    {
+      "id": "priced-clockwise-swap",
+      "frontier_state_entries": 68,
+      "frontier_certificate_bytes": 1134,
+      "witness_bytes": 201,
+      "vertex_price_certificate_bytes": 170,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+        "certificate_sha256": "5e857bcff2bc713f4447cd1a09ff2b84feed948c9ac2247957fe1da08893d365",
+        "frontier_sizes": [
+          1,
+          2,
+          6,
+          11,
+          16,
+          16,
+          16
+        ],
+        "conclusion": "optimal",
+        "objective": "5",
+        "lower_bound": "5"
+      },
+      "whole_route": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+        "witness_sha256": "9eae78177e2d4feb21a32230b15b799aa64e8ebe7717efedc8d6ce4ff373a358",
+        "source_order": [
+          0,
+          1,
+          2
+        ],
+        "target_order": [
+          0,
+          2,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": "0",
+              "deviating": null
+            },
+            {
+              "ordinary": "0",
+              "deviating": null
+            },
+            {
+              "ordinary": "0",
+              "deviating": "1"
+            }
+          ],
+          "arc_relaxations": 77
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0,
+            1
+          ],
+          "deletion_cost": "1",
+          "anchored_states": 9,
+          "rank_comparisons": 3
+        },
+        "cost_floor": "0",
+        "lower_bound": "1",
+        "upper_bound": "5",
+        "arcs_checked": 45,
+        "conclusion": "bounded"
+      },
+      "priced": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+        "price_sha256": "aada67db8a4c7c2f0344767afea9425d9e5aea0fd96d678d7a77f2af9e866017",
+        "witness_sha256": "9eae78177e2d4feb21a32230b15b799aa64e8ebe7717efedc8d6ce4ff373a358",
+        "source_order": [
+          0,
+          1,
+          2
+        ],
+        "target_order": [
+          0,
+          2,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": "4",
+              "deviating": null
+            },
+            {
+              "ordinary": "0",
+              "deviating": null
+            },
+            {
+              "ordinary": "0",
+              "deviating": "5"
+            }
+          ],
+          "arc_relaxations": 77
+        },
+        "vertex_prices": {
+          "entries": 1,
+          "total_price": "4",
+          "priced_independent_cost": "4"
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0,
+            1
+          ],
+          "deletion_cost": "5",
+          "anchored_states": 9,
+          "rank_comparisons": 3
+        },
+        "cost_floor": "0",
+        "lower_bound": "5",
+        "upper_bound": "5",
+        "arcs_checked": 45,
+        "conclusion": "optimal",
+        "objective": "5"
+      }
+    },
+    {
+      "id": "same-order-shared-vertex",
+      "frontier_state_entries": 3,
+      "frontier_certificate_bytes": 203,
+      "witness_bytes": 169,
+      "vertex_price_certificate_bytes": 170,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "312c629d7999c41b2f006d9ea42ae3edefa92e0825d2f6564ec9390fecdc1bd6",
+        "certificate_sha256": "4456df10e72f5de84dc77c1631950f381751e51ab682c68d77d5a00c34be12c0",
+        "frontier_sizes": [
+          1,
+          1,
+          1
+        ],
+        "conclusion": "optimal",
+        "objective": "5",
+        "lower_bound": "5"
+      },
+      "whole_route": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "312c629d7999c41b2f006d9ea42ae3edefa92e0825d2f6564ec9390fecdc1bd6",
+        "witness_sha256": "15fb748cb73b23b629d8e521ea589f19c8aff8fa990db155026a9947f14be495",
+        "source_order": [
+          0,
+          1
+        ],
+        "target_order": [
+          0,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": "5",
+              "deviating": "0"
+            },
+            {
+              "ordinary": null,
+              "deviating": "0"
+            }
+          ],
+          "arc_relaxations": 8
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0
+          ],
+          "deletion_cost": "0",
+          "anchored_states": 4,
+          "rank_comparisons": 0
+        },
+        "cost_floor": "0",
+        "lower_bound": "0",
+        "upper_bound": "5",
+        "arcs_checked": 6,
+        "conclusion": "bounded"
+      },
+      "priced": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "312c629d7999c41b2f006d9ea42ae3edefa92e0825d2f6564ec9390fecdc1bd6",
+        "price_sha256": "b3c478856b84fe18483acf33a012966ecfd117d4159782a56da8589bef0e6a81",
+        "witness_sha256": "15fb748cb73b23b629d8e521ea589f19c8aff8fa990db155026a9947f14be495",
+        "source_order": [
+          0,
+          1
+        ],
+        "target_order": [
+          0,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": "5",
+              "deviating": "5"
+            },
+            {
+              "ordinary": null,
+              "deviating": "5"
+            }
+          ],
+          "arc_relaxations": 8
+        },
+        "vertex_prices": {
+          "entries": 1,
+          "total_price": "5",
+          "priced_independent_cost": "10"
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0
+          ],
+          "deletion_cost": "0",
+          "anchored_states": 4,
+          "rank_comparisons": 0
+        },
+        "cost_floor": "5",
+        "lower_bound": "5",
+        "upper_bound": "5",
+        "arcs_checked": 6,
+        "conclusion": "optimal",
+        "objective": "5"
+      }
+    }
+  ],
+  "rejected_prices": {
+    "wrong_query": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+      "price_sha256": "a599d3427ef4b90ab5f40bdc7aa7d1642dc7e79489c8cc4e7fa5197e56d0335f",
+      "failure": {
+        "condition": "price_query_digest_mismatch"
+      }
+    },
+    "negative_amount": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "invalid",
+      "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+      "error": "invalid_vertex_price_shape"
+    },
+    "duplicate_position": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+      "price_sha256": "394bad12ead6eddb15a47382b23f0af864ffbf65f33f28d170c04133ae69a50a",
+      "failure": {
+        "condition": "duplicate_price_vertex",
+        "layer": 1,
+        "vertex": 4
+      }
+    },
+    "source_layer": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+      "price_sha256": "37057a35ea36e112ab6adcb2158a5ee829f7cb4e7d04dc0530e69f1f6fba96df",
+      "failure": {
+        "condition": "price_vertex_out_of_range",
+        "layer": 0,
+        "vertex": 4
+      }
+    }
+  },
+  "rejected_witness": {
+    "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+    "scope": "fixed-pair-layered-routing-cyclic-order-change",
+    "proof_checker_backed": false,
+    "status": "rejected",
+    "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+    "price_sha256": "aada67db8a4c7c2f0344767afea9425d9e5aea0fd96d678d7a77f2af9e866017",
+    "witness_sha256": "e1e9ecbdd0bc4cf847c89852f31a3f0b267ccdc3523cd2efba6058b7afd01d41",
+    "failure": {
+      "condition": "witness_positions",
+      "layer": 1
+    }
+  }
+}

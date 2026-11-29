@@ -21,6 +21,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Paid-arc reachability](CYCLIC_ORDER_ROUTING_BOUNDS.md#reachable-deviation-surcharges) | Every arc used by a typed path passes both its own source-prefix and target-suffix reachability tests. |
 | [Weighted cyclic-order bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#weighted-cyclic-order-surcharges) | A changed projected triple forces a deviation. Agreement on all retained triples is equivalent to agreement from one retained anchor. |
 | [Whole-route category bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#whole-route-surcharges) | The layered two-state cost recurrence bounds the paid cost of every typed prefix in its own deviation category. |
+| [Vertex price deduction](CYCLIC_ORDER_ROUTING_BOUNDS.md#vertex-price-certificates) | A collision-free family pays each nonnegative arrival price at most once. Subtracting the full price sum transfers the priced lower bound to the original graph. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -40,6 +41,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Reachable deviation surcharges | Filtering the unusable cheap arc closes **[18, 22]** at **22** for both endpoint controls. A usable cheap arc gives **[18, 20]** and is retained. [Replay comparison](../evidence/ring-reachable-surcharge/README.md) |
 | Weighted deviations | Label-specific surcharges close **[8, 15]** at **15** and **[21, 27]** at **27** on two new cases. They also close the earlier usable cheap arc at **20**. [Replay comparison](../evidence/ring-weighted-surcharge/README.md) |
 | Whole-route deviation costs | Two-state individual route costs close **[2, 7]** at **7** and **[7, 11]** at **11**, with signed weights and zero joint-state enumeration. [Replay comparison](../evidence/ring-route-cost/README.md) |
+| Vertex price certificates | Combining price and order constraints closes **[1, 5]** at **5** on a new swap. A same-order shared vertex also closes at **5**. [Replay comparison](../evidence/ring-vertex-prices/README.md) |
 
 ## What agents demonstrated
 

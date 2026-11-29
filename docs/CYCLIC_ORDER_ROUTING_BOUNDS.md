@@ -67,6 +67,7 @@ $packet = '.truth-harness/proofs/ring-graph-example'
 
 ```text
 node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] [--route-cost-surcharge] <query.json> [witness.json]
+node tools/cyclic-order-routing-bound.mjs --vertex-prices prices.json <query.json> [witness.json]
 ```
 
 The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256` for the exact UTF-8 query bytes and `paths`, one array of layer positions per pair in source order. Replay checks the endpoints, arc existence, per-layer disjointness, and exact total cost. Each input is limited to 64 KiB. One input may be `-` for stdin.
@@ -139,4 +140,21 @@ $ring = 'docs/examples/lean-ring-order'
 $packet = '.truth-harness/proofs/ring-route-category'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_route_category_lower_bound -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_route_category_lower_bound -Packet $packet
+```
+
+## Vertex price certificates
+
+A price packet has schema version `truth-harness.layered-routing-vertex-prices.v0`, the query's `query_sha256`, and a `prices` array of `[arrivalLayer, position, amount]` tuples. Prices are nonnegative decimal integer strings. Layers run from 1 through the final layer, and positions must be within the layer's width. Each vertex may occur once. Unlisted vertices have price zero. Use one stdin input at most across the query, witness, and price packet.
+
+With `--vertex-prices`, the checker adds a vertex's price to every incoming arc in the whole-route calculation. It applies weighted cyclic deletion to the resulting per-route costs, then subtracts the sum of all supplied prices once. A feasible family pays each vertex price at most once, so the adjusted lower bound minus the full price sum remains a lower bound for the original graph. The optional witness is checked at original arc costs. This includes same-order inputs. The receipt binds the price bytes by hash and shows the priced independent cost before deduction. The price-adjusted independent bound is reported as `cost_floor`, with the cyclic-order term recorded separately.
+
+This is a Lagrangian relaxation of the vertex capacity constraints, composed with the ring's cyclic-order restriction. Fisher gives the general bounding method, and Lam and colleagues study single-agent pricing for a multi-agent path-finding solver. The ring checker permits routes to cross between layers and enforces distinct occupied vertices at each layer. [Fisher on Lagrangian relaxation](https://pubsonline.informs.org/doi/10.1287/mnsc.27.1.1) · [Lam et al. on path pricing](https://ed-lam.com/papers/bcpmapf2022.pdf) · [Frozen composition cases](../evidence/ring-vertex-prices/README.md)
+
+Lean and NanoDa check the price-deduction inequality for every typed collision-free path family with a valid bound on its priced cost. The JavaScript receipt checks the serialized price and witness bindings and recomputes the numeric bound. [Acceptance receipt](../evidence/ring-vertex-prices/kernel-vertex-price-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-vertex-prices'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_vertex_price_discount_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_vertex_price_discount_lower_bound -Packet $packet
 ```

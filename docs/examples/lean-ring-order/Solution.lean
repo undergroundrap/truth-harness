@@ -743,3 +743,72 @@ theorem ring_route_category_lower_bound {width length routes : Nat}
     | some bound =>
       have atMost := (List.min?_eq_some_iff.mp scanned).2 _ candidate
       exact ⟨bound, rfl, Int.le_trans atMost (Int.add_le_add_right below arc.cost)⟩
+
+private theorem indexed_vertices_nodup {n m : Nat} (f : Fin n → Fin m)
+    (injective : Function.Injective f) : (List.ofFn f).Nodup := by
+  rw [List.nodup_iff_eq_of_getElem_eq]
+  intro i j _ _ equal
+  simp only [List.getElem_ofFn] at equal
+  exact congrArg Fin.val (injective equal)
+
+private theorem sum_filtered_prices_le {α : Type} (price : α → Int) (nonnegative : ∀ v, 0 ≤ price v)
+    (present : α → Bool) (vertices : List α) :
+    ((vertices.filter present).map price).sum ≤ (vertices.map price).sum := by
+  induction vertices with
+  | nil => simp
+  | cons head tail previous =>
+    have headPrice := nonnegative head
+    cases choose : present head <;> simp [choose] <;> omega
+
+private theorem sum_arrival_prices_le {width routes : Nat} (arrival : Fin routes → Fin width)
+    (distinct : Function.Injective arrival) (price : Fin width → Int)
+    (nonnegative : ∀ v, 0 ≤ price v) :
+    (List.ofFn fun i => price (arrival i)).sum ≤ (List.ofFn price).sum := by
+  let picked := List.ofFn arrival
+  let all := List.ofFn (id : Fin width → Fin width)
+  let present (v : Fin width) : Bool := decide (v ∈ picked)
+  have unique : all.Nodup := indexed_vertices_nodup id (fun {_ _} equal => equal)
+  have filtered : (all.filter present).Nodup := unique.sublist List.filter_sublist
+  have same : picked.Perm (all.filter present) := by
+    apply (List.perm_ext_iff_of_nodup (indexed_vertices_nodup arrival distinct) filtered).mpr
+    intro vertex
+    constructor
+    · intro selected
+      exact List.mem_filter.mpr ⟨List.mem_ofFn.mpr ⟨vertex, rfl⟩, decide_eq_true_eq.mpr selected⟩
+    · intro selected
+      simpa only [present, decide_eq_true_eq] using (List.mem_filter.mp selected).2
+  have pricesEqual := (same.map price).foldr_eq' (fun x _ y _ z => Int.add_left_comm y x z) 0
+  have filteredPrices := sum_filtered_prices_le price nonnegative present all
+  change (picked.map price).sum = ((all.filter present).map price).sum at pricesEqual
+  have mapsLe : (picked.map price).sum ≤ (all.map price).sum := pricesEqual ▸ filteredPrices
+  simpa only [picked, all, List.map_ofFn, Function.comp_def, id] using mapsLe
+
+theorem ring_vertex_price_discount_lower_bound {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (price : Fin length → Fin width → Int) (lower : Int)
+    (nonnegative : ∀ t v, 0 ≤ price t v)
+    (pricedLower : lower ≤ ringScheduleCost
+      (fun t i => (paths.move t i).cost + price t (paths.move t i).destination)) :
+    lower - ringScheduleCost price ≤ ringPaidCost paths := by
+  let costs (t : Fin length) (i : Fin routes) := (paths.move t i).cost
+  let fees (t : Fin length) (i : Fin routes) := price t (paths.move t i).destination
+  have distinct (t : Fin length) : Function.Injective (fun i => (paths.move t i).destination) := by
+    intro i j equal
+    apply Classical.byContradiction
+    intro different
+    exact paths.disjoint t.val t.isLt i j different
+      ((paths.legal t i).2.2.symm.trans (equal.trans (paths.legal t j).2.2))
+  have rowFees (t : Fin length) : (List.ofFn (fees t)).sum ≤ (List.ofFn (price t)).sum :=
+    sum_arrival_prices_le (fun i => (paths.move t i).destination) (distinct t) (price t) (nonnegative t)
+  have totalFees : ringScheduleCost fees ≤ ringScheduleCost price :=
+    (summed_floor (fun t => (List.ofFn (price t)).sum) (fun t => (List.ofFn (fees t)).sum) rowFees).1
+  have rows : (fun t => (List.ofFn fun i => costs t i + fees t i).sum) =
+      (fun t => (List.ofFn (costs t)).sum + (List.ofFn (fees t)).sum) :=
+    funext fun t => sum_ofFn_add (costs t) (fees t)
+  have priced : ringScheduleCost (fun t i => costs t i + fees t i) =
+      ringPaidCost paths + ringScheduleCost fees := by
+    unfold ringPaidCost ringScheduleCost
+    rw [rows, sum_ofFn_add]
+  have paid : lower ≤ ringPaidCost paths + ringScheduleCost fees := priced ▸ pricedLower
+  omega

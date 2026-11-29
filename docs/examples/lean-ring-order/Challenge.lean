@@ -234,3 +234,13 @@ theorem ring_route_category_lower_bound {width length routes : Nat}
     ∃ lower, ringRouteMin graph (paths.positions 0 label) layer (paths.positions layer label)
       (ringPaidPrefix paths label layer).2 = some lower ∧ lower ≤ (ringPaidPrefix paths label layer).1 := by
   sorry
+
+theorem ring_vertex_price_discount_lower_bound {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (price : Fin length → Fin width → Int) (lower : Int)
+    (nonnegative : ∀ t v, 0 ≤ price t v)
+    (pricedLower : lower ≤ ringScheduleCost
+      (fun t i => (paths.move t i).cost + price t (paths.move t i).destination)) :
+    lower - ringScheduleCost price ≤ ringPaidCost paths := by
+  sorry
