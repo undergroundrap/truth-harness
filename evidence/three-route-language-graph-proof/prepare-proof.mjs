@@ -77,6 +77,59 @@ const theorem = [
   "      witness.cost = canonicalRegularCost ∧ RegularWireOptimal query witness := by"
 ].join("\n");
 
+function renderSplitFrames(query, plan, originalStages) {
+  const frames = plan.blocks.map((_, index) => "frameQuery" + index);
+  const tails = plan.blocks.map((_, index) => "tailBridges" + index);
+  const bridges = plan.separators.map((_, index) => "planBridge" + index);
+  const bridgeDefs = plan.separators.map(({ cut, crossings }, index) =>
+    "private def " + bridges[index] + " : RWGraphBridge := ⟨" + [cut, ...crossings.map(arc)].join(", ") + "⟩");
+  const tailDefs = [...tails.entries()].reverse().map(([index, name]) =>
+    "private def " + name + " : List RWGraphBridge := " +
+      (index === tails.length - 1 ? "[]" : bridges[index] + " :: " + tails[index + 1]));
+  const frameDefs = plan.blocks.map(({ offset, query: block }, index) => {
+    if (index === 0) return "private def " + frames[index] + " : RegularWireQuery := regularQuery";
+    const [source0, source1, source2] = block.sources.map(vertex => vertex + offset);
+    const edges = query.edges.filter(edge => edge[0] >= offset).map(arc);
+    return "private def " + frames[index] + " : RegularWireQuery :=\n" +
+      "  { regularQuery with source0 := " + source0 + ", source1 := " + source1 + ", source2 := " + source2 +
+      ", edges := " + list(edges) + " }";
+  });
+  const checks = [...frames.entries()].reverse().flatMap(([index, frame]) => {
+    const tail = tails[index], nextFrame = frames[index + 1], nextTail = tails[index + 1];
+    const bridge = bridges[index], next = index + 1;
+    const closure = "private theorem stageClosure" + index + " : rwGraphStages " + frame + " " + tail +
+      " = " + list(originalStages.slice(index)) + " :=";
+    const planCheck = "private theorem planAllowed" + index + " : rwGraphPlanCheck " + frame + " " + tail + " = true :=";
+    if (!bridge) return [closure + " rfl", planCheck + " rfl"];
+    return [
+      "set_option maxRecDepth 8192 in",
+      "private theorem leftBound" + index + " : rwGraphLeft " + frame + " " + bridge + " = blockQuery" + index + " := rfl",
+      "set_option maxRecDepth 8192 in",
+      "private theorem rightBound" + index + " : rwGraphRight " + frame + " " + bridge + " = " + nextFrame + " := rfl",
+      "set_option maxRecDepth 8192 in",
+      closure + " by",
+      "  change ((fun state => (rwJointLocal (rwGraphLeft " + frame + " " + bridge + ") state).map " +
+        "(rwGraphBridgeMove " + frame + " " + bridge + ")) :: " +
+        "rwGraphStages (rwGraphRight " + frame + " " + bridge + ") " + nextTail + ") = _",
+      "  rw [leftBound" + index + ", rightBound" + index + ", stageClosure" + next + "]",
+      "  rfl",
+      "set_option maxRecDepth 8192 in",
+      "set_option maxHeartbeats 2000000 in",
+      "private theorem cutAllowed" + index + " : rwBridgeChecks " + frame + " " + bridge + " = true := by decide +kernel",
+      planCheck + " by",
+      "  change (rwBridgeChecks " + frame + " " + bridge + " && rwGraphPlanCheck (rwGraphRight " + frame + " " +
+        bridge + ") " + nextTail + ") = true",
+      "  rw [cutAllowed" + index + ", rightBound" + index + ", planAllowed" + next + "]",
+      "  rfl"
+    ];
+  });
+  return {
+    defs: [...bridgeDefs, ...tailDefs, "private def bridgePlan : List RWGraphBridge := " + tails[0], ...frameDefs],
+    checks,
+    moves: bridges.map((bridge, index) => "rwGraphBridgeMove " + frames[index] + " " + bridge)
+  };
+}
+
 export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false } = {}) {
   const input = inspectRegularWireOptimumInputs(raw, witnessRaw);
   if (input.failure) throw new Error(input.failure.condition);
@@ -93,6 +146,8 @@ export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false
   const later = list(layerNames.slice(1));
   const stageNames = plan.blocks.map((_, index) => "stage" + index);
   const originalStages = plan.blocks.map((_, index) => "originalStage" + index);
+  // Check each slice separately when the nested graph restrictions grow.
+  const frames = plan.blocks.length > 8 ? renderSplitFrames(query, plan, originalStages) : undefined;
   const stageType = "RWGraphPhase → List (RWGraphPhase × Int)";
   const chunks = Array.from({ length: 9 }, (_, index) => states.slice(3 * index, 3 * index + 3).map(pack));
   const chunkNames = chunks.map((_, index) => "phaseChunk" + index);
@@ -105,7 +160,8 @@ export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false
     const bridge = plan.separators[index];
     const wordList = "localWords" + index;
     const literalWord = ({ vertices, labels, cost }) => "⟨" + [list(vertices), list(labels.map(j)), int(cost)].join(", ") + "⟩";
-    const bridgeMove = bridge ? "rwGraphBridgeMove regularQuery " + "⟨" + [bridge.cut, ...bridge.crossings.map(arc)].join(", ") + "⟩" : null;
+    const bridgeMove = bridge ? (frames?.moves[index] ??
+      "rwGraphBridgeMove regularQuery ⟨" + [bridge.cut, ...bridge.crossings.map(arc)].join(", ") + "⟩") : null;
     return [
       "private def " + local + " : RegularWireQuery :=",
       "  { regularQuery with source0 := " + source0 + ", source1 := " + source1 + ", source2 := " + source2 +
@@ -142,17 +198,19 @@ export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false
     ];
   });
   decoded.push(
-    "private def bridgePlan : List RWGraphBridge := " + list(plan.separators.map(({ cut, crossings }) =>
-      "⟨" + [cut, ...crossings.map(arc)].join(", ") + "⟩")),
+    ...(frames?.defs ?? ["private def bridgePlan : List RWGraphBridge := " + list(plan.separators.map(({ cut, crossings }) =>
+      "⟨" + [cut, ...crossings.map(arc)].join(", ") + "⟩"))]),
     ...layers.map((row, index) => "private def " + layerNames[index] + " (state : RWGraphPhase) : Option Int :=\n" +
       "  (" + list(row.map(value => value === null ? "none" : "some " + int(value))) + " : List (Option Int))[state.val]?.getD none"),
     ...stageEquations,
+    ...(frames?.checks ?? []),
     ...chunks.map((chunk, index) => "private def " + chunkNames[index] + " : List RWGraphPhase := " + list(chunk)),
     "private theorem phaseDomain : List.finRange 27 = " + chunkNames.join(" ++ ") + " := rfl",
     ...cellProofs,
     "set_option maxRecDepth 8192 in",
     "private theorem stagesBound : rwGraphStages regularQuery bridgePlan = " + list(stageNames) + " := by",
-    "  have original : rwGraphStages regularQuery bridgePlan = " + list(originalStages) + " := rfl",
+    "  have original : rwGraphStages regularQuery bridgePlan = " + list(originalStages) +
+      " := " + (frames ? "stageClosure0" : "rfl"),
     "  simpa only [" + stageNames.map(stage => stage + "_link").join(", ") + "] using original",
     "private theorem tableSound : rwBellmanCheck rwGraphDone (rwGraphStages regularQuery bridgePlan) (hintLayer0 :: " + later + ") = true := by",
     "  rw [stagesBound]",
@@ -160,7 +218,8 @@ export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false
     "  decide"
   );
   proof.push(
-    "  · exact rw_graph_bellman_lower regularQuery bridgePlan (by decide) (by decide) (by decide) (by decide) (by decide)",
+    "  · exact rw_graph_bellman_lower regularQuery bridgePlan (by decide) " +
+      (frames ? "planAllowed0" : "(by decide)") + " (by decide) (by decide) (by decide)",
     "      hintLayer0 " + later + " tableSound " + int(witness.cost) + " (by decide)"
   );
   const models = new URL("../../docs/examples/lean-three-route-wire/", import.meta.url);
@@ -171,8 +230,9 @@ export function prepareGraphOptimum(raw, witnessRaw, cuts, { corruptRoot = false
   }).join("\n\n");
   const common = commonModel + "\n\n" + trusted.join("\n") + "\n\n";
   const challenge_source = common + theorem + "\n  sorry\n";
+  const decisionPrefix = frames ? "by decide" : ":= by decide";
   const solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") +
-    decoded.join("\n") + "\n\n" + theorem + "\n" + proof.join("\n").replaceAll(":= by decide", ":= by decide +kernel") + "\n";
+    decoded.join("\n") + "\n\n" + theorem + "\n" + proof.join("\n").replaceAll(decisionPrefix, decisionPrefix + " +kernel") + "\n";
   return { theorem: "three_wire_language_separator_optimum", metrics, layers, challenge_sha256: hash(challenge_source),
     solution_sha256: hash(solution_source), challenge_source, solution_source };
 }

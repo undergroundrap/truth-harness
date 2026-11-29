@@ -1,0 +1,11 @@
+{
+  "initial_proof": {
+    "stage": "export",
+    "status": "failed",
+    "exit": 137
+  },
+  "per_cut_export_bytes": [
+    12810055,
+    12808209
+  ]
+}

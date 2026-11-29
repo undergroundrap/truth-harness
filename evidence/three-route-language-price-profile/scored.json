@@ -1,0 +1,1098 @@
+{
+  "status": "replayed",
+  "suite_sha256": "1b05d5c3a8195490b6bef33b9ef25b2868382777e63124ceec41f5e71c6e296c",
+  "cases": [
+    {
+      "id": "ten-block-marked-fare-base",
+      "vertices": 120,
+      "optimum": "-100",
+      "optimal_count": "1024",
+      "query_sha256": "85cfb18a7f8c85020a165d17476ed13c2060614028a1d33f03b63112b6c1988e",
+      "witness_sha256": "15c7963abe4d380b1d9eba417dc15723dc9e359f9e66bfea7956093f8aa308de",
+      "direct": {
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 594,
+          "suffix_transition_checks": 711,
+          "pruned_by_cost": 131,
+          "candidate_cost_checks": 845,
+          "successor_bundles": 842,
+          "expanded_states": 556,
+          "peak_pending_states": 24,
+          "peak_pending_coefficients": 24,
+          "peak_row_support": 2,
+          "physical_collisions_pruned": 120
+        },
+        "certificate_sha256": "5a814efa290bbe3db089763a9ea1e768701cf50bd0dfef6a769ac43de5fdc336"
+      },
+      "baseline": {
+        "term_budget": 1024,
+        "block_count": 10,
+        "block_runs": 10,
+        "block_coefficient_updates": 970,
+        "convolution_updates": 70,
+        "output_updates": 1,
+        "discarded_by_suffix_floor": 60,
+        "peak_block_pending_coefficients": 21,
+        "peak_transfer_states": 1,
+        "peak_transfer_coefficients": 1,
+        "ordered_bound_trials": 272,
+        "ordered_bound_cells": 64
+      },
+      "reused": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "85cfb18a7f8c85020a165d17476ed13c2060614028a1d33f03b63112b6c1988e",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 83,
+            "crossings": [
+              [
+                81,
+                84,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                82,
+                85,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                83,
+                86,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 95,
+            "crossings": [
+              [
+                93,
+                96,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                94,
+                97,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                95,
+                98,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 107,
+            "crossings": [
+              [
+                105,
+                108,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                106,
+                109,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                107,
+                110,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-18",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          3,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          3,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-17"
+            },
+            "unconditioned_floor": "-16"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "2"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-27"
+            },
+            "unconditioned_floor": "-26"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "18"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "34"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-41"
+            },
+            "unconditioned_floor": "-40"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "258"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 84,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "65538"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 96,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "9007199254740995"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 108,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "18014398509481988"
+            },
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 10,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 70,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 60,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 272,
+          "ordered_bound_cells": 64,
+          "price_profile_replays": 1,
+          "price_profile_blocks": 10,
+          "price_profile_terms": 70
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "85cfb18a7f8c85020a165d17476ed13c2060614028a1d33f03b63112b6c1988e",
+          "at_most": "-100",
+          "disjoint": [
+            [
+              "-100",
+              "1024"
+            ]
+          ]
+        },
+        "certificate_sha256": "5a814efa290bbe3db089763a9ea1e768701cf50bd0dfef6a769ac43de5fdc336",
+        "unconditioned_floor": "-100",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-100"
+        },
+        "triple_count_at_or_below": "1024",
+        "conclusion": "optimal",
+        "objective": "-100",
+        "optimal_count": "1024"
+      },
+      "below": {
+        "lower_bound": "-100",
+        "convolution_updates": 0
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 10,
+          "local_tuple_checks": 270,
+          "local_disjoint_tuples": 130,
+          "min_plus_trials": 3003
+        },
+        "challenge_sha256": "db9d8debbf55b3099cfdc337c30381d4523f89c66ce6e2fb7304472251ffc40c",
+        "solution_sha256": "4ef29532b1dcc95d767e9f1c6246c50962387381970c1b48af8a4d4548286774"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "db9d8debbf55b3099cfdc337c30381d4523f89c66ce6e2fb7304472251ffc40c",
+        "submitted_source_sha256": "4ef29532b1dcc95d767e9f1c6246c50962387381970c1b48af8a4d4548286774",
+        "challenge_export_sha256": "0315d723c32ff4e23068f39cb9f3ea451c91ceadc4ad3cabb4959d4e9e02884c",
+        "solution_export_sha256": "67e26203f5b6047f3f00211f9e5d5b093a20caed3c5ad35eaacc6be53c4338c4",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        67993,
+        189366
+      ],
+      "export_bytes": 12810055
+    },
+    {
+      "id": "ten-block-marked-fare-after-reset",
+      "vertices": 120,
+      "optimum": "-94",
+      "optimal_count": "1024",
+      "query_sha256": "7457172f8f7625e5eab6b89604446ad63faedc9d933c0eac1ed15bda1ba12755",
+      "witness_sha256": "9b9e85e5cad235cb22e71ff528f394af07605cae77cfc20239a05b8bd4afdcab",
+      "direct": {
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 2072,
+          "suffix_transition_checks": 711,
+          "pruned_by_cost": 289,
+          "candidate_cost_checks": 2749,
+          "successor_bundles": 2250,
+          "expanded_states": 1547,
+          "peak_pending_states": 60,
+          "peak_pending_coefficients": 82,
+          "peak_row_support": 4,
+          "physical_collisions_pruned": 388
+        },
+        "certificate_sha256": "e35bb54be9c7d55ac1c69bd3b755626d505fb82e8f5d5715f88836a031e44c83"
+      },
+      "baseline": {
+        "term_budget": 1024,
+        "block_count": 10,
+        "block_runs": 10,
+        "block_coefficient_updates": 970,
+        "convolution_updates": 70,
+        "output_updates": 1,
+        "discarded_by_suffix_floor": 60,
+        "peak_block_pending_coefficients": 21,
+        "peak_transfer_states": 1,
+        "peak_transfer_coefficients": 1,
+        "ordered_bound_trials": 284,
+        "ordered_bound_cells": 70
+      },
+      "reused": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "7457172f8f7625e5eab6b89604446ad63faedc9d933c0eac1ed15bda1ba12755",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 83,
+            "crossings": [
+              [
+                81,
+                84,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                82,
+                85,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                83,
+                86,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 95,
+            "crossings": [
+              [
+                93,
+                96,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                94,
+                97,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                95,
+                98,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 107,
+            "crossings": [
+              [
+                105,
+                108,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                106,
+                109,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                107,
+                110,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-18",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          3,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          3,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-17"
+            },
+            "unconditioned_floor": "-16"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "2"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-27"
+            },
+            "unconditioned_floor": "-26"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "18"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "34"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "-41"
+            },
+            "unconditioned_floor": "-40"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "258"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 84,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "65538"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 96,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "9007199254740995"
+            },
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 108,
+            "query_sha256": "4069a0f04e7f4df0df36282aa055b7dc04d32fe3fd939fa6728a98b7f3a8533f",
+            "signatures": 4,
+            "price_profile": {
+              "arc": [
+                1,
+                10
+              ],
+              "signed_span": "31",
+              "tagged_cost": "63",
+              "actual_cost": "18014398509481988"
+            },
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 10,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 70,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 60,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 284,
+          "ordered_bound_cells": 70,
+          "price_profile_replays": 1,
+          "price_profile_blocks": 10,
+          "price_profile_terms": 70
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "7457172f8f7625e5eab6b89604446ad63faedc9d933c0eac1ed15bda1ba12755",
+          "at_most": "-94",
+          "disjoint": [
+            [
+              "-94",
+              "1024"
+            ]
+          ]
+        },
+        "certificate_sha256": "e35bb54be9c7d55ac1c69bd3b755626d505fb82e8f5d5715f88836a031e44c83",
+        "unconditioned_floor": "-100",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-94"
+        },
+        "triple_count_at_or_below": "1024",
+        "conclusion": "optimal",
+        "objective": "-94",
+        "optimal_count": "1024"
+      },
+      "below": {
+        "lower_bound": "-94",
+        "convolution_updates": 0
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 10,
+          "local_tuple_checks": 270,
+          "local_disjoint_tuples": 130,
+          "min_plus_trials": 3081
+        },
+        "challenge_sha256": "f4500dd4105bf11262c8829198d206fd105c9ad6dba76f1bcdd39611b6cec0ec",
+        "solution_sha256": "cd05cebda6f6e014f56c2555d5284a459c995f96311c0fd1da144f44c1841b4d"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "f4500dd4105bf11262c8829198d206fd105c9ad6dba76f1bcdd39611b6cec0ec",
+        "submitted_source_sha256": "cd05cebda6f6e014f56c2555d5284a459c995f96311c0fd1da144f44c1841b4d",
+        "challenge_export_sha256": "71a85b0e9780f27a4a0e07a4963b1adfce5d99e1726f5041e58b21fa27a4c4dd",
+        "solution_export_sha256": "b394b7274984a37defc6517aa0e0e86bb68a73aae8434ed23d20a1ed41795efe",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        67991,
+        189254
+      ],
+      "export_bytes": 12808209
+    }
+  ],
+  "encoding": {
+    "schema_version": "truth-harness.lean-export-proof.v0",
+    "status": "accepted",
+    "trust": "proved",
+    "proof_checker_backed": true,
+    "scope": "trusted-formal-statement-and-accepted-export",
+    "theorem": "rw_marked_price_replay",
+    "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+    "challenge_sha256": "49de1433a96f1d13249c2dd5b626f3986c7383d8d3c13a620e9f325dc298d117",
+    "submitted_source_sha256": "fb44932affc192dfff9f0a39d04346dccbd04f1d4ee7bc9f1930c7dcadcda223",
+    "challenge_export_sha256": "915dc1eb42d57085862fdd21b945edb056f96cfcdf062afec69e39d59ea47c99",
+    "solution_export_sha256": "9b31505374e8c2d4ea9b636b6710685953a008eae6d2b5d011cd331ede68b7cc",
+    "kernels": [
+      "lean",
+      "nanoda"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "controls": {
+    "second_changing_fee": {
+      "price_profile_blocks": 0,
+      "certificate_sha256": "acf8cad257a1f82f20b1300c509af9b3826c52511296ca28a34f307818cd5858",
+      "result": "accepted"
+    },
+    "original_export": {
+      "stage": "export",
+      "status": "failed",
+      "exit": 137
+    }
+  }
+}
