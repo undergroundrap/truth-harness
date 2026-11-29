@@ -1,0 +1,254 @@
+{
+  "status": "replayed",
+  "comparison": [
+    {
+      "prefixComparators": 46,
+      "maxComparators": 51,
+      "arm": "cold",
+      "status": "candidate",
+      "rounds": 6,
+      "transitions": 5961,
+      "processMillis": 6,
+      "cgroupPeakBytes": 13279232
+    },
+    {
+      "prefixComparators": 46,
+      "maxComparators": 51,
+      "arm": "reuse",
+      "status": "candidate",
+      "rounds": 2,
+      "transitions": 5260,
+      "processMillis": 5,
+      "cgroupPeakBytes": 13189120
+    },
+    {
+      "prefixComparators": 46,
+      "maxComparators": 50,
+      "arm": "cold",
+      "status": "sample-refuted",
+      "rounds": 6,
+      "transitions": 5697,
+      "processMillis": 6,
+      "cgroupPeakBytes": 12722176
+    },
+    {
+      "prefixComparators": 46,
+      "maxComparators": 50,
+      "arm": "reuse",
+      "status": "sample-refuted",
+      "rounds": 2,
+      "transitions": 4996,
+      "processMillis": 4,
+      "cgroupPeakBytes": 13275136
+    },
+    {
+      "prefixComparators": 44,
+      "maxComparators": 50,
+      "arm": "cold",
+      "status": "sample-refuted",
+      "rounds": 10,
+      "transitions": 104947,
+      "processMillis": 29,
+      "cgroupPeakBytes": 19447808
+    },
+    {
+      "prefixComparators": 44,
+      "maxComparators": 50,
+      "arm": "reuse",
+      "status": "sample-refuted",
+      "rounds": 6,
+      "transitions": 109250,
+      "processMillis": 30,
+      "cgroupPeakBytes": 21139456
+    },
+    {
+      "prefixComparators": 42,
+      "maxComparators": 50,
+      "arm": "cold",
+      "status": "sample-refuted",
+      "rounds": 15,
+      "transitions": 1891050,
+      "processMillis": 348,
+      "cgroupPeakBytes": 36188160
+    },
+    {
+      "prefixComparators": 42,
+      "maxComparators": 50,
+      "arm": "reuse",
+      "status": "sample-refuted",
+      "rounds": 11,
+      "transitions": 1892259,
+      "processMillis": 410,
+      "cgroupPeakBytes": 31469568
+    },
+    {
+      "prefixComparators": 40,
+      "maxComparators": 50,
+      "arm": "cold",
+      "status": "unresolved",
+      "rounds": 17,
+      "transitions": 5000000,
+      "processMillis": 1223,
+      "cgroupPeakBytes": 41246720
+    },
+    {
+      "prefixComparators": 40,
+      "maxComparators": 50,
+      "arm": "reuse",
+      "status": "unresolved",
+      "rounds": 13,
+      "transitions": 5000000,
+      "processMillis": 1684,
+      "cgroupPeakBytes": 52027392
+    },
+    {
+      "prefixComparators": 38,
+      "maxComparators": 50,
+      "arm": "cold",
+      "status": "unresolved",
+      "rounds": 17,
+      "transitions": 5000000,
+      "processMillis": 993,
+      "cgroupPeakBytes": 37347328
+    },
+    {
+      "prefixComparators": 38,
+      "maxComparators": 50,
+      "arm": "reuse",
+      "status": "unresolved",
+      "rounds": 12,
+      "transitions": 5000000,
+      "processMillis": 1063,
+      "cgroupPeakBytes": 44343296
+    }
+  ],
+  "bounds": {
+    "prefix-46": {
+      "maxComparators": 50,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "compact_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "1693eaf0ebd7f816b3c9fc1bf28e5870270da3a63895a18c6f4f09e4ed609535",
+        "submitted_source_sha256": "b2fbc914df2b5c193c06666cda1d3b81031e3c6d0c1a086b1c1ab89113fd3785",
+        "challenge_export_sha256": "0d4ada5c7faa86f307e0d9bd96e6f361eb3811c98013ebdcc226d239c8dcdf22",
+        "solution_export_sha256": "74e785b07991fbf1f8e2adf17aaf54afb2417c27a7438d008537ef9201841b30",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "prefix-44": {
+      "maxComparators": 50,
+      "entries": 424,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "ranked_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "25ab2a67e12f95cc6335d4d4842365f0ab1185c92df0d0a2c1f943a673af0e1f",
+        "submitted_source_sha256": "e6cb4a05c0b9e802d51890d060131236af3dcf79cd4e185b2a69e22656588e83",
+        "challenge_export_sha256": "5aeb69883e0e3e75c98444f1a3676a582d03d3551dbe2490c0b44c0db3ee5b26",
+        "solution_export_sha256": "92321e53c90fd766b3fe25e15f1a617847092120f81f95d27ec1dbb5d6b2f674",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  },
+  "tables": [
+    {
+      "prefixComparators": 46,
+      "sampleCount": 5,
+      "transitions": 6072,
+      "levelSizes": [
+        1,
+        7,
+        21,
+        37,
+        46
+      ]
+    },
+    {
+      "prefixComparators": 44,
+      "sampleCount": 7,
+      "transitions": 80224,
+      "levelSizes": [
+        1,
+        11,
+        53,
+        149,
+        278,
+        380,
+        424
+      ]
+    },
+    {
+      "prefixComparators": 42,
+      "sampleCount": 9,
+      "transitions": 931776,
+      "levelSizes": [
+        1,
+        14,
+        93,
+        381,
+        1052,
+        2057,
+        3002,
+        3528,
+        3680
+      ]
+    }
+  ],
+  "metrics": {
+    "prefix-46-compact": {
+      "status": "accepted",
+      "sourceBytes": 30139,
+      "cgroupPeakBytes": 234651648,
+      "admissionMillis": 15674,
+      "replayMillis": 10434,
+      "exportBytes": 7828635
+    },
+    "prefix-44-compact": {
+      "status": "compile-timeout",
+      "cgroupPeakBytes": 678199296,
+      "processMillis": 60543,
+      "exitCode": 124
+    },
+    "prefix-44-ranked": {
+      "status": "accepted",
+      "sourceBytes": 104773,
+      "compileMillis": 17340,
+      "cgroupPeakBytes": 227610624,
+      "admissionMillis": 40172,
+      "replayMillis": 24012,
+      "exportBytes": 7764266
+    },
+    "prefix-42-ranked": {
+      "status": "compile-timeout",
+      "sourceBytes": 789486,
+      "cgroupPeakBytes": 799227904,
+      "processMillis": 60378,
+      "exitCode": 124
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "prefix-46-compact": {
+    "status": "accepted",
+    "sourceBytes": 30139,
+    "cgroupPeakBytes": 234651648,
+    "admissionMillis": 15674,
+    "replayMillis": 10434,
+    "exportBytes": 7828635
+  },
+  "prefix-44-compact": {
+    "status": "compile-timeout",
+    "cgroupPeakBytes": 678199296,
+    "processMillis": 60543,
+    "exitCode": 124
+  },
+  "prefix-44-ranked": {
+    "status": "accepted",
+    "sourceBytes": 104773,
+    "compileMillis": 17340,
+    "cgroupPeakBytes": 227610624,
+    "admissionMillis": 40172,
+    "replayMillis": 24012,
+    "exportBytes": 7764266
+  },
+  "prefix-42-ranked": {
+    "status": "compile-timeout",
+    "sourceBytes": 789486,
+    "cgroupPeakBytes": 799227904,
+    "processMillis": 60378,
+    "exitCode": 124
+  }
+}

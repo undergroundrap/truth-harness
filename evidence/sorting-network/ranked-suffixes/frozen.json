@@ -1,0 +1,15 @@
+{
+  "frozenOn": "2026-11-29",
+  "baseline": "sorting-network/published-14-size-51",
+  "reusedWords": [23, 95, 223, 319],
+  "scopes": [
+    {"prefixComparators":46,"maxComparators":51,"expected":"candidate"},
+    {"prefixComparators":46,"maxComparators":50,"expected":"unresolved"},
+    {"prefixComparators":44,"maxComparators":50,"expected":"unresolved"},
+    {"prefixComparators":42,"maxComparators":50,"expected":"unresolved"},
+    {"prefixComparators":40,"maxComparators":50,"expected":"unresolved"},
+    {"prefixComparators":38,"maxComparators":50,"expected":"unresolved"}
+  ],
+  "comparison": "For each scope use the same budget with an empty test set or the four earlier counterexamples. Deduplicate states by their joint binary outputs and retain a shortest representative for each tuple. Independently test every proposed tail, add the earliest binary counterexample, then repeat.",
+  "limits": {"rounds":24,"transitions":5000000,"statesPerRound":200000,"seconds":120,"memoryBytes":1073741824,"cpus":2,"pids":64}
+}

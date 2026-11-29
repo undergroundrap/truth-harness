@@ -17,6 +17,8 @@ The [packed construction proofs](packed-constructions/README.md) check every inp
 
 The [raw SAT replay](raw-sat/README.md) verifies the full three-wire lower bound directly and measures how streaming and frame clauses affect unrestricted search at nine and fourteen wires.
 
+The [ranked suffix certificates](ranked-suffixes/README.md) rule out a 50-comparator network with a fixed 44-comparator prefix. The paired search shows where earlier binary counterexamples reduce rounds and where the search budget is still exhausted.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

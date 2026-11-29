@@ -1,0 +1,6 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/open-14-size-50-prefix-44-raised-bound-control",
+  "mutation": "Increase the initial distance bound from 7 to 8 and leave all other node bounds intact. The modified theorem would rule out the published 51-comparator completion of the same prefix.",
+  "expected": "Reject during the local ranked certificate check"
+}
