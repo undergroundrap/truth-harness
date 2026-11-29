@@ -1,0 +1,433 @@
+{
+  "status": "replayed",
+  "source_sha256": "aed6a4ce650757b181a8c19aba8d6bbba2522b9f6298c66d45925276a5fa7d8e",
+  "later_sha256": "8a2eacbf8f90046715ce2f95f35622d92ef3d21da813538db1edece3bd2a9c07",
+  "cases": [
+    {
+      "id": "source-arc-split-on-parity-fallback",
+      "preparation": {
+        "schema_version": "truth-harness.three-route-cut-optimum-report.v0",
+        "scope": "typed-proof-preparation-for-a-complete-monotone-cut-of-commodity-zero",
+        "status": "prepared",
+        "query_sha256": "028a08c9ea4f2c0f919f4fccc15a80bf8a4a4e5a1cc90eabec2cf497c923b5af",
+        "witness_sha256": "097cfdd3fa2fe64b7c7d5057ff7162be8bc5ff7683e8f1bad731fc14f5a9218f",
+        "cut_prices_sha256": "def870d4dc308c48058c48e5755b85e89aa904ef1b72611da673bf5daeef67f8",
+        "cut": 0,
+        "branch_bounds": [
+          {
+            "arc": [
+              0,
+              3
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              0,
+              4
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              0,
+              9
+            ],
+            "lower_bound": "0"
+          }
+        ],
+        "theorem": "three_wire_cut_optimum",
+        "lower_bound": "0",
+        "upper_bound": "0",
+        "challenge_sha256": "54f3bb651e32a5fa66dceaa9cd37a2247562b14a3d411f0b4715aa5af1135864",
+        "solution_sha256": "aa57c0059130de8cffb6a27436224afb2b118086627260727a0e3d3cc979bd2e"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_cut_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "54f3bb651e32a5fa66dceaa9cd37a2247562b14a3d411f0b4715aa5af1135864",
+        "submitted_source_sha256": "aa57c0059130de8cffb6a27436224afb2b118086627260727a0e3d3cc979bd2e",
+        "challenge_export_sha256": "1e244e4c95862b3af9d2229e5ee39286cc555e50e02f6c4a1ee4009a69f43cd6",
+        "solution_export_sha256": "e802e043cdb7fcb378af54f0ec5a72f6ea5c978bfde6fc51c38f69ab1a3588c4",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "feasible_count": "13",
+      "optimal_count": "2",
+      "independent_count": "27",
+      "branch_counts": [
+        "3",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "id": "two-origins-beyond-a-signed-prefix",
+      "preparation": {
+        "schema_version": "truth-harness.three-route-cut-optimum-report.v0",
+        "scope": "typed-proof-preparation-for-a-complete-monotone-cut-of-commodity-zero",
+        "status": "prepared",
+        "query_sha256": "541127afef757f2628f3769cb84a332d54ebe396c66948f4f138554718c4b042",
+        "witness_sha256": "a1bd03c0ac986e5fa3dfb20e2792cc141384225b9668dc9ad8a6b98076da275e",
+        "cut_prices_sha256": "60bbe259225843d1e65c82b66a2e778985f94d6145e3726ec3760a16d40258b3",
+        "cut": 4,
+        "branch_bounds": [
+          {
+            "arc": [
+              3,
+              5
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              4,
+              5
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              3,
+              6
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              4,
+              6
+            ],
+            "lower_bound": "3"
+          },
+          {
+            "arc": [
+              3,
+              11
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              4,
+              11
+            ],
+            "lower_bound": "0"
+          }
+        ],
+        "theorem": "three_wire_cut_optimum",
+        "lower_bound": "0",
+        "upper_bound": "0",
+        "challenge_sha256": "3aa98ec5ae93c070f4870b7ab3952b4d8a4bef5a551123671d41fd99bccc05ce",
+        "solution_sha256": "90276aa4f84ebe79bc32b45572d692ae1558e7ee17fad324fca0d8f09eb091f3"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_cut_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "3aa98ec5ae93c070f4870b7ab3952b4d8a4bef5a551123671d41fd99bccc05ce",
+        "submitted_source_sha256": "90276aa4f84ebe79bc32b45572d692ae1558e7ee17fad324fca0d8f09eb091f3",
+        "challenge_export_sha256": "a937d085305f2507c30bd4139c3c0b843d45098facd30b4887a18bec1931ef06",
+        "solution_export_sha256": "355e427e6d8ea28e4fa3b29759eadbe4ec86d53442826a71ccbff115aea8a8e5",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "feasible_count": "26",
+      "optimal_count": "4",
+      "independent_count": "54",
+      "branch_counts": [
+        "3",
+        "3",
+        "3",
+        "3",
+        "7",
+        "7"
+      ]
+    }
+  ],
+  "controls": {
+    "negative": {
+      "missing_source_fallback": {
+        "condition": "incomplete_cut_split",
+        "missing": [
+          [
+            0,
+            9
+          ]
+        ],
+        "unexpected": []
+      },
+      "duplicated_source_arc": {
+        "condition": "duplicate_cut_branch",
+        "arc": [
+          0,
+          3
+        ]
+      },
+      "missing_paid_prefix": {
+        "condition": "incomplete_cut_split",
+        "missing": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            11
+          ]
+        ],
+        "unexpected": []
+      },
+      "missing_later_fallback": {
+        "condition": "incomplete_cut_split",
+        "missing": [
+          [
+            4,
+            11
+          ]
+        ],
+        "unexpected": []
+      },
+      "inactive_cut": {
+        "condition": "inactive_first_commodity_cut",
+        "cut": 11
+      }
+    },
+    "weakened": {
+      "schema_version": "truth-harness.three-route-cut-optimum-report.v0",
+      "scope": "typed-proof-preparation-for-a-complete-monotone-cut-of-commodity-zero",
+      "status": "bounded",
+      "query_sha256": "028a08c9ea4f2c0f919f4fccc15a80bf8a4a4e5a1cc90eabec2cf497c923b5af",
+      "witness_sha256": "097cfdd3fa2fe64b7c7d5057ff7162be8bc5ff7683e8f1bad731fc14f5a9218f",
+      "cut_prices_sha256": "341dd7688c8f56a53275ff3b8ba1722b6ec3a23b770c034643234d8e5708d41c",
+      "cut": 0,
+      "branch_bounds": [
+        {
+          "arc": [
+            0,
+            3
+          ],
+          "lower_bound": "-1"
+        },
+        {
+          "arc": [
+            0,
+            4
+          ],
+          "lower_bound": "3"
+        },
+        {
+          "arc": [
+            0,
+            9
+          ],
+          "lower_bound": "0"
+        }
+      ],
+      "lower_bound": "-1",
+      "upper_bound": "0"
+    },
+    "early_cut": {
+      "schema_version": "truth-harness.three-route-cut-optimum-report.v0",
+      "scope": "typed-proof-preparation-for-a-complete-monotone-cut-of-commodity-zero",
+      "status": "bounded",
+      "query_sha256": "541127afef757f2628f3769cb84a332d54ebe396c66948f4f138554718c4b042",
+      "witness_sha256": "a1bd03c0ac986e5fa3dfb20e2792cc141384225b9668dc9ad8a6b98076da275e",
+      "cut_prices_sha256": "95d084aef717ae9be011c3fb37da676a7cf2f9e70048ee11009ff385ef942082",
+      "cut": 0,
+      "branch_bounds": [
+        {
+          "arc": [
+            0,
+            3
+          ],
+          "lower_bound": "-1"
+        },
+        {
+          "arc": [
+            0,
+            4
+          ],
+          "lower_bound": "-1"
+        }
+      ],
+      "lower_bound": "-1",
+      "upper_bound": "0"
+    },
+    "early_price_ceilings": [
+      {
+        "arc": [
+          0,
+          3
+        ],
+        "ceiling": {
+          "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+          "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "5549b71e821c8542209d279b5c73ee406a8117f4197c895578deefc3b0ef9aec",
+          "mixture_sha256": "9131f6975fbfaf6e9df77a9e3896edfcc4f77190b401ff1e4b663a9a1380bca7",
+          "ceiling": {
+            "numerator": "-2",
+            "denominator": "2"
+          },
+          "integer_price_ceiling": "-1",
+          "arrival_usage": [
+            [
+              3,
+              "2"
+            ],
+            [
+              5,
+              "2"
+            ],
+            [
+              6,
+              "2"
+            ],
+            [
+              7,
+              "2"
+            ],
+            [
+              8,
+              "2"
+            ],
+            [
+              9,
+              "2"
+            ],
+            [
+              10,
+              "2"
+            ],
+            [
+              11,
+              "2"
+            ],
+            [
+              12,
+              "2"
+            ],
+            [
+              13,
+              "2"
+            ]
+          ],
+          "families": [
+            {
+              "weight": "1",
+              "cost": "-1",
+              "arcs_checked": 10
+            },
+            {
+              "weight": "1",
+              "cost": "-1",
+              "arcs_checked": 10
+            }
+          ]
+        }
+      },
+      {
+        "arc": [
+          0,
+          4
+        ],
+        "ceiling": {
+          "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+          "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "b03fc7525c7236dee14887e1dc6f997fe02726dce8ed9c2a8201761ee17a91e9",
+          "mixture_sha256": "6fd58f3ea1e4eae0fb529bfe04667a22e5c174a24a8f48965db4aa09b96c995a",
+          "ceiling": {
+            "numerator": "-2",
+            "denominator": "2"
+          },
+          "integer_price_ceiling": "-1",
+          "arrival_usage": [
+            [
+              4,
+              "2"
+            ],
+            [
+              5,
+              "2"
+            ],
+            [
+              6,
+              "2"
+            ],
+            [
+              7,
+              "2"
+            ],
+            [
+              8,
+              "2"
+            ],
+            [
+              9,
+              "2"
+            ],
+            [
+              10,
+              "2"
+            ],
+            [
+              11,
+              "2"
+            ],
+            [
+              12,
+              "2"
+            ],
+            [
+              13,
+              "2"
+            ]
+          ],
+          "families": [
+            {
+              "weight": "1",
+              "cost": "-1",
+              "arcs_checked": 10
+            },
+            {
+              "weight": "1",
+              "cost": "-1",
+              "arcs_checked": 10
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

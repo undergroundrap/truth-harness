@@ -1,0 +1,16 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "source-arc-split-on-parity-fallback",
+  "continuation_of": "three-route-price-discovery/parity-gates-with-signed-fallbacks",
+  "derivation": "Condition on the first outgoing arc of route 0. Each of its two cheap paths fixes the remaining inexpensive choices to a conflicting pair, so the best feasible repair costs an extra four. The direct fallback costs one extra and lets routes 1 and 2 use compatible cheap paths.",
+  "source_label": 0,
+  "source_vertex": 0,
+  "expected": {
+    "first_destinations": [3, 4, 9],
+    "branch_optima": ["3", "3", "0"],
+    "root_optimum": "0",
+    "root_price_ceiling": "-1",
+    "missing_fallback_falsely_suggests_lower_bound": "3"
+  },
+  "controls": ["omit_fallback_rejects", "duplicate_branch_rejects", "wrong_branch_price_bound_rejects"]
+}

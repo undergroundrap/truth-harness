@@ -26,4 +26,4 @@ node tools/three-route-price-discovery.mjs canonical-query.json canonical-witnes
 node tools/three-route-price-ceiling.mjs query.json mixture.json
 ```
 
-For the new edited proof replay, use the [concrete proof commands](../three-route-kernel-bound/README.md#replay) with the earlier edited query and witness and this directory's [solver price hint](edited-found-prices.json). The finite parity case is a continuation of the earlier obstruction. A typed proof of its optimum will need information beyond a single set of vertex prices.
+For the new edited proof replay, use the [concrete proof commands](../three-route-kernel-bound/README.md#replay) with the earlier edited query and witness and this directory's [solver price hint](edited-found-prices.json). The follow-up proves the finite parity optimum by composing different price bounds over every crossing arc. [Complete cut proof](../three-route-cut-optimum/README.md)

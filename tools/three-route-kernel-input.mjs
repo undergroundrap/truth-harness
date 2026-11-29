@@ -9,11 +9,13 @@ import { inspectThreeRouteQuery } from "./three-route-spectrum.mjs";
 import { replayThreeRouteWitness } from "./three-route-witness.mjs";
 
 const modelFile = new URL("../docs/examples/lean-three-route-wire/Model.lean", import.meta.url);
+export const vertexPriceEntriesSchema = z.array(z.tuple([
+  dagVertexIndex, z.string().max(128).regex(/^(?:0|[1-9][0-9]*)$/u)
+])).max(dagVertexLimit);
 const pricesSchema = z.strictObject({
   schema_version: z.literal("truth-harness.three-route-vertex-prices.v0"),
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u),
-  prices: z.array(z.tuple([dagVertexIndex, z.string().max(128).regex(/^(?:0|[1-9][0-9]*)$/u)]))
-    .max(dagVertexLimit)
+  prices: vertexPriceEntriesSchema
 });
 const report = fields => ({
   schema_version: "truth-harness.three-route-kernel-input-report.v0",
@@ -23,7 +25,7 @@ const report = fields => ({
 const hash = raw => createHash("sha256").update(raw).digest("hex");
 const abs = value => value < 0n ? -value : value;
 
-function vertexPrices(query, entries) {
+export function vertexPrices(query, entries) {
   const fee = Array(query.vertex_count).fill(0n);
   const charged = new Set();
   for (const [vertex, raw] of entries) {
@@ -35,7 +37,7 @@ function vertexPrices(query, entries) {
   return { fee, total: fee.reduce((sum, one) => sum + one, 0n) };
 }
 
-function shortestPricedRows(query, graph, fee) {
+export function shortestPricedRows(query, graph, fee) {
   return query.sources.map((source, label) => {
     const paid = graph.forward.map(row => row.filter(([, , mask]) => mask & (1 << label))
       .map(([to, cost]) => [to, cost + fee[to]]));
@@ -67,8 +69,8 @@ const theorem = [
   "      MaskedWireOptimal query witness := by"
 ].join("\n");
 
-function renderProof({ query, witness, queryRaw, witnessRaw, potentials, entries }) {
-  const base = readFileSync(modelFile, "utf8").replace(/\r\n/gu, "\n").trimEnd();
+export function renderMaskedWireInput({ query, witness, queryRaw, witnessRaw }) {
+  const model = readFileSync(modelFile, "utf8").replace(/\r\n/gu, "\n").trimEnd();
   const queryParts = [
     '{"schema_version":' + JSON.stringify(query.schema_version) + ',"vertex_count":', String(query.vertex_count),
     ',"sources":', JSON.stringify(query.sources), ',"targets":', JSON.stringify(query.targets),
@@ -93,27 +95,42 @@ function renderProof({ query, witness, queryRaw, witnessRaw, potentials, entries
     "⟨" + [from, to, leanInt(cost), mask].join(", ") + "⟩");
   const queryFields = [query.vertex_count, ...query.sources, ...query.targets, leanList(arcs)];
   const witnessFields = [JSON.stringify(witness.query_sha256), leanInt(witness.cost), ...witness.paths.map(leanList)];
-  const prices = entries.map(([vertex, amount]) => "(" + vertex + ", " + leanInt(amount) + ")");
-  const decoded = [
+  const declarations = [
     "private def decodedMaskedQuery : MaskedWireQuery := ⟨" + queryFields.join(", ") + "⟩",
-    "private def decodedMaskedWitness : MaskedWireWitness := ⟨" + witnessFields.join(", ") + "⟩",
-    "private def maskedFees : List (Nat × Int) := " + leanList(prices),
-    ...potentials.map((row, label) => "private def maskedD" + label + " (vertex : Nat) : Int := (" +
+    "private def decodedMaskedWitness : MaskedWireWitness := ⟨" + witnessFields.join(", ") + "⟩"
+  ];
+  return { model, trusted, declarations };
+}
+
+export function renderWirePriceHints(entries, potentials, prefix) {
+  const prices = entries.map(([vertex, amount]) => "(" + vertex + ", " + leanInt(amount) + ")");
+  return [
+    "private def " + prefix + "Fees : List (Nat × Int) := " + leanList(prices),
+    ...potentials.map((row, label) => "private def " + prefix + "D" + label + " (vertex : Nat) : Int := (" +
       leanList(row.map(leanInt)) + " : List Int)[vertex]?.getD 0")
-  ].join("\n");
+  ];
+}
+
+export const maskedWireWitnessProof = [
+  "  have queryParts : mwQueryParts decodedMaskedQuery = canonicalMaskedQueryParts := by decide",
+  "  have witnessParts : mwWitnessParts decodedMaskedWitness = canonicalMaskedWitnessParts := by decide",
+  "  refine ⟨decodedMaskedQuery, decodedMaskedWitness, congrArg String.join queryParts,",
+  "    congrArg String.join witnessParts, by decide, ?_⟩",
+  "  constructor",
+  "  · let c0 := (mwPathCost decodedMaskedQuery.edges 0 decodedMaskedWitness.path0).getD 0",
+  "    let c1 := (mwPathCost decodedMaskedQuery.edges 1 decodedMaskedWitness.path1).getD 0",
+  "    let c2 := (mwPathCost decodedMaskedQuery.edges 2 decodedMaskedWitness.path2).getD 0",
+  "    refine ⟨c0, c1, c2, ?_, ?_, ?_, by decide, by decide⟩",
+  "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 0 decodedMaskedWitness.path0 c0 (by decide)",
+  "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 1 decodedMaskedWitness.path1 c1 (by decide)",
+  "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 2 decodedMaskedWitness.path2 c2 (by decide)"
+];
+
+function renderProof({ query, witness, queryRaw, witnessRaw, potentials, entries }) {
+  const { model, trusted, declarations } = renderMaskedWireInput({ query, witness, queryRaw, witnessRaw });
+  const decoded = [...declarations, ...renderWirePriceHints(entries, potentials, "masked")].join("\n");
   const proof = [
-    "  have queryParts : mwQueryParts decodedMaskedQuery = canonicalMaskedQueryParts := by decide",
-    "  have witnessParts : mwWitnessParts decodedMaskedWitness = canonicalMaskedWitnessParts := by decide",
-    "  refine ⟨decodedMaskedQuery, decodedMaskedWitness, congrArg String.join queryParts,",
-    "    congrArg String.join witnessParts, by decide, ?_⟩",
-    "  constructor",
-    "  · let c0 := (mwPathCost decodedMaskedQuery.edges 0 decodedMaskedWitness.path0).getD 0",
-    "    let c1 := (mwPathCost decodedMaskedQuery.edges 1 decodedMaskedWitness.path1).getD 0",
-    "    let c2 := (mwPathCost decodedMaskedQuery.edges 2 decodedMaskedWitness.path2).getD 0",
-    "    refine ⟨c0, c1, c2, ?_, ?_, ?_, by decide, by decide⟩",
-    "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 0 decodedMaskedWitness.path0 c0 (by decide)",
-    "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 1 decodedMaskedWitness.path1 c1 (by decide)",
-    "    · exact mw_wire_cost_sound decodedMaskedQuery.edges 2 decodedMaskedWitness.path2 c2 (by decide)",
+    ...maskedWireWitnessProof,
     "  · intro v0 v1 v2 c0 c1 c2 route0 route1 route2 disjoint",
     "    have boundEq : decodedMaskedWitness.cost = maskedD0 decodedMaskedQuery.target0 +",
     "        maskedD1 decodedMaskedQuery.target1 + maskedD2 decodedMaskedQuery.target2 -",
@@ -126,7 +143,7 @@ function renderProof({ query, witness, queryRaw, witnessRaw, potentials, entries
     "      (mw_edge_check_sound decodedMaskedQuery 2 maskedFees maskedD2 (by decide))",
     "      v0 v1 v2 c0 c1 c2 route0 route1 route2 disjoint"
   ].join("\n");
-  const common = base + "\n\n" + trusted + "\n\n";
+  const common = model + "\n\n" + trusted + "\n\n";
   return { challenge_source: common + theorem + "\n  sorry\n",
     solution_source: common + decoded + "\n\n" + theorem + "\n" + proof + "\n" };
 }
