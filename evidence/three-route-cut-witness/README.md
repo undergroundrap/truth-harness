@@ -48,4 +48,4 @@ foreach ($theorem in @('monotone_cut_crossing_count', 'cut_choice_partition')) {
 }
 ```
 
-Removing arcs outside every affordable independent completion may reduce probes further. A typed correspondence linking the concrete input bytes and all extraction steps remains open.
+Both kernels now check this graph's exact query and witness bytes with a matching price lower bound. Formalizing the extraction algorithm itself and reducing probes remain open. [Concrete graph and witness proof](../three-route-kernel-bound/README.md)

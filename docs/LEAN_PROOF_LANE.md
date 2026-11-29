@@ -48,6 +48,11 @@ exact canonical graph and witness texts. Its proof verifies both encoded
 inputs and closes the optimum with typed paths and vertex potentials.
 [Concrete DAG inputs and dual-kernel replay](../evidence/disjoint-dag-kernel-input/README.md)
 
+The same proof lane checks canonical three-route graph and witness bytes with
+commodity masks and multiple vertex prices. Verifying the serialization in
+fragments admits the 57-vertex holdout under the existing memory limit.
+[Masked graph and witness replay](../evidence/three-route-kernel-bound/README.md)
+
 Run the acceptance suite with `./tools/lean-export-proof.test.ps1` after
 building the image. It checks the CS lemma, offline replay, statement and
 helper changes, an unfinished dependency, a generated native axiom,

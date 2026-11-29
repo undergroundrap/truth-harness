@@ -1,0 +1,372 @@
+{
+  "status": "replayed",
+  "suite_sha256": "6d8939176c8eec605191c1193355fcdafdb5546de7be89c1a1553f77b3dafa3f",
+  "cases": [
+    {
+      "id": "two-priced-signed-gates",
+      "proof": {
+        "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+        "status": "prepared",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "witness_sha256": "65f49b2238fdde1a5d5956d2dbe83bbb69382cad0b2a23b1bca04e56b9b69017",
+        "prices_sha256": "2f2a8197fb77b7c5a5a24f59c61c8f70146399dc192c29daa8259bb450cd4f7a",
+        "theorem": "three_wire_optimum",
+        "lower_bound": "-10",
+        "upper_bound": "-10",
+        "challenge_sha256": "527ff71b49126564f69673a52b2fcf46c9ffba7d5e7a98512cbb7bc45870db91",
+        "solution_sha256": "f735aaafc341bfc0bdde312d44b96916a417092368193525f99c5a041c2842a4"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "527ff71b49126564f69673a52b2fcf46c9ffba7d5e7a98512cbb7bc45870db91",
+        "submitted_source_sha256": "f735aaafc341bfc0bdde312d44b96916a417092368193525f99c5a041c2842a4",
+        "challenge_export_sha256": "c747229f4aaa3acf75306385b7461bc54651f25d32d7b0a04d2563e0f5cd3876",
+        "solution_export_sha256": "4c842b91ae65c0247c0839fa5edb60c7c54d61ae2bab7269fa7ac88e966764fa",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "spectrum": {
+        "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "at_most": "-10",
+        "independent": [
+          [
+            "-15",
+            "1"
+          ],
+          [
+            "-13",
+            "1"
+          ],
+          [
+            "-12",
+            "1"
+          ],
+          [
+            "-11",
+            "1"
+          ],
+          [
+            "-10",
+            "1"
+          ]
+        ],
+        "first_collision": [
+          [
+            3,
+            3,
+            [
+              [
+                "-15",
+                "1"
+              ],
+              [
+                "-13",
+                "1"
+              ]
+            ]
+          ],
+          [
+            5,
+            6,
+            [
+              [
+                "-12",
+                "1"
+              ],
+              [
+                "-11",
+                "1"
+              ]
+            ]
+          ]
+        ],
+        "disjoint": [
+          [
+            "-10",
+            "1"
+          ]
+        ]
+      },
+      "witness": {
+        "schema_version": "truth-harness.three-route-witness.v0",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "cost": "-10",
+        "paths": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            1,
+            4,
+            5,
+            7
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "full_route_count": "9",
+      "edited": {
+        "proof": {
+          "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+          "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+          "status": "prepared",
+          "query_sha256": "16985826679ba24b666b03c6923a4f2a5fc8e51ee884772318990222bd040888",
+          "witness_sha256": "3262a9e2e7c7829b7729a620c095b980e4ac019f39c1ec9e40dbd693fcb23bc3",
+          "prices_sha256": "746c87ddb41dbddb25fc50f62a68d66891779298425c3e6f8b13ed2667ca000a",
+          "theorem": "three_wire_optimum",
+          "lower_bound": "-11",
+          "upper_bound": "-11",
+          "challenge_sha256": "11791ec687f6961e8269354efeed5c59d5fce8c946594a3b915d682ac6e08a50",
+          "solution_sha256": "bee32bc6a7add49cbcbef016ee47eb55709c4e4462ee03bfd817292707480445"
+        },
+        "kernel": {
+          "schema_version": "truth-harness.lean-export-proof.v0",
+          "status": "accepted",
+          "trust": "proved",
+          "proof_checker_backed": true,
+          "scope": "trusted-formal-statement-and-accepted-export",
+          "theorem": "three_wire_optimum",
+          "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+          "challenge_sha256": "11791ec687f6961e8269354efeed5c59d5fce8c946594a3b915d682ac6e08a50",
+          "submitted_source_sha256": "bee32bc6a7add49cbcbef016ee47eb55709c4e4462ee03bfd817292707480445",
+          "challenge_export_sha256": "5148561a49328473023e21c1cfc47044d82e59101df0ef3936b96ca643388ea0",
+          "solution_export_sha256": "5ebc3ff7e6a0f2eaedccced9200b2a3da2e395b6ffa8d8c1e494dbb21d9d95a7",
+          "kernels": [
+            "lean",
+            "nanoda"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        },
+        "spectrum": {
+          "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+          "query_sha256": "16985826679ba24b666b03c6923a4f2a5fc8e51ee884772318990222bd040888",
+          "at_most": "-11",
+          "independent": [
+            [
+              "-20",
+              "1"
+            ],
+            [
+              "-17",
+              "1"
+            ],
+            [
+              "-16",
+              "1"
+            ],
+            [
+              "-14",
+              "1"
+            ],
+            [
+              "-13",
+              "2"
+            ],
+            [
+              "-11",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              3,
+              3,
+              [
+                [
+                  "-20",
+                  "1"
+                ],
+                [
+                  "-14",
+                  "1"
+                ],
+                [
+                  "-13",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                [
+                  "-17",
+                  "1"
+                ],
+                [
+                  "-16",
+                  "1"
+                ],
+                [
+                  "-13",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-11",
+              "1"
+            ]
+          ]
+        },
+        "witness": {
+          "schema_version": "truth-harness.three-route-witness.v0",
+          "query_sha256": "16985826679ba24b666b03c6923a4f2a5fc8e51ee884772318990222bd040888",
+          "cost": "-11",
+          "paths": [
+            [
+              0,
+              3,
+              6
+            ],
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              2,
+              5,
+              8
+            ]
+          ]
+        },
+        "full_route_count": "9"
+      }
+    }
+  ],
+  "holdout": {
+    "id": "signed-correlated-gate",
+    "vertex_count": 57,
+    "witness_arcs": 30,
+    "proof": {
+      "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+      "status": "prepared",
+      "query_sha256": "0dbf0b6e9b8744babaf7a6950a15e6af2049d83e38d9413b38a64fa638c9a081",
+      "witness_sha256": "c954274a24ce1dcd415b755d81a827ff3944893803871651681abfe965173a9e",
+      "prices_sha256": "d9221c69a8509bdeb8b3976dd2c24361e24819ab45ff92ec7275de658deb6416",
+      "theorem": "three_wire_optimum",
+      "lower_bound": "-8",
+      "upper_bound": "-8",
+      "challenge_sha256": "e2d027381a30c889f33279985b6e95e43d0907397db1d7790c158a505fe5371b",
+      "solution_sha256": "7aa68231360c2d1635ce6dfd319b7393c09446f0e2fc1ee8d1116ddb35b37c0f"
+    },
+    "kernel": {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "three_wire_optimum",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "e2d027381a30c889f33279985b6e95e43d0907397db1d7790c158a505fe5371b",
+      "submitted_source_sha256": "7aa68231360c2d1635ce6dfd319b7393c09446f0e2fc1ee8d1116ddb35b37c0f",
+      "challenge_export_sha256": "6ecdaf9210ed26f5a61ae3bbd5774a96e57bbd6b6b5893e680ada92792424e5a",
+      "solution_export_sha256": "cf088fe715c2370d32b820dba07875931c704bce2397aecc2cafe3568fe38b37",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  },
+  "controls": {
+    "bounds": {
+      "no_prices": {
+        "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+        "status": "bounded",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "witness_sha256": "65f49b2238fdde1a5d5956d2dbe83bbb69382cad0b2a23b1bca04e56b9b69017",
+        "prices_sha256": "1ceb1536b9ff9be5cde5f18883f82ce60c7fd682dbb43c7d22b8714ed574bb10",
+        "lower_bound": "-15",
+        "upper_bound": "-10"
+      },
+      "first_gate_only": {
+        "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+        "status": "bounded",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "witness_sha256": "65f49b2238fdde1a5d5956d2dbe83bbb69382cad0b2a23b1bca04e56b9b69017",
+        "prices_sha256": "18c6188451e09034d194b4001c4d2fca3593f05fd6a23b51d1e43642719e1339",
+        "lower_bound": "-12",
+        "upper_bound": "-10"
+      },
+      "second_gate_only": {
+        "schema_version": "truth-harness.three-route-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-masked-graph-and-optimal-triple-claim",
+        "status": "bounded",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "witness_sha256": "65f49b2238fdde1a5d5956d2dbe83bbb69382cad0b2a23b1bca04e56b9b69017",
+        "prices_sha256": "b8d89987775651850a56d91ecfae2c49dadaf3e91272480a460fa5ea0c17bb78",
+        "lower_bound": "-13",
+        "upper_bound": "-10"
+      }
+    },
+    "rejections": {
+      "stale_price_binding": {
+        "condition": "price_query_digest_mismatch"
+      },
+      "wrong_witness_cost": {
+        "condition": "valid_witness_required",
+        "witness": {
+          "schema_version": "truth-harness.three-route-witness-report.v0",
+          "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+          "witness_sha256": "881de95d3773b8df703ae3c6a4e33361cb1157807188a6076907c00daff91159",
+          "failure": {
+            "condition": "witness_cost",
+            "actual_cost": "-10"
+          }
+        }
+      },
+      "noncanonical_query": {
+        "condition": "canonical_query_bytes_required"
+      },
+      "duplicate_price": {
+        "condition": "duplicate_price_vertex",
+        "vertex": 3
+      }
+    },
+    "transplant": {
+      "status": "rejected",
+      "stage": "compare",
+      "native_exit": 1,
+      "accepted_packet": false
+    }
+  }
+}
