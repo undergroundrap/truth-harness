@@ -70,9 +70,9 @@
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay"],
-      "scope": "Conditioned Hall witnesses rule out jointly shortest routes in Crossed Layers. Complete position frontiers certify optimality or infeasibility on bounded adjacent-layer graphs with signed costs.",
-      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md"],
-      "gap": "Kernel-checked bindings and small certificates for wide layers or arbitrary DAGs."
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. A cyclic-order invariant for equal-width rings with different terminal orders gives lower bounds without joint states.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md"],
+      "gap": "Kernel-checked bindings, reachability-aware surcharges, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -270,6 +270,17 @@
       "cases": {
         "rotation-lock": { "family": "cs.routing.layered-shortest-paths", "outcome": "Every three-step window passes. Complete layer frontiers certify optimum 19 and infeasibility when the swap edge is removed",
           "tally": { "checks": {"/case":"rotation-lock","/status":"replayed","/weighted/status":"accepted","/weighted/conclusion":"optimal","/weighted/objective":"19","/weighted/lower_bound":"19"} } }
+      }
+    },
+    {
+      "id": "cyclic-order-routing",
+      "title": "In-house routing with a cyclic-order invariant",
+      "source": "evidence/cyclic-order-routing/suite.json",
+      "entries": "cases",
+      "replay": "evidence/cyclic-order-routing/scored.json",
+      "cases": {
+        "ring-with-vacancies": { "family": "cs.routing.layered-shortest-paths", "outcome": "Both checkers certify 42. The invariant enumerates zero joint states and the complete frontier certifies 963 entries. A cheaper unreachable deviation leaves the invariant at [41, 42]",
+          "tally": { "checks": {"/case":"ring-with-vacancies","/status":"replayed","/primary/frontier/status":"accepted","/primary/frontier/objective":"42","/primary/invariant/status":"accepted","/primary/invariant/conclusion":"optimal","/primary/invariant/objective":"42","/primary/invariant/lower_bound":"42"} } }
       }
     },
     {

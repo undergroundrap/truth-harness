@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "ring-with-vacancies",
+      "width": 6,
+      "steps": 10,
+      "sources": [0, 1, 2, 3],
+      "targets": [1, 0, 2, 3],
+      "ordinary_cost": "1",
+      "swap": { "layer": 4, "arc": [1, 0, "3"] },
+      "unreachable_deviation": { "layer": 0, "arc": [5, 1, "2"] },
+      "upper_witness": [
+        [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+        [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+        [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+      ],
+      "expected": {
+        "independent_lower_bound": "40",
+        "optimum": "42",
+        "without_swap": "infeasible",
+        "unreachable_deviation_lower_bound": "41"
+      }
+    }
+  ]
+}

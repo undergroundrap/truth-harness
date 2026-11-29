@@ -1,0 +1,132 @@
+import { createHash } from "node:crypto";
+import { realpath } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { boundedInput } from "./pit-witness.mjs";
+import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
+
+const witnessSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.layered-routing-witness.v0"),
+  query_sha256: z.string().regex(/^[0-9a-f]{64}$/u),
+  paths: z.array(z.array(z.number().int().nonnegative()).min(2).max(32)).min(1).max(4)
+});
+const report = fields => ({
+  schema_version: "truth-harness.cyclic-order-routing-report.v0",
+  scope: "fixed-pair-layered-routing-cyclic-order-change",
+  proof_checker_backed: false,
+  ...fields
+});
+
+function cyclicOrder(positions) {
+  const order = Array.from(positions.keys()).sort((left, right) => positions[left] - positions[right]);
+  const first = order.indexOf(0);
+  return order.slice(first).concat(order.slice(0, first));
+}
+
+function checkWitness(query, outgoing, paths) {
+  const { widths, sources, targets } = query;
+  if (paths.length !== sources.length || paths.some((path, pair) =>
+    path.length !== widths.length || path[0] !== sources[pair] || path.at(-1) !== targets[pair])) {
+    return { condition: "witness_terminals_or_dimensions" };
+  }
+  let cost = 0n;
+  for (const [layer, width] of widths.entries()) {
+    const positions = paths.map(path => path[layer]);
+    if (positions.some(position => position >= width) || new Set(positions).size !== paths.length) {
+      return { condition: "witness_positions", layer };
+    }
+    if (layer === 0) continue;
+    for (const [pair, to] of positions.entries()) {
+      const from = paths[pair][layer - 1];
+      const arc = outgoing[layer - 1][from].find(([end]) => end === to);
+      if (!arc) return { condition: "witness_missing_arc", layer: layer - 1, pair, from, to };
+      cost += arc[1];
+    }
+  }
+  return { cost };
+}
+
+export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
+  const parsed = parseLayeredRoutingQuery(queryRaw);
+  if (parsed.error) return report({ status: "invalid", ...parsed });
+  const { query, outgoing, query_sha256 } = parsed;
+  const { widths, sources, targets, transitions } = query;
+  const context = { query_sha256 };
+  const width = widths[0];
+  if (widths.some(layerWidth => layerWidth !== width)) {
+    return report({ status: "inapplicable", ...context, reason: "variable_layer_width" });
+  }
+  const source_order = cyclicOrder(sources);
+  const target_order = cyclicOrder(targets);
+  if (source_order.every((pair, index) => pair === target_order[index])) {
+    return report({ status: "inapplicable", ...context, reason: "same_cyclic_order", source_order, target_order });
+  }
+  let upper;
+  if (witnessRaw !== undefined) {
+    const witness = readLayeredRoutingInput(witnessRaw, witnessSchema);
+    if (!witness) return report({ status: "invalid", ...context, error: "invalid_witness_shape" });
+    context.witness_sha256 = createHash("sha256").update(witnessRaw).digest("hex");
+    const reject = failure => report({ status: "rejected", ...context, failure });
+    if (witness.query_sha256 !== query_sha256) return reject({ condition: "query_digest_mismatch" });
+    const checked = checkWitness(query, outgoing, witness.paths);
+    if ("condition" in checked) return reject(checked);
+    upper = checked.cost;
+  }
+
+  const bounds = { ...context, source_order, target_order, joint_states_enumerated: 0 };
+  let floorTotal = 0n;
+  let surcharge;
+  let arcsChecked = 0;
+  for (const [layer, arcs] of transitions.entries()) {
+    if (arcs.length === 0) return report({
+      status: "accepted", ...bounds, conclusion: "infeasible", reason: "empty_transition", layer,
+      arcs_checked: arcsChecked
+    });
+    const floor = arcs.reduce((min, [, , rawCost]) => {
+      const cost = BigInt(rawCost);
+      return cost < min ? cost : min;
+    }, BigInt(arcs[0][2]));
+    floorTotal += floor * BigInt(sources.length);
+    for (const [from, to, rawCost] of arcs) {
+      if (to === from || to === (from + 1) % width) continue;
+      const difference = BigInt(rawCost) - floor;
+      if (surcharge === undefined || difference < surcharge) surcharge = difference;
+    }
+    arcsChecked += arcs.length;
+  }
+  if (surcharge === undefined) return report({
+    status: "accepted", ...bounds, conclusion: "infeasible", reason: "cyclic_order_preserved",
+    arcs_checked: arcsChecked
+  });
+
+  const lower = floorTotal + surcharge;
+  const numeric = { cost_floor: String(floorTotal), change_surcharge: String(surcharge), lower_bound: String(lower) };
+  if (upper === undefined) return report({
+    status: "accepted", ...bounds, ...numeric, conclusion: "lower-bound", arcs_checked: arcsChecked
+  });
+  if (upper < lower) return report({
+    status: "invalid", ...bounds, ...numeric, upper_bound: String(upper), error: "inconsistent_bounds"
+  });
+  return report({
+    status: "accepted", ...bounds, ...numeric, upper_bound: String(upper), arcs_checked: arcsChecked,
+    ...(lower === upper ? { conclusion: "optimal", objective: String(upper) } : { conclusion: "bounded" })
+  });
+}
+
+const main = import.meta.main ?? (process.argv[1] &&
+  await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
+if (main) {
+  const args = process.argv.slice(2);
+  let result;
+  if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
+    result = report({ status: "invalid", error: "Usage: cyclic-order-routing-bound.mjs <query.json|-> [witness.json|-]" });
+  } else {
+    try {
+      result = replayCyclicOrderRouting(await boundedInput(args[0]), args.length === 2 ? await boundedInput(args[1]) : undefined);
+    } catch {
+      result = report({ status: "invalid", error: "input_read_failed" });
+    }
+  }
+  console.log(JSON.stringify(result, null, 2));
+  process.exitCode = result.status === "accepted" ? 0 : result.status === "invalid" ? 2 : 1;
+}
