@@ -1,0 +1,97 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "two-independent-fees-on-ten-signed-language-blocks",
+  "provenance": "Vary both the lane-zero and lane-one fallback premiums in the ten-block parity graph. Keep lane one's modulo-three condition and the reset-order comparison for lane zero. Premiums are relative to the cheapest lane-local nonfallback path.",
+  "seed": "evidence/three-route-price-discovery/query.json",
+  "bridge_fees": "evidence/three-route-series/suite.json",
+  "language": "evidence/three-route-language-ordered/wide-suite.json",
+  "blocks": 10,
+  "first_lane_premiums": [
+    "9007199254741010",
+    "1",
+    "8",
+    "2",
+    "3",
+    "6",
+    "2",
+    "5",
+    "1",
+    "4"
+  ],
+  "second_lane_premiums": [
+    "-9007199254740997",
+    "9",
+    "-13",
+    "10",
+    "12",
+    "-17",
+    "18",
+    "9007199254741000",
+    "39",
+    "18014398509482050"
+  ],
+  "reset_bridge_positions": [
+    [
+      93,
+      96
+    ],
+    [
+      105,
+      108
+    ]
+  ],
+  "cases": [
+    {
+      "id": "two-changing-fees-reset-then-increment",
+      "labels": [
+        "r",
+        "a"
+      ],
+      "optimum": "-9007199254741037",
+      "optimal_count": "1024",
+      "patterns": [
+        "01",
+        "10",
+        "01",
+        "10",
+        "10",
+        "01",
+        "10",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "two-changing-fees-increment-then-reset",
+      "labels": [
+        "a",
+        "r"
+      ],
+      "optimum": "-9007199254741034",
+      "optimal_count": "1024",
+      "patterns": [
+        "01",
+        "10",
+        "01",
+        "10",
+        "10",
+        "01",
+        "10",
+        "10",
+        "10",
+        "001"
+      ]
+    }
+  ],
+  "reasoning": "Exactly the premiums at blocks zero, two and five favor lane one's fallback. Any other block favors lane zero. This uses three second-lane fallbacks and the last two first-lane fallbacks, with no local capacity violation. The other projected language rejects a final first-lane fallback, so the cheapest last choice costs seven rather than four. Signed bridges contribute minus eighteen. Each chosen pattern has two cheapest disjoint triples.",
+  "controls": {
+    "single_mark_limit": "no profile sharing for this group",
+    "third_varying_arc": [
+      2,
+      11,
+      "12"
+    ],
+    "strictly_lower_cutoff": "empty"
+  }
+}

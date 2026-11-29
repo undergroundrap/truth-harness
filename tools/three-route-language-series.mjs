@@ -39,7 +39,7 @@ export function liftTransformations(transitions) {
   return { maps, dfa: { initial: 0, accepting: next.map((_, state) => state), transitions: next } };
 }
 
-function markedFeePlans(blocks) {
+function markedFeePlans(blocks, maximumMarks) {
   const groups = new Map();
   for (const [index, { query }] of blocks.entries()) {
     const key = JSON.stringify([query.vertex_count, query.sources, query.targets,
@@ -53,40 +53,57 @@ function markedFeePlans(blocks) {
     const base = blocks[group[0]].query;
     const differing = base.edges.flatMap((edge, index) =>
       group.some(block => blocks[block].query.edges[index][2] !== edge[2]) ? [index] : []);
-    if (differing.length !== 1) continue;
-    const marker = differing[0];
+    if (!differing.length || differing.length > maximumMarks) continue;
+    const positions = new Map(differing.map((edgeIndex, bit) => [edgeIndex, bit]));
     // A vertex-disjoint triple uses any physical arc at most once.
     const span = base.edges.reduce((total, edge, index) => {
-      if (index === marker) return total;
+      if (positions.has(index)) return total;
       const value = BigInt(edge[2]);
       return total + (value < 0n ? -value : value);
     }, 0n);
-    const tag = 2n * span + 1n;
-    if (!markerFeeSchema.safeParse(String(tag)).success) continue;
-    const edges = base.edges.map((edge, index) =>
-      index === marker ? [edge[0], edge[1], String(tag), edge[3], edge[4]] : edge);
-    const [u, v] = base.edges[marker];
-    for (const block of group) plans[block] = { query: { ...base, edges }, span, tag, marker: [u, v],
-      fee: BigInt(blocks[block].query.edges[marker][2]) };
+    const stride = 2n * span + 1n;
+    const tags = differing.map((_, bit) => stride * (1n << BigInt(bit)));
+    if (!tags.every(tag => markerFeeSchema.safeParse(String(tag)).success)) continue;
+    const edges = base.edges.map((edge, index) => positions.has(index) ?
+      [edge[0], edge[1], String(tags[positions.get(index)]), edge[3], edge[4]] : edge);
+    for (const block of group) {
+      const marks = differing.map((index, bit) => {
+        const [u, v, fee] = blocks[block].query.edges[index];
+        return { arc: [u, v], fee: BigInt(fee), tag: tags[bit] };
+      });
+      plans[block] = { query: { ...base, edges }, span, stride, marks };
+    }
   }
   return plans;
 }
 
-function repriceTerms(rows, { span, tag, fee }, work) {
+function repriceTerms(rows, { span, stride, marks }, work) {
+  const signatureLimit = 1n << BigInt(marks.length);
   return rows.map(({ states, terms }) => {
     const updated = new Map();
     for (const [encoded, count] of terms) {
       if (++work.price_profile_terms + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
         throw new TransferLimit("coefficient_update_budget");
       }
-      const used = encoded > span;
-      const base = used ? encoded - tag : encoded;
-      if (base < -span || base > span) throw new TransferLimit("marked_cost_outside_signed_interval");
-      const actual = used ? base + fee : base;
+      const shifted = encoded + span;
+      const signature = shifted / stride;
+      if (shifted < 0n || signature >= signatureLimit) throw new TransferLimit("marked_cost_outside_signed_interval");
+      const base = encoded - stride * signature;
+      const actual = marks.reduce((cost, { fee }, bit) =>
+        (signature & (1n << BigInt(bit))) === 0n ? cost : cost + fee, base);
       updated.set(actual, (updated.get(actual) ?? 0n) + count);
     }
     return { states, terms: [...updated].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0) };
   });
+}
+
+function markedFeeSummary({ span, stride, marks }) {
+  const serialized = marks.map(({ arc, tag, fee }) => ({ arc, tagged_cost: String(tag), actual_cost: String(fee) }));
+  if (marks.length === 1) {
+    const [{ arc, tagged_cost, actual_cost }] = serialized;
+    return { arc, signed_span: String(span), tagged_cost, actual_cost };
+  }
+  return { signed_span: String(span), stride: String(stride), marked_arcs: serialized };
 }
 
 function orderedSuffixBounds(transfers, sizes, start, accepts, bridgeCost, advance, work) {
@@ -144,10 +161,12 @@ function residueSuffixBounds(transfers, sizes, accepts, bridgeCost, work) {
 }
 
 export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBudget = dagSpectrumTermLimit,
-  residueBound = false, includeResidueTable = false, ordered = false, priceProfiles = false } = {}) {
+  residueBound = false, includeResidueTable = false, ordered = false, priceProfiles = false, priceProfileLimit = 1 } = {}) {
   if (typeof priceProfiles !== "boolean" || (priceProfiles && !ordered)) {
     return report({ status: "invalid", error: "price_profiles_require_ordered_transfers" });
   }
+  if (!Number.isInteger(priceProfileLimit) || priceProfileLimit < 1 || priceProfileLimit > 4 ||
+    (!priceProfiles && priceProfileLimit !== 1)) return report({ status: "invalid", error: "invalid_price_profile_limit" });
   if (typeof ordered !== "boolean" || (ordered && (residueBound || includeResidueTable))) {
     return report({ status: "invalid", error: "invalid_ordered_transfer_options" });
   }
@@ -218,7 +237,7 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
     ...(priceProfiles ? { price_profile_replays: 0, price_profile_blocks: 0, price_profile_terms: 0 } : {}) };
   const limit = reason => report({ status: "limited", query_sha256, reason, work });
   const cache = new Map();
-  const marks = priceProfiles ? markedFeePlans(blocks) : [];
+  const marks = priceProfiles ? markedFeePlans(blocks, priceProfileLimit) : [];
   const transfers = [], block_summaries = [];
   for (const [index, block] of blocks.entries()) {
     const mark = marks[index];
@@ -254,8 +273,7 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
     transfers.push(result);
     block_summaries.push({ offset: block.offset, query_sha256: result.query_sha256,
       ...(ordered ? { signatures: result.rows.length } : { residues: result.rows.length }),
-      ...(mark ? { price_profile: { arc: mark.marker, signed_span: String(mark.span),
-        tagged_cost: String(mark.tag), actual_cost: String(mark.fee) } } : {}),
+      ...(mark ? { price_profile: markedFeeSummary(mark) } : {}),
       ...(result.floor === undefined ? {} : { unconditioned_floor: String(result.floor) }) });
   }
   const threshold = atMost === undefined ? undefined : BigInt(atMost);
@@ -358,6 +376,12 @@ if (main) {
   if (residueBound || ordered) args.shift();
   const priceProfiles = ordered && args[0] === "--price-profiles";
   if (priceProfiles) args.shift();
+  let priceProfileLimit = 1;
+  if (priceProfiles && args[0] === "--price-profile-limit") {
+    args.shift();
+    const value = args.shift() ?? "";
+    priceProfileLimit = /^[1-4]$/u.test(value) ? Number(value) : NaN;
+  }
   let atMost;
   if (args[0] === "--at-most") {
     args.shift();
@@ -365,9 +389,12 @@ if (main) {
   }
   let result;
   if (args.length !== 1 || !args[0] || args[0].startsWith("--")) {
-    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--residue-bound|--ordered [--price-profiles]] [--at-most N] <query.json|->" });
+    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--residue-bound|--ordered [--price-profiles [--price-profile-limit N]]] [--at-most N] <query.json|->" });
   } else {
-    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost, residueBound, ordered, priceProfiles }); }
+    try {
+      result = replayThreeRouteLanguageSeries(await boundedInput(args[0]),
+        { atMost, residueBound, ordered, priceProfiles, priceProfileLimit });
+    }
     catch { result = report({ status: "invalid", error: "input_read_failed" }); }
   }
   console.log(JSON.stringify(result, null, 2));

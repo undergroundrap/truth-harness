@@ -1,0 +1,19 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "both-marked-arcs-used-in-the-same-block",
+  "provenance": "Use two parity blocks with every automaton state accepting. In the first block both marked fallback premiums are negative. In the second block the first-lane marked premium is one and the second is four.",
+  "blocks": 2,
+  "first_lane_premiums": [
+    "-5",
+    "1"
+  ],
+  "second_lane_premiums": [
+    "-6",
+    "4"
+  ],
+  "optimum": "-14",
+  "optimal_count": "4",
+  "first_block_pattern": "11",
+  "second_block_pattern": "10",
+  "reasoning": "The first block uses both marked fallback arcs, giving local cost minus twelve. The cheapest second block uses only the first marked arc and costs zero. The bridge costs minus two. There are two compatible third-lane paths in the first block and two compatible cheapest triples in the second."
+}

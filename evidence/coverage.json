@@ -195,9 +195,9 @@
       "id": "cs.routing.regular-language-physical-capacity",
       "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, ordered transfers, one changing fee, and multiple crossing choices. Both kernels check canonical optima through sparse reachable-state bounds and physical endpoint capacity.",
-      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md"],
-      "gap": "Formal replay for wider language-state products and arcs skipping blocks, several independently changing fees, automatic price discovery, formal multiplicities, and implementation equivalence."
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, ordered transfers, bounded independent fee changes, and multiple crossing choices. Both kernels check canonical optima through sparse reachable-state bounds and physical endpoint capacity.",
+      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md", "evidence/three-route-language-multiple-prices/README.md"],
+      "gap": "Formal replay for wider language-state products and arcs skipping blocks, fee profiles beyond the marker budget, automatic price discovery, formal multiplicities, and implementation equivalence."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1441,6 +1441,36 @@
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "Both kernels check the 117-vertex canonical optimum of minus fourteen with at most nine reachable states per layer",
           "continuation_of": "three-route-language-multiple-crossings/four-block-shared-alternative-gate"
+        }
+      }
+    },
+    {
+      "id": "three-route-language-multiple-prices",
+      "title": "Two independently changing tariffs in a signed block spectrum",
+      "source": "evidence/three-route-language-multiple-prices/scored.json",
+      "entries": "cases",
+      "cases": {
+        "two-changing-fees-reset-then-increment": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "One profile replaces ten block replays for independent fees. Both kernels prove the 120-vertex optimum of minus 9,007,199,254,741,037",
+          "tally": {
+            "source": "evidence/three-route-language-multiple-prices/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "two-changing-fees-reset-then-increment",
+              "/cases/0/optimum": "-9007199254741037",
+              "/cases/0/optimal_count": "1024",
+              "/cases/0/kernel/status": "accepted",
+              "/cases/0/reused/work/block_runs": 1,
+              "/encoding/status": "accepted",
+              "/controls/both_marked_arcs/objective": "-14"
+            }
+          }
+        },
+        "two-changing-fees-increment-then-reset": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "The bridge reorder changes the optimum to minus 9,007,199,254,741,034 and exact replay preserves 1,024 optima",
+          "continuation_of": "three-route-language-multiple-prices/two-changing-fees-reset-then-increment"
         }
       }
     },
