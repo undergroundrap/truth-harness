@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { prepareWeightedAutomataKernelInput } from "./weighted-automata-kernel-input.mjs";
+import { prepareWeightedAutomataKernelInput, prepareWeightedExpressionKernelInput } from "./weighted-automata-kernel-input.mjs";
 
 const fixtures = new URL("../evidence/weighted-automata-wire/", import.meta.url);
 const read = name => readFileSync(new URL(name, fixtures), "utf8");
@@ -19,4 +19,16 @@ describe("canonical rational automata cost proofs", () => {
         checked: { failure: { condition: "query_digest_mismatch" } } }
     });
   });
+});
+
+test("prepares a canonical binary expression proof", () => {
+  const path = new URL("../evidence/weighted-automata-compiler/", import.meta.url);
+  const query = readFileSync(new URL("query.json", path), "utf8");
+  const certificate = readFileSync(new URL("certificate.json", path), "utf8");
+  expect(prepareWeightedExpressionKernelInput(query, certificate)).toMatchObject({
+    status: "prepared", theorem: "weighted_wire_expression_equivalent",
+    scope: "preparation-of-canonical-word-expression-equivalence"
+  });
+  expect(prepareWeightedExpressionKernelInput(query.replace("-2/3", "-1/2"), certificate))
+    .toMatchObject({ status: "rejected", failure: { condition: "accepted_expression_span_required" } });
 });

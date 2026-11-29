@@ -1,0 +1,1 @@
+{"schema_version":"truth-harness.weighted-word-expression.v0","alphabet":["a"],"left":{"op":"star","body":{"op":"letter","symbol":"a","weight":"-2/3"}},"right":{"op":"add","terms":[{"op":"scalar","value":"1"},{"op":"concat","factors":[{"op":"letter","symbol":"a","weight":"-2/3"},{"op":"star","body":{"op":"letter","symbol":"a","weight":"-2/3"}}]}]}}
