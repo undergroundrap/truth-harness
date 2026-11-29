@@ -100,6 +100,8 @@ A bounded equivalent output limits the contribution of extra states to a shifted
 
 The exact expression verifier handles rational reciprocals with nonzero empty coefficients and catches a change in factor order. [Reciprocal evidence](weighted-automata-inverse/README.md)
 
+A tight finite witness horizon combines the rank argument with exact tagged span replay at full width. [Length-31 witness](weighted-automata-horizon/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

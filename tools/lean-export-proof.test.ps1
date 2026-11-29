@@ -489,3 +489,27 @@ if (($leftInverseChecked | ConvertFrom-Json).trust -cne 'proved' -or $leftInvers
   throw 'The formal rational left inverse failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational automata left inverse and identical offline replay'
+
+$horizon = Join-Path $root 'evidence/weighted-automata-horizon'
+$horizonChallenge = Fixture 'weighted-finite-horizon-challenge' (
+  [IO.File]::ReadAllText($hankelChallenge) + [IO.File]::ReadAllText((Join-Path $horizon 'Challenge.lean.inc')))
+$horizonSolution = Fixture 'weighted-finite-horizon-solution' (
+  [IO.File]::ReadAllText($hankelSolution) + [IO.File]::ReadAllText((Join-Path $horizon 'Solution.lean.inc')))
+$weightedArgs.Challenge = $horizonChallenge
+$weightedArgs.Theorem = 'rational_shortest_nonzero_word_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-finite-horizon'
+$horizonChecked = & $runner @weightedArgs -Solution $horizonSolution
+$horizonReplayed = & $runner @weightedArgs -Replay
+if (($horizonChecked | ConvertFrom-Json).trust -cne 'proved' -or $horizonChecked -cne $horizonReplayed) {
+  throw 'The finite witness horizon failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational finite witness horizon and identical offline replay'
+
+$weightedArgs.Theorem = 'rational_lex_cheapest_nonzero_word_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-cheapest-witness-horizon'
+$horizonCheapChecked = & $runner @weightedArgs -Solution $horizonSolution
+$horizonCheapReplay = & $runner @weightedArgs -Replay
+if (($horizonCheapChecked | ConvertFrom-Json).trust -cne 'proved' -or $horizonCheapChecked -cne $horizonCheapReplay) {
+  throw 'The cheapest witness horizon failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational lexicographic cheapest witness horizon and identical offline replay'

@@ -871,6 +871,27 @@
       }
     },
     {
+      "id": "weighted-automata-horizon",
+      "title": "Full-width shortest weighted distinguishing word",
+      "source": "evidence/weighted-automata-horizon/scored.json",
+      "entries": "cases",
+      "cases": {
+        "dimension-tight-distinguishing-length": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "Two 16-state machines agree on all shorter words and distinguish at length 31",
+          "tally": {
+            "source": "evidence/weighted-automata-horizon/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "dimension-tight-distinguishing-length",
+              "/cases/0/replay/minimum_cost": "31",
+              "/cases/0/oracle/shorter_words_covered": "2147483647"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "flow-lineage",
       "title": "Flow continuation claims",
       "source": "evidence/capacitated-routing/lineage.json",

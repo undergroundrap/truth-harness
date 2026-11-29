@@ -1,0 +1,33 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "dimension-tight-distinguishing-length",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "letter_costs": [
+    "1",
+    "1"
+  ],
+  "states_per_model": 16,
+  "construction": "A symbol a advances a cycle with unit weight except for its wrap. The two machines have wrap weights 2 and 3. Both start at 0 and read out the weight at position 15. Symbol b multiplies every state by 5 without moving it.",
+  "wrap_weights": [
+    "2",
+    "3"
+  ],
+  "stationary_weight": "5",
+  "expected": {
+    "combined_dimension": 32,
+    "first_distinguishing_length": 31,
+    "minimum_cost": "31",
+    "left_value": "2",
+    "right_value": "3",
+    "basis_rows": 31
+  },
+  "controls": {
+    "shorter_word_length": 30,
+    "shorter_word_result": "word_does_not_distinguish",
+    "false_cheaper_claim": "word_cost",
+    "stale_binding": "query_digest_mismatch"
+  }
+}

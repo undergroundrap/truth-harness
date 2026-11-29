@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 48 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 49 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 41 |
+| Published synthetic experiment cases | 42 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -393,6 +393,14 @@ The source collections own the problem statements, scope and provenance. Agent v
 | --- | --- | --- | --- |
 | `weighted-automata-inverse/inverse-reverses-factor-order` | `cs.automata.weighted-word-expressions` | The known reciprocal law holds and a three-row invariant covers all words | — |
 | `weighted-automata-inverse/incorrect-inverse-order` | `cs.automata.weighted-word-expressions` | Reversing the reciprocal composition changes the value on ab from zero to 1/36 | — |
+
+### Full-width shortest weighted distinguishing word
+
+[Source collection](../evidence/weighted-automata-horizon/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `weighted-automata-horizon/dimension-tight-distinguishing-length` | `cs.automata.rational-weighted-least-cost` | Two 16-state machines agree on all shorter words and distinguish at length 31 | [Counted](../evidence/weighted-automata-horizon/scored.json) |
 
 ### Flow continuation claims
 
