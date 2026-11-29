@@ -131,3 +131,11 @@ The optional `transition_trace.bounded: true` mode demands a full-rank signed in
 The sandwich theorem `rational_nonnegative_matrix_entry_sandwich` replays by assembling the base [automata proof sources](examples/lean-weighted-automata-equivalence/) followed by the [minimization](../evidence/weighted-automata-minimization/), [nonnegative](../evidence/weighted-automata-nonnegative/), and [bounded trace](../evidence/weighted-automata-bounded-trace/) fragments. The [proof lane](LEAN_PROOF_LANE.md#replay-an-exported-proof) and the regression script give exact commands.
 
 For the onto observation projection, assemble base, minimization, nonnegative, scaled trace, shifted trace, and the bounded-trace `ProjectionChallenge.lean.inc` and `ProjectionSolution.lean.inc` fragments. The accepted theorem is `rational_reachable_observation_projection`.
+
+## Check reciprocals of word expressions
+
+The exact compiler accepts `{"op":"inverse","body":...}` if its operand’s empty coefficient is nonzero. It reduces the reciprocal to a proper star and reuses the compiled span checker. [Order-sensitive controls](../evidence/weighted-automata-inverse/README.md)
+
+To replay `rational_automata_right_inverse`, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) followed by the Cauchy, proper-star, compiler and [reciprocal](../evidence/weighted-automata-inverse/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and test script give the exact assembly.
+
+Append the `LeftChallenge.lean.inc` and `LeftSolution.lean.inc` fragments to replay `rational_automata_left_inverse` using the same source chain.

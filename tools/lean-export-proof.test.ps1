@@ -460,3 +460,32 @@ if (($projectionChecked | ConvertFrom-Json).trust -cne 'proved' -or $projectionC
   throw 'The observation projection failed acceptance or identical replay.'
 }
 Write-Output 'PASS reachable observation projection and identical offline replay'
+
+$inverse = Join-Path $root 'evidence/weighted-automata-inverse'
+$inverseChallenge = Fixture 'weighted-expression-inverse-challenge' (
+  [IO.File]::ReadAllText($compilerChallenge) + [IO.File]::ReadAllText((Join-Path $inverse 'Challenge.lean.inc')))
+$inverseSolution = Fixture 'weighted-expression-inverse-solution' (
+  [IO.File]::ReadAllText($compilerSolution) + [IO.File]::ReadAllText((Join-Path $inverse 'Solution.lean.inc')))
+$weightedArgs.Challenge = $inverseChallenge
+$weightedArgs.Theorem = 'rational_automata_right_inverse'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-inverse'
+$inverseChecked = & $runner @weightedArgs -Solution $inverseSolution
+$inverseReplay = & $runner @weightedArgs -Replay
+if (($inverseChecked | ConvertFrom-Json).trust -cne 'proved' -or $inverseChecked -cne $inverseReplay) {
+  throw 'The formal rational right inverse failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational automata right inverse and identical offline replay'
+
+$leftInverseChallenge = Fixture 'weighted-expression-left-inverse-challenge' (
+  [IO.File]::ReadAllText($inverseChallenge) + [IO.File]::ReadAllText((Join-Path $inverse 'LeftChallenge.lean.inc')))
+$leftInverseSolution = Fixture 'weighted-expression-left-inverse-solution' (
+  [IO.File]::ReadAllText($inverseSolution) + [IO.File]::ReadAllText((Join-Path $inverse 'LeftSolution.lean.inc')))
+$weightedArgs.Challenge = $leftInverseChallenge
+$weightedArgs.Theorem = 'rational_automata_left_inverse'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-left-inverse'
+$leftInverseChecked = & $runner @weightedArgs -Solution $leftInverseSolution
+$leftInverseReplay = & $runner @weightedArgs -Replay
+if (($leftInverseChecked | ConvertFrom-Json).trust -cne 'proved' -or $leftInverseChecked -cne $leftInverseReplay) {
+  throw 'The formal rational left inverse failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational automata left inverse and identical offline replay'

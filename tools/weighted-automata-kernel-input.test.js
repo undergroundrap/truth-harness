@@ -32,3 +32,14 @@ test("prepares a canonical binary expression proof", () => {
   expect(prepareWeightedExpressionKernelInput(query.replace("-2/3", "-1/2"), certificate))
     .toMatchObject({ status: "rejected", failure: { condition: "accepted_expression_span_required" } });
 });
+
+test("rejects native reciprocal syntax at the canonical bridge", () => {
+  const directory = new URL("../evidence/weighted-automata-inverse/", import.meta.url);
+  const suite = JSON.parse(readFileSync(new URL("suite.json", directory), "utf8"));
+  const scored = JSON.parse(readFileSync(new URL("scored.json", directory), "utf8"));
+  const { left, right } = suite.cases[0];
+  const query = JSON.stringify({ schema_version: "truth-harness.weighted-word-expression.v0",
+    alphabet: suite.alphabet, left, right });
+  expect(prepareWeightedExpressionKernelInput(query, JSON.stringify(scored.cases[0].found.certificate)))
+    .toMatchObject({ status: "rejected", failure: { condition: "binary_expression_required" } });
+});
