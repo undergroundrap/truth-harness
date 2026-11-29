@@ -1,0 +1,82 @@
+{
+  "key": "sorting-network/published-4-size-lower-bound",
+  "wires": 4,
+  "prefix": [],
+  "slots": 4,
+  "tests": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    5,
+    7,
+    9,
+    10
+  ],
+  "rounds": [
+    {
+      "vars": 55,
+      "clauses": 4,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 55,
+      "clauses": 283,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 80,
+      "clauses": 562,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 120,
+      "clauses": 841,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 160,
+      "clauses": 1120,
+      "solverStatus": 10,
+      "counterexample": 6
+    },
+    {
+      "vars": 200,
+      "clauses": 1399,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 240,
+      "clauses": 1678,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 280,
+      "clauses": 1957,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 320,
+      "clauses": 2236,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 360,
+      "clauses": 2515,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 70222,
+  "cgroupPeakBytes": 23973888,
+  "processMillis": 234
+}

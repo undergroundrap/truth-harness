@@ -1,0 +1,101 @@
+{
+  "key": "sorting-network/published-4-size-5-control",
+  "wires": 4,
+  "prefix": [],
+  "slots": 5,
+  "tests": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    11,
+    6
+  ],
+  "rounds": [
+    {
+      "vars": 69,
+      "clauses": 5,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 69,
+      "clauses": 352,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 96,
+      "clauses": 699,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 144,
+      "clauses": 1046,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 192,
+      "clauses": 1393,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 240,
+      "clauses": 1740,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 288,
+      "clauses": 2087,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 336,
+      "clauses": 2434,
+      "solverStatus": 10,
+      "counterexample": 6
+    },
+    {
+      "vars": 384,
+      "clauses": 2781,
+      "solverStatus": 10
+    }
+  ],
+  "status": "candidate",
+  "tail": [
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "checked": {
+    "sorts": true,
+    "comparators": 5,
+    "binaryInputs": 16
+  },
+  "cgroupPeakBytes": 16863232,
+  "processMillis": 192
+}

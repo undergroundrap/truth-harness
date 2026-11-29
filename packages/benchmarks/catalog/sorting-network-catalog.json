@@ -2,6 +2,7 @@
   "title": "Sorting-network reproductions and open target",
   "frozenInputs": "evidence/sorting-network/frozen.json",
   "problems": [
+    { "id": "published-4-size-5", "statement": "The minimum size of a four-wire sorting network is five comparators.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N4L5D3" },
     { "id": "published-9-size-25", "statement": "The published 9-wire list of 25 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N9L25D7" },
     { "id": "published-9-size-lower-bound", "statement": "No sorting network on 9 wires has at most 24 comparators.", "source": "https://arxiv.org/abs/1405.5754" },
     { "id": "broken-3", "statement": "The frozen two-comparator network on 3 wires sorts.", "source": "evidence/sorting-network/frozen.json" },

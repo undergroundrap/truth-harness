@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseDimacs, parseRupLrat, prepareRupProof } from "./rup-proof.mjs";
 import { checkSortingNetwork, encodeOneStep, prepareOneStepProof, selectOneStepInputs } from "./sorting-network-proof.mjs";
 import { searchDeletionNeighborhood } from "./sorting-network-search.mjs";
+import { encodeTerminalChoices, prepareReachabilityProof, reachStates } from "./sorting-network-reachability.mjs";
 
 describe("ASCII RUP certificates", () => {
   const cnf = "p cnf 2 3\n1 2 0\n-1 0\n-2 0\n";
@@ -50,5 +51,20 @@ describe("sorting networks", () => {
     expect(searchDeletionNeighborhood(3, sort3, { maxCandidateEvaluations: 15, witnessLimit: 4 })).toMatchObject({
       status: "neighborhood-exhausted", evaluated: 15, solution: null
     });
+  });
+
+  it("keeps both the identity and changed successor in a joint reachability layer", () => {
+    const query = { wires: 2, prefix: [], slots: 1, tests: [1, 2] };
+    const table = reachStates(query);
+    expect(table).toEqual({ start: [[1, 2]], levels: [[[1, 2], [2, 2]]], transitions: 2 });
+    expect(encodeTerminalChoices(query, table)).toBe("p cnf 2 2\n1 2 0\n-1 0\n");
+    expect(() => reachStates(query, 1)).toThrow(/transition budget exhausted/);
+  });
+
+  it("rejects mismatched terminal formula bytes before preparing a Lean proof", () => {
+    const query = { wires: 2, prefix: [], slots: 0, tests: [1] };
+    const table = reachStates(query);
+    expect(encodeTerminalChoices(query, table)).toBe("p cnf 1 2\n1 0\n-1 0\n");
+    expect(() => prepareReachabilityProof(query, table, "p cnf 1 1\n1 0\n", "")).toThrow(/terminal-state table/);
   });
 });

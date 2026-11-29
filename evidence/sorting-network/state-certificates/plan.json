@@ -1,0 +1,11 @@
+{
+  "frozenOn": "2026-11-29",
+  "cases": [
+    {"key":"sorting-network/published-4-size-lower-bound","wires":4,"prefix":[],"slots":4,"expected":"unsat","reference":"https://bertdobbelaere.github.io/sorting_networks.html#N4L5D3"},
+    {"key":"sorting-network/published-4-size-5-control","wires":4,"prefix":[],"slots":5,"expected":"candidate","reference":"https://bertdobbelaere.github.io/sorting_networks.html#N4L5D3"},
+    {"key":"sorting-network/published-9-prefix-21-at-most-24","input":"sorting-network/published-9-size-25","prefixComparators":21,"slots":3,"expected":"unsat"},
+    {"key":"sorting-network/open-14-size-50-prefix-47","input":"sorting-network/published-14-size-51","prefixComparators":47,"slots":3,"expected":"unresolved"}
+  ],
+  "selection": "Initialize with no binary inputs. For each satisfiable formula, decode the first selected comparator at each slot. Check all binary inputs and add the least failing word. Accept a construction only if all binary inputs pass. Stop when the solver produces an UNSAT log or the frozen budget is used.",
+  "limits": {"rounds":32,"solverSecondsPerRound":10,"totalSeconds":120,"memoryBytes":1073741824,"cpus":2,"pids":64}
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "limits": { "sourceBytes": 1048576, "exportBytes": 16777216, "memoryBytes": 1073741824, "stageSeconds": 60, "cpus": 2, "pids": 64 },
+  "monolithic": {
+    "four-lower": { "solutionSourceBytes": 242165, "cgroupPeakBytes": 1073741824, "exit": 137, "outcome": "memory-limit" },
+    "nine-21": { "solutionSourceBytes": 704123, "cgroupPeakBytes": 1073741824, "exit": 137, "outcome": "memory-limit" },
+    "fourteen-47": { "solutionSourceBytes": 3633560, "challengeSourceBytes": 1465100, "outcome": "source-size-limit" }
+  },
+  "stateCertificates": {
+    "four-lower": { "clauses": 163, "lratBytes": 568, "solutionSourceBytes": 41037, "compileCgroupPeakBytes": 856899584, "solutionExportBytes": 7931449, "admissionMillis": 42065, "replayMillis": 24670 },
+    "nine-21": { "clauses": 29, "lratBytes": 98, "solutionSourceBytes": 25211, "compileCgroupPeakBytes": 165945344, "solutionExportBytes": 7770898, "admissionMillis": 12374, "replayMillis": 9318 },
+    "fourteen-47": { "clauses": 23, "lratBytes": 80, "solutionSourceBytes": 25378, "compileCgroupPeakBytes": 191680512, "solutionExportBytes": 7787768, "admissionMillis": 13169, "replayMillis": 9528 }
+  },
+  "omittedState": { "case": "fourteen-47", "mutation": "remove final tuple in the first successor layer", "terminalCnfAndLratMatch": true, "kernelReduction": "rejected", "packetProduced": false }
+}
