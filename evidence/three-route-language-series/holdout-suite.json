@@ -1,0 +1,19 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "seven-parity-blocks-with-mod-three-fallback-language",
+  "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "provenance": "Extend the frozen four-block separator graph to seven identical parity blocks. Each mandatory bridge keeps label b and its signed cost. Feasible words have fallback counts divisible by three. Every block has a fallback. The least possible counts are six in lane zero and three in lane one.",
+  "block_count": 7,
+  "expected": {
+    "vertex_count": 84,
+    "thresholds": [11, 23, 35, 47, 59, 71],
+    "independent_accepted": "345948408",
+    "optimum": "-1",
+    "optimum_count": "13440",
+    "bridge_cost": "-12",
+    "unconditioned_floor": "-12",
+    "independent_formula": "Each commodity has 2^7 + C(7,3) 2^4 + C(7,6) 2 = 702 admissible routes",
+    "optimal_count_formula": "Lane zero misses one of seven blocks. Lane one falls back there and in any two of the remaining six. Every block leaves two compatible cheap-path choices."
+  },
+  "controls": ["next lower signed cutoff is infeasible", "at zero retains only the optimum coefficient", "extra crossing invalidates the claimed separator"]
+}

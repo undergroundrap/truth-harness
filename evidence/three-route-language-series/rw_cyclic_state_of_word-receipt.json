@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "rw_cyclic_state_of_word",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "4d1cd8308544df884d460a96e4a480ef3efd88bbdb9b01bdf7d7e67d48b1ceb2",
+  "submitted_source_sha256": "1aad70a1ae137d7d8e70f990c534d10e0a93470cf416a01bbbf3921aa44d8f9c",
+  "challenge_export_sha256": "d7165174237a9ced4f64b6559f045033d616b3a023f9d27f522deca80c5b4449",
+  "solution_export_sha256": "da23f3636aa9136da9b317206b55ed7bc2ced470a31dea969221e4a013d1c02d",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

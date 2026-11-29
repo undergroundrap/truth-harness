@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "rw_residue_floor_suite",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "44ded98f1a9e2d39ed0b423a930d9cbcf2e609303c4259c79cfb5ae3518ea0a3",
+  "submitted_source_sha256": "1aad70a1ae137d7d8e70f990c534d10e0a93470cf416a01bbbf3921aa44d8f9c",
+  "challenge_export_sha256": "9191022329fd4ebf3ddc80e638ebc25a2adde40341d136c88adb96adebd035b5",
+  "solution_export_sha256": "a2a247fc9b2d28728b9b9175b428b9a32cd33fce288148ba2dcbbbae18dc97f5",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

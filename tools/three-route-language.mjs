@@ -99,11 +99,12 @@ function acceptingSuffixes(query, rows, work, fees) {
   });
 }
 
-function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees) {
+function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees, collectFinalStates = false) {
   const { vertex_count: done, sources, targets, automata } = query;
   const pending = Array.from({ length: done + 1 }, () => new Map());
   const transitions = automata.map(({ transitions }) => transitions);
   const independent = new Map(), disjoint = new Map(), collisions = new Map();
+  const byFinalState = collectFinalStates ? new Map() : undefined;
   let liveStates = 0, liveTerms = 0;
   const feesAfter = fees && Array(done + 1).fill(0n);
   if (fees) for (let vertex = done - 2; vertex >= 0; vertex--) {
@@ -137,6 +138,12 @@ function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees) {
       return;
     }
     if (next === done) {
+      if (byFinalState) {
+        const key = states.join(",");
+        if (!byFinalState.has(key)) byFinalState.set(key, { states: [...states], counts: new Map() });
+        addCost(byFinalState.get(key).counts, cost, count);
+        return;
+      }
       if (!disjointOnly) addCost(independent, cost, count);
       if (event === 0) addCost(disjoint, cost, count);
       else {
@@ -167,7 +174,7 @@ function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees) {
       const active = lanes.filter(lane => positions[lane] === vertex);
       const currentEvent = event || (active.length > 1 ? (vertex + 1) * 8 + active.reduce((mask, lane) => mask | (1 << lane), 0) : 0);
       const choices = active.map(lane => {
-        if (vertex === targets[lane]) return [[done, 0n, 0]];
+        if (vertex === targets[lane]) return [[done, 0n, collectFinalStates ? states[lane] : 0]];
         return rows[lane][vertex].flatMap(({ to, cost, index }) => {
           const nextState = transitions[lane][states[lane]][index];
           return suffix[lane][to][nextState] === undefined ? [] : [[to, cost, nextState]];
@@ -190,9 +197,35 @@ function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees) {
       advance(0, 0n);
     }
   }
+  if (byFinalState) return [...byFinalState.values()].sort((a, b) => a.states[0] - b.states[0] ||
+    a.states[1] - b.states[1] || a.states[2] - b.states[2]).map(({ states, counts }) => [states, serialize(counts)]);
   if (disjointOnly) return { disjoint: serialize(disjoint) };
   return { independent: serialize(independent), first_collision: [...collisions].sort(([a], [b]) => a - b)
     .map(([event, row]) => [Math.floor(event / 8) - 1, event % 8, serialize(row)]), disjoint: serialize(disjoint) };
+}
+
+function workCounters(termBudget, disjointOnly) {
+  return { term_budget: termBudget, coefficient_updates: 0, suffix_transition_checks: 0, pruned_by_cost: 0,
+    candidate_cost_checks: 0, successor_bundles: 0, expanded_states: 0,
+    peak_pending_states: 0, peak_pending_coefficients: 0, peak_row_support: 0,
+    ...(disjointOnly ? { physical_collisions_pruned: 0 } : {}) };
+}
+
+export function summarizeThreeRouteLanguageByFinalState(queryRaw, { termBudget = dagSpectrumTermLimit } = {}) {
+  if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) return { status: "invalid" };
+  const input = inspectThreeRouteLanguage(queryRaw);
+  if (input.error) return { status: "invalid", error: input.error };
+  const { query, graph, query_sha256 } = input;
+  if (graph.condition) return { status: "rejected", query_sha256, failure: graph };
+  const work = workCounters(termBudget, true);
+  try {
+    const suffix = acceptingSuffixes(query, graph.rows, work);
+    const disjoint_by_final_state = frontier(query, graph.rows, suffix, undefined, work, true, undefined, true);
+    return { status: "accepted", query_sha256, work, disjoint_by_final_state };
+  } catch (error) {
+    if (error instanceof LanguageLimit) return { status: "limited", query_sha256, reason: error.message, work };
+    throw error;
+  }
 }
 
 export function replayThreeRouteLanguage(queryRaw, certificateRaw, {
@@ -232,10 +265,7 @@ export function replayThreeRouteLanguage(queryRaw, certificateRaw, {
     fees = checked.fee;
     guidance = { prices_sha256: hash(pricesRaw), physical_prices: hints.prices.length, total_fee: String(checked.total) };
   }
-  const work = { term_budget: termBudget, coefficient_updates: 0, suffix_transition_checks: 0, pruned_by_cost: 0,
-    candidate_cost_checks: 0, successor_bundles: 0, expanded_states: 0,
-    peak_pending_states: 0, peak_pending_coefficients: 0, peak_row_support: 0 };
-  if (disjointOnly) work.physical_collisions_pruned = 0;
+  const work = workCounters(termBudget, disjointOnly);
   let result;
   try {
     const suffix = acceptingSuffixes(query, graph.rows, work, fees);
