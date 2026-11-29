@@ -1,0 +1,58 @@
+{
+  "key": "sorting-network/published-3-size-3",
+  "wires": 3,
+  "prefix": [],
+  "slots": 3,
+  "tests": [
+    1,
+    5,
+    3
+  ],
+  "rounds": [
+    {
+      "vars": 29,
+      "clauses": 28,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 30,
+      "clauses": 105,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 54,
+      "clauses": 182,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 78,
+      "clauses": 259,
+      "solverStatus": 10
+    }
+  ],
+  "status": "candidate",
+  "tail": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "checked": {
+    "sorts": true,
+    "comparators": 3,
+    "binaryInputs": 8
+  },
+  "cgroupPeakBytes": 13963264,
+  "processMillis": 69
+}

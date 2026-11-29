@@ -1,0 +1,25 @@
+{
+  "frozenOn": "2026-11-29",
+  "inputs": [
+    "raw-three",
+    "normalized-three",
+    "normalized-four"
+  ],
+  "checker": "Use exactly the parsed and validated raw LRAT additions. Verify each initial clause by row ID, verify each derived clause against only earlier rows, and explicitly verify that the last row is empty. Keep the full ordered CNF equality in the sorting theorem.",
+  "windowClauses": 48,
+  "windowDerivations": 12,
+  "limits": {
+    "seconds": 60,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64,
+    "exportBytes": 16777216
+  },
+  "controls": [
+    {
+      "key": "sorting-network/lrat-forward-reference-control",
+      "mutation": "Replace the first addition's first hint with the ID of that same addition.",
+      "expected": "Kernel reduction rejects the first hint window"
+    }
+  ]
+}

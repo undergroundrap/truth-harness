@@ -1,0 +1,373 @@
+{
+  "status": "replayed",
+  "knownTrials": {
+    "three-final": {
+      "status": "unsat-log",
+      "rounds": 5,
+      "variables": 76,
+      "clauses": 231,
+      "lratBytes": 2451
+    },
+    "three-normalized": {
+      "status": "unsat-log",
+      "rounds": 5,
+      "variables": 76,
+      "clauses": 238,
+      "lratBytes": 2566
+    },
+    "three-upper-final": {
+      "status": "candidate",
+      "rounds": 4,
+      "variables": 78,
+      "clauses": 259,
+      "construction": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "three-upper-normalized": {
+      "status": "candidate",
+      "rounds": 3,
+      "variables": 54,
+      "clauses": 196,
+      "construction": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "four-upper-final": {
+      "status": "candidate",
+      "rounds": 12,
+      "variables": 543,
+      "clauses": 2610,
+      "construction": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "four-upper-normalized": {
+      "status": "candidate",
+      "rounds": 12,
+      "variables": 543,
+      "clauses": 2682,
+      "construction": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "four-batch": {
+      "status": "unsat-log",
+      "rounds": 9,
+      "variables": 332,
+      "clauses": 1609,
+      "lratBytes": 46468
+    }
+  },
+  "paired": {
+    "nine": {
+      "frame": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 270103,
+        "cgroupPeakBytes": 118644736,
+        "processMillis": 137453
+      },
+      "final": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 270131,
+        "cgroupPeakBytes": 130846720,
+        "processMillis": 87398
+      },
+      "normalized": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 281125,
+        "cgroupPeakBytes": 123715584,
+        "processMillis": 191431
+      }
+    },
+    "fourteen": {
+      "frame": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 1382419,
+        "cgroupPeakBytes": 471642112,
+        "processMillis": 725799
+      },
+      "final": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 1382497,
+        "cgroupPeakBytes": 361701376,
+        "processMillis": 742344
+      },
+      "normalized": {
+        "status": "unresolved",
+        "rounds": 48,
+        "tests": 48,
+        "lastClauses": 1542384,
+        "cgroupPeakBytes": 373915648,
+        "processMillis": 891200
+      }
+    }
+  },
+  "receipts": {
+    "three-final": {
+      "dimacsSha256": "bb58fd3db8ac6bb6d04e919b8211bbda095d3710c93617f20d03f2dbed80df23",
+      "lratSha256": "a91810f151dc28a67310455e2d4e9ecf239d5c43ce6570ef29f9d0350ce8a79c",
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "bounded_tail",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "1896ce3acdd59f98940bad9da728337d4bb67e360fba21ad86f22f5687fa4c74",
+        "submitted_source_sha256": "aeffc0e73659f73eaf5e33f63dcd022dab64a282daac76790737645667f73e02",
+        "challenge_export_sha256": "436d97f311b1a38eb7ef1f437e8ad5481632127c94a4bb2710cbca3bb5803e6a",
+        "solution_export_sha256": "f8c9db3fc73d422737f20867d532ae8676d859b174bfb8ed85658e04075a6f23",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "four-batch": {
+      "dimacsSha256": "a34db7bf02ea04442567777cfb41aea9e507c3dcf2743575e806bfe2f843fc7d",
+      "lratSha256": "aad31f08ae7b453bf5876055bf8c93f2b2ecc5047e44dae2894ad7c3b9ad6b68",
+      "work": {
+        "inputClauses": 1609,
+        "additions": 563,
+        "baseWindows": 34,
+        "proofWindows": 47
+      },
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "bounded_tail",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e4df0a506230ff187a8fda6767025c28ea42930be3fc22ff564350d280fd7938",
+        "submitted_source_sha256": "991dcef6a3a4e3133b9c0ce916ce3e10e33143b9a99285c9fc41c600f854d37a",
+        "challenge_export_sha256": "c795d8895dc030417574eee93125e853e4eaf7757db04402f7cd8e4d09752a86",
+        "solution_export_sha256": "e784d4555c3076257c2371249ad6fe0a780ef55b893e47abc790401a503d65ca",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  },
+  "controls": {
+    "key": "sorting-network/lrat-forward-reference-control",
+    "mutation": "set the first hint in the first derivation at zero-based row 1609 to 1609",
+    "rawInputsUnchanged": true,
+    "status": "rejected",
+    "failure": "kernel-reduction",
+    "computedProposition": "liveTable.hintRange 12 1609 hintPart0 = true",
+    "packetProduced": false
+  },
+  "profiles": {
+    "sourceLimits": {
+      "memoryBytes": 1073741824,
+      "compileSeconds": 60,
+      "exportBytes": 16777216,
+      "cpus": 2,
+      "pids": 64
+    },
+    "rawThree": {
+      "formulaClauses": 230,
+      "lratBytes": 2944,
+      "formulaOnly": {
+        "status": "checked",
+        "peakBytes": 192065536,
+        "millis": 4125
+      },
+      "listRupOnly": {
+        "status": "checked",
+        "peakBytes": 903131136,
+        "millis": 8729
+      },
+      "listCombined": {
+        "status": "checked",
+        "peakBytes": 906678272,
+        "millis": 9321
+      },
+      "indexedRupOnly": {
+        "status": "checked",
+        "peakBytes": 300609536,
+        "millis": 5486
+      },
+      "indexedCombined": {
+        "status": "checked",
+        "peakBytes": 304254976,
+        "millis": 5312
+      },
+      "batchCombined": {
+        "status": "checked",
+        "peakBytes": 259121152,
+        "millis": 4875,
+        "solutionSourceBytes": 85838
+      }
+    },
+    "normalizedThree": {
+      "formulaClauses": 238,
+      "lratBytes": 2566,
+      "formulaOnly": {
+        "status": "checked",
+        "peakBytes": 250179584,
+        "millis": 5901
+      },
+      "listRupOnly": {
+        "status": "checked",
+        "peakBytes": 847904768,
+        "millis": 9963
+      },
+      "listCombined": {
+        "status": "checked",
+        "peakBytes": 851341312,
+        "millis": 9679
+      },
+      "indexedRupOnly": {
+        "status": "checked",
+        "peakBytes": 334209024,
+        "millis": 7067
+      },
+      "indexedCombined": {
+        "status": "checked",
+        "peakBytes": 334974976,
+        "millis": 6361
+      }
+    },
+    "normalizedFour": {
+      "formulaClauses": 1609,
+      "lratBytes": 46468,
+      "formulaOnly": {
+        "status": "checked",
+        "peakBytes": 595599360,
+        "millis": 13987
+      },
+      "listRupOnly": {
+        "status": "memory-limit",
+        "peakBytes": 1073741824,
+        "millis": 18438,
+        "exit": 137
+      },
+      "listCombined": {
+        "status": "memory-limit",
+        "peakBytes": 1073741824,
+        "millis": 18627,
+        "exit": 137
+      },
+      "indexedRupOnly": {
+        "status": "memory-limit",
+        "peakBytes": 1073741824,
+        "millis": 18796,
+        "exit": 137
+      },
+      "indexedCombined": {
+        "status": "memory-limit",
+        "peakBytes": 1073741824,
+        "millis": 16886,
+        "exit": 137
+      },
+      "batchCombined": {
+        "status": "accepted",
+        "peakBytes": 921563136,
+        "millis": 39348,
+        "solutionSourceBytes": 387068,
+        "exportBytes": 11528017,
+        "admissionMillis": 97158,
+        "replayMillis": 52383,
+        "concurrentRepeat": {
+          "status": "export-timeout",
+          "stageSeconds": 60,
+          "packetProduced": false
+        }
+      }
+    },
+    "finalThree": {
+      "status": "accepted",
+      "compilePeakBytes": 741642240,
+      "sourceBytes": 83508,
+      "exportBytes": 8964654,
+      "admissionMillis": 27148,
+      "replayMillis": 17556
+    }
+  }
+}

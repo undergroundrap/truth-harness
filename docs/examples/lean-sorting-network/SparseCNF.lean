@@ -53,9 +53,12 @@ def sparseFormula {n : Nat} (pre : Network n) (slots : Nat) (tests : List Nat) (
       (List.finRange n).flatMap (frameAt n slots tests sample stage) ++
       (List.finRange (actions n).length).flatMap (pairAt n slots tests sample stage)))
 
-theorem sparse_satisfiable {n : Nat} (pre tail : Network n) (slots : Nat) (tests : List Nat) (width : Nat)
-    (lengthBound : tail.length ≤ slots) (sorts : Sorts bitLE (pre ++ tail)) :
-    ∃ a, Formula.Holds a (sparseFormula pre slots tests width) := by
+theorem sparse_satisfiable_with_choices {n : Nat} (pre tail : Network n) (slots : Nat)
+    (tests : List Nat) (width : Nat) (lengthBound : tail.length ≤ slots) (sorts : Sorts bitLE (pre ++ tail)) :
+    ∃ (choice : Fin slots → Fin (actions n).length) (a : Nat → Bool),
+      (∀ stage, (actions n)[choice stage] = tail[stage.val]?) ∧
+      (∀ stage id, a (pickId (tests := tests) stage id) = decide (id = choice stage)) ∧
+      Formula.Holds a (sparseFormula pre slots tests width) := by
   let acts : Nat → Option (Comparator n) := fun k => tail[k]?
   let choice (stage : Fin slots) := Classical.choose (action_has_index (acts stage.val))
   have choice_spec (stage : Fin slots) : (actions n)[choice stage] = acts stage.val :=
@@ -76,7 +79,7 @@ theorem sparse_satisfiable {n : Nat} (pre tail : Network n) (slots : Nat) (tests
   have value_selector (stage : Fin slots) (bit : Fin width) :
       assignment (selectorId n slots tests stage bit) = (choice stage).val.testBit bit.val :=
     sparseAssignment_code value (.selector stage bit)
-  refine ⟨assignment, holds_append.mpr ⟨?_, ?_⟩⟩
+  refine ⟨choice, assignment, choice_spec, value_pick, holds_append.mpr ⟨?_, ?_⟩⟩
   · apply holds_flatMap
     intro stage _ c hc
     rcases List.mem_cons.mp hc with rfl | hc
@@ -168,6 +171,12 @@ theorem sparse_satisfiable {n : Nat} (pre tail : Network n) (slots : Nat) (tests
             have different : cmp.high ≠ cmp.low := fun eq => by simpa [eq] using cmp.ordered
             have h := gate_eval (fun i : Fin n => i) (history sample stage.val) (some cmp) cmp.high
             simpa [outputGate, Gate.eval, different] using h.symm
+
+theorem sparse_satisfiable {n : Nat} (pre tail : Network n) (slots : Nat) (tests : List Nat) (width : Nat)
+    (lengthBound : tail.length ≤ slots) (sorts : Sorts bitLE (pre ++ tail)) :
+    ∃ a, Formula.Holds a (sparseFormula pre slots tests width) := by
+  obtain ⟨_, a, _, _, h⟩ := sparse_satisfiable_with_choices pre tail slots tests width lengthBound sorts
+  exact ⟨a, h⟩
 
 theorem sparse_bound {n : Nat} (pre : Network n) (slots : Nat) (tests : List Nat) (width : Nat)
     (unsat : Formula.Unsat (sparseFormula pre slots tests width)) :

@@ -1,0 +1,9 @@
+{
+  "key": "sorting-network/lrat-forward-reference-control",
+  "mutation": "set the first hint in the first derivation at zero-based row 1609 to 1609",
+  "rawInputsUnchanged": true,
+  "status": "rejected",
+  "failure": "kernel-reduction",
+  "computedProposition": "liveTable.hintRange 12 1609 hintPart0 = true",
+  "packetProduced": false
+}

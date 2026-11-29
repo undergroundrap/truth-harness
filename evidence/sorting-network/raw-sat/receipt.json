@@ -6,10 +6,10 @@
   "scope": "trusted-formal-statement-and-accepted-export",
   "theorem": "bounded_tail",
   "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
-  "challenge_sha256": "9aa332af53337d6313dab9f7a3a21374649e188e2bd8c48f8bf12a04ca277ef6",
-  "submitted_source_sha256": "8d1faca49eb7c89664d61a878e37895a23b843215239f0d8a2eeef9ceaca7260",
-  "challenge_export_sha256": "b598d0241733b63a949c5d00eed2cb15b485b86e4ac3d1105c582aa228914cc6",
-  "solution_export_sha256": "2f53e5a71d75df79021a1d1fb17aa9fbdfded2209bfa1cbec5ee7ae473cab4ec",
+  "challenge_sha256": "5f5beac1956bf8f367c55569300fb3458096d4154c0049c4d7890b95692e6cd1",
+  "submitted_source_sha256": "ce050c224bdf37032655b1ae4e7cb2c152d8e9348c162f51ed4d2040bf8a8601",
+  "challenge_export_sha256": "f2989b81487f43161b8d674dfe37a03d404300f1073f211e9d4217355cbfb495",
+  "solution_export_sha256": "c93b9026b4d28bec61c795b7d3e496f12d56b1b73ca03ea04e38a6a7107be6bb",
   "kernels": [
     "lean",
     "nanoda"

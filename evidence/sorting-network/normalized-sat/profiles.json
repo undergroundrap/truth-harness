@@ -1,0 +1,128 @@
+{
+  "sourceLimits": {
+    "memoryBytes": 1073741824,
+    "compileSeconds": 60,
+    "exportBytes": 16777216,
+    "cpus": 2,
+    "pids": 64
+  },
+  "rawThree": {
+    "formulaClauses": 230,
+    "lratBytes": 2944,
+    "formulaOnly": {
+      "status": "checked",
+      "peakBytes": 192065536,
+      "millis": 4125
+    },
+    "listRupOnly": {
+      "status": "checked",
+      "peakBytes": 903131136,
+      "millis": 8729
+    },
+    "listCombined": {
+      "status": "checked",
+      "peakBytes": 906678272,
+      "millis": 9321
+    },
+    "indexedRupOnly": {
+      "status": "checked",
+      "peakBytes": 300609536,
+      "millis": 5486
+    },
+    "indexedCombined": {
+      "status": "checked",
+      "peakBytes": 304254976,
+      "millis": 5312
+    },
+    "batchCombined": {
+      "status": "checked",
+      "peakBytes": 259121152,
+      "millis": 4875,
+      "solutionSourceBytes": 85838
+    }
+  },
+  "normalizedThree": {
+    "formulaClauses": 238,
+    "lratBytes": 2566,
+    "formulaOnly": {
+      "status": "checked",
+      "peakBytes": 250179584,
+      "millis": 5901
+    },
+    "listRupOnly": {
+      "status": "checked",
+      "peakBytes": 847904768,
+      "millis": 9963
+    },
+    "listCombined": {
+      "status": "checked",
+      "peakBytes": 851341312,
+      "millis": 9679
+    },
+    "indexedRupOnly": {
+      "status": "checked",
+      "peakBytes": 334209024,
+      "millis": 7067
+    },
+    "indexedCombined": {
+      "status": "checked",
+      "peakBytes": 334974976,
+      "millis": 6361
+    }
+  },
+  "normalizedFour": {
+    "formulaClauses": 1609,
+    "lratBytes": 46468,
+    "formulaOnly": {
+      "status": "checked",
+      "peakBytes": 595599360,
+      "millis": 13987
+    },
+    "listRupOnly": {
+      "status": "memory-limit",
+      "peakBytes": 1073741824,
+      "millis": 18438,
+      "exit": 137
+    },
+    "listCombined": {
+      "status": "memory-limit",
+      "peakBytes": 1073741824,
+      "millis": 18627,
+      "exit": 137
+    },
+    "indexedRupOnly": {
+      "status": "memory-limit",
+      "peakBytes": 1073741824,
+      "millis": 18796,
+      "exit": 137
+    },
+    "indexedCombined": {
+      "status": "memory-limit",
+      "peakBytes": 1073741824,
+      "millis": 16886,
+      "exit": 137
+    },
+    "batchCombined": {
+      "status": "accepted",
+      "peakBytes": 921563136,
+      "millis": 39348,
+      "solutionSourceBytes": 387068,
+      "exportBytes": 11528017,
+      "admissionMillis": 97158,
+      "replayMillis": 52383,
+      "concurrentRepeat": {
+        "status": "export-timeout",
+        "stageSeconds": 60,
+        "packetProduced": false
+      }
+    }
+  },
+  "finalThree": {
+    "status": "accepted",
+    "compilePeakBytes": 741642240,
+    "sourceBytes": 83508,
+    "exportBytes": 8964654,
+    "admissionMillis": 27148,
+    "replayMillis": 17556
+  }
+}
