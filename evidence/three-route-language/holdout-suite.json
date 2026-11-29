@@ -1,0 +1,19 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "wide-language-frontier-with-signed-private-prefixes",
+  "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "derivation": "Prepend six private binary diamonds to each commodity of the alias case. All prefix edges carry b, which preserves the residue state. The two alternatives in each diamond have total costs zero and one. Their individual edge costs exceed the floating-point safe-integer range. The original gate and rejecting decoys then follow unchanged.",
+  "diamond_layers_per_commodity": 6,
+  "wide_charge": "9007199254741213",
+  "expected": {
+    "vertex_count": 71,
+    "independent_triples": "2097152",
+    "physical_disjoint_triples": "1048576",
+    "optimum": "6",
+    "optima": "3",
+    "first_event_vertex": 63,
+    "cutoff_no_feasible_route": "5",
+    "cutoff_only_optima": "6",
+    "coefficient_recipe": "Convolve each base cost spectrum with the binomial coefficients of (1+x)^18. Shift first-event vertices by 57."
+  }
+}

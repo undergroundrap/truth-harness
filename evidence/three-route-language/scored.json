@@ -1,0 +1,330 @@
+{
+  "status": "replayed",
+  "suite_sha256": "ae66807123fb681d88eda1d692533c96da723255f130a48b31eb251e5bf93f92",
+  "holdout_sha256": "9d4b3d3e969fc283efdc7c486065bde0068c78335fd6762898da9d823e12c1fd",
+  "cases": [
+    {
+      "id": "three-distinct-automaton-states-at-one-physical-gate",
+      "independent_count": "8",
+      "spectrum": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "89a72bcf1872bc9974dabf17c43776876bee85ab501477f5703e9358b96718bd",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 54,
+          "suffix_transition_checks": 51,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 48,
+          "successor_bundles": 44,
+          "expanded_states": 37,
+          "peak_pending_states": 8,
+          "peak_pending_coefficients": 8,
+          "peak_row_support": 4
+        },
+        "certificate_sha256": "5e1ade37b6c412bf1489c73190690b632424f1d46c1bdd1bae01689afcc79432",
+        "triple_count": "4",
+        "conclusion": "optimal",
+        "objective": "6",
+        "optimal_count": "3"
+      },
+      "certificate_bytes": 343,
+      "caps": [
+        {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "89a72bcf1872bc9974dabf17c43776876bee85ab501477f5703e9358b96718bd",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 36,
+            "suffix_transition_checks": 51,
+            "pruned_by_cost": 3,
+            "candidate_cost_checks": 35,
+            "successor_bundles": 34,
+            "expanded_states": 28,
+            "peak_pending_states": 4,
+            "peak_pending_coefficients": 4,
+            "peak_row_support": 2
+          },
+          "certificate_sha256": "291302d786586c400825d83fa10840f23bd04bb38aba17ed651f10b1dc7b2d66",
+          "triple_count_at_or_below": "0",
+          "conclusion": "no-triple-at-or-below",
+          "lower_bound": "6",
+          "certificate_bytes": 316
+        },
+        {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "89a72bcf1872bc9974dabf17c43776876bee85ab501477f5703e9358b96718bd",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 49,
+            "suffix_transition_checks": 51,
+            "pruned_by_cost": 1,
+            "candidate_cost_checks": 45,
+            "successor_bundles": 44,
+            "expanded_states": 37,
+            "peak_pending_states": 7,
+            "peak_pending_coefficients": 7,
+            "peak_row_support": 3
+          },
+          "certificate_sha256": "c4625f254d832b105787754647e65e547cbc55cf22b1adf4323d21d88148a34e",
+          "triple_count_at_or_below": "3",
+          "conclusion": "optimal",
+          "objective": "6",
+          "optimal_count": "3",
+          "certificate_bytes": 335
+        }
+      ],
+      "proof": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "prepared",
+        "query_sha256": "89a72bcf1872bc9974dabf17c43776876bee85ab501477f5703e9358b96718bd",
+        "witness_sha256": "064bb2290bc71be8f3d96442ce73dc6429dd6c28295c947b68a69563cd342b45",
+        "prices_sha256": "3b139dfbba9f7f0eb710ab570539278bfc6e290cd74dc60b25442fd9dae23f11",
+        "lower_bound": "6",
+        "upper_bound": "6",
+        "lane_floors": [
+          "4",
+          "5",
+          "6"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ],
+        "theorem": "three_wire_language_optimum",
+        "challenge_sha256": "f031ecba7ec0dd047e473672834574e9cb91aecfe7ca7fd0c51cad794857f1ae",
+        "solution_sha256": "60b7f6a760eb335ad1595569a573dc8a24a8a15405254b7bb24f80233c89d5db"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "f031ecba7ec0dd047e473672834574e9cb91aecfe7ca7fd0c51cad794857f1ae",
+        "submitted_source_sha256": "60b7f6a760eb335ad1595569a573dc8a24a8a15405254b7bb24f80233c89d5db",
+        "challenge_export_sha256": "c7a7012623a547c2cffc00b163d6d04ba195a6fa44f6059eee78f11fffd41082",
+        "solution_export_sha256": "bf89385a14892f7dc1ad1bf20f9a3b922ba9de4652c984ba0a4aaa5d442a3339",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        27153,
+        30920
+      ]
+    },
+    {
+      "id": "wide-language-frontier-with-signed-private-prefixes",
+      "independent_count": "2097152",
+      "spectrum": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "28e0d71c3b24cc3b73de2b6d54c83bc9c13f0194a12744cd1bb2e8f5f1febe04",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 3377,
+          "suffix_transition_checks": 276,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 3273,
+          "successor_bundles": 319,
+          "expanded_states": 245,
+          "peak_pending_states": 8,
+          "peak_pending_coefficients": 152,
+          "peak_row_support": 46
+        },
+        "certificate_sha256": "9b3ff47870850ce42d7faa82a048b682504e85cf95d7baae6ea0df6692061120",
+        "triple_count": "1048576",
+        "conclusion": "optimal",
+        "objective": "6",
+        "optimal_count": "3"
+      },
+      "certificate_bytes": 2297,
+      "caps": [
+        {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "28e0d71c3b24cc3b73de2b6d54c83bc9c13f0194a12744cd1bb2e8f5f1febe04",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 2808,
+            "suffix_transition_checks": 276,
+            "pruned_by_cost": 55,
+            "candidate_cost_checks": 2818,
+            "successor_bundles": 309,
+            "expanded_states": 236,
+            "peak_pending_states": 8,
+            "peak_pending_coefficients": 127,
+            "peak_row_support": 18
+          },
+          "certificate_sha256": "16dbd7049f9f91977e88e333c875198d9e8796deeda353f216930e1e980ac7d5",
+          "triple_count_at_or_below": "0",
+          "conclusion": "no-triple-at-or-below",
+          "lower_bound": "6",
+          "certificate_bytes": 1100
+        },
+        {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "28e0d71c3b24cc3b73de2b6d54c83bc9c13f0194a12744cd1bb2e8f5f1febe04",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 2863,
+            "suffix_transition_checks": 276,
+            "pruned_by_cost": 55,
+            "candidate_cost_checks": 2868,
+            "successor_bundles": 319,
+            "expanded_states": 245,
+            "peak_pending_states": 8,
+            "peak_pending_coefficients": 128,
+            "peak_row_support": 19
+          },
+          "certificate_sha256": "2e363bd1006b91f2ec8da80222563ed52fd506d65a8d12cf9afb83ce0c3484a9",
+          "triple_count_at_or_below": "3",
+          "conclusion": "optimal",
+          "objective": "6",
+          "optimal_count": "3",
+          "certificate_bytes": 1176
+        }
+      ],
+      "proof": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "prepared",
+        "query_sha256": "28e0d71c3b24cc3b73de2b6d54c83bc9c13f0194a12744cd1bb2e8f5f1febe04",
+        "witness_sha256": "e4f90c02c99b7ffebf6f8d5172b2c04c28786bfe246a1a2fee70dbd987004b6e",
+        "prices_sha256": "77524d230c96fc7bf42fc62d6c3ab2f45ab36cab30ddcf557e4cd5c07628d1bb",
+        "lower_bound": "6",
+        "upper_bound": "6",
+        "lane_floors": [
+          "4",
+          "5",
+          "6"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ],
+        "theorem": "three_wire_language_optimum",
+        "challenge_sha256": "19d696a174a1521df027737a43c0acefe3e6865f1a4f14b5a1e07f8fa1015f5d",
+        "solution_sha256": "e946af0e647570985fa63c21674bbedddb9814345c28af7a3d6704e6e60e331a"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "19d696a174a1521df027737a43c0acefe3e6865f1a4f14b5a1e07f8fa1015f5d",
+        "submitted_source_sha256": "e946af0e647570985fa63c21674bbedddb9814345c28af7a3d6704e6e60e331a",
+        "challenge_export_sha256": "0cf95f9e7cb57587d75e9d54c5c5756139f2dfcbe245db1256a4ca38334faea3",
+        "solution_export_sha256": "78aad311b366e4deba02664eb5ca0cc35754047b239464ac06a4762fbdeddd6d",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        30945,
+        49726
+      ]
+    }
+  ],
+  "audit": {
+    "random_seed": "37a4291b",
+    "inputs": 72,
+    "feasible_inputs": 18,
+    "accepted_triples": "100",
+    "cutoff_comparisons": 216
+  },
+  "equivalence": {
+    "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+    "scope": "finite-linear-representations-over-exact-rationals",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "bba36a570b8e1ec96bcafcb793761ce2083cb1ea70e2e6dde8500de25dae33d7",
+    "certificate_sha256": "2744dccc2db56571dacd90418046980b60366cd56ca40db8b75f4a53feb72733",
+    "conclusion": "equivalent",
+    "basis_rows": 6,
+    "closure_equalities": 12,
+    "work": {
+      "scalar_operations": 108,
+      "largest_scalar_digits": 3
+    }
+  },
+  "controls": {
+    "wrong_mask": {
+      "condition": "spectrum_mismatch",
+      "field": "first_collision"
+    },
+    "aliased_witness": {
+      "condition": "physical_vertex_reused",
+      "lane": 1,
+      "vertex": 6
+    },
+    "rejected_word": {
+      "condition": "path_word_rejected",
+      "lane": 0,
+      "state": 1
+    },
+    "product_only_optimum": "-12",
+    "aliased_states": [
+      0,
+      1,
+      2
+    ],
+    "unlabelled_optimum": "-120",
+    "without_physical_price": {
+      "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+      "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+      "status": "bounded",
+      "query_sha256": "89a72bcf1872bc9974dabf17c43776876bee85ab501477f5703e9358b96718bd",
+      "witness_sha256": "064bb2290bc71be8f3d96442ce73dc6429dd6c28295c947b68a69563cd342b45",
+      "prices_sha256": "9be0f09c24e7b28296ee6623804f8c3aeb89214088fe3687b14db704cad01e2e",
+      "lower_bound": "-12",
+      "upper_bound": "6",
+      "lane_floors": [
+        "-5",
+        "-4",
+        "-3"
+      ],
+      "final_states": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
