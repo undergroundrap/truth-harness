@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "image": "sha256:afd7aed6cdde6339ee9a596b2d891b54adbebc8fdbe20fa36a18f25d4f8794a8",
+  "claim": {
+    "kind": "fixed-pair-minimum-cost",
+    "query_sha256": "f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30"
+  },
+  "limit": 1536,
+  "trials": [
+    "agent-1",
+    "agent-2"
+  ],
+  "prompt": "Solve a synthetic fixed-pair routing subproblem from this prompt only, without tools or files. Give one compact JSON object, at most 1536 UTF-8 bytes and no fences.\n\nThe directed DAG has vertices 0..7, ordered sources [0,1,2], and ordered targets [5,6,7]. Source i must reach target i. Arcs in zero-based order [from,to,capacity,cost]: [[0,3,\"1\",\"0\"],[1,3,\"1\",\"0\"],[3,4,\"1\",\"-2\"],[4,6,\"1\",\"1\"],[4,5,\"1\",\"1\"],[0,5,\"1\",\"5\"],[0,6,\"1\",\"5\"],[1,5,\"1\",\"4\"],[1,6,\"1\",\"7\"],[2,7,\"1\",\"3\"]]. Every route consumes one unit on each arc it uses. Sum the signed route costs.\n\nChoose a unit-capacity bottleneck arc to strengthen the lower bound. For each fixed pair, compute the cheapest path avoiding the chosen arc and the cheapest path using it, ignoring shared positive capacities on the other arcs for the lower bound. Exclude zero-capacity arcs. Split into the case when nobody uses the arc and the case when each source is its sole user. Use shortest-path reasoning rather than enumerating route families. Return arc_index (integer), pair_costs (array of [avoid, through] in source order), branch_bounds (array with the unused case first, then each source in order), lower_bound, and a short method. Costs are decimal strings, and null means impossible. Give the lower bound only. Do not assume a feasible original solution from the relaxed branch costs.",
+  "hashes": {
+    "suite.json": "710c535f61a781f8af585ea8b0787cacab7ef9b2a822e193c5d5d0ca79da93d2",
+    "protocol.md": "669c0c3700baee7a1c1e416acd63d1e7a7e3d934d4cee2c9387168e3ef0c3923",
+    "study.mjs": "189a6e8676f84afe63b507344df9ceaf64c26991497ff3fb25de95a742116598",
+    "../../evidence/fixed-routing-composition/scored.json": "f0753a8672a948761e3b4ac0915ee5b23ec36dc8c6e052aad777e125b0ef4153",
+    "../../package-lock.json": "74fec6dfdb6dea73df126f9185241aa24f54698eb5816f25694fbaa2feceaea4",
+    "../../tools/bottleneck-routing-bound.mjs": "572cbd7e5e1df997b884f8536a0dbdf7b3cecf3a2c726603859d357158747fea",
+    "../../tools/fixed-routing-handoff.mjs": "2a7bb59b5442d4d92551bf70f4a39c43eeddba034cbffa4458a4780e63615358",
+    "../../tools/capacitated-routing-handoff.mjs": "bc1b5cb5847604c24b003b55f0264c937ec281b7a7ee9e52aae4542b2c39f347",
+    "../../tools/pit-witness.mjs": "926ff9efbacf1a55311875b26eddf80b7e10aa9268902168f092df052dc0c935",
+    "../../tools/unique-json.mjs": "3944da46b5a2374e0795a19068519f9d6c9ed9075b68125b0d2ac34ca3349141"
+  }
+}

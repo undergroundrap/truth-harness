@@ -27,6 +27,8 @@ Each input is at most 64 KiB of UTF-8 without BOM. One input may be `-` for stdi
 
 The scope is exact runtime checking of a supplied graph and evidence. The receipt records `proof_checker_backed: false`. Certificate search and general fixed-pair infeasibility are open in this handoff. When a valid relaxation stays below the original feasible cost, a stronger source-specific lower bound is needed.
 
+For a capacity-one bottleneck on a DAG, the [bottleneck branch checker](BOTTLENECK_ROUTING_BOUNDS.md) can strengthen the lower bound while retaining the same fixed-route witness.
+
 The [public composition packet](../evidence/fixed-routing-composition/README.md) contains the original and relaxed inputs, unedited submissions, nested receipts, and offline Docker replay. The tight case's fixed route family uses one cost −2 arc, the cost 1 continuation, and two direct routes. [Case inputs and receipts](../evidence/fixed-routing-composition/scored.json)
 
 ```truth-harness

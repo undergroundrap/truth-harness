@@ -32,6 +32,10 @@ A fifth fresh agent received the Canal graph and the two previously accepted wit
 
 Four agents independently produced flow and route witnesses on two new inputs. Both lower and both upper modules replayed. A fresh agent used only the checked bounds to establish an optimum of **6** on one instance and preserve **[6, 7]** on the other. An independent exhaustive check separately found optimum **7** in the second case. The packet preserves rejected examples of wrong pairing, wrong query binding, and exceeded capacity. [Trial and offline replay](fixed-routing-composition/README.md)
 
+## Close the fixed-pair gap by branching
+
+Two fresh agents chose the same capacity-one arc and supplied source-specific shortest-path profiles. An offline check established a new lower bound of **7** and reused the earlier feasible cost-**7** witness. This closes the earlier interval through a separate certificate path. [Raw trial results and offline replay](bottleneck-routing/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
