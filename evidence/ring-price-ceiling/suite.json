@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "id": "four-crossing-price-gap",
+      "width": 6,
+      "sources": [
+        4,
+        5
+      ],
+      "targets": [
+        0,
+        2
+      ],
+      "tracks": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          5,
+          3,
+          3,
+          0,
+          3,
+          1,
+          2
+        ]
+      ],
+      "bypass": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        0
+      ],
+      "bypass_cost": "8",
+      "mixture": [
+        {
+          "weight": "1",
+          "paths": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              2,
+              0,
+              2,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "weight": "1",
+          "paths": [
+            [
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              5,
+              3,
+              3,
+              0,
+              3,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "upper_witness": [
+        [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          2,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": {
+        "optimum": "8",
+        "unpriced_lower": "0",
+        "price_ceiling": "0",
+        "without_bypass": "infeasible"
+      }
+    }
+  ],
+  "rejections": [
+    "wrong_query",
+    "over_capacity",
+    "wrong_path_target",
+    "missed_changed_triple",
+    "invalid_weight"
+  ],
+  "missed_changed_triple": {
+    "case": "priced-clockwise-swap",
+    "paths": [
+      [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        4,
+        5,
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}

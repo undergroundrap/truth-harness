@@ -812,3 +812,60 @@ theorem ring_vertex_price_discount_lower_bound {width length routes : Nat}
     rw [rows, sum_ofFn_add]
   have paid : lower ≤ ringPaidCost paths + ringScheduleCost fees := priced ▸ pricedLower
   omega
+
+private theorem sum_fin_mul_left {n : Nat} (value : Int) (f : Fin n → Int) :
+    (List.ofFn fun i => value * f i).sum = value * (List.ofFn f).sum := by
+  induction n with
+  | zero => simp
+  | succ n previous => simp [List.ofFn_succ, previous, Int.mul_add]
+
+private theorem sum_fin_mul_right {n : Nat} (f : Fin n → Int) (value : Int) :
+    (List.ofFn fun i => f i * value).sum = (List.ofFn f).sum * value := by
+  calc
+    _ = (List.ofFn fun i => value * f i).sum :=
+      congrArg (fun g : Fin n → Int => (List.ofFn g).sum) (funext fun i => Int.mul_comm _ _)
+    _ = _ := (sum_fin_mul_left value f).trans (Int.mul_comm _ _)
+
+private theorem sum_fin_matrix_swap {n m : Nat} (f : Fin n → Fin m → Int) :
+    (List.ofFn fun i => (List.ofFn (f i)).sum).sum =
+      (List.ofFn fun j => (List.ofFn fun i => f i j).sum).sum := by
+  induction n with
+  | zero => simp [List.ofFn_zero, sum_constant]
+  | succ n previous =>
+    rw [List.ofFn_succ, List.sum_cons, previous (fun i => f i.succ)]
+    simp only [List.ofFn_succ, List.sum_cons]
+    exact (sum_ofFn_add (f 0) (fun j => (List.ofFn fun i : Fin n => f i.succ j).sum)).symm
+
+theorem ring_price_mixture_ceiling {families vertices : Nat}
+    (weight cost : Fin families → Int) (price : Fin vertices → Int)
+    (excess : Fin families → Fin vertices → Int) (lower : Int)
+    (weightNonnegative : ∀ i, 0 ≤ weight i) (priceNonnegative : ∀ j, 0 ≤ price j)
+    (averageCapacity : ∀ j, (List.ofFn fun i => weight i * excess i j).sum ≤ 0)
+    (belowEachFamily : ∀ i, lower ≤ cost i + (List.ofFn fun j => price j * excess i j).sum) :
+    (List.ofFn weight).sum * lower ≤ (List.ofFn fun i => weight i * cost i).sum := by
+  let penalty (i : Fin families) := (List.ofFn fun j => price j * excess i j).sum
+  let excessSum (j : Fin vertices) := (List.ofFn fun i => weight i * excess i j).sum
+  have weighted (i : Fin families) : weight i * lower ≤ weight i * (cost i + penalty i) :=
+    Int.mul_le_mul_of_nonneg_left (belowEachFamily i) (weightNonnegative i)
+  have sumBound := (summed_floor (fun i => weight i * (cost i + penalty i))
+    (fun i => weight i * lower) weighted).1
+  have cap (j : Fin vertices) : price j * excessSum j ≤ 0 := by
+    simpa using Int.mul_le_mul_of_nonneg_left (averageCapacity j) (priceNonnegative j)
+  have nonpositive := (summed_floor (fun _ : Fin vertices => (0 : Int))
+    (fun j => price j * excessSum j) cap).1
+  rw [sum_constant, Int.mul_zero] at nonpositive
+  have transpose : (List.ofFn fun i => weight i * penalty i).sum =
+      (List.ofFn fun j => price j * excessSum j).sum := by
+    calc
+      _ = (List.ofFn fun i => (List.ofFn fun j => weight i * (price j * excess i j)).sum).sum :=
+        congrArg (fun f : Fin families → Int => (List.ofFn f).sum)
+          (funext fun i => (sum_fin_mul_left (weight i) _).symm)
+      _ = (List.ofFn fun j => (List.ofFn fun i => weight i * (price j * excess i j)).sum).sum :=
+        sum_fin_matrix_swap (fun i j => weight i * (price j * excess i j))
+      _ = _ := by
+        apply congrArg (fun f : Fin vertices → Int => (List.ofFn f).sum)
+        funext j
+        simp only [Int.mul_left_comm (weight _) (price j), sum_fin_mul_left, excessSum]
+  simp only [Int.mul_add] at sumBound
+  rw [sum_fin_mul_right, sum_ofFn_add, transpose] at sumBound
+  omega

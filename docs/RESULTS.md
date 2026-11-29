@@ -22,6 +22,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Weighted cyclic-order bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#weighted-cyclic-order-surcharges) | A changed projected triple forces a deviation. Agreement on all retained triples is equivalent to agreement from one retained anchor. |
 | [Whole-route category bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#whole-route-surcharges) | The layered two-state cost recurrence bounds the paid cost of every typed prefix in its own deviation category. |
 | [Vertex price deduction](CYCLIC_ORDER_ROUTING_BOUNDS.md#vertex-price-certificates) | A collision-free family pays each nonnegative arrival price at most once. Subtracting the full price sum transfers the priced lower bound to the original graph. |
+| [Mixture ceiling for vertex prices](CYCLIC_ORDER_ROUTING_BOUNDS.md#certify-a-price-ceiling) | If a weighted family of relaxed paths meets capacity on average, its mean original cost caps every admissible vertex-price lower bound. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -43,6 +44,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Whole-route deviation costs | Two-state individual route costs close **[2, 7]** at **7** and **[7, 11]** at **11**, with signed weights and zero joint-state enumeration. [Replay comparison](../evidence/ring-route-cost/README.md) |
 | Vertex price certificates | Combining price and order constraints closes **[1, 5]** at **5** on a new swap. A same-order shared vertex also closes at **5**. [Replay comparison](../evidence/ring-vertex-prices/README.md) |
 | Automatic vertex price discovery | Independent replay checks the discovered prices 4 and 6 and closes the two-bottleneck optimum at **10**. A cap of 3 leaves **[6, 10]**, and a relaxed family verifies why that cap cannot suffice. [Search and replay](../evidence/ring-price-discovery/README.md) |
+| Four-crossing price gap | The complete frontier certifies **8**. A checked mixture of two cost-zero families proves that every admissible vertex-price lower bound is at most **0**. [Counterexample and replay](../evidence/ring-price-ceiling/README.md) |
 
 ## What agents demonstrated
 

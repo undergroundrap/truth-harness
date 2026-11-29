@@ -244,3 +244,12 @@ theorem ring_vertex_price_discount_lower_bound {width length routes : Nat}
       (fun t i => (paths.move t i).cost + price t (paths.move t i).destination)) :
     lower - ringScheduleCost price ≤ ringPaidCost paths := by
   sorry
+
+theorem ring_price_mixture_ceiling {families vertices : Nat}
+    (weight cost : Fin families → Int) (price : Fin vertices → Int)
+    (excess : Fin families → Fin vertices → Int) (lower : Int)
+    (weightNonnegative : ∀ i, 0 ≤ weight i) (priceNonnegative : ∀ j, 0 ≤ price j)
+    (averageCapacity : ∀ j, (List.ofFn fun i => weight i * excess i j).sum ≤ 0)
+    (belowEachFamily : ∀ i, lower ≤ cost i + (List.ofFn fun j => price j * excess i j).sum) :
+    (List.ofFn weight).sum * lower ≤ (List.ofFn fun i => weight i * cost i).sum := by
+  sorry

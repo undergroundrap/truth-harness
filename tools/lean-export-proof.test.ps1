@@ -198,3 +198,12 @@ if (($priceChecked | ConvertFrom-Json).trust -cne 'proved' -or $priceChecked -cn
   throw 'The vertex price theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS vertex price discount bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_price_mixture_ceiling'
+$ringArgs.Packet = Join-Path $work 'ring-price-mixture'
+$mixtureChecked = & $runner @ringArgs -Solution $ringSolution
+$mixtureReplayed = & $runner @ringArgs -Replay
+if (($mixtureChecked | ConvertFrom-Json).trust -cne 'proved' -or $mixtureChecked -cne $mixtureReplayed) {
+  throw 'The vertex price mixture theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS vertex price mixture ceiling and identical offline replay'
