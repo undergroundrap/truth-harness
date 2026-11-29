@@ -272,3 +272,132 @@ theorem relabeled_ring_endpoint_change {count : Nat} (width : Int)
       simpa only [sourceAnchor] using targetCriterion.mp ordered i j prior
     exact different (sorted_labels_unique (fun label => forwardOffset width (targets 0) (targets label))
       sourceOrder targetOrder sourceCovers targetCovers sourceOnTarget targetIncreasing)
+
+structure RingArc (width : Nat) where
+  origin : Fin width
+  destination : Fin width
+  cost : Int
+
+structure RingPathFamily {width length routes : Nat}
+    (graph : Fin length → List (RingArc width)) where
+  positions : Nat → Fin routes → Fin width
+  move : Fin length → Fin routes → RingArc width
+  disjoint : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j
+  legal : ∀ t i, move t i ∈ graph t ∧
+    (move t i).origin = positions t.val i ∧ (move t i).destination = positions (t.val + 1) i
+
+def ringTransitionFloor {width : Nat} (arcs : List (RingArc width)) : Option Int :=
+  (arcs.map RingArc.cost).min?
+
+def ringArcSurplus {width : Nat} (floor : Int) (arc : RingArc width) : Option Int :=
+  let origin : Int := arc.origin.val
+  let destination : Int := arc.destination.val
+  if destination ≠ origin % (width : Int) ∧ destination ≠ (origin + 1) % (width : Int)
+  then some (arc.cost - floor) else none
+
+def ringDeviationSurcharge {width length : Nat} (graph : Fin length → List (RingArc width))
+    (floor : Fin length → Int) : Option Int :=
+  (List.ofFn fun t => (graph t).filterMap (ringArcSurplus (floor t))).flatten.min?
+
+def ringPaidCost {width length routes : Nat} {graph : Fin length → List (RingArc width)}
+    (paths : RingPathFamily (routes := routes) graph) : Int :=
+  ringScheduleCost (fun t i => (paths.move t i).cost)
+
+private theorem sorted_ring_labels_injective {count : Nat} {width : Int}
+    {positions : Fin (count + 1) → Int} {order : Fin (count + 1) → Fin (count + 1)}
+    (sorted : SortedRingLabels width positions order) : Function.Injective order := by
+  intro i j equal
+  apply Fin.ext
+  rcases Nat.lt_trichotomy i.val j.val with earlier | same | later
+  · have rise := sorted.2.2 i j earlier
+    rw [equal] at rise
+    omega
+  · exact same
+  · have rise := sorted.2.2 j i later
+    rw [equal] at rise
+    omega
+
+private theorem relabel_preserves_sum {n : Nat} (order : Fin n → Fin n)
+    (injective : Function.Injective order) (covers : ∀ label, ∃ i, order i = label)
+    (value : Fin n → Int) :
+    (List.ofFn fun i => value (order i)).sum = (List.ofFn value).sum := by
+  have nodup (f : Fin n → Fin n) (oneToOne : Function.Injective f) : (List.ofFn f).Nodup := by
+    rw [List.nodup_iff_eq_of_getElem_eq]
+    intro i j _ _ equal
+    simp only [List.getElem_ofFn] at equal
+    exact congrArg Fin.val (oneToOne equal)
+  have labels : (List.ofFn order).Perm (List.ofFn (id : Fin n → Fin n)) := by
+    apply (List.perm_ext_iff_of_nodup (nodup order injective) (nodup id (fun {_ _} h => h))).mpr
+    intro label
+    exact ⟨fun _ => List.mem_ofFn.mpr ⟨label, rfl⟩, fun _ => List.mem_ofFn.mpr (covers label)⟩
+  have values := labels.map value
+  simp only [List.map_ofFn, Function.comp_def, id] at values
+  simp only [List.sum_eq_foldr]
+  exact values.foldr_eq' (fun x _ y _ z => Int.add_left_comm y x z) 0
+
+theorem ring_graph_cost_lower_bound {width length count : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := count + 1) graph)
+    (sourceOrder targetOrder : Fin (count + 1) → Fin (count + 1))
+    (positive : 0 < width)
+    (sourceSorted : SortedRingLabels width (fun i => (paths.positions 0 i).val) sourceOrder)
+    (targetSorted : SortedRingLabels width (fun i => (paths.positions length i).val) targetOrder)
+    (different : sourceOrder ≠ targetOrder)
+    (floor : Fin length → Int) (surcharge : Int)
+    (floorsComputed : ∀ t, ringTransitionFloor (graph t) = some (floor t))
+    (surchargeComputed : ringDeviationSurcharge graph floor = some surcharge) :
+    ringCostFloor (count + 1) floor + surcharge ≤ ringPaidCost paths := by
+  let positions (t : Nat) (i : Fin (count + 1)) : Int := (paths.positions t i).val
+  have canonical (t i) : 0 ≤ positions t i ∧ positions t i < (width : Int) := by
+    have inRange := (paths.positions t i).isLt
+    dsimp [positions]
+    omega
+  obtain ⟨initial, changed⟩ := relabeled_ring_endpoint_change width (positions 0) (positions length)
+    sourceOrder targetOrder (by omega) (canonical 0) (canonical length) sourceSorted targetSorted different
+  have uniqueLabels := sorted_ring_labels_injective sourceSorted
+  let paid (t : Fin length) (i : Fin (count + 1)) : Int := (paths.move t (sourceOrder i)).cost
+  have disjoint (t) (within : t < length) (i j) (differentLabels : i ≠ j) :
+      positions (t + 1) (sourceOrder i) ≠ positions (t + 1) (sourceOrder j) := by
+    intro samePosition
+    apply paths.disjoint t within (sourceOrder i) (sourceOrder j)
+      (fun equal => differentLabels (uniqueLabels equal))
+    apply Fin.ext
+    exact Int.ofNat_inj.mp samePosition
+  have coversFloor (t i) : floor t ≤ paid t i := by
+    have scan : ((graph t).map RingArc.cost).min? = some (floor t) := floorsComputed t
+    exact (List.min?_eq_some_iff.mp scan).2 _ (List.mem_map_of_mem (paths.legal t (sourceOrder i)).1)
+  have coversDeviation (t : Fin length) (i : Fin (count + 1))
+      (notStay : positions (t.val + 1) (sourceOrder i) ≠ positions t.val (sourceOrder i) % width)
+      (notAdvance : positions (t.val + 1) (sourceOrder i) ≠ (positions t.val (sourceOrder i) + 1) % width) :
+      floor t + surcharge ≤ paid t i := by
+    let arc := paths.move t (sourceOrder i)
+    have legal := paths.legal t (sourceOrder i)
+    have listed : arc.cost - floor t ∈ (graph t).filterMap (ringArcSurplus (floor t)) := by
+      apply List.mem_filterMap.mpr
+      refine ⟨arc, legal.1, ?_⟩
+      have away : (arc.destination.val : Int) ≠ (arc.origin.val : Int) % width ∧
+          (arc.destination.val : Int) ≠ ((arc.origin.val : Int) + 1) % width := by
+        change ((paths.move t (sourceOrder i)).destination.val : Int) ≠
+          ((paths.move t (sourceOrder i)).origin.val : Int) % width ∧
+          ((paths.move t (sourceOrder i)).destination.val : Int) ≠
+            (((paths.move t (sourceOrder i)).origin.val : Int) + 1) % width
+        rw [legal.2.1, legal.2.2]
+        exact ⟨notStay, notAdvance⟩
+      simp [ringArcSurplus, away]
+    let rows := List.ofFn fun s => (graph s).filterMap (ringArcSurplus (floor s))
+    have all : arc.cost - floor t ∈ rows.flatten :=
+      List.mem_flatten_of_mem (List.mem_ofFn.mpr ⟨t, rfl⟩) listed
+    have scan : rows.flatten.min? = some surcharge := surchargeComputed
+    have lower := (List.min?_eq_some_iff.mp scan).2 _ all
+    change floor t + surcharge ≤ arc.cost
+    omega
+  have bound := ring_schedule_cost_lower_bound width (fun t i => positions t (sourceOrder i))
+    paid floor surcharge initial disjoint changed coversFloor coversDeviation
+  have sameCosts : ringScheduleCost paid = ringPaidCost paths := by
+    have rows : (fun t => (List.ofFn (paid t)).sum) =
+        (fun t => (List.ofFn fun i => (paths.move t i).cost).sum) :=
+      funext fun t => relabel_preserves_sum sourceOrder uniqueLabels sourceSorted.2.1
+        (fun i => (paths.move t i).cost)
+    unfold ringPaidCost ringScheduleCost
+    rw [rows]
+  exact sameCosts ▸ bound

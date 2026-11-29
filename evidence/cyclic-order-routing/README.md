@@ -4,7 +4,7 @@ This in-house case routes four labeled pairs through eleven layers of six ring p
 
 Any individual pair can reach its target using at most five forward moves and then stays, so its minimum is 10. Four disjoint routes using only unit arcs preserve cyclic order, even through the vacancies. The swap therefore requires the cost-3 arc, giving a lower bound of 42. The upper witness attains 42 by using the reverse arc while the adjacent route advances and the other two stay. The ring no-overtaking principle has established uses in exclusion models. This packet applies it to a constructed routing case. [Related ring model](https://arxiv.org/abs/0905.2795) · [Invariant and scope](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md)
 
-Lean and NanoDa independently checked that different sorted endpoint orders force a change in lift order and that the resulting deviation adds at least one surcharge above the summed transition floors. The formal binding from parsed paths and arc charges to the schedule assumptions remains open. [Cost theorem and replay](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-cost-bound) · [Endpoint theorem and replay](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-endpoint-test)
+Lean and NanoDa independently checked how arc membership and the computed minima imply the cost bound in a typed graph. The proof uses the endpoint-order theorem and preserves total cost under relabeling. The conversion of parsed JSON to the Lean model remains open. [Typed graph theorem and replay](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-typed-graph)
 
 ```truth-harness
 expect: exact-computed

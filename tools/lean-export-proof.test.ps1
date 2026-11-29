@@ -142,3 +142,12 @@ if (($endpointChecked | ConvertFrom-Json).trust -cne 'proved' -or $endpointCheck
   throw 'The ring endpoint theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS sorted ring endpoints and identical offline replay'
+
+$ringArgs.Theorem = 'ring_graph_cost_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-graph-cost'
+$graphChecked = & $runner @ringArgs -Solution $ringSolution
+$graphReplayed = & $runner @ringArgs -Replay
+if (($graphChecked | ConvertFrom-Json).trust -cne 'proved' -or $graphChecked -cne $graphReplayed) {
+  throw 'The typed ring graph theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS typed ring graph cost bound and identical offline replay'
