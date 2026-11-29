@@ -88,6 +88,8 @@ Both kernels check exact automata input bytes and minimum cost **3**. A rational
 
 The shifted trace closes the four-phase leakage control at **4**. On a new reflection pair it detects the obstruction only after composing the two letters. The higher-period case retains **[5, 6]**. [Shifted words and scope controls](weighted-automata-shift/README.md)
 
+Weighted word expressions reuse the same all-word invariant and least-cost counterexample checks. The ordered `ab` coefficient detects an edit invisible to the commutative projection. [Expression cases](weighted-automata-cauchy/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

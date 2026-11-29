@@ -370,3 +370,18 @@ if (($shiftChecked | ConvertFrom-Json).trust -cne 'proved' -or $shiftChecked -cn
   throw 'The shifted trace theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS shifted transition trace and identical offline replay'
+
+$cauchy = Join-Path $root 'evidence/weighted-automata-cauchy'
+$cauchyChallenge = Fixture 'weighted-expression-cauchy-challenge' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Challenge.lean')) + [IO.File]::ReadAllText((Join-Path $cauchy 'Challenge.lean.inc')))
+$cauchySolution = Fixture 'weighted-expression-cauchy-solution' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Solution.lean')) + [IO.File]::ReadAllText((Join-Path $cauchy 'Solution.lean.inc')))
+$weightedArgs.Challenge = $cauchyChallenge
+$weightedArgs.Theorem = 'rational_automata_expression_operators'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-cauchy'
+$cauchyChecked = & $runner @weightedArgs -Solution $cauchySolution
+$cauchyReplayed = & $runner @weightedArgs -Replay
+if (($cauchyChecked | ConvertFrom-Json).trust -cne 'proved' -or $cauchyChecked -cne $cauchyReplayed) {
+  throw 'The expression Cauchy theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS weighted expression sum and Cauchy product and identical offline replay'
