@@ -1,0 +1,10 @@
+{
+  "frozenOn": "2026-11-29",
+  "cases": [
+    {"key":"sorting-network/published-9-size-lower-bound","wires":9,"prefix":[],"slots":24,"expected":"unsat"},
+    {"key":"sorting-network/open-14-size-50","wires":14,"prefix":[],"slots":50,"expected":"unresolved"}
+  ],
+  "assumptions": "All oriented comparator pairs and identity are allowed at every slot, with no prefix lock or symmetry pruning. Only sampled zero-one words are added. Every full sorting network would satisfy every round's formula.",
+  "selection": "Start from the empty test list, decode each SAT model, and add its least binary counterexample. Record an UNSAT log only when emitted by the solver. Timeouts and unfinished cases are unresolved.",
+  "limits": {"rounds":24,"solverSecondsPerRound":15,"totalSeconds":180,"memoryBytes":1073741824,"cpus":2,"pids":64}
+}

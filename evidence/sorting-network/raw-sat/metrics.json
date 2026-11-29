@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-29",
+  "threeWireRawProof": { "variables": 76, "clauses": 230, "lratBytes": 2944, "solutionSourceBytes": 56185, "compileCgroupPeakBytes": 942927872, "solutionExportBytes": 7570799, "admissionMillis": 20630, "replayMillis": 14253 },
+  "fourteenWireMonolithic": { "status": "unresolved", "exit": 134, "failure": "JavaScript allocation failed near the heap limit", "lastPersistedQueryBytes": 38951670, "lastPersistedQueryClauses": 1931028 },
+  "limits": { "sourceBytes": 1048576, "exportBytes": 16777216, "memoryBytes": 1073741824, "stageSeconds": 60, "cpus": 2, "pids": 64 }
+}

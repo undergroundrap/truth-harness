@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/raw-three-wrong-formula",
+  "dimacsLine": 20,
+  "original": "2 0",
+  "edited": "-2 0",
+  "expected": "The exact formula-binding proof fails kernel reduction"
+}

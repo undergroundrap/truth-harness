@@ -1,0 +1,47 @@
+{
+  "key": "sorting-network/published-3-size-lower-bound",
+  "wires": 3,
+  "prefix": [],
+  "slots": 2,
+  "tests": [
+    1,
+    5,
+    3,
+    2
+  ],
+  "rounds": [
+    {
+      "vars": 19,
+      "clauses": 18,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 22,
+      "clauses": 71,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 40,
+      "clauses": 124,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 58,
+      "clauses": 177,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 76,
+      "clauses": 230,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 2944,
+  "cgroupPeakBytes": 13606912,
+  "processMillis": 85
+}
