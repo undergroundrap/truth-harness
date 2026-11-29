@@ -1,8 +1,8 @@
-# Reproducible CS evidence · November 28, 2026
+# Reproducible CS evidence
 
 [All results](../docs/RESULTS.md) · [Problem coverage and gaps](COVERAGE.md)
 
-These packets preserve two synthetic experiments on whether fresh Codex agents can connect reusable verification results on previously unseen instances. Each packet contains the original cases, frozen protocol, raw agent responses, scoring code, and offline replay output. The numerical conclusions are exact for these inputs. The runs establish no new general theorem.
+These packets preserve synthetic experiments on whether fresh Codex agents can connect reusable verification results on previously unseen instances. Each packet contains the original cases, frozen protocol, raw agent responses, scoring code, and offline replay output. Each run records the conclusions supported by its evidence.
 
 Publication was authorized after collection. The original protocols preserve which material was kept outside the solvers' context during each trial.
 
@@ -27,6 +27,10 @@ The sample is small and the scope explanations were reviewed by the experimenter
 ### Continue from evidence
 
 A fifth fresh agent received the Canal graph and the two previously accepted witness records. It computed that raising capacity to three preserves a lower bound of **−5** from the old potentials. It reused the feasible cost-2 flow, replaced the potentials, and certified that the new exact optimum remains **2**. The old potentials fail the residual check on this new instance. The continuation replay includes both the failed old certificate and the accepted replacement. This is reuse across related instances with an explicit limit on which evidence transfers. [Evidence links](capacitated-routing/lineage.json) · [Selected prompt](capacitated-routing/resume-plan.json) · [Raw response](capacitated-routing/resume-answer.json) · [Continuation replay](capacitated-routing/resume-scored.json)
+
+## Compose fixed-pair bounds
+
+Four agents independently produced flow and route witnesses on two new inputs. Both lower and both upper modules replayed. A fresh agent used only the checked bounds to establish an optimum of **6** on one instance and preserve **[6, 7]** on the other. An independent exhaustive check separately found optimum **7** in the second case. The packet preserves rejected examples of wrong pairing, wrong query binding, and exceeded capacity. [Trial and offline replay](fixed-routing-composition/README.md)
 
 ## Independent replay
 

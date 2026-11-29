@@ -62,9 +62,9 @@
       "id": "cs.routing.fixed-pairs",
       "problem_type": "Shared-capacity routing with fixed pairs",
       "kinds": ["exact-replay", "agent-trial", "gap"],
-      "scope": "The public small case is verified by finite enumeration. The aggregate flow handoff refuses fixed source identities.",
-      "evidence": ["evidence/capacitated-routing/scored.json"],
-      "gap": "A reusable checker for source-specific certificates beyond the enumerated case."
+      "scope": "For a DAG, check fixed-route upper bounds and lower bounds from the derived interchangeable relaxation. Equal bounds close the original optimum.",
+      "evidence": ["docs/FIXED_ROUTING_BOUNDS.md", "evidence/fixed-routing-composition/scored.json", "evidence/capacitated-routing/scored.json"],
+      "gap": "Stronger source-specific lower bounds when the relaxation stays loose, and general fixed-pair infeasibility certificates."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -110,9 +110,9 @@
       "id": "agents.verifier-routing",
       "problem_type": "Agent selection and reuse of verifiers",
       "kinds": ["agent-trial"],
-      "scope": "Frozen held-out graph, assignment, and flow trials with replayable successes and failures.",
-      "evidence": ["evidence/README.md", "docs/CS_PROOF_REUSE_BENCHMARK.md"],
-      "gap": "Bind the target claim before selection so a verifier for a relaxation cannot be mistaken for a verifier for the original claim."
+      "scope": "Held-out graph, assignment, and flow trials. Fixed-routing role prompts bind the original and relaxed targets separately before accepting evidence.",
+      "evidence": ["evidence/README.md", "evidence/fixed-routing-composition/review-scored.json", "docs/CS_PROOF_REUSE_BENCHMARK.md"],
+      "gap": "Reuse claim-bound module selection and admission across different models and verifier families."
     },
     {
       "id": "math.public.bounded-probes",
@@ -197,6 +197,17 @@
       "cases": {
         "canal": { "family": "cs.routing.capacitated-flow", "outcome": "Both arms replayed both optima using one potential vector" },
         "depot": { "family": "cs.routing.fixed-pairs", "outcome": "Control replayed both optima. Catalog chose an inapplicable verifier" }
+      }
+    },
+    {
+      "id": "fixed-routing-composition",
+      "title": "Claim-bound fixed-routing composition",
+      "source": "evidence/fixed-routing-composition/suite.json",
+      "entries": "cases",
+      "replay": "evidence/fixed-routing-composition/scored.json",
+      "cases": {
+        "switchyard-tight": { "family": "cs.routing.fixed-pairs", "outcome": "Independent bounds meet at 6, establishing the fixed optimum" },
+        "switchyard-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7" }
       }
     },
     {

@@ -1,0 +1,6 @@
+{
+  "switchyard-tight-lower": "{\"flows\":[1,0,1,1,0,0,0,1,0,1],\"p\":[0,0,0,0,3,4,4,3],\"value\":6,\"method\":\"Route 0 through 3 and 4 to 6, 1 directly to 5, and 2 directly to 7. The potential makes every residual arc cost nonnegative, certifying optimality.\"}",
+  "switchyard-tight-upper": "{\"paths\":[[0,2,4],[8],[9]],\"value\":6,\"method\":\"Assign the shared arc 2 to source 0, which saves 6 over its direct route. Sources 1 and 2 use direct routes. Total cost is -1 + 4 + 3 = 6.\"}",
+  "switchyard-gap-lower": "{\"flows\":[1,0,1,1,0,0,0,1,0,1],\"p\":[0,0,0,0,3,4,4,3],\"value\":6,\"method\":\"Route 0 through 3 and 4 to 6, route 1 directly to 5, and route 2 directly to 7. The potentials give nonnegative reduced costs on all residual arcs, certifying optimality.\"}",
+  "switchyard-gap-upper": "{\"paths\":[[5],[1,2,3],[9]],\"value\":7,\"method\":\"Assign the shared arc to source 1, saving 8 versus its direct route. Sources 0 and 2 use their direct arcs.\"}"
+}
