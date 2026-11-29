@@ -1,0 +1,23 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "delayed-parity-fork-with-relaxed-witness-guidance",
+  "continuation_of": "three-pair-marginals/consistent-three-pair-spectra",
+  "derivation": "Prepend two six-vertex private chains to commodity 0 of the parity fallback graph. One chain pays the wide amount on its first arc and refunds it on its crossing arc. Both chains leave all three downstream choices available. The relaxed certificate uses both parity families on both prefixes.",
+  "prefix_vertices_per_chain": 6,
+  "pay_and_refund": "9007199254741093",
+  "solver_query_budget": 4,
+  "order": "Increasing topological cuts, with identical crossing lists deduplicated",
+  "expected": {
+    "vertex_count": 24,
+    "independent_count": "54",
+    "feasible_count": "26",
+    "optimum": "0",
+    "price_ceiling": "-1",
+    "blind_status": "limited",
+    "guided_status": "prepared",
+    "selected_cut": 14,
+    "selected_cut_branch_count": 6,
+    "at_most_solver_queries_guided": 4
+  },
+  "controls": ["wrong_graph_binding_rejects", "unguided_equal_budget_refuses", "complete_selected_cut_replays"]
+}

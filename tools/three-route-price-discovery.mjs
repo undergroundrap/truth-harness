@@ -48,6 +48,17 @@ function priceConstraints(query, optimum) {
   return { clauses, prices, chargeSites, arc_inequalities };
 }
 
+export function proposeThreeRoutePrices(query, target) {
+  const { clauses, prices, chargeSites, arc_inequalities } = priceConstraints(query, target);
+  if (chargeSites.length === 0) return { status: "empty" };
+  const result = runZ3PriceModel(clauses, prices, largestPrice);
+  const search = { engine: "z3", status: result.status, arc_inequalities, price_variables: chargeSites.length,
+    formula_sha256: hash(clauses.join("\n")) };
+  if (result.status !== "sat") return { status: result.status, search };
+  const entries = result.prices.flatMap((amount, i) => amount === 0n ? [] : [[chargeSites[i], String(amount)]]);
+  return { status: "sat", search, entries };
+}
+
 export function discoverThreeRoutePrices(queryRaw, witnessRaw) {
   const input = inspectThreeRouteQuery(queryRaw);
   if (input.error) return report({ status: "rejected", reason: input.error });
@@ -59,21 +70,18 @@ export function discoverThreeRoutePrices(queryRaw, witnessRaw) {
   if (initial.status === "prepared") {
     return report({ status: "prepared", ...bound, price_packet: zero, reason: "zero_prices_close", verification: initial });
   }
-  const { clauses, prices, chargeSites, arc_inequalities } = priceConstraints(query, initial.upper_bound);
-  if (chargeSites.length === 0) {
+  const proposal = proposeThreeRoutePrices(query, initial.upper_bound);
+  if (proposal.status === "empty") {
     return report({ status: "bounded", ...bound, reason: "no_shared_arrival_prices",
       price_packet: zero, verification: initial });
   }
-  const result = runZ3PriceModel(clauses, prices, largestPrice);
-  const search = { engine: "z3", status: result.status, arc_inequalities, price_variables: chargeSites.length,
-    formula_sha256: hash(clauses.join("\n")) };
-  if (result.status !== "sat") {
+  const { search } = proposal;
+  if (proposal.status !== "sat") {
     return report({ status: "bounded", ...bound,
-      reason: result.status === "unsat" ? "no_integral_price_candidate" : "solver_unavailable",
+      reason: proposal.status === "unsat" ? "no_integral_price_candidate" : "solver_unavailable",
       search, price_packet: zero, verification: initial });
   }
-  const entries = result.prices.flatMap((amount, i) => amount === 0n ? [] : [[chargeSites[i], String(amount)]]);
-  const proposed = packet(query_sha256, entries);
+  const proposed = packet(query_sha256, proposal.entries);
   const verification = prepareThreeRouteKernelInput(queryRaw, witnessRaw, proposed);
   if (verification.status !== "prepared") {
     return report({ status: "bounded", ...bound, reason: "candidate_did_not_close", search,
