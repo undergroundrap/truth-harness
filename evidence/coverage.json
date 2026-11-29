@@ -70,9 +70,9 @@
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, paid-arc reachability, the two-state route recurrence, and vertex price deduction. Exact replay composes vertex prices with weighted cyclic deletion.",
-      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "evidence/ring-triple-projection/README.md", "evidence/ring-reachable-surcharge/README.md", "evidence/ring-weighted-surcharge/README.md", "evidence/ring-route-cost/README.md", "evidence/ring-vertex-prices/README.md", "docs/LEAN_PROOF_LANE.md"],
-      "gap": "Verification of the JSON-to-Lean conversion and weighted dynamic program, finding effective prices, and small certificates for arbitrary DAGs."
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, paid-arc reachability, the two-state route recurrence, and vertex price deduction. Exact replay checks discovered vertex prices with weighted cyclic deletion.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "evidence/ring-triple-projection/README.md", "evidence/ring-reachable-surcharge/README.md", "evidence/ring-weighted-surcharge/README.md", "evidence/ring-route-cost/README.md", "evidence/ring-vertex-prices/README.md", "evidence/ring-price-discovery/README.md", "docs/LEAN_PROOF_LANE.md"],
+      "gap": "Verification of the JSON-to-Lean conversion and weighted dynamic program, bounds beyond the price relaxation, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -331,6 +331,17 @@
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"priced-clockwise-swap","/cases/0/frontier/status":"accepted","/cases/0/frontier/objective":"5","/cases/0/priced/status":"accepted","/cases/0/priced/conclusion":"optimal","/cases/0/priced/lower_bound":"5"} } },
         "same-order-shared-vertex": { "family": "cs.routing.layered-shortest-paths", "outcome": "A single vertex price closes the same-order [0, 5] interval at 5",
           "tally": { "checks": {"/status":"replayed","/cases/1/id":"same-order-shared-vertex","/cases/1/frontier/status":"accepted","/cases/1/frontier/objective":"5","/cases/1/priced/status":"accepted","/cases/1/priced/conclusion":"optimal","/cases/1/priced/lower_bound":"5"} } }
+      }
+    },
+    {
+      "id": "ring-price-discovery",
+      "title": "In-house vertex price discovery",
+      "source": "evidence/ring-price-discovery/suite.json",
+      "entries": "cases",
+      "replay": "evidence/ring-price-discovery/scored.json",
+      "cases": {
+        "two-required-vertex-prices": { "family": "cs.routing.layered-shortest-paths", "outcome": "Separate prices give 4 and 6. Discovered joint prices prove the optimum 10 by exact replay. A capped search reaches its independently checked ceiling 6",
+          "tally": { "checks": {"/status":"replayed","/cases/0/id":"two-required-vertex-prices","/cases/0/frontier/status":"accepted","/cases/0/frontier/objective":"10","/cases/0/search/verification/status":"accepted","/cases/0/search/verification/conclusion":"optimal","/cases/0/search/verification/lower_bound":"10"} } }
       }
     },
     {

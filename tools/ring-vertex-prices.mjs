@@ -9,6 +9,10 @@ const priceSchema = z.strictObject({
   prices: z.array(z.tuple([coordinate, coordinate, z.string().max(128).regex(/^(?:0|[1-9][0-9]*)$/u)])).max(186)
 });
 
+export function vertexPricePacket(query_sha256, prices) {
+  return JSON.stringify({ schema_version: "truth-harness.layered-routing-vertex-prices.v0", query_sha256, prices });
+}
+
 export function readVertexPrices(raw, query, queryDigest) {
   const packet = readLayeredRoutingInput(raw, priceSchema);
   if (!packet) return { error: "invalid_vertex_price_shape" };

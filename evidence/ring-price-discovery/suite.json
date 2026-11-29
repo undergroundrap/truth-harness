@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "id": "two-required-vertex-prices",
+      "query": {
+        "schema_version": "truth-harness.layered-routing-query.v0",
+        "widths": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "sources": [
+          0,
+          2
+        ],
+        "targets": [
+          0,
+          2
+        ],
+        "transitions": [
+          [
+            [
+              0,
+              0,
+              "4"
+            ],
+            [
+              0,
+              1,
+              "0"
+            ],
+            [
+              2,
+              1,
+              "0"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "0"
+            ],
+            [
+              1,
+              0,
+              "0"
+            ],
+            [
+              1,
+              2,
+              "0"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "6"
+            ],
+            [
+              0,
+              3,
+              "0"
+            ],
+            [
+              2,
+              3,
+              "0"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "0"
+            ],
+            [
+              3,
+              0,
+              "0"
+            ],
+            [
+              3,
+              2,
+              "0"
+            ]
+          ]
+        ]
+      },
+      "upper_witness": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          3,
+          2
+        ]
+      ],
+      "expected": {
+        "optimum": "10",
+        "unpriced_lower": "0",
+        "first_only_lower": "4",
+        "second_only_lower": "6",
+        "capped_lower": "6"
+      },
+      "single_prices": [
+        [
+          [
+            1,
+            1,
+            "4"
+          ]
+        ],
+        [
+          [
+            3,
+            3,
+            "6"
+          ]
+        ]
+      ],
+      "cap_control": "3",
+      "cap_reference_paths": [[0, 1, 0, 3, 0], [2, 1, 2, 3, 2]]
+    }
+  ],
+  "continued_case": "priced-clockwise-swap",
+  "continued_optimum": "5",
+  "tampered_witness": {
+    "pair": 0,
+    "layer": 1,
+    "position": 1,
+    "expected_failure": {
+      "condition": "witness_positions",
+      "layer": 1
+    }
+  }
+}
