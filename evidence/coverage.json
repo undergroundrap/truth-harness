@@ -62,9 +62,9 @@
       "id": "cs.flow.cyclic-min-cost",
       "problem_type": "Integral minimum-cost flow on a cyclic graph",
       "kinds": ["kernel-replay", "engine-replay", "gap"],
-      "scope": "Both kernels check an attaining flow and the universal integer lower bound on a published signed-cost cyclic network.",
-      "evidence": ["evidence/published-flow-transfer/README.md"],
-      "gap": "Reusable admission for cyclic min-cost flow certificates at broader instance sizes."
+      "scope": "Both kernels check an attaining flow and a universal integer lower bound given a potential certificate. The typed model supports cycles, parallel arcs and signed bounds, with checked instances through 501 arcs.",
+      "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md"],
+      "gap": "Formal input parser equivalence, infeasible instances and performance at larger scales."
     },
     {
       "id": "cs.routing.fixed-pairs",
@@ -361,6 +361,55 @@
               "/cases/1/plan_error": "routing_graph_is_cyclic",
               "/cases/1/no_cheaper_flow/z3": "unsat",
               "/cases/1/no_cheaper_flow/cvc5": "unsat"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "min-cost-flow-certificates",
+      "title": "Library Checker min-cost flow certificates",
+      "source": "evidence/min-cost-flow-certificates/freeze.json",
+      "entries": "cases",
+      "replay": "evidence/min-cost-flow-certificates/scored.json",
+      "external_benchmarks": true,
+      "cases": {
+        "example_00": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "Both kernels check the cost of minus two with a signed lower bound and an altered-price rejection",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "example_00",
+              "/cases/0/objective": "-2",
+              "/cases/0/receipt/status": "accepted",
+              "/controls/wrong_price/receipt_produced": false
+            }
+          }
+        },
+        "large_costs_02": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "Both kernels check an optimum of minus thirty-three using exact signed products and fixed arcs",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/1/id": "large_costs_02",
+              "/cases/1/objective": "-33",
+              "/cases/1/receipt/status": "accepted"
+            }
+          }
+        },
+        "handmade_03": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "The same theorem checks eighty-two vertices and 501 arcs at minus 6,684,939 after the monolithic check reaches the memory cap",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/2/id": "handmade_03",
+              "/cases/2/objective": "-6684939",
+              "/cases/2/receipt/status": "accepted",
+              "/cases/2/arcs": 501,
+              "/controls/wide_monolithic_lean/diagnostic_exit": 137
             }
           }
         }

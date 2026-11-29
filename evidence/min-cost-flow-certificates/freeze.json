@@ -1,0 +1,10 @@
+{
+  "frozen_on": "2026-11-29",
+  "upstream": "https://github.com/yosupo06/library-checker-problems/tree/f9cf383b473eb8c74836b89594ad9ea52d67b7de/graph/min_cost_b_flow",
+  "criterion": "Reuse one formal optimality theorem for all inputs. Check integral bounds, vertex balances, an attaining objective and the same lower bound. Report any output or time limit failure under the pinned defaults.",
+  "cases": [
+    { "id": "example_00", "sha256": "f4909ee0d3c01672cdb017fc2016b1a6c74f6c4481920e7c08666ed08dda9337", "vertices": 3, "arcs": 5 },
+    { "id": "large_costs_02", "sha256": "d00bb7db52115426a81515650626f4c74a403916290b6db35d04fa83c6a065bf", "vertices": 15, "arcs": 28 },
+    { "id": "handmade_03", "sha256": "cfa77d7baee7dfdeced3975a4bf2da18ad78695a4ebd8099eba9ab13e127fb83", "vertices": 82, "arcs": 501 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "export_bytes": {
+    "example_00": 6014146,
+    "large_costs_02": 6178931,
+    "handmade_03": 7034683
+  },
+  "shared_theorem_export_bytes": 5304740,
+  "controls": {
+    "wrong_price": { "stage": "export", "exit": 1, "receipt_produced": false },
+    "wide_joint_smt": { "status": "timeout", "seconds": 30, "receipt_produced": false },
+    "wide_monolithic_lean": { "status": "failed", "diagnostic_exit": 137, "receipt_produced": false }
+  }
+}
