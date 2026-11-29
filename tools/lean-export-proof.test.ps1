@@ -295,3 +295,18 @@ if (($costChecked | ConvertFrom-Json).trust -cne 'proved' -or $costChecked -cne 
   throw 'The cost-tagged minimality theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational weighted automata minimum cost and identical offline replay'
+
+$hankel = Join-Path $root 'evidence/weighted-automata-minimization'
+$hankelChallenge = Fixture 'weighted-hankel-challenge' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Challenge.lean')) + [IO.File]::ReadAllText((Join-Path $hankel 'Challenge.lean.inc')))
+$hankelSolution = Fixture 'weighted-hankel-solution' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Solution.lean')) + [IO.File]::ReadAllText((Join-Path $hankel 'Solution.lean.inc')))
+$weightedArgs.Challenge = $hankelChallenge
+$weightedArgs.Theorem = 'rational_automata_hankel_lower_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-hankel-lower'
+$hankelChecked = & $runner @weightedArgs -Solution $hankelSolution
+$hankelReplayed = & $runner @weightedArgs -Replay
+if (($hankelChecked | ConvertFrom-Json).trust -cne 'proved' -or $hankelChecked -cne $hankelReplayed) {
+  throw 'The Hankel dimension theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational automata Hankel rank bound and identical offline replay'

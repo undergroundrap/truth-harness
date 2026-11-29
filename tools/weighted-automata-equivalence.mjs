@@ -8,6 +8,8 @@ import { parseUniqueJson } from "./unique-json.mjs";
 
 const queryVersion = "truth-harness.weighted-automata-equivalence.v0";
 const certificateVersion = "truth-harness.weighted-automata-equivalence-certificate.v0";
+const minimumQueryVersion = "truth-harness.weighted-automata-minimization.v0";
+const minimumCertificateVersion = "truth-harness.weighted-automata-minimization-certificate.v0";
 const maxPacketBytes = 65536;
 const maxStates = 16;
 const maxDimension = 2 * maxStates;
@@ -21,6 +23,7 @@ const naturalCost = z.string().max(maxScalarDigits).regex(naturalCostPattern);
 const summedCost = z.string().max(maxScalarDigits + 2).regex(naturalCostPattern);
 const vector = z.array(entry).max(maxDimension);
 const matrix = z.array(vector).max(maxDimension);
+const alphabetSchema = z.array(symbolSchema).min(1).max(maxAlphabet);
 const automaton = z.strictObject({
   initial: z.array(entry).min(1).max(maxStates),
   transitions: z.array(matrix).min(1).max(maxAlphabet),
@@ -28,7 +31,7 @@ const automaton = z.strictObject({
 });
 const querySchema = z.strictObject({
   schema_version: z.literal(queryVersion),
-  alphabet: z.array(symbolSchema).min(1).max(maxAlphabet),
+  alphabet: alphabetSchema,
   left: automaton, right: automaton,
   letter_costs: z.array(naturalCost).min(1).max(maxAlphabet).optional()
 });
@@ -36,11 +39,12 @@ const certificateHeader = {
   schema_version: z.literal(certificateVersion),
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u)
 };
+const spanCertificateSchema = z.strictObject({
+  ...certificateHeader, kind: z.literal("span"), basis: matrix,
+  initial_coordinates: vector, transition_coordinates: z.array(matrix).max(maxAlphabet)
+});
 const certificateSchema = z.discriminatedUnion("kind", [
-  z.strictObject({
-    ...certificateHeader, kind: z.literal("span"), basis: matrix,
-    initial_coordinates: vector, transition_coordinates: z.array(matrix).max(maxAlphabet)
-  }),
+  spanCertificateSchema,
   z.strictObject({ ...certificateHeader, kind: z.literal("word"), word: z.array(symbolSchema).max(64) }),
   z.strictObject({
     ...certificateHeader, kind: z.literal("cost-word"), word: z.array(symbolSchema).max(64),
@@ -49,6 +53,16 @@ const certificateSchema = z.discriminatedUnion("kind", [
     transition_coordinates: z.array(z.array(vector.nullable()).max(maxDimension)).max(maxAlphabet)
   })
 ]);
+
+const minimumQuerySchema = z.strictObject({
+  schema_version: z.literal(minimumQueryVersion), alphabet: alphabetSchema, model: automaton
+});
+const minorWords = z.array(z.array(symbolSchema).max(maxStates)).max(maxStates);
+const minimumCertificateSchema = z.strictObject({
+  schema_version: z.literal(minimumCertificateVersion), query_sha256: certificateHeader.query_sha256,
+  minimized: automaton, prefixes: minorWords, suffixes: minorWords, inverse: matrix,
+  equivalence: spanCertificateSchema
+});
 
 const zero = Rational.integer(0);
 const one = Rational.integer(1);
@@ -75,6 +89,19 @@ function decodeVector(entries) {
   return entries.map(text => new Rational(...text.split("/")));
 }
 
+function inspectModel(model, alphabet) {
+  const size = model.initial.length;
+  if (model.final.length !== size) return { failure: { condition: "final_dimension" } };
+  if (model.transitions.length !== alphabet.length || model.transitions.some(rows =>
+    rows.length !== size || rows.some(row => row.length !== size))) {
+    return { failure: { condition: "transition_shape" } };
+  }
+  return {
+    size, initial: decodeVector(model.initial), final: decodeVector(model.final),
+    transitions: model.transitions.map(rows => rows.map(decodeVector))
+  };
+}
+
 function inspectQuery(raw) {
   const query = readPacket(raw, querySchema);
   if (!query) return { error: "invalid_query_shape" };
@@ -85,16 +112,9 @@ function inspectQuery(raw) {
   }
   const models = [];
   for (const [side, model] of [["left", left], ["right", right]]) {
-    const size = model.initial.length;
-    if (model.final.length !== size) return { query_sha256, failure: { condition: "final_dimension", side } };
-    if (model.transitions.length !== alphabet.length || model.transitions.some(rows =>
-      rows.length !== size || rows.some(row => row.length !== size))) {
-      return { query_sha256, failure: { condition: "transition_shape", side } };
-    }
-    models.push({
-      size, initial: decodeVector(model.initial), final: decodeVector(model.final),
-      transitions: model.transitions.map(rows => rows.map(decodeVector))
-    });
+    const inspected = inspectModel(model, alphabet);
+    if (inspected.failure) return { query_sha256, failure: { ...inspected.failure, side } };
+    models.push(inspected);
   }
   if (query.letter_costs && query.letter_costs.length !== alphabet.length) {
     return { query_sha256, failure: { condition: "letter_cost_dimension" } };
@@ -266,12 +286,11 @@ export function replayWeightedAutomata(queryRaw, certificateRaw) {
   }
 }
 
-function discoverCertificate(problem, ops) {
-  const basis = [];
+function rowSpace(ops) {
+  const rows = [];
   const pivots = [];
-  const tags = [];
-  const queue = [{ row: problem.initial, word: [], cost: 0n }];
-  function coordinates(input, rank = basis.length) {
+
+  function coordinates(input, rank = rows.length) {
     let residual = input.slice();
     const coefficients = Array(rank).fill(zero);
     for (const pivot of pivots.slice(0, rank)) {
@@ -284,6 +303,26 @@ function discoverCertificate(problem, ops) {
     }
     return { residual, coefficients };
   }
+
+  function retain(row) {
+    const { residual, coefficients } = coordinates(row);
+    const index = residual.findIndex(value => !isZero(value));
+    if (index === -1) return false;
+    const leading = residual[index];
+    pivots.push({
+      index, vector: residual.map(value => ops.divide(value, leading)),
+      coordinates: [...coefficients.map(value => ops.divide(value.negate(), leading)), ops.divide(one, leading)]
+    });
+    rows.push(row);
+    return true;
+  }
+  return { rows, coordinates, retain };
+}
+
+function discoverCertificate(problem, ops) {
+  const { rows: basis, coordinates, retain } = rowSpace(ops);
+  const tags = [];
+  const queue = [{ row: problem.initial, word: [], cost: 0n }];
 
   const header = { schema_version: certificateVersion, query_sha256: problem.query_sha256 };
   ops.work.words_examined = 0;
@@ -314,15 +353,7 @@ function discoverCertificate(problem, ops) {
         tags: cheaperTags.map(String), ...span(cheaperTags.length, cost) };
     }
 
-    const { residual, coefficients } = coordinates(row);
-    const index = residual.findIndex(value => !isZero(value));
-    if (index === -1) continue;
-    const leading = residual[index];
-    pivots.push({
-      index, vector: residual.map(value => ops.divide(value, leading)),
-      coordinates: [...coefficients.map(value => ops.divide(value.negate(), leading)), ops.divide(one, leading)]
-    });
-    basis.push(row);
+    if (!retain(row)) continue;
     tags.push(cost);
     for (const [symbolIndex, symbol] of problem.alphabet.entries()) {
       queue.push({ row: combinedStep(problem, row, symbolIndex, ops), word: [...word, symbol],
@@ -357,19 +388,204 @@ export function findWeightedAutomataCertificate(queryRaw) {
   }
 }
 
+function inspectMinimumQuery(raw) {
+  const query = readPacket(raw, minimumQuerySchema);
+  if (!query) return { error: "invalid_query_shape" };
+  const query_sha256 = sha256(raw);
+  const { alphabet, model: original } = query;
+  if (new Set(alphabet).size !== alphabet.length) {
+    return { query_sha256, failure: { condition: "duplicate_alphabet_symbol" } };
+  }
+  const model = inspectModel(original, alphabet);
+  if (model.failure) return { query_sha256, failure: model.failure };
+  return { query_sha256, alphabet, model, original };
+}
+
+function equivalenceInput(problem, minimized) {
+  return JSON.stringify({ schema_version: queryVersion, alphabet: problem.alphabet,
+    left: problem.original, right: minimized });
+}
+
+function columnStep(model, column, symbol, ops) {
+  return model.transitions[symbol].map(row => dot(row, column, ops));
+}
+
+function unitRow(width, position) {
+  return Array.from({ length: width }, (_, index) => index === position ? one : zero);
+}
+
+function checkMinor(problem, certificate, ops) {
+  const { alphabet, model } = problem;
+  const { prefixes, suffixes, inverse, minimized } = certificate;
+  const rank = prefixes.length;
+  if (rank > model.size || suffixes.length !== rank || inverse.length !== rank ||
+      inverse.some(row => row.length !== rank) || minimized.initial.length !== Math.max(1, rank)) {
+    return { condition: "minor_dimensions" };
+  }
+  const prefixIndices = prefixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
+  const suffixIndices = suffixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
+  if ([...prefixIndices, ...suffixIndices].some(word => word.includes(-1))) {
+    return { condition: "unknown_minor_symbol" };
+  }
+  const backward = suffixIndices.map(word => word.reduceRight((column, symbol) =>
+    columnStep(model, column, symbol, ops), model.final));
+  const decoding = inverse.map(decodeVector);
+  for (const [index, word] of prefixIndices.entries()) {
+    const forward = word.reduce((row, symbol) =>
+      rowProduct(row, model.transitions[symbol], model.size, ops), model.initial);
+    const values = backward.map(column => dot(forward, column, ops));
+    if (!equalRows(rowProduct(values, decoding, rank, ops), unitRow(rank, index))) {
+      return { condition: "hankel_inverse", row: index };
+    }
+  }
+}
+
+export function replayWeightedAutomataMinimum(queryRaw, certificateRaw) {
+  const problem = inspectMinimumQuery(queryRaw);
+  if (problem.error) return report({ status: "invalid", error: problem.error });
+  const { query_sha256 } = problem;
+  if (problem.failure) return report({ status: "rejected", query_sha256, failure: problem.failure });
+
+  const certificate = readPacket(certificateRaw, minimumCertificateSchema);
+  if (!certificate) return report({ status: "invalid", query_sha256, error: "invalid_certificate_shape" });
+  const context = { query_sha256, certificate_sha256: sha256(certificateRaw) };
+  if (certificate.query_sha256 !== query_sha256) {
+    return report({ status: "rejected", ...context, failure: { condition: "query_digest_mismatch" } });
+  }
+  const ops = arithmetic();
+  try {
+    const failure = checkMinor(problem, certificate, ops);
+    if (failure) return report({ status: "rejected", ...context, failure, work: ops.work });
+    const equivalence = replayWeightedAutomata(equivalenceInput(problem, certificate.minimized),
+      JSON.stringify(certificate.equivalence));
+    if (equivalence.status !== "accepted") {
+      return report({ status: equivalence.status === "limited" ? "limited" : "rejected",
+        ...context, failure: { condition: "minimized_model_equivalence" }, equivalence, work: ops.work });
+    }
+    return report({ status: "accepted", ...context, conclusion: "minimal_equivalent_model",
+      original_states: problem.model.size, minimum_states: certificate.minimized.initial.length,
+      hankel_minor_order: certificate.prefixes.length, equivalence, work: ops.work });
+  } catch (error) {
+    if (!(error instanceof ArithmeticLimit)) throw error;
+    return report({ status: "limited", ...context, reason: error.message, work: ops.work });
+  }
+}
+
+function wordBasis(start, alphabet, extend, ops) {
+  const { retain } = rowSpace(ops);
+  const queue = [{ vector: start, letters: [] }];
+  const basis = [];
+  for (const item of queue) {
+    if (!retain(item.vector)) continue;
+    basis.push(item);
+    for (const [symbol, letter] of alphabet.entries()) {
+      queue.push({ vector: extend.vector(item.vector, symbol), letters: extend.word(item.letters, letter) });
+    }
+  }
+  return basis;
+}
+
+function independentIndices(rows, ops) {
+  const { retain } = rowSpace(ops);
+  const indices = [];
+  for (const [index, row] of rows.entries()) {
+    if (retain(row)) indices.push(index);
+  }
+  return indices;
+}
+
+function discoverMinimum(problem, ops) {
+  const { model, alphabet } = problem;
+  const forward = wordBasis(model.initial, alphabet, {
+    vector: (row, symbol) => rowProduct(row, model.transitions[symbol], model.size, ops),
+    word: (word, symbol) => [...word, symbol]
+  }, ops);
+  const backward = wordBasis(model.final, alphabet, {
+    vector: (column, symbol) => columnStep(model, column, symbol, ops),
+    word: (word, symbol) => [symbol, ...word]
+  }, ops);
+  ops.work.forward_rows = forward.length;
+  ops.work.backward_columns = backward.length;
+  const observations = forward.map(({ vector }) => backward.map(column => dot(vector, column.vector, ops)));
+  const prefixIndices = independentIndices(observations, ops);
+  const rank = prefixIndices.length;
+  if (!rank) {
+    return { prefixes: [], suffixes: [], inverse: [], minimized: {
+      initial: ["0"], transitions: alphabet.map(() => [["0"]]), final: ["0"]
+    } };
+  }
+  const suffixIndices = independentIndices(backward.map((_, column) =>
+    prefixIndices.map(row => observations[row][column])), ops);
+  const prefixes = prefixIndices.map(index => forward[index]);
+  const suffixes = suffixIndices.map(index => backward[index]);
+  const { coordinates, retain } = rowSpace(ops);
+  for (const row of prefixIndices) retain(suffixIndices.map(column => observations[row][column]));
+  const inverse = prefixIndices.map((_, index) => coordinates(unitRow(rank, index)).coefficients);
+  const evaluate = vector => suffixes.map(({ vector: column }) => dot(vector, column, ops));
+  const state = vector => rowProduct(evaluate(vector), inverse, rank, ops).map(String);
+  return { prefixes: prefixes.map(item => item.letters), suffixes: suffixes.map(item => item.letters),
+    inverse: inverse.map(row => row.map(String)), minimized: {
+      initial: state(model.initial),
+      transitions: alphabet.map((_, symbol) => prefixes.map(({ vector }) =>
+        state(rowProduct(vector, model.transitions[symbol], model.size, ops)))),
+      final: prefixes.map(({ vector }) => dot(vector, model.final, ops).toString())
+    }
+  };
+}
+
+export function findWeightedAutomataMinimum(queryRaw) {
+  const problem = inspectMinimumQuery(queryRaw);
+  if (problem.error) return report({ status: "invalid", error: problem.error });
+  const { query_sha256 } = problem;
+  if (problem.failure) return report({ status: "rejected", query_sha256, failure: problem.failure });
+  const ops = arithmetic();
+  try {
+    const candidate = discoverMinimum(problem, ops);
+    const pair = equivalenceInput(problem, candidate.minimized);
+    if (Buffer.byteLength(pair, "utf8") > maxPacketBytes) {
+      return report({ status: "limited", query_sha256, reason: "equivalence_query_byte_budget", work: ops.work });
+    }
+    const equivalence = findWeightedAutomataCertificate(pair);
+    if (equivalence.status !== "accepted" || equivalence.certificate.kind !== "span") {
+      return report({ status: equivalence.status === "limited" ? "limited" : "rejected",
+        query_sha256, failure: { condition: "minimized_model_equivalence" }, equivalence, work: ops.work });
+    }
+    const certificate = { schema_version: minimumCertificateVersion, query_sha256,
+      ...candidate, equivalence: equivalence.certificate };
+    const raw = JSON.stringify(certificate);
+    if (Buffer.byteLength(raw, "utf8") > maxPacketBytes) {
+      return report({ status: "limited", query_sha256, reason: "certificate_byte_budget", work: ops.work });
+    }
+    const verification = replayWeightedAutomataMinimum(queryRaw, raw);
+    if (verification.status !== "accepted") {
+      return report({ status: verification.status, query_sha256, verification, work: ops.work });
+    }
+    return report({ status: "accepted", query_sha256, certificate, verification, work: ops.work,
+      equivalence_discovery_work: equivalence.work });
+  } catch (error) {
+    if (!(error instanceof ArithmeticLimit)) throw error;
+    return report({ status: "limited", query_sha256, reason: error.message, work: ops.work });
+  }
+}
+
 const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const [mode, ...paths] = process.argv.slice(2);
+  const commands = new Map([
+    ["find", [findWeightedAutomataCertificate, 1]], ["check", [replayWeightedAutomata, 2]],
+    ["minimize", [findWeightedAutomataMinimum, 1]], ["check-minimum", [replayWeightedAutomataMinimum, 2]]
+  ]);
+  const [run, count] = commands.get(mode) ?? [];
   let result;
-  if (((mode !== "find" || paths.length !== 1) && (mode !== "check" || paths.length !== 2)) ||
-      paths.some(path => !path || path.startsWith("--")) || paths.filter(path => path === "-").length > 1) {
+  if (paths.length !== count || paths.some(path => !path || path.startsWith("--")) ||
+      paths.filter(path => path === "-").length > 1) {
     result = report({ status: "invalid", error:
-      "Usage: weighted-automata-equivalence.mjs find <query> | weighted-automata-equivalence.mjs check <query> <certificate>" });
+      "Usage: weighted-automata-equivalence.mjs find|minimize <query> | check|check-minimum <query> <certificate>" });
   } else {
     try {
       const [query, certificate] = await Promise.all(paths.map(path => boundedInput(path)));
-      result = mode === "find" ? findWeightedAutomataCertificate(query) : replayWeightedAutomata(query, certificate);
+      result = run(query, certificate);
     } catch {
       result = report({ status: "invalid", error: "input_or_replay_failed" });
     }
