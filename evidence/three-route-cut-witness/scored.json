@@ -1,0 +1,274 @@
+{
+  "status": "replayed",
+  "suite_sha256": "a063fc27413fc5a2764b5ffa18f7f49277b4ecfc1670afd3fc44a8968d56a09a",
+  "cases": [
+    {
+      "id": "signed-correlated-gate",
+      "vertex_count": 57,
+      "full_feasible_count": "3188646",
+      "optimum": "-8",
+      "optimal_count": "8192",
+      "spectrum_certificate": {
+        "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+        "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+        "at_most": "-8",
+        "independent": [
+          [
+            "-9",
+            "4096"
+          ],
+          [
+            "-8",
+            "8192"
+          ]
+        ],
+        "first_collision": [
+          [
+            27,
+            3,
+            [
+              [
+                "-9",
+                "4096"
+              ]
+            ]
+          ]
+        ],
+        "disjoint": [
+          [
+            "-8",
+            "8192"
+          ]
+        ]
+      },
+      "extraction": {
+        "cut": {
+          "witness_bytes": 260,
+          "assignment": [
+            0,
+            1,
+            2
+          ],
+          "found": {
+            "schema_version": "truth-harness.three-route-witness-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+            "spectrum_certificate_sha256": "48ffa1c700a94aaa984b3cf26c0c777979705dd7fc2987977444382ff6b98164",
+            "lower_bound": "-8",
+            "optimal_count": "8192",
+            "conclusion": "optimal",
+            "objective": "-8",
+            "witness": {
+              "schema_version": "truth-harness.three-route-witness.v0",
+              "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+              "cost": "-8",
+              "paths": [
+                [
+                  0,
+                  3,
+                  6,
+                  15,
+                  18,
+                  27,
+                  30,
+                  33,
+                  36,
+                  45,
+                  48
+                ],
+                [
+                  1,
+                  7,
+                  10,
+                  19,
+                  22,
+                  28,
+                  31,
+                  37,
+                  40,
+                  49,
+                  52
+                ],
+                [
+                  2,
+                  11,
+                  14,
+                  23,
+                  26,
+                  29,
+                  32,
+                  41,
+                  44,
+                  53,
+                  56
+                ]
+              ]
+            },
+            "verification": {
+              "schema_version": "truth-harness.three-route-witness-report.v0",
+              "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+              "proof_checker_backed": false,
+              "status": "accepted",
+              "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+              "witness_sha256": "70798aad7a17e517e7e0fdd10748e77a9603e863ee02b6644edc6bec4b06ec51",
+              "conclusion": "feasible-upper-bound",
+              "upper_bound": "-8",
+              "arcs_checked": 30
+            },
+            "work": {
+              "strategy": "cut",
+              "max_probes": 512,
+              "probes": 43,
+              "limited_probes": 0,
+              "coefficient_updates": 2084,
+              "split_inferences": 6,
+              "cut_arc_candidates_checked": 2828,
+              "retained_label_arcs": 30
+            }
+          }
+        },
+        "grouped": {
+          "witness_bytes": 260,
+          "assignment": [
+            1,
+            0,
+            2
+          ],
+          "found": {
+            "schema_version": "truth-harness.three-route-witness-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+            "spectrum_certificate_sha256": "48ffa1c700a94aaa984b3cf26c0c777979705dd7fc2987977444382ff6b98164",
+            "lower_bound": "-8",
+            "optimal_count": "8192",
+            "conclusion": "optimal",
+            "objective": "-8",
+            "witness": {
+              "schema_version": "truth-harness.three-route-witness.v0",
+              "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+              "cost": "-8",
+              "paths": [
+                [
+                  0,
+                  4,
+                  6,
+                  16,
+                  18,
+                  28,
+                  30,
+                  34,
+                  36,
+                  46,
+                  48
+                ],
+                [
+                  1,
+                  8,
+                  10,
+                  20,
+                  22,
+                  27,
+                  31,
+                  38,
+                  40,
+                  50,
+                  52
+                ],
+                [
+                  2,
+                  12,
+                  14,
+                  24,
+                  26,
+                  29,
+                  32,
+                  42,
+                  44,
+                  54,
+                  56
+                ]
+              ]
+            },
+            "verification": {
+              "schema_version": "truth-harness.three-route-witness-report.v0",
+              "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+              "proof_checker_backed": false,
+              "status": "accepted",
+              "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+              "witness_sha256": "8de769e1bee8760625320723ae78f3220b696bb90dc2ff6a6e8324706ac81779",
+              "conclusion": "feasible-upper-bound",
+              "upper_bound": "-8",
+              "arcs_checked": 30
+            },
+            "work": {
+              "strategy": "grouped",
+              "max_probes": 512,
+              "probes": 133,
+              "limited_probes": 0,
+              "coefficient_updates": 3476,
+              "split_inferences": 0,
+              "cut_arc_candidates_checked": 0,
+              "retained_label_arcs": 30
+            }
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "single_0": "4096",
+    "single_1": "4096",
+    "joint": "0",
+    "rejected": {
+      "ownership": {
+        "condition": "witness_commodity_mask",
+        "label": 0,
+        "from": 27,
+        "to": 31
+      },
+      "collision": {
+        "condition": "witness_vertex_collision",
+        "label": 1,
+        "step": 5,
+        "vertex": 27
+      },
+      "cost": {
+        "condition": "witness_cost",
+        "actual_cost": "-8"
+      },
+      "query_binding": {
+        "condition": "query_digest_mismatch"
+      }
+    },
+    "budget": {
+      "schema_version": "truth-harness.three-route-witness-report.v0",
+      "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+      "proof_checker_backed": false,
+      "status": "limited",
+      "query_sha256": "3b6fa4262e88609552c1cb2d3dc0f4f84ae80a3ad9d3d6745a84ae4a0fbb6a0e",
+      "spectrum_certificate_sha256": "48ffa1c700a94aaa984b3cf26c0c777979705dd7fc2987977444382ff6b98164",
+      "lower_bound": "-8",
+      "optimal_count": "8192",
+      "reason": "probe_budget",
+      "work": {
+        "strategy": "cut",
+        "max_probes": 1,
+        "probes": 1,
+        "limited_probes": 0,
+        "coefficient_updates": 149,
+        "split_inferences": 0,
+        "cut_arc_candidates_checked": 60,
+        "retained_label_arcs": 88
+      }
+    },
+    "rejected_start": {
+      "condition": "accepted_optimal_spectrum_required",
+      "spectrum_status": "accepted",
+      "spectrum_conclusion": "no-triple-at-or-below"
+    }
+  }
+}

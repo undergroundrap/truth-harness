@@ -46,4 +46,4 @@ foreach ($theorem in @('three_suffix_guard_equivalence', 'three_suffix_guard_dom
 }
 ```
 
-Constructing one explicit optimal triple and reducing retained prefix rows remain open.
+The suffix cutoff is reused to construct an explicit optimal triple. Reducing retained prefix rows remains open. [Monotone-cut extraction](../three-route-cut-witness/README.md)

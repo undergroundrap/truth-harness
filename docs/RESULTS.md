@@ -97,6 +97,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Three-route cost spectra | The two graphs have the same pair spectra and collision buckets. One admits **two** disjoint triples at signed cost **2** and the other admits none. [Frozen obstruction and replay](../evidence/three-pair-marginals/README.md) |
 | Signed cutoff for three routes | The first-event recurrence counts a simultaneous three-route collision once. A two-term cutoff replay certifies the negative-exit optimum **−8** in **270 bytes**. [Frozen controls and joint frontier comparison](../evidence/three-route-cutoff/README.md) |
 | Commodity suffix potentials | A 67-vertex signed graph has **32,768** optimal triples at **−8**. The suffix mode reduces coefficient updates from **56,348** to **232** with the same **393-byte** certificate. [Frozen holdout and comparison](../evidence/three-route-suffix-potentials/README.md) |
+| Explicit three-route witnesses | Monotone cuts recover a compatible triple at **−8** in **43** probes compared with **133** for grouped deletion. The independent witness checker verifies all 30 arcs and their masks. [Frozen gate case and controls](../evidence/three-route-cut-witness/README.md) |
 
 ## What agents demonstrated
 
