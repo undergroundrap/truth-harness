@@ -168,6 +168,20 @@
       "gap": "The finite edge-to-matrix input encoder and end-to-end graph serialization remain exact replay. Larger graphs share the core state limit."
     },
     {
+      "id": "cs.routing.three-pair-summary-compatibility",
+      "problem_type": "Composing pairwise cost summaries across three fixed routes",
+      "kinds": [
+        "exact-replay",
+        "kernel-replay"
+      ],
+      "scope": "Three fixed terminal pairs with commodity-specific edge masks and two routes per commodity. Exact graph replay and a kernel-checked Boolean compatibility argument.",
+      "evidence": [
+        "docs/DISJOINT_DAG_COST_SPECTRA.md",
+        "evidence/three-pair-marginals/README.md"
+      ],
+      "gap": "General deterministic signed cutoff summaries for three or more pairs need to retain route identities."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -953,6 +967,34 @@
           "family": "cs.automata.nonnegative-rational-realization",
           "outcome": "A weighted growth potential certifies one eighth for the shift and closes the previous lower interval at seven",
           "continuation_of": "weighted-automata-bounded-trace/decaying-six-phase-plus-tail"
+        }
+      }
+    },
+    {
+      "id": "three-pair-marginals",
+      "title": "Three-route compatibility with equal pair spectra",
+      "source": "evidence/three-pair-marginals/suite.json",
+      "entries": "cases",
+      "replay": "evidence/three-pair-marginals/scored.json",
+      "cases": {
+        "consistent-three-pair-spectra": {
+          "family": "cs.routing.three-pair-summary-compatibility",
+          "outcome": "Two disjoint triples at signed cost two despite pair summaries shared with an infeasible graph",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "consistent-three-pair-spectra",
+              "/cases/0/triple_count": 2,
+              "/cases/0/cost_spectrum/0/0": "2",
+              "/cases/1/triple_count": 0,
+              "/controls/equal_pair_collision_buckets": true
+            }
+          }
+        },
+        "inconsistent-three-pair-spectra": {
+          "family": "cs.routing.three-pair-summary-compatibility",
+          "outcome": "Pair summaries remain the same while an incompatible parity cycle leaves no disjoint triple",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
         }
       }
     },

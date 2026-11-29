@@ -1,0 +1,91 @@
+{
+  "frozen_on": "2026-11-29",
+  "prior_art": "https://arxiv.org/abs/2611.02154",
+  "construction": "Each of the three fixed terminal pairs has two commodity-restricted paths. A vertex shared by two paths represents a forbidden choice combination. The two graphs differ only in whether the 0,2 pair requires equal or opposite choices.",
+  "route_costs": [
+    "-3",
+    "-2",
+    "7"
+  ],
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "expected_pair_disjoint": [
+    [
+      [
+        "-5",
+        "2"
+      ]
+    ],
+    [
+      [
+        "4",
+        "2"
+      ]
+    ],
+    [
+      [
+        "5",
+        "2"
+      ]
+    ]
+  ],
+  "cases": [
+    {
+      "id": "consistent-three-pair-spectra",
+      "opposite": [
+        false,
+        false,
+        false
+      ],
+      "expected": {
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "cost_spectrum": [
+          [
+            "2",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "inconsistent-three-pair-spectra",
+      "opposite": [
+        false,
+        true,
+        false
+      ],
+      "expected": {
+        "triples": [],
+        "cost_spectrum": []
+      }
+    }
+  ],
+  "controls": {
+    "false_joint_from_pairwise": "inconsistent_has_zero",
+    "unrestricted_union": "mixed_route_exists",
+    "truncated_before_cost": "1"
+  }
+}

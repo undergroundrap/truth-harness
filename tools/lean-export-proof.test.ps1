@@ -563,3 +563,18 @@ if (($usefulGrowthChecked | ConvertFrom-Json).trust -cne 'proved' -or $usefulGro
   throw 'The useful-transition growth theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS useful transition growth and identical offline replay'
+
+$threePair = Join-Path $root 'evidence/three-pair-marginals'
+$threeArgs = @{
+  Docker = $Docker
+  Image = $Image
+  Challenge = Join-Path $threePair 'Challenge.lean'
+  Theorem = 'three_binary_pair_compatibility'
+  Packet = Join-Path $work 'three-pair-parity'
+}
+$threeChecked = & $runner @threeArgs -Solution (Join-Path $threePair 'Solution.lean')
+$threeReplay = & $runner @threeArgs -Replay
+if (($threeChecked | ConvertFrom-Json).trust -cne 'proved' -or $threeChecked -cne $threeReplay) {
+  throw 'The three-pair compatibility theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS three-pair compatibility and identical offline replay'

@@ -1,0 +1,357 @@
+{
+  "status": "replayed",
+  "suite_sha256": "cc70a9d9ad03704c2d6bdbf12850529420160f064872352a12892d4c14c5f2d4",
+  "cases": [
+    {
+      "id": "consistent-three-pair-spectra",
+      "checked_pairs": [
+        {
+          "independent": [
+            [
+              "-5",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              3,
+              [
+                [
+                  "-5",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "-5",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-5",
+              "2"
+            ]
+          ]
+        },
+        {
+          "independent": [
+            [
+              "4",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              5,
+              [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              6,
+              [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "4",
+              "2"
+            ]
+          ]
+        },
+        {
+          "independent": [
+            [
+              "5",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              7,
+              [
+                [
+                  "5",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              8,
+              [
+                [
+                  "5",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "5",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "compatibility": [
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ]
+      ],
+      "triples": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "triple_count": 2,
+      "cost_spectrum": [
+        [
+          "2",
+          "2"
+        ]
+      ],
+      "oracle": {
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "cost_spectrum": [
+          [
+            "2",
+            "2"
+          ]
+        ],
+        "restricted_paths": [
+          2,
+          2,
+          2
+        ],
+        "unrestricted_paths": [
+          2,
+          4,
+          2
+        ],
+        "below_cutoff": 0
+      }
+    },
+    {
+      "id": "inconsistent-three-pair-spectra",
+      "checked_pairs": [
+        {
+          "independent": [
+            [
+              "-5",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              3,
+              [
+                [
+                  "-5",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              4,
+              [
+                [
+                  "-5",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-5",
+              "2"
+            ]
+          ]
+        },
+        {
+          "independent": [
+            [
+              "4",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              5,
+              [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              6,
+              [
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "4",
+              "2"
+            ]
+          ]
+        },
+        {
+          "independent": [
+            [
+              "5",
+              "4"
+            ]
+          ],
+          "first_collision": [
+            [
+              7,
+              [
+                [
+                  "5",
+                  "1"
+                ]
+              ]
+            ],
+            [
+              8,
+              [
+                [
+                  "5",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "5",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "compatibility": [
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ]
+      ],
+      "triples": [],
+      "triple_count": 0,
+      "cost_spectrum": [],
+      "oracle": {
+        "triples": [],
+        "cost_spectrum": [],
+        "restricted_paths": [
+          2,
+          2,
+          2
+        ],
+        "unrestricted_paths": [
+          2,
+          4,
+          2
+        ],
+        "below_cutoff": 0
+      }
+    }
+  ],
+  "controls": {
+    "equal_pair_spectra": true,
+    "equal_pair_collision_buckets": true,
+    "mixed_full_union_paths": true
+  }
+}

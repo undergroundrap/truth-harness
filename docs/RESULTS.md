@@ -46,6 +46,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Finite weighted witness horizon](WEIGHTED_AUTOMATA_EQUIVALENCE.md#check-when-a-distinguishing-word-must-exist) | Both kernels bound the length of a shortest nonzero word and a shortest cheapest one by independence of prefix rows. |
 | [Labeled graph path series](WEIGHTED_AUTOMATA_EQUIVALENCE.md#reuse-weighted-automata-on-labeled-graph-paths) | Both kernels verify adjacency aggregation and reversal of word semantics. |
 | [Weighted series growth](WEIGHTED_AUTOMATA_EQUIVALENCE.md#calibrate-shifted-traces-with-a-weighted-growth-bound) | Both kernels check the weighted output bound and its transfer to the contribution of a prefix, middle transition, and suffix. |
+| [Three-route Boolean compatibility](DISJOINT_DAG_COST_SPECTRA.md#check-where-pairwise-cost-spectra-stop-composing) | Both kernels check the Boolean compatibility condition for all three pairs. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -93,6 +94,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Labeled DAG path profiles | The exact automata checker compares two different graph layouts. Reversing the first pair cuts equality certificate size from **4,286** to **2,606** bytes. An edited edge first distinguishes at cost **10**. [Graph transfer and holdout](../evidence/weighted-automata-labeled-dag/README.md) |
 | Wide least-cost automata | A 31-row prefix-linked witness fits in **8,519 bytes**. The dense 373,476-byte certificate exceeds the limit. The minimum cost is **31**. [Bounds, work and controls](../evidence/weighted-automata-compact-cost/README.md) |
 | Weighted growth and shifted trace | A positive norm potential bounds the shift at **1/8** and closes the half-rate series at **7** states. A unit bound leaves **[6, 7]**. [Calibrated evidence](../evidence/weighted-automata-growth-trace/README.md) |
+| Three-route cost spectra | The two graphs have the same pair spectra and collision buckets. One admits **two** disjoint triples at signed cost **2** and the other admits none. [Frozen obstruction and replay](../evidence/three-pair-marginals/README.md) |
 
 ## What agents demonstrated
 
