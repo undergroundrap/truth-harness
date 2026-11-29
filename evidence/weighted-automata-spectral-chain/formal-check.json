@@ -1,0 +1,25 @@
+{
+  "status": "compiled",
+  "trust": "compile-only",
+  "proof_checker_backed": false,
+  "checked_on": "2026-11-29",
+  "lean_version": "4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source": "docs/examples/lean-weighted-automata-spectral/SpectralChain.lean",
+  "source_sha256": "7bd883b87fcad5585e7e7765734c0c9f2d2a8c4af614771c2d3a30aeac37816d",
+  "image": "sha256:6da0186329359f341b09b1a54f3f43d353cfb62ac7ed80437c4deea3e40c1495",
+  "checked_declarations": [
+    "TruthHarness.trace_deficit_from_checked_hankel",
+    "TruthHarness.substochastic_series_uniform_bound",
+    "TruthHarness.rational_growth_trace_deficit_of_invariant_quotient"
+  ],
+  "reported_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "admission": {
+    "status": "resource-refusal",
+    "condition": "proof_export_byte_limit",
+    "subclaim": "TruthHarness.matrix_trace_deficit_of_charpoly_factor",
+    "subclaim_source_sha256": "fa08ee48eb28b240a851fbcaa051ef99bfa79e1db77cbaa1ce3d0f076759c4d7",
+    "export_byte_limit": 16777216,
+    "observed_subclaim_export_bytes": 310725128
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "frozen_on": "2026-11-29",
+  "provenance": "In-house holdouts for the earlier bounded trace-deficit checker. A clock of length 2m outputs one except for a spike 2 at residue zero and a zero at residue m. The constant mode and antiperiodic signed clock give a basis of m+1. The shift by m has trace 1-m.",
+  "cases": [
+    {
+      "id": "eight-phase-antiperiodic-spike",
+      "half_period": 4,
+      "alphabet": ["a"],
+      "rotations": [1],
+      "row_weights": ["1"],
+      "shift": ["a", "a", "a", "a"],
+      "expected": { "signed_rank": 5, "trace": "-3", "previous_interval": [6, 8], "tight_interval": [8, 8] }
+    },
+    {
+      "id": "fourteen-phase-two-letter-antiperiodic-spike",
+      "half_period": 7,
+      "alphabet": ["a", "b"],
+      "rotations": [1, 2],
+      "row_weights": ["1", "1"],
+      "shift": ["a", "b", "b", "b"],
+      "expected": { "signed_rank": 8, "trace": "-6", "previous_interval": [9, 14], "tight_interval": [14, 14] }
+    },
+    {
+      "id": "amplified-two-letter-antiperiodic-spike",
+      "half_period": 7,
+      "alphabet": ["a", "b"],
+      "rotations": [1, 2],
+      "row_weights": ["1", "2"],
+      "shift": ["a", "b", "b", "b"],
+      "expected": { "signed_rank": 8, "trace": "-48", "previous_interval": [9, 14], "bounded_rejects": true }
+    }
+  ],
+  "controls": ["a correct negative trace without a uniform coefficient bound does not justify the unit spectral estimate", "tampering with shifted Hankel inverse rejects", "different clock rotations with equal total shifts preserve the same trace"]
+}

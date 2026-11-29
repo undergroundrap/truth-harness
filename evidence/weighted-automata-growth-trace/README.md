@@ -14,3 +14,5 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 ```
 
 Lean and NanoDa verify the typed weighted output-growth inequality and the useful-transition sandwich specialized to arbitrary prefix, middle, and suffix words. The eigenvalue bound and block-triangular inclusion have a documented mathematical argument and remain outside the kernel receipt. [Weighted output theorem](kernel-growth-receipt.json) · [Useful transition theorem](kernel-useful-receipt.json)
+
+The spectral follow-up compiles the positive-growth normalization and the invariant quotient argument in pinned Mathlib. The export measurement is recorded as compile-only evidence. [Spectral and normalization sources](../weighted-automata-spectral-chain/README.md#compiled-mathematical-chain)
