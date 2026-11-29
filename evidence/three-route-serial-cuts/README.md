@@ -35,4 +35,4 @@ Set-Content -LiteralPath "$p/Solution.lean" -Value $bundle.solution_source -Enco
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$p/Challenge.lean" -Theorem three_wire_two_cut_optimum -Packet "$p/receipt"
 ```
 
-The exact two-cut preparation checks prices on the Cartesian product of the crossing choices. The generic kernel lemma allows deeper trees. Discovery of deeper proofs and compact handling of repeated independent bottlenecks remain open. This parity continuation leaves the count of distinct problems unchanged.
+The exact two-cut preparation checks prices on the Cartesian product of the crossing choices. The generic kernel lemma allows deeper trees. Mandatory bridges give a smaller proof even across four blocks, and general deeper discovery remains open. This parity continuation leaves the count of distinct problems unchanged. [Series composition](../three-route-series/README.md)

@@ -1,0 +1,31 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "four-parity-blocks-with-signed-bridges",
+  "continuation_of": "three-pair-marginals/consistent-three-pair-spectra",
+  "derivation": "Take four copies of the 12-vertex parity fallback. Between consecutive blocks, connect each commodity's previous target to its next source with one private arc. For each join the three signed costs sum to minus two. Compute a spectrum and check a lower bound by proving the blocks separately and convolving their spectra rather than flattening all cut choices.",
+  "block_count": 4,
+  "bridge_costs": ["-9007199254741137", "9007199254741140", "-5"],
+  "expected": {
+    "vertices": 48,
+    "mandatory_separators": [11, 23, 35],
+    "independent": "531441",
+    "feasible": "28561",
+    "minimum": "-6",
+    "minimum_count": "16",
+    "logical_leaf_bounds": 12,
+    "uncompressed_first_route_branch_product": 81
+  },
+  "controls": [
+    {
+      "id": "extra-first-commodity-crossing-bypasses-the-first-gate",
+      "edit": [0, 12, "-18014398509482277", 1],
+      "reject_at_threshold": 11,
+      "expected_strictly_below_original_floor": true
+    },
+    {
+      "id": "bridge-mask-changed",
+      "replace": [9, 12, "-9007199254741137", 2],
+      "reject_at_threshold": 11
+    }
+  ]
+}
