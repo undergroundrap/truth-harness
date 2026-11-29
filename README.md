@@ -21,7 +21,7 @@
 
 Truth Harness is a verification-first mathematical workbench for humans, Claude, Codex, and other agentic tools.
 
-[Results and evidence](docs/RESULTS.md) · [Problem coverage and gaps](evidence/COVERAGE.md)
+[Results and evidence](docs/RESULTS.md) · [Solved-problem tally](evidence/COVERAGE.md#solved-problem-tally) · [Problem coverage and gaps](evidence/COVERAGE.md)
 
 Generic Lean compilation produces `unverified` evidence. Proof admission
 requires an independent kernel and axiom check plus a binding to the exact
