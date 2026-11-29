@@ -70,9 +70,9 @@
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, paid-arc reachability, the two-state route recurrence, price deduction, and mixture ceilings. Exact replay checks both discovered prices and counterexamples to price tightness.",
-      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "evidence/ring-triple-projection/README.md", "evidence/ring-reachable-surcharge/README.md", "evidence/ring-weighted-surcharge/README.md", "evidence/ring-route-cost/README.md", "evidence/ring-vertex-prices/README.md", "evidence/ring-price-discovery/README.md", "evidence/ring-price-ceiling/README.md", "docs/LEAN_PROOF_LANE.md"],
-      "gap": "Verification of the JSON-to-Lean conversion and weighted dynamic program, breaking proved price gaps, and small certificates for arbitrary DAGs."
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, paid-arc reachability, route recurrence, price inequalities, and vertex-split tree composition. Exact replay checks discovered prices, price ceilings, and conditioned leaf bounds.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "evidence/ring-triple-projection/README.md", "evidence/ring-reachable-surcharge/README.md", "evidence/ring-weighted-surcharge/README.md", "evidence/ring-route-cost/README.md", "evidence/ring-vertex-prices/README.md", "evidence/ring-price-discovery/README.md", "evidence/ring-price-ceiling/README.md", "evidence/ring-vertex-splits/README.md", "docs/LEAN_PROOF_LANE.md"],
+      "gap": "Verification of the JSON-to-Lean conversion and weighted dynamic program, reusing work between vertex-split leaves, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -353,6 +353,21 @@
       "cases": {
         "four-crossing-price-gap": { "family": "cs.routing.layered-shortest-paths", "outcome": "A checked relaxed mixture caps all admissible vertex-price bounds at zero. The complete frontier proves optimum 8 and infeasibility without the bypass",
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"four-crossing-price-gap","/cases/0/frontier/status":"accepted","/cases/0/frontier/conclusion":"optimal","/cases/0/frontier/objective":"8","/cases/0/zero_price/upper_bound":"8","/cases/0/ceiling/status":"accepted","/cases/0/ceiling/integer_ceiling":"0"} } }
+      }
+    },
+    {
+      "id": "ring-vertex-splits",
+      "title": "In-house routing via vertex-split trees",
+      "source": "evidence/ring-vertex-splits/policies.json",
+      "entries": "cases",
+      "replay": "evidence/ring-vertex-splits/scored.json",
+      "cases": {
+        "four-crossing-price-gap": { "family": "cs.routing.layered-shortest-paths", "outcome": "A six-leaf tree proves the optimum 8. All 60 single vertex splits give a bound of at most 0",
+          "continuation_of": "ring-price-ceiling/four-crossing-price-gap" },
+        "four-crossing-without-bypass": { "family": "cs.routing.layered-shortest-paths", "outcome": "All six leaves are infeasible, agreeing with the complete frontier on the cheap-track variant",
+          "continuation_of": "ring-price-ceiling/four-crossing-price-gap" },
+        "four-crossings-plus-toll-gate": { "family": "cs.routing.layered-shortest-paths", "outcome": "Seven leaves certify optimum 11 with zero joint states. The best of 126 single splits gives 3",
+          "tally": { "checks": {"/status":"replayed","/cases/2/id":"four-crossings-plus-toll-gate","/cases/2/frontier/status":"accepted","/cases/2/frontier/objective":"11","/cases/2/split/status":"accepted","/cases/2/split/conclusion":"optimal","/cases/2/split/lower_bound":"11"} } }
       }
     },
     {

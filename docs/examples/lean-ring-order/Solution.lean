@@ -869,3 +869,50 @@ theorem ring_price_mixture_ceiling {families vertices : Nat}
   simp only [Int.mul_add] at sumBound
   rw [sum_fin_mul_right, sum_ofFn_add, transpose] at sumBound
   omega
+
+inductive RingVertexSplit (width routes : Nat) where
+  | leaf (bound : Option Int)
+  | split (layer : Nat) (vertex : Fin width) (label : Fin routes)
+      (visit avoid : RingVertexSplit width routes)
+
+def ringSplitMinimum (first second : Option Int) : Option Int :=
+  match first, second with
+  | none, _ => second
+  | _, none => first
+  | some a, some b => some (min a b)
+
+def ringSplitLower {width routes : Nat} : RingVertexSplit width routes → Option Int
+  | .leaf bound => bound
+  | .split _ _ _ visit avoid => ringSplitMinimum (ringSplitLower visit) (ringSplitLower avoid)
+
+def ringSplitSoundFor {width routes : Nat} (positions : Nat → Fin routes → Fin width) (cost : Int) :
+    RingVertexSplit width routes → Prop
+  | .leaf bound => ∃ lower, bound = some lower ∧ lower ≤ cost
+  | .split layer vertex label visit avoid =>
+    ((positions layer label = vertex ∧
+        ∀ other, other ≠ label → positions layer other ≠ vertex) →
+      ringSplitSoundFor positions cost visit) ∧
+    (positions layer label ≠ vertex → ringSplitSoundFor positions cost avoid)
+
+theorem ring_vertex_split_tree_lower_bound {width routes : Nat}
+    (positions : Nat → Fin routes → Fin width) (cost : Int)
+    (distinct : ∀ layer, Function.Injective (positions layer))
+    (tree : RingVertexSplit width routes) (leaves : ringSplitSoundFor positions cost tree) :
+    ∃ lower, ringSplitLower tree = some lower ∧ lower ≤ cost := by
+  induction tree with
+  | leaf bound => exact leaves
+  | split layer vertex label visit avoid visitIH avoidIH =>
+    by_cases uses : positions layer label = vertex
+    · have reserved : ∀ other, other ≠ label → positions layer other ≠ vertex := by
+        intro other different conflict
+        exact different (distinct layer (conflict.trans uses.symm))
+      obtain ⟨low, eq, le⟩ := visitIH (leaves.1 ⟨uses, reserved⟩)
+      rw [ringSplitLower, eq]
+      cases ringSplitLower avoid with
+      | none => exact ⟨low, rfl, le⟩
+      | some other => exact ⟨min low other, rfl, Int.le_trans (Int.min_le_left low other) le⟩
+    · obtain ⟨low, eq, le⟩ := avoidIH (leaves.2 uses)
+      rw [ringSplitLower, eq]
+      cases ringSplitLower visit with
+      | none => exact ⟨low, rfl, le⟩
+      | some other => exact ⟨min other low, rfl, Int.le_trans (Int.min_le_right other low) le⟩

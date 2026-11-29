@@ -189,3 +189,22 @@ $packet = '.truth-harness/proofs/ring-price-mixture'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_price_mixture_ceiling -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_price_mixture_ceiling -Packet $packet
 ```
+
+## Split on vertex visits
+
+```text
+node tools/cyclic-order-routing-bound.mjs --vertex-splits tree.json query.json witness.json
+```
+
+Use schema version `truth-harness.layered-routing-vertex-splits.v0`, the query's `query_sha256`, and a `tree` array in preorder. A split is `[interiorLayer, position, label]` followed by its visit and avoid subtrees in that order. A leaf is `null`. The checker accepts up to 127 nodes and at most eight splits on a root-to-leaf path. A one-leaf tree recovers the whole-route bound.
+
+The visit subtree assigns that arrival position to the named label and excludes every other label from it. The avoid subtree excludes it from the named label. All inherited constraints apply at each leaf. Each feasible disjoint path family reaches a leaf whose relaxed bound is no greater than its cost. The checker computes the minimum among finite leaves and concludes infeasibility if all leaves are infeasible. Add `--vertex-prices prices.json` to apply the same verified price vector in each leaf. The optional witness uses original costs and is checked on the original query. [Frozen cases, frontier comparisons, and controls](../evidence/ring-vertex-splits/README.md)
+
+The typed theorem establishes the tree composition rule for layer-wise injective positions. It assumes sound leaf bounds. Exact replay computes the leaf values and validates the serialized tree and witness. [Acceptance receipt](../evidence/ring-vertex-splits/kernel-vertex-split-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-vertex-split-tree'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_vertex_split_tree_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_vertex_split_tree_lower_bound -Packet $packet
+```
