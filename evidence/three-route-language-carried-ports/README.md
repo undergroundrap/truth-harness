@@ -11,7 +11,7 @@ The carried verifier uses six local replays and tests another twelve in-transit 
 
 A lane that skips a block carries its destination and language state. Its shortcut cost is charged when the arc is selected. The next cut checks new destinations against those still in transit. Exact controls distinguish two shortcuts that target the same gate from two that can coexist. A nine-vertex graph with all three lanes in transit through an empty block returns the unique optimum **−3**. [Frozen transit controls](transit-controls.json)
 
-The formal model splits an active route at its actual crossing and passes an inactive route through the cut without a new arc or charge. This proves coverage of the sparse table. The kernels check the entire canonical graph and witness in both large cases. Omitting a still-carried destination fails export and writes no receipt. The runtime multiplicities have independent exact replay. [Typed transit rules](../../docs/examples/lean-three-route-wire/RegularTransit.lean) · [Omitted destination control](admission-metrics.json)
+The formal model splits an active route at its actual crossing and passes an inactive route through the cut without a new arc or charge. This proves coverage of the sparse table. The kernels check the entire canonical graph and witness in both large cases. Omitting a still-carried destination fails export and writes no receipt. The runtime multiplicities have independent exact replay, and a follow-up checks the tight transition count in both kernels. [Typed transit rules](../../docs/examples/lean-three-route-wire/RegularTransit.lean) · [Omitted destination control](admission-metrics.json) · [Tight counts and seeded audit](../three-route-language-tight-counts/README.md)
 
 ## Replay
 

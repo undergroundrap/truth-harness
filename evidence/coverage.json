@@ -195,9 +195,9 @@
       "id": "cs.routing.regular-language-physical-capacity",
       "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, bounded independent fee changes, and multiple crossing choices including skipped blocks. Both kernels check canonical optima through sparse bounds that track physical endpoints in transit.",
-      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md", "evidence/three-route-language-multiple-prices/README.md", "evidence/three-route-language-carried-ports/README.md"],
-      "gap": "Formal replay for wider language-state products, fee profiles beyond the marker budget, automatic price discovery, formal multiplicities, and implementation equivalence."
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, bounded fee changes, and multiple crossings including skipped blocks. Both kernels check canonical graph optima and tight transition multiplicities with sparse tables.",
+      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md", "evidence/three-route-language-sparse-crossings/README.md", "evidence/three-route-language-multiple-prices/README.md", "evidence/three-route-language-carried-ports/README.md", "evidence/three-route-language-tight-counts/README.md"],
+      "gap": "Graph-wide bijection between tight histories and distinct physical triples, formal replay for wider automata, fee profiles beyond the marker budget, automatic price discovery, and implementation equivalence."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1501,6 +1501,24 @@
         "nine-block-carried-gate": {
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "The 117-vertex graph closes at minus thirty-one with 512 optima. A minus-thirty-two witness reuses the future shared gate",
+          "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
+        }
+      }
+    },
+    {
+      "id": "three-route-language-tight-counts",
+      "title": "Kernel counts of tight transition histories",
+      "source": "evidence/three-route-language-tight-counts/scored.json",
+      "entries": "cases",
+      "cases": {
+        "five-block-carried-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "Both kernels check 64 transition histories at minus twenty-two. Decrementing a positive successor count fails export",
+          "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
+        },
+        "nine-block-carried-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "Both kernels check 512 tight histories on the 117-vertex graph. The direct exact search counts the same number of physical triples",
           "continuation_of": "three-route-language-carried-ports/five-block-carried-gate"
         }
       }

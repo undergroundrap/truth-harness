@@ -45,9 +45,12 @@ function tableFor(q, cuts, allowSkips) {
   const go = (position, letter) => first.transitions[position][q.alphabet.indexOf(letter)];
   function visit(layer, input) {
     const id = key(input);
-    if (rows[layer].has(id)) return rows[layer].get(id).floor;
-    let bound;
-    if (layer === levels.length) bound = 0n;
+    if (rows[layer].has(id)) return rows[layer].get(id);
+    let bound, count = 0n;
+    if (layer === levels.length) {
+      bound = 0n;
+      count = 1n;
+    }
     else {
       const starts = input.ports.map((vertex, lane) => vertex > levels[layer] ? q.vertex_count + lane : vertex);
       const bridges = layer < cuts.length ? choicesFor(layer, input, starts) : [null];
@@ -66,19 +69,23 @@ function tableFor(q, cuts, allowSkips) {
           if (++work.checked_successors > 100000) throw new Error("sparse successor budget");
           const tail = visit(layer + 1, bridge ? { ports: bridge.right,
             state: bridge.letter === undefined ? arrived : go(arrived, bridge.letter) } : final);
-          if (tail === undefined) continue;
-          const candidate = cost + (bridge?.fee ?? 0n) + tail;
-          if (bound === undefined || candidate < bound) bound = candidate;
+          if (tail.floor === undefined) continue;
+          const candidate = cost + (bridge?.fee ?? 0n) + tail.floor;
+          if (bound === undefined || candidate < bound) {
+            bound = candidate;
+            count = tail.count;
+          } else if (candidate === bound) count += tail.count;
         }
       }
     }
-    rows[layer].set(id, { ...input, floor: bound });
-    return bound;
+    const entry = { ...input, floor: bound, count };
+    rows[layer].set(id, entry);
+    return entry;
   }
-  const bound = visit(0, { ports: q.sources, state: first.initial });
+  const root = visit(0, { ports: q.sources, state: first.initial });
   work.local_tuple_products = localBudget.local_tuple_checks;
   work.path_nodes = 100000 - localBudget.remaining - work.local_tuple_products;
-  return { bound, rows: rows.map(row => [...row.values()]), work };
+  return { bound: root.floor, count: root.count, rows: rows.map(row => [...row.values()]), work };
 }
 
 const statement = [
@@ -90,15 +97,27 @@ const statement = [
   "      witness.cost = canonicalRegularCost ∧ RegularWireOptimal query witness := by"
 ].join("\n");
 
-export function prepareBranchedOptimum(raw, witnessRaw, cuts, { missingCell = false, allowSkips = false } = {}) {
-  if (typeof missingCell !== "boolean" || typeof allowSkips !== "boolean") throw new Error("invalid proof preparation options");
+export function prepareBranchedOptimum(raw, witnessRaw, cuts, {
+  missingCell = false, allowSkips = false, expectedCount, corruptCount = false
+} = {}) {
+  if (typeof missingCell !== "boolean" || typeof allowSkips !== "boolean" || typeof corruptCount !== "boolean" ||
+      (corruptCount && expectedCount === undefined)) throw new Error("invalid proof preparation options");
   const input = inspectRegularWireOptimumInputs(raw, witnessRaw);
   if (input.failure) throw new Error(input.failure.condition);
   const { query, witness } = input;
   const width = query.automata[0].transitions.length;
   if (width > 3 || (!allowSkips && width !== 3)) throw new Error("three states required in lane zero");
-  const { rows, bound, work } = tableFor(query, cuts, allowSkips);
+  const { rows, bound, count, work } = tableFor(query, cuts, allowSkips);
   if (String(bound) !== witness.cost) throw new Error("relaxed languages leave a cost gap");
+  if (expectedCount !== undefined && (typeof expectedCount !== "string" || expectedCount !== String(count))) {
+    throw new Error("transition count differs from the expected claim");
+  }
+  const countMode = expectedCount !== undefined;
+  if (corruptCount) {
+    const victim = rows[1].find(entry => entry.count > 0n);
+    if (!victim) throw new Error("fixture has no positive successor count");
+    victim.count--;
+  }
   if (missingCell) {
     if (allowSkips) {
       const layer = rows.findIndex((row, index) => cuts[index] !== undefined &&
@@ -108,10 +127,19 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, { missingCell = fa
       rows[layer].splice(cell, 1);
     } else rows[1].shift();
   }
-  const theorem = allowSkips ? "three_wire_carried_port_optimum" : "three_wire_sparse_crossing_optimum";
-  const theoremStatement = allowSkips ? statement.replace("three_wire_sparse_crossing_optimum", theorem) : statement;
   const stepName = allowSkips ? "rwTransitStep" : "rwBranchedStep";
   const stageListName = allowSkips ? "rwTransitStages" : "rwBranchedStages";
+  const theorem = countMode ? "three_wire_graph_transition_count" :
+    allowSkips ? "three_wire_carried_port_optimum" : "three_wire_sparse_crossing_optimum";
+  const theoremStatement = countMode ? [
+    "set_option maxRecDepth 16384 in",
+    "set_option maxHeartbeats 2500000 in",
+    "theorem three_wire_graph_transition_count :",
+    "    ∃ query, rwJsonQuery query = canonicalRegularQuery ∧ query.alphabet = canonicalRegularAlphabet ∧",
+    "      rwQueryWellFormed query = true ∧",
+    "      rwExactSuffixCount rwBranchedDone (" + stageListName + " (rwForgetLastTwoLanguages query) canonicalCuts)",
+    "        (rwBranchedInitial (rwForgetLastTwoLanguages query)) canonicalRegularCost = canonicalCount := by"
+  ].join("\n") : statement.replace("three_wire_sparse_crossing_optimum", theorem);
   const { trusted, decoded, proof } = renderRegularWireOptimumInputs(input);
   const frames = rows.slice(1).map((_, i) => "stageFrame" + i);
   const tails = frames.map((_, i) => "stageCuts" + i);
@@ -196,6 +224,42 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, { missingCell = fa
         " sparseProof " + int(witness.cost) + " (by decide)"
     ])
   );
+  const countProof = [];
+  if (countMode) {
+    trusted.push("def canonicalCuts : List Nat := " + list(cuts), "def canonicalCount : Nat := " + expectedCount);
+    const counters = rows.map((_, i) => "countLayer" + i);
+    const counterTail = list(counters.slice(1));
+    decoded.push(
+      ...rows.map((row, i) => "private def " + counters[i] + " : List (RWBranchedState × Nat) := " +
+        list(row.map(entry => "(" + packed(entry) + ", " + entry.count + ")"))),
+      ...stages.flatMap((stage, i) => {
+        const test = "rwTightEntryCheck " + stage + " " + layers[i + 1] + " " + counters[i] + " " + counters[i + 1];
+        const checks = entries[i].map((_, j) => "tightCell" + i + "_" + j);
+        return [
+          ...checks.flatMap((name, j) => [
+            "set_option maxRecDepth 8192 in",
+            "set_option maxHeartbeats 2500000 in",
+            "private theorem " + name + " : " + test + " " + entries[i][j] + " = true := by decide +kernel"
+          ]),
+          "private theorem countsChecked" + i + " : " + layers[i] + ".all (" + test + ") = true := by",
+          "  simp only [" + [layers[i], "List.all_cons", "List.all_nil", ...checks, "Bool.and_self"].join(", ") + "]"
+        ];
+      }),
+      "private theorem countsProof : rwTightCheck rwBranchedDone (" + stageListName + " relaxedGraph " + tails[0] +
+        ") (floorLayer0 :: " + pending + ") (countLayer0 :: " + counterTail + ") = true := by",
+      "  rw [show " + stageListName + " relaxedGraph " + tails[0] + " = " + list(stages) + " from stageList0]",
+      ...stages.map((_, i) => "  refine rw_tight_check_cons _ _ _ _ _ _ _ _ _ countsChecked" + i + " ?_"),
+      "  decide +kernel"
+    );
+    countProof.push(
+      "  have graphParts : rwQueryParts regularQuery = canonicalRegularQueryParts := by decide",
+      "  refine ⟨regularQuery, congrArg String.join graphParts, rfl, by decide, ?_⟩",
+      "  have counted := rw_sparse_tight_count_sound rwBranchedDone (" + stageListName + " relaxedGraph " + tails[0] +
+        ") floorLayer0 " + pending,
+      "    countLayer0 " + counterTail + " sparseProof countsProof (rwBranchedInitial relaxedGraph) canonicalRegularCost (by decide)",
+      "  exact counted.trans (by decide)"
+    );
+  }
   const models = new URL("../../docs/examples/lean-three-route-wire/", import.meta.url);
   const readModel = file => readFileSync(new URL(file, models), "utf8").replace(/\r\n/gu, "\n");
   const files = ["Model.lean", "Regular.lean", "RegularSeries.lean", "RegularMinPlus.lean", "RegularGraph.lean"];
@@ -204,11 +268,13 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, { missingCell = fa
     return index === 0 ? source : source.replace(/^import Std\n+/u, "");
   }).join("\n\n");
   const commonModel = base + "\n\n" + readModel("RegularMulti.lean") + "\n\n" + readModel("RegularSparse.lean") +
-    (allowSkips ? "\n\n" + readModel("RegularTransit.lean") : "");
+    (allowSkips ? "\n\n" + readModel("RegularTransit.lean") : "") +
+    (countMode ? "\n\n" + readModel("RegularCount.lean") : "");
   const common = commonModel.trimEnd() + "\n\n" + trusted.join("\n") + "\n\n";
   const challenge_source = common + theoremStatement + "\n  sorry\n";
   const solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") +
-    decoded.join("\n") + "\n\n" + theoremStatement + "\n" + proof.join("\n").replaceAll("by decide", "by decide +kernel") + "\n";
-  return { theorem, work, state_counts: rows.map(layer => layer.length),
+    decoded.join("\n") + "\n\n" + theoremStatement + "\n" +
+    (countMode ? countProof : proof).join("\n").replaceAll("by decide", "by decide +kernel") + "\n";
+  return { theorem, work, state_counts: rows.map(layer => layer.length), ...(countMode ? { count: expectedCount } : {}),
     challenge_sha256: hash(challenge_source), solution_sha256: hash(solution_source), challenge_source, solution_source };
 }
