@@ -1,0 +1,50 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a"
+  ],
+  "construction": "A one-step cycle starts in position 0. Output is low on the first half of the cycle and 1 on the second half. Witness prefix i has length i and suffix i has length (m-i) mod (2m).",
+  "cases": [
+    {
+      "id": "four-phase-zero",
+      "half_period": 2,
+      "low": "0",
+      "expected": {
+        "unrestricted_states": 3,
+        "nonnegative_states": 4,
+        "zero_entries": 8,
+        "largest_cross_product": "0"
+      }
+    },
+    {
+      "id": "ten-phase-positive",
+      "half_period": 5,
+      "low": "1/1000",
+      "expected": {
+        "unrestricted_states": 6,
+        "nonnegative_states": 10,
+        "zero_entries": 0,
+        "largest_cross_product": "1/1000"
+      }
+    }
+  ],
+  "controls": {
+    "boundary_cross_product": {
+      "base": "four-phase-zero",
+      "low": "1/9",
+      "expected": "cross_product_bound"
+    },
+    "signed_upper_model": {
+      "base": "four-phase-zero",
+      "expected": "negative_realization"
+    },
+    "non_positive_diagonal": {
+      "base": "four-phase-zero",
+      "expected": "nonpositive_hankel_diagonal"
+    },
+    "stale_query": {
+      "base": "ten-phase-positive",
+      "expected": "query_digest_mismatch"
+    }
+  }
+}

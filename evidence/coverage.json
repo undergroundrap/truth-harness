@@ -116,7 +116,21 @@
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
         "evidence/weighted-automata-minimization/README.md"
       ],
-      "gap": "Nonnegative weight constraints and concrete serialized models inside the formal checker."
+      "gap": "Concrete serialized models inside the formal checker."
+    },
+    {
+      "id": "cs.automata.nonnegative-rational-realization",
+      "problem_type": "Minimum-state nonnegative realization of rational automata",
+      "kinds": [
+        "exact-replay",
+        "kernel-replay"
+      ],
+      "scope": "A checked nonnegative equivalent model gives an upper bound. Positive Hankel diagonals and small crossed products give a state lower bound even on blocks with no zeros.",
+      "evidence": [
+        "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
+        "evidence/weighted-automata-nonnegative/README.md"
+      ],
+      "gap": "Weaker pair separation, synthesis of smaller nonnegative models, and typed binding to serialized inputs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -576,6 +590,45 @@
           "family": "cs.automata.rational-weighted-minimization",
           "outcome": "A rational change of 1/10^24 leaves a mode visible and raises the exact minimum to three",
           "continuation_of": "weighted-automata-minimization/hidden-cancelling-modes"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-nonnegative",
+      "title": "In-house nonnegative state constraints",
+      "source": "evidence/weighted-automata-nonnegative/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-nonnegative/scored.json",
+      "cases": {
+        "four-phase-zero": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A rank-three series with zero outputs requires four nonnegative states",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "four-phase-zero",
+              "/cases/0/replay/status": "accepted",
+              "/cases/0/replay/original_states": 3,
+              "/cases/0/replay/minimum_nonnegative_states": 4,
+              "/cases/0/replay/support_zeros": 8,
+              "/cases/0/oracle/positive_lower_bound": 4
+            }
+          }
+        },
+        "ten-phase-positive": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A full-support unary series requires ten nonnegative states and only six unrestricted states",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/1/id": "ten-phase-positive",
+              "/cases/1/replay/status": "accepted",
+              "/cases/1/replay/original_states": 6,
+              "/cases/1/replay/minimum_nonnegative_states": 10,
+              "/cases/1/replay/support_zeros": 0,
+              "/cases/1/oracle/positive_lower_bound": 10
+            }
+          }
         }
       }
     },

@@ -1,0 +1,1014 @@
+{
+  "status": "replayed",
+  "suite_sha256": "b4bf7cb5ade7f1684de3f8464800ed96a921bd40947661a8b5451d7ca308bd95",
+  "cases": [
+    {
+      "id": "four-phase-zero",
+      "unrestricted": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "9dca15892ec85bf429778212f0515892506f82739e9d7876ae5a5cffb2f5acc3",
+        "certificate_sha256": "41cbdca6def7bf065e584671dd598907e27714f84f79a07facc08c3a986282a2",
+        "conclusion": "minimal_equivalent_model",
+        "original_states": 4,
+        "minimum_states": 3,
+        "hankel_minor_order": 3,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "b554b4d9d715574853d4ab642aca46b51c101212215a50bbe7f5ad1f887f866c",
+          "certificate_sha256": "a0d834a95308ee1c1bce4b45300f4f025d913f2e68d044380baf8656669e1b86",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 60,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 46,
+          "largest_scalar_digits": 3
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "083c281264a3ceb14929a860413fe63b0c3b72b2f9e671946ea008825a142502",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "492f8b32b60b83b09d1796a146cad03400a18188dbe9376138cc4ef377a16f67",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        }
+      },
+      "certificate_bytes": 883,
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "083c281264a3ceb14929a860413fe63b0c3b72b2f9e671946ea008825a142502",
+        "certificate_sha256": "75ac28b147e111b8695951ff0044d0b00b185f2768bad1b341f1bea8a2262afb",
+        "conclusion": "minimal_nonnegative_model",
+        "original_states": 3,
+        "lower_bound": 4,
+        "upper_bound": 4,
+        "support_zeros": 8,
+        "largest_cross_product": "0",
+        "minimum_nonnegative_states": 4,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "492f8b32b60b83b09d1796a146cad03400a18188dbe9376138cc4ef377a16f67",
+          "certificate_sha256": "a0498c2fa414861c946a0e162bc0040c3e293d865ecced988b38b3ce284971e1",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 60,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 92,
+          "largest_scalar_digits": 3
+        }
+      },
+      "oracle": {
+        "signed_minor_determinant": "-1",
+        "positive_lower_bound": 4,
+        "zero_entries": 8,
+        "largest_cross_product": "0",
+        "antiperiodic_recurrence_order": 3
+      }
+    },
+    {
+      "id": "ten-phase-positive",
+      "unrestricted": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "fa0d38baaaa626e09dbd4829655d9874efe491f9f2e6c798445fd1cc6324c2de",
+        "certificate_sha256": "0b78b76df69a6726c0e9ea938302c936b107aa5612409574862d61cde4673784",
+        "conclusion": "minimal_equivalent_model",
+        "original_states": 10,
+        "minimum_states": 6,
+        "hankel_minor_order": 6,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "8f78fe3a5082db46d06c9e7d3b44db07cc942aa952687b9c3df0addd912779d9",
+          "certificate_sha256": "3eedf14ffef83284d5a68adc5a38e6956ff60299a7d59b2e173404ad8864d8e4",
+          "conclusion": "equivalent",
+          "basis_rows": 10,
+          "closure_equalities": 10,
+          "work": {
+            "scalar_operations": 192,
+            "largest_scalar_digits": 7
+          }
+        },
+        "work": {
+          "scalar_operations": 558,
+          "largest_scalar_digits": 14
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "33c36658299c3fdedd98d97c354014d9b98c53c849a6114efe2c5351bc3b7856",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/1000",
+            "1/1000",
+            "1/1000",
+            "1/1000",
+            "1/1000",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "bafc67cdba57955d4477d937cf9723bf0111f27152d6b20fefa4169b2bbb8f4f",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        }
+      },
+      "certificate_bytes": 2561,
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "33c36658299c3fdedd98d97c354014d9b98c53c849a6114efe2c5351bc3b7856",
+        "certificate_sha256": "191f17dce10f8a4e899f9d0d0f4bc21357fce988cf9b8b5bcf8f73ced8ce3c54",
+        "conclusion": "minimal_nonnegative_model",
+        "original_states": 6,
+        "lower_bound": 10,
+        "upper_bound": 10,
+        "support_zeros": 0,
+        "largest_cross_product": "1/1000",
+        "minimum_nonnegative_states": 10,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "bafc67cdba57955d4477d937cf9723bf0111f27152d6b20fefa4169b2bbb8f4f",
+          "certificate_sha256": "5f7f53c73a354f977278565f69ccaf1ca81c5e1664863c2e14b3326906452d86",
+          "conclusion": "equivalent",
+          "basis_rows": 10,
+          "closure_equalities": 10,
+          "work": {
+            "scalar_operations": 192,
+            "largest_scalar_digits": 6
+          }
+        },
+        "work": {
+          "scalar_operations": 1369,
+          "largest_scalar_digits": 9
+        }
+      },
+      "oracle": {
+        "signed_minor_determinant": "-996004999995003999/1000000000000000000",
+        "positive_lower_bound": 10,
+        "zero_entries": 0,
+        "largest_cross_product": "1/1000",
+        "antiperiodic_recurrence_order": 6
+      }
+    }
+  ],
+  "rejections": {
+    "boundary_cross_product": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "20c3641ca381bdf4a7bcc62c289c3d883f647dc37b60292306f9c425e272e5da",
+      "certificate_sha256": "f8d24a102716786ec0d221546011dd57f0c68900561ac8b65c587ba6cc11f5b6",
+      "failure": {
+        "condition": "cross_product_bound",
+        "row": 0,
+        "column": 1
+      },
+      "work": {
+        "scalar_operations": 127,
+        "largest_scalar_digits": 3
+      }
+    },
+    "signed_upper_model": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "083c281264a3ceb14929a860413fe63b0c3b72b2f9e671946ea008825a142502",
+      "certificate_sha256": "37574cd047c1091dda9124edf0403579bb90065d5bb5de4b42a0f59e69de57fa",
+      "failure": {
+        "condition": "negative_realization"
+      },
+      "work": {
+        "scalar_operations": 0,
+        "largest_scalar_digits": 0
+      }
+    },
+    "non_positive_diagonal": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "083c281264a3ceb14929a860413fe63b0c3b72b2f9e671946ea008825a142502",
+      "certificate_sha256": "eba8ae01149ffee9fa5bbbceb7313512c69326e3c6c15c15f72dcdfb0a4f1c30",
+      "failure": {
+        "condition": "nonpositive_hankel_diagonal",
+        "row": 0
+      },
+      "work": {
+        "scalar_operations": 78,
+        "largest_scalar_digits": 3
+      }
+    },
+    "stale_query": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "33c36658299c3fdedd98d97c354014d9b98c53c849a6114efe2c5351bc3b7856",
+      "certificate_sha256": "75ac28b147e111b8695951ff0044d0b00b185f2768bad1b341f1bea8a2262afb",
+      "failure": {
+        "condition": "query_digest_mismatch"
+      }
+    }
+  },
+  "boundary_interval": {
+    "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+    "scope": "finite-linear-representations-over-exact-rationals",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "20c3641ca381bdf4a7bcc62c289c3d883f647dc37b60292306f9c425e272e5da",
+    "certificate_sha256": "c244bef9f229da9c943a5ec6b8301d8a8a3744bc6061b45e1b082f4e55259094",
+    "conclusion": "bounded_nonnegative_model",
+    "original_states": 3,
+    "lower_bound": 3,
+    "upper_bound": 4,
+    "support_zeros": 0,
+    "largest_cross_product": "1/9",
+    "equivalence": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "4675629d8956e95dd3bc5f0df783c6e65cb9a990ce3a1a117affbc852f514d24",
+      "certificate_sha256": "b4b69ce9a3b80c4da5049882fd6f062f6a54ba05f0d3c63b91c4697b40a7f6f4",
+      "conclusion": "equivalent",
+      "basis_rows": 4,
+      "closure_equalities": 4,
+      "work": {
+        "scalar_operations": 72,
+        "largest_scalar_digits": 3
+      }
+    },
+    "work": {
+      "scalar_operations": 63,
+      "largest_scalar_digits": 3
+    }
+  }
+}
