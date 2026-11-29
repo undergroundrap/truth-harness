@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { preparePeriodicRealization } from "../evidence/weighted-automata-nonnegative/periodic.mjs";
-import { findWeightedAutomataCertificate, findWeightedAutomataMinimum, replayWeightedAutomata, replayWeightedAutomataMinimum } from "./weighted-automata-equivalence.mjs";
+import { findWeightedAutomataCertificate, findWeightedAutomataMinimum, findWeightedAutomataTraceWeights, replayWeightedAutomata, replayWeightedAutomataMinimum } from "./weighted-automata-equivalence.mjs";
 
 const version = "truth-harness.weighted-automata-equivalence.v0";
 const suite = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-equivalence/suite.json", import.meta.url)));
@@ -127,5 +127,16 @@ describe("trace bounds for nonnegative realizations", () => {
     const receipt = replayWeightedAutomataMinimum(query, JSON.stringify(certificate));
     expect(receipt).toMatchObject({ status: "accepted", lower_bound: 3, upper_bound: 4, trace_quotient: "64/25" });
     expect(receipt.minimum_nonnegative_states).toBeUndefined();
+  });
+});
+
+describe("exact trace scaling discovery", () => {
+  test("keeps uniform weights when a repeated observation makes the system singular", () => {
+    const { query, certificate } = preparePeriodicRealization(["a"], 2, "1/7");
+    certificate.prefixes.push(certificate.prefixes[0]);
+    certificate.suffixes.push(certificate.suffixes[0]);
+    const found = findWeightedAutomataTraceWeights(query, JSON.stringify(certificate));
+    expect(found).toMatchObject({ status: "accepted", selection: "uniform", reason: "singular_trace_matrix" });
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(found.certificate))).toEqual(found.verification);
   });
 });

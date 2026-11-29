@@ -1,0 +1,83 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "construction": "The coefficient on pi sj is 1 if j equals i or (i+1) mod 4, plus the prescribed column offset if j=0. All other word coefficients are zero.",
+  "pairs": {
+    "left": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      [],
+      [
+        "p0",
+        "s0"
+      ]
+    ],
+    "right": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      [
+        "p0",
+        "s0"
+      ],
+      []
+    ]
+  },
+  "cases": [
+    {
+      "id": "misweighted-observables",
+      "column_offset": "7",
+      "expected": {
+        "signed_minimum": 5,
+        "nonnegative_minimum": 6,
+        "valid_uniform_matchings": 4,
+        "best_uniform_bound": 5,
+        "best_uniform_quotient": "144/31",
+        "discovered_trace_quotient": "76/15",
+        "first_two_weights": "8/15"
+      }
+    },
+    {
+      "id": "tiny-trace-margin",
+      "column_offset": "1000000000000000000000000",
+      "expected": {
+        "signed_minimum": 5,
+        "nonnegative_minimum": 6,
+        "valid_uniform_matchings": 4,
+        "best_uniform_bound": 5,
+        "best_uniform_quotient": "18000000000000000000000018/4000000000000000000000003",
+        "discovered_trace_quotient": "10000000000000000000000006/2000000000000000000000001",
+        "first_two_weights": "1000000000000000000000001/2000000000000000000000001"
+      }
+    }
+  ],
+  "controls": {
+    "uniform_already_closes": {
+      "id": "small-column-offset",
+      "column_offset": "1",
+      "expected": {
+        "signed_minimum": 5,
+        "nonnegative_minimum": 6,
+        "valid_uniform_matchings": 4,
+        "best_uniform_bound": 6,
+        "best_uniform_quotient": "36/7",
+        "discovered_trace_quotient": "16/3",
+        "first_two_weights": "2/3"
+      }
+    },
+    "duplicate_pair": "singular_trace_matrix",
+    "stale_query": "query_digest_mismatch"
+  }
+}
