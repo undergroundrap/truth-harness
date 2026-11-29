@@ -39,4 +39,4 @@ Set-Content -LiteralPath "$proof/Solution.lean" -Value $bundle.solution_source -
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$proof/Challenge.lean" -Theorem three_wire_cut_optimum -Packet "$proof/receipt"
 ```
 
-The proof interface covers one cut of the first commodity. Discovering the best cut and composing nested cuts remain open.
+The proof interface covers one cut of the first commodity. A checked mixture can guide the search to a useful cut. Composing nested cuts remains open. [Guided cut search](../three-route-cut-discovery/README.md)

@@ -49,6 +49,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Three-route Boolean compatibility](DISJOINT_DAG_COST_SPECTRA.md#check-where-pairwise-cost-spectra-stop-composing) | Both kernels check the Boolean compatibility condition for all three pairs. |
 | [Concrete masked three-route optimum](../evidence/three-route-kernel-bound/README.md) | Both kernels check exact query and witness bytes, masked arc membership, and a multi-price lower bound that matches a feasible triple. The admitted holdout has 57 vertices and a 30-arc witness. |
 | [Masked optimum through a complete cut](../evidence/three-route-cut-optimum/README.md) | Both kernels check the full list of crossing arcs and the price bound in each branch. The interior cut closes a parity case where both source branches still have a price gap. |
+| [Guided search for a complete cut](../evidence/three-route-cut-discovery/README.md) | A checked mixture skips 12 early cuts on a frozen 24-vertex case. Under the same four-query budget, the guided search reaches the optimum proof and the unguided search leaves a gap. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 

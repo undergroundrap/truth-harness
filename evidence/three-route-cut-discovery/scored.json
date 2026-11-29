@@ -1,0 +1,591 @@
+{
+  "status": "replayed",
+  "suite_sha256": "eee22651251815cbce77cf9760acfffd62b29e85717199fc0eeb870445e26559",
+  "cases": [
+    {
+      "id": "delayed-parity-fork-with-relaxed-witness-guidance",
+      "optimum": "0",
+      "feasible_count": "26",
+      "independent_count": "54",
+      "ceiling": {
+        "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+        "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "mixture_sha256": "3bc61da8fae8331c6e68ded4ec4f5cd80266f68101e3e25b19aed311f2d25548",
+        "ceiling": {
+          "numerator": "-4",
+          "denominator": "4"
+        },
+        "integer_price_ceiling": "-1",
+        "arrival_usage": [
+          [
+            3,
+            "2"
+          ],
+          [
+            4,
+            "2"
+          ],
+          [
+            5,
+            "2"
+          ],
+          [
+            6,
+            "2"
+          ],
+          [
+            7,
+            "2"
+          ],
+          [
+            8,
+            "2"
+          ],
+          [
+            9,
+            "2"
+          ],
+          [
+            10,
+            "2"
+          ],
+          [
+            11,
+            "2"
+          ],
+          [
+            12,
+            "2"
+          ],
+          [
+            13,
+            "2"
+          ],
+          [
+            14,
+            "2"
+          ],
+          [
+            15,
+            "4"
+          ],
+          [
+            16,
+            "4"
+          ],
+          [
+            17,
+            "4"
+          ],
+          [
+            18,
+            "4"
+          ],
+          [
+            19,
+            "4"
+          ],
+          [
+            20,
+            "4"
+          ],
+          [
+            21,
+            "4"
+          ],
+          [
+            22,
+            "4"
+          ],
+          [
+            23,
+            "4"
+          ]
+        ],
+        "families": [
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 15
+          },
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 15
+          },
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 15
+          },
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 15
+          }
+        ]
+      },
+      "blind": {
+        "schema_version": "truth-harness.three-route-cut-discovery-report.v0",
+        "scope": "bounded-search-for-a-complete-commodity-zero-cut-proof",
+        "status": "limited",
+        "reason": "solver_query_budget",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "lower_bound": "-1",
+        "upper_bound": "0",
+        "work": {
+          "max_solver_queries": 4,
+          "solver_queries": 4,
+          "exact_branch_bounds": 5,
+          "mixture_checks": 0,
+          "distinct_cuts": 5,
+          "excluded_cuts": 0
+        },
+        "attempts": [
+          {
+            "cut": 0,
+            "branches": 2,
+            "status": "open_branch",
+            "arc": [
+              0,
+              3
+            ],
+            "reason": "unsat"
+          },
+          {
+            "cut": 3,
+            "branches": 2,
+            "status": "open_branch",
+            "arc": [
+              0,
+              4
+            ],
+            "reason": "unsat"
+          },
+          {
+            "cut": 4,
+            "branches": 2,
+            "status": "open_branch",
+            "arc": [
+              3,
+              5
+            ],
+            "reason": "unsat"
+          },
+          {
+            "cut": 5,
+            "branches": 2,
+            "status": "open_branch",
+            "arc": [
+              4,
+              6
+            ],
+            "reason": "unsat"
+          },
+          {
+            "cut": 6,
+            "branches": 2,
+            "status": "resource_limit",
+            "arc": [
+              5,
+              7
+            ]
+          }
+        ]
+      },
+      "guided": {
+        "schema_version": "truth-harness.three-route-cut-discovery-report.v0",
+        "scope": "bounded-search-for-a-complete-commodity-zero-cut-proof",
+        "status": "prepared",
+        "reason": "cut_closes",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "lower_bound": "0",
+        "upper_bound": "0",
+        "selected_cut": 14,
+        "work": {
+          "max_solver_queries": 4,
+          "solver_queries": 4,
+          "exact_branch_bounds": 10,
+          "mixture_checks": 18,
+          "distinct_cuts": 13,
+          "excluded_cuts": 12
+        },
+        "attempts": [
+          {
+            "cut": 0,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                0,
+                3
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 3,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                3,
+                5
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 4,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                3,
+                5
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 5,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                5,
+                7
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 6,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                5,
+                7
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 7,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                7,
+                9
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 8,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                7,
+                9
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 9,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                9,
+                11
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 10,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                9,
+                11
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 11,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                11,
+                13
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 12,
+            "branches": 2,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                11,
+                13
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 13,
+            "branches": 4,
+            "status": "excluded_by_mixture",
+            "obstruction": {
+              "arc": [
+                12,
+                14
+              ],
+              "ceiling": {
+                "numerator": "-2",
+                "denominator": "2"
+              }
+            }
+          },
+          {
+            "cut": 14,
+            "branches": 6,
+            "status": "prepared"
+          }
+        ]
+      },
+      "saved_cut_prices": {
+        "schema_version": "truth-harness.three-route-cut-prices.v0",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "cut": 14,
+        "branches": [
+          [
+            13,
+            15,
+            [
+              [
+                15,
+                "2"
+              ],
+              [
+                17,
+                "1"
+              ],
+              [
+                19,
+                "1"
+              ]
+            ]
+          ],
+          [
+            14,
+            15,
+            [
+              [
+                15,
+                "2"
+              ],
+              [
+                17,
+                "1"
+              ],
+              [
+                19,
+                "1"
+              ]
+            ]
+          ],
+          [
+            13,
+            16,
+            [
+              [
+                16,
+                "1"
+              ],
+              [
+                18,
+                "1"
+              ],
+              [
+                20,
+                "1"
+              ]
+            ]
+          ],
+          [
+            14,
+            16,
+            [
+              [
+                16,
+                "1"
+              ],
+              [
+                18,
+                "1"
+              ],
+              [
+                20,
+                "1"
+              ]
+            ]
+          ],
+          [
+            13,
+            21,
+            []
+          ],
+          [
+            14,
+            21,
+            []
+          ]
+        ]
+      },
+      "preparation": {
+        "schema_version": "truth-harness.three-route-cut-optimum-report.v0",
+        "scope": "typed-proof-preparation-for-a-complete-monotone-cut-of-commodity-zero",
+        "status": "prepared",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "witness_sha256": "4de8c8d862b40a9304999d1a241fbd3072ad0653fc94c12cf1d4f30fcf8f6882",
+        "cut_prices_sha256": "06644013bd47326506d68626143193857b9a063134652fc340327662bcc2a0d9",
+        "cut": 14,
+        "branch_bounds": [
+          {
+            "arc": [
+              13,
+              15
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              14,
+              15
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              13,
+              16
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              14,
+              16
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              13,
+              21
+            ],
+            "lower_bound": "0"
+          },
+          {
+            "arc": [
+              14,
+              21
+            ],
+            "lower_bound": "0"
+          }
+        ],
+        "theorem": "three_wire_cut_optimum",
+        "lower_bound": "0",
+        "upper_bound": "0",
+        "challenge_sha256": "666f0cabcb10bd01c678a42dc9626bff3ac2e575e5e9c670d521afc5ea3f730d",
+        "solution_sha256": "21cef9c254548f0d6340334ceaa50a1424eb967b83590fc82cd640d5fff3f4bb"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_cut_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "666f0cabcb10bd01c678a42dc9626bff3ac2e575e5e9c670d521afc5ea3f730d",
+        "submitted_source_sha256": "21cef9c254548f0d6340334ceaa50a1424eb967b83590fc82cd640d5fff3f4bb",
+        "challenge_export_sha256": "b3e0beef52d1acb9714e9a14cbbac3e47a5ffcd27dad6574c3b8073f3f1e6c2b",
+        "solution_export_sha256": "a9c3e8d5366bdae681f8a99b5d17fd1c73ab933c468446a7e162c23248752d03",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "invalid_mixture": {
+      "condition": "checked_mixture_required",
+      "mixture": {
+        "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+        "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "227afa7c76f58a29b62469e4f90dcb398e717e203c3810fc2b4529f45448a32b",
+        "mixture_sha256": "3e4f3169e36c26f33e345bc64d34e3e4437d90118c76529a7721eda04100865b",
+        "failure": {
+          "condition": "query_digest_mismatch"
+        }
+      }
+    }
+  }
+}

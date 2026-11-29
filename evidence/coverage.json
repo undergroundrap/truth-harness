@@ -185,8 +185,8 @@
       "id": "cs.routing.three-route-signed-spectrum",
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, and explicit optimal triples. Both kernels check canonical graph and witness bytes when a vertex-price bound meets the witness.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "evidence/three-route-cut-optimum/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, explicit optimal triples, and mixture-guided cut exclusions. Both kernels bind the canonical graph and witness to vertex-price bounds over a single cut.",
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "evidence/three-route-cut-optimum/README.md", "evidence/three-route-cut-discovery/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
       "gap": "Typed optimality beyond one price-conditioned cut, executable checker equivalence, reducing retained rows and witness probes, and more than three pairs."
     },
     {
@@ -1141,6 +1141,19 @@
         "two-origins-beyond-a-signed-prefix": {
           "family": "cs.routing.three-route-signed-spectrum",
           "outcome": "Both early branches retain a price ceiling of minus one. A later six-arc cut closes the optimum at zero in both kernels",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        }
+      }
+    },
+    {
+      "id": "three-route-cut-discovery",
+      "title": "Guided search reaches a complete cut within the budget",
+      "source": "evidence/three-route-cut-discovery/scored.json",
+      "entries": "cases",
+      "cases": {
+        "delayed-parity-fork-with-relaxed-witness-guidance": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "A checked mixture avoids 12 cuts and helps reach a dual-kernel optimum at the same four solver queries that leave the unguided search open",
           "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
         }
       }
