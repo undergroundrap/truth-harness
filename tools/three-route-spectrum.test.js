@@ -50,6 +50,30 @@ test("distinguishes an empty cap and a resource refusal through the CLI", () => 
   expect(JSON.parse(limited.stdout)).toMatchObject({ status: "limited", reason: "term_budget" });
 });
 
+test("checks the same signed certificate with per-commodity suffix potentials", () => {
+  const raw = query(7, [0, 1, 2], [4, 5, 6], [
+    [0, 3, "100", 1], [3, 4, "-110", 1], [0, 4, "5", 1], [1, 5, "2", 2], [2, 6, "1", 4]
+  ]);
+  const shared = replayThreeRouteSpectrum(raw, undefined, { atMost: "-7" });
+  const checked = spawnSync(process.execPath, ["tools/three-route-spectrum.mjs", "--potential", "suffix",
+    "--at-most", "-7", "-"], { input: raw, encoding: "utf8" });
+  expect(checked.status).toBe(0);
+  expect(JSON.parse(checked.stdout)).toMatchObject({
+    status: "accepted", objective: "-7", certificate: shared.certificate,
+    cost_ceiling: { potential: "suffix", shift: "7", reduced_at_most: "0" }
+  });
+});
+
+test("an unowned arc cannot supply the missing commodity's suffix", () => {
+  const raw = query(6, [0, 1, 2], [3, 4, 5], [
+    [0, 3, "0", 1], [1, 4, "0", 2], [2, 5, "-90", 1]
+  ]);
+  const result = replayThreeRouteSpectrum(raw, undefined, { atMost: "0", potential: "suffix" });
+  expect(result).toMatchObject({ status: "accepted", conclusion: "no-triple-at-or-below",
+    cost_ceiling: { unreachable_commodity: 2 }, work: { coefficient_updates: 0 } });
+  expect(replayThreeRouteSpectrum(raw, JSON.stringify(result.certificate)).certificate).toEqual(result.certificate);
+});
+
 test("a generated triple certificate round-trips counts beyond 100 digits", () => {
   const size = 128;
   const edges = [];

@@ -37,7 +37,7 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 The standalone tool also accepts a query JSON file or standard input, with a cutoff and certificate as optional arguments.
 
 ```text
-node tools/three-route-spectrum.mjs [--term-budget integer] [--at-most signed-integer] <query.json|-> [certificate.json|-]
+node tools/three-route-spectrum.mjs [--term-budget integer] [--at-most signed-integer] [--potential shared|suffix] <query.json|-> [certificate.json|-]
 ```
 
 The query schema is `truth-harness.three-route-spectrum.v0`. Use `vertex_count`, three `sources`, three `targets`, and `edges` with entries `[from, to, "signed_decimal_cost", mask]`. Each arc is unique and strictly forward. Mask weights are 1, 2, and 4. The tool caps packets at 64 KiB, graphs at 128 vertices, support at 1,024 terms per row, and coefficient updates at one million. A resource refusal is distinct from an empty feasible spectrum.
@@ -53,4 +53,4 @@ foreach ($theorem in @('three_route_first_event_glue', 'three_route_staged_cutof
 }
 ```
 
-Reconstructing an explicit cheapest triple, formal binding to submitted graph bytes, larger commodity sets, and lowering persistent table support remain open. The next experiment should try per-commodity suffix potentials and check the sharper cutoff on a held-out graph.
+The held-out comparison uses per-commodity suffix potentials to lower coefficient work. Reconstructing an explicit cheapest triple, formal binding to submitted graph bytes, larger commodity sets, and reducing retained prefix rows remain open. [Suffix-potential replay](../three-route-suffix-potentials/README.md)

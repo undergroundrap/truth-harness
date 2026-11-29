@@ -186,8 +186,8 @@
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
       "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks the feasible cost spectrum and the earliest collision by exact route subset. Both kernels check gluing and staged cutoff.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
-      "gap": "Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, lower working support, and more than three pairs."
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, reducing retained rows, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1035,6 +1035,31 @@
         "wrong-mask-at-a-shared-junction": {
           "family": "cs.routing.three-route-signed-spectrum",
           "outcome": "The original graph excludes triples through minus three, and a certificate from the graph with unrestricted ownership rejects"
+        }
+      }
+    },
+    {
+      "id": "three-route-suffix-potentials",
+      "title": "Signed lane diamonds with suffix potentials",
+      "source": "evidence/three-route-suffix-potentials/scored.json",
+      "entries": "cases",
+      "cases": {
+        "three-lanes-signed-diamonds": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "A three-lane, 67-vertex graph has 32,768 optimal triples at minus eight. Suffix potentials replay the same cutoff certificate in four terms",
+          "tally": {
+            "source": "evidence/three-route-suffix-potentials/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "three-lanes-signed-diamonds",
+              "/cases/0/independent_count": "114791256",
+              "/cases/0/optimum": "-8",
+              "/cases/0/optimal_count": "32768",
+              "/cases/0/capped/3/certificate_bytes": 393,
+              "/cases/0/capped/3/suffix/work/peak_support": 4,
+              "/controls/shared_refusal": "term_budget"
+            }
+          }
         }
       }
     },

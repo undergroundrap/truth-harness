@@ -96,6 +96,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Weighted growth and shifted trace | A positive norm potential bounds the shift at **1/8** and closes the half-rate series at **7** states. A unit bound leaves **[6, 7]**. [Calibrated evidence](../evidence/weighted-automata-growth-trace/README.md) |
 | Three-route cost spectra | The two graphs have the same pair spectra and collision buckets. One admits **two** disjoint triples at signed cost **2** and the other admits none. [Frozen obstruction and replay](../evidence/three-pair-marginals/README.md) |
 | Signed cutoff for three routes | The first-event recurrence counts a simultaneous three-route collision once. A two-term cutoff replay certifies the negative-exit optimum **−8** in **270 bytes**. [Frozen controls and joint frontier comparison](../evidence/three-route-cutoff/README.md) |
+| Commodity suffix potentials | A 67-vertex signed graph has **32,768** optimal triples at **−8**. The suffix mode reduces coefficient updates from **56,348** to **232** with the same **393-byte** certificate. [Frozen holdout and comparison](../evidence/three-route-suffix-potentials/README.md) |
 
 ## What agents demonstrated
 

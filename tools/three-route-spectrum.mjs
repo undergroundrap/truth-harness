@@ -62,12 +62,48 @@ function graphRows({ vertex_count, sources, targets, edges }) {
   return { forward };
 }
 
+function maskedForward(forward, label) {
+  return forward.map(row => row.filter(([, , mask]) => mask & (1 << label))
+    .map(([to, cost]) => [to, cost]));
+}
+
+function reweightBySuffix(query, { forward }, threshold, work) {
+  const perCommodity = [];
+  let offset = 0n;
+  for (const [label, target] of query.targets.entries()) {
+    const allowed = maskedForward(forward, label);
+    const minimum = Array(query.vertex_count);
+    minimum[target] = 0n;
+    for (let from = target - 1; from >= 0; from--) {
+      for (const [to, cost] of allowed[from]) {
+        work.reweight_arc_checks++;
+        if (minimum[to] === undefined) continue;
+        const via = cost + minimum[to];
+        if (minimum[from] === undefined || via < minimum[from]) minimum[from] = via;
+      }
+    }
+    const floor = minimum[query.sources[label]];
+    if (floor === undefined) return { unreachable: label };
+    offset -= floor;
+    perCommodity.push(allowed.map((outgoing, from) => {
+      if (minimum[from] === undefined) return [];
+      return outgoing.flatMap(([to, cost]) => {
+        work.reweight_arc_checks++;
+        if (minimum[to] === undefined) return [];
+        const reduced = cost + minimum[to] - minimum[from];
+        if (reduced < 0n) throw new Error("invalid_reduced_cost");
+        return [[to, reduced]];
+      });
+    }));
+  }
+  return { graph: { perCommodity }, offset, maximum: BigInt(threshold) + offset };
+}
+
 class SpectrumLimit extends Error {}
+const emptySpectra = () => ({ independent: [], first_collision: [], disjoint: [] });
 
 function scoreSpectra(query, graph, work, { maximum, offset = 0n } = {}) {
-  if (maximum !== undefined && maximum < 0n) {
-    return { independent: [], first_collision: [], disjoint: [] };
-  }
+  if (maximum !== undefined && maximum < 0n) return emptySpectra();
   const firstReal = labels.length;
   const firstSink = firstReal + query.vertex_count;
   const vertices = Array.from({ length: firstSink + labels.length }, (_, i) => i);
@@ -81,9 +117,10 @@ function scoreSpectra(query, graph, work, { maximum, offset = 0n } = {}) {
     const arcs = vertices.map(() => []);
     arcs[i].push([query.sources[i] + firstReal, 0n]);
     arcs[query.targets[i] + firstReal].push([sinks[i], 0n]);
-    for (const [from, outgoing] of graph.forward.entries()) {
-      for (const [to, cost, mask] of outgoing) {
-        if (mask & (1 << i)) arcs[from + firstReal].push([to + firstReal, cost]);
+    const allowed = graph.perCommodity?.[i] ?? maskedForward(graph.forward, i);
+    for (const [from, outgoing] of allowed.entries()) {
+      for (const [to, cost] of outgoing) {
+        arcs[from + firstReal].push([to + firstReal, cost]);
       }
     }
     return arcs;
@@ -227,12 +264,17 @@ function scoreSpectra(query, graph, work, { maximum, offset = 0n } = {}) {
   };
 }
 
-export function replayThreeRouteSpectrum(queryRaw, certificateRaw, { atMost, termBudget = dagSpectrumTermLimit } = {}) {
+export function replayThreeRouteSpectrum(queryRaw, certificateRaw, {
+  atMost, termBudget = dagSpectrumTermLimit, potential = "shared"
+} = {}) {
   if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) {
     return report({ status: "invalid", error: "invalid_term_budget" });
   }
   if (atMost !== undefined && !dagCostCeilingSchema.safeParse(atMost).success) {
     return report({ status: "invalid", error: "invalid_cost_ceiling" });
+  }
+  if (potential !== "shared" && potential !== "suffix") {
+    return report({ status: "invalid", error: "invalid_potential" });
   }
   const query = readDagReplayPacket(queryRaw, querySchema);
   if (!query) return report({ status: "invalid", error: "invalid_query_shape" });
@@ -257,10 +299,18 @@ export function replayThreeRouteSpectrum(queryRaw, certificateRaw, { atMost, ter
   try {
     if (threshold === undefined) computed = scoreSpectra(query, graph, work);
     else {
-      const reduced = reweightDagAtMost(query, graph, threshold);
-      context.cost_ceiling = { at_most: threshold, shift: String(reduced.offset), reduced_at_most: String(reduced.maximum) };
-      work.reweight_arc_checks = 2 * query.edges.length;
-      computed = scoreSpectra(query, reduced.graph, work, reduced);
+      const suffix = potential === "suffix";
+      const reduced = suffix ? reweightBySuffix(query, graph, threshold, work) : reweightDagAtMost(query, graph, threshold);
+      if (!suffix) work.reweight_arc_checks = 2 * query.edges.length;
+      context.cost_ceiling = { at_most: threshold, ...(suffix ? { potential } : {}) };
+      if (reduced.unreachable !== undefined) {
+        context.cost_ceiling.unreachable_commodity = reduced.unreachable;
+        computed = emptySpectra();
+      } else {
+        context.cost_ceiling.shift = String(reduced.offset);
+        context.cost_ceiling.reduced_at_most = String(reduced.maximum);
+        computed = scoreSpectra(query, reduced.graph, work, reduced);
+      }
     }
   } catch (error) {
     if (error instanceof SpectrumLimit) return report({ status: "limited", ...context, reason: error.message, work });
@@ -297,7 +347,7 @@ const main = import.meta.main ?? (process.argv[1] &&
 if (main) {
   const args = process.argv.slice(2);
   const options = {};
-  const flags = new Map([["--term-budget", "termBudget"], ["--at-most", "atMost"]]);
+  const flags = new Map([["--term-budget", "termBudget"], ["--at-most", "atMost"], ["--potential", "potential"]]);
   while (flags.has(args[0]) && options[flags.get(args[0])] === undefined) {
     const name = flags.get(args.shift());
     const value = args.shift() ?? "";
@@ -307,7 +357,7 @@ if (main) {
   if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) ||
       args.filter(arg => arg === "-").length > 1) {
     result = report({ status: "invalid",
-      error: "Usage: three-route-spectrum.mjs [--term-budget integer] [--at-most integer] <query.json|-> [certificate.json|-]" });
+      error: "Usage: three-route-spectrum.mjs [--term-budget integer] [--at-most integer] [--potential shared|suffix] <query.json|-> [certificate.json|-]" });
   } else {
     try {
       const query = await boundedInput(args[0]);
