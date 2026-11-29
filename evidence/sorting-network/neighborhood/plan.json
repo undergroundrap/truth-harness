@@ -1,0 +1,11 @@
+{
+  "frozenOn": "2026-11-29",
+  "target": "sorting-network/open-14-size-50",
+  "baseline": "sorting-network/published-14-size-51",
+  "seeds": "The 64 counterexamples published in evidence/sorting-network/search-result.json",
+  "scope": "For each deleted index in the published 51-comparator sequence, replace exactly two distinct remaining indices, i < j. Each replacement is any legal comparator other than the original comparator at that index. The search covers ordered evaluations with repeated sequences possible.",
+  "order": "Increasing deleted index d, increasing first position i, first replacement pair in lexicographic order, increasing second position j, then second replacement pair in lexicographic order.",
+  "screen": "First test the 64 frozen counterexamples. Then test up to 192 newly learned counterexamples. For a survivor, search the binary words in increasing order. Save the least failing word if space remains and preserve any network that passes all 16384 words.",
+  "maxCandidateEvaluations": 506047500,
+  "limits": { "seconds": 900, "memoryBytes": 1073741824, "cpus": 2, "pids": 64 }
+}

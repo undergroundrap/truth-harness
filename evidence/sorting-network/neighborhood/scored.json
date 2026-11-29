@@ -1,0 +1,14 @@
+{
+  "status": "replayed",
+  "target": "sorting-network/open-14-size-50",
+  "planSha256": "50f5ce3fb7bc2018e2f38f3af4aa1ad56619546798febffad997cf0143debcc5",
+  "observedSha256": "1d415cade42b78e542b427e003b62d35ab414f69e0bf0dc7863b584b5dc0dc26",
+  "completedDeletionSlices": 51,
+  "evaluations": 506047500,
+  "frozenScreened": 503591614,
+  "learnedScreened": 2455717,
+  "exactChecks": 169,
+  "learnedWords": 169,
+  "candidateFound": false,
+  "globalTarget": "unresolved"
+}
