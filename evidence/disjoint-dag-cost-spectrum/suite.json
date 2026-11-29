@@ -1,0 +1,49 @@
+{
+  "frozen_on": "2026-11-29",
+  "method_source": "https://arxiv.org/html/2611.02154v1#S4",
+  "cases": [
+    {
+      "id": "signed-double-collision-dag",
+      "vertex_count": 9,
+      "sources": [0, 1],
+      "targets": [7, 8],
+      "edges": [[0, 2, "-5"], [0, 6, "-2"], [0, 3, "2"], [0, 4, "2"], [1, 2, "0"], [1, 5, "3"],
+        [2, 6, "0"], [3, 7, "0"], [4, 7, "0"], [5, 8, "0"], [6, 7, "0"], [6, 8, "0"]],
+      "expected": {
+        "independent": [["-5", "1"], ["-2", "2"], ["1", "1"], ["2", "2"], ["5", "2"]],
+        "first_collision": [[2, [["-5", "1"]]], [6, [["-2", "1"]]]],
+        "disjoint": [["-2", "1"], ["1", "1"], ["2", "2"], ["5", "2"]],
+        "optimum": "-2",
+        "count": "6"
+      }
+    },
+    {
+      "id": "stationary-route-dag",
+      "vertex_count": 4,
+      "sources": [1, 0],
+      "targets": [1, 3],
+      "edges": [[0, 1, "-9"], [1, 3, "0"], [0, 3, "1"]],
+      "expected": {
+        "independent": [["-9", "1"], ["1", "1"]],
+        "first_collision": [[1, [["-9", "1"]]]],
+        "disjoint": [["1", "1"]],
+        "optimum": "1",
+        "count": "1"
+      }
+    },
+    {
+      "id": "equal-cost-pairings",
+      "vertex_count": 4,
+      "sources": [0, 1],
+      "targets": [2, 3],
+      "edges": [[0, 2, "2"], [1, 3, "3"], [0, 3, "1"], [1, 2, "4"]],
+      "expected": { "disjoint": [["5", "1"]], "swapped": [["5", "1"]], "determinant": [] }
+    }
+  ],
+  "controls": {
+    "all_collide": { "base": "signed-double-collision-dag", "keep_vertices": [0, 1, 2, 6, 7, 8] },
+    "bigint": { "base": "signed-double-collision-dag", "shift_from_first_source": "9007199254740993", "optimum": "9007199254740991" },
+    "limited_support": { "base": "signed-double-collision-dag", "term_budget": 1 },
+    "rejections": ["wrong_digest", "false_coefficient", "missing_first_collision", "backwards_arc", "duplicate_arc"]
+  }
+}

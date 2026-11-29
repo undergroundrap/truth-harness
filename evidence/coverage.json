@@ -75,6 +75,14 @@
       "gap": "Verification of the JSON-to-Lean conversion and weighted dynamic program, finding and compressing wide separators, and small certificates for arbitrary DAGs."
     },
     {
+      "id": "cs.routing.disjoint-dag-cost-spectrum",
+      "problem_type": "Signed cost counts for two fixed vertex-disjoint DAG routes",
+      "kinds": ["exact-replay", "kernel-replay"],
+      "scope": "Topologically numbered DAGs with signed integer costs. Exact replay produces fixed-pair costs and multiplicities with first-collision counts. Lean and NanoDa check classification, gluing, partition, and convolution lemmas.",
+      "evidence": ["docs/DISJOINT_DAG_COST_SPECTRA.md", "evidence/disjoint-dag-cost-spectrum/README.md"],
+      "gap": "Low-cost replay when full polynomial support exceeds the work budget, constructing an optimum route witness from a count, and verification of the serialized executable-to-kernel conversion."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -394,6 +402,20 @@
           "tally": { "checks": {"/status":"replayed","/cases/1/id":"two-ambiguous-routing-interfaces","/cases/1/frontier/status":"accepted","/cases/1/frontier/objective":"3","/cases/1/replay/status":"accepted","/cases/1/replay/conclusion":"optimal","/cases/1/replay/lower_bound":"3"} } },
         "signed-flip-control": { "family": "cs.routing.layered-shortest-paths", "outcome": "A negative middle switch changes the optimum to minus 4 and the checked witness uses the free early swap",
           "continuation_of": "ring-separator-tables/two-ambiguous-routing-interfaces" }
+      }
+    },
+    {
+      "id": "disjoint-dag-cost-spectrum",
+      "title": "In-house signed disjoint-route counts on DAGs",
+      "source": "evidence/disjoint-dag-cost-spectrum/suite.json",
+      "entries": "cases",
+      "replay": "evidence/disjoint-dag-cost-spectrum/scored.json",
+      "cases": {
+        "signed-double-collision-dag": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "Six disjoint pairs have four distinct costs and one optimum at minus 2. First-collision totals match the exhaustive oracle",
+          "tally": { "checks": {"/status":"replayed","/cases/0/id":"signed-double-collision-dag","/cases/0/replay/status":"accepted","/cases/0/replay/conclusion":"optimal","/cases/0/replay/objective":"-2","/cases/0/replay/pair_count":"6","/cases/0/replay/optimal_count":"1"} } },
+        "stationary-route-dag": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "A length-zero route occupies its terminal. The only disjoint pair costs 1",
+          "tally": { "checks": {"/status":"replayed","/cases/1/id":"stationary-route-dag","/cases/1/replay/status":"accepted","/cases/1/replay/conclusion":"optimal","/cases/1/replay/objective":"1","/cases/1/replay/pair_count":"1"} } },
+        "equal-cost-pairings": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "The unrestricted determinant is zero and the prescribed pairing has one disjoint pair at cost 5" }
       }
     },
     {

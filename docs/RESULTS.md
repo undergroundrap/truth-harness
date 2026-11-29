@@ -26,6 +26,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Vertex-split tree composition](CYCLIC_ORDER_ROUTING_BOUNDS.md#split-on-vertex-visits) | Every disjoint schedule satisfies one leaf's visit constraints. The minimum finite leaf bound holds for all schedules. |
 | [Forced routing separators](CYCLIC_ORDER_ROUTING_BOUNDS.md#compose-bounds-at-forced-separators) | Unique per-label reachability at an interior layer fixes each feasible family's positions. Bounds on the adjacent slices add. |
 | [Ambiguous routing separators](CYCLIC_ORDER_ROUTING_BOUNDS.md#compose-bounds-at-ambiguous-separators) | A minimum-cost chain through finite interface tables bounds every compatible sequence when each entry is a sound slice bound. |
+| [First collisions and cost counts](DISJOINT_DAG_COST_SPECTRA.md) | Earliest shared vertices partition intersecting route pairs. Later suffixes preserve the first collision, and signed-cost convolution counts concatenations. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -51,6 +52,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Vertex-split routing | A six-leaf policy closes **[0, 8]**. On a new toll-gate case, the best single split gives **3** and seven leaves certify **11**. [Policies and independent replays](../evidence/ring-vertex-splits/README.md) |
 | Routing through forced separators | Three segment policies certify **22** with 567 route arc relaxations and 984 reachability arc checks. The flat tree needs 2,981 route arc relaxations. An ambiguous cut is rejected. [Comparison and controls](../evidence/ring-segments/README.md) |
 | Routing through ambiguous separators | Separate slice minima give **0**. Matching cut assignments across slices certifies **3**, and a signed control closes at **−4**. The earlier ambiguous cut is resolved at **25**. [Matrix checks and independent frontiers](../evidence/ring-separator-tables/README.md) |
+| Signed DAG route counts | A signed non-layered DAG has six vertex-disjoint route pairs. Their costs are **−2, 1, 2, 5**, and the optimum has multiplicity one. [Coefficient replay and oracle](../evidence/disjoint-dag-cost-spectrum/README.md) |
 
 ## What agents demonstrated
 

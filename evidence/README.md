@@ -60,6 +60,10 @@ Three Crossing Blocks composes bounds across forced positions and certifies **22
 
 Separator tables handle multiple possible labeled assignments at each cut. Separate minima give **0** on a new two-cut problem, while composing compatible entries certifies **3**. The earlier cycle control now replays at **25**. [Separator tables and controls](ring-separator-tables/README.md)
 
+## Count disjoint route pairs on signed DAGs
+
+The signed cost checker carries multiplicities through independent path sums and subtracts colliding pairs by their earliest common vertex. On a new non-layered DAG, the checked spectrum contains six pairs and has a unique optimum of **−2**. A stationary-route case closes at **1**. [Exact coefficients, controls, and dual-kernel lemmas](disjoint-dag-cost-spectrum/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
