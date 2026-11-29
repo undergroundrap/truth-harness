@@ -1,6 +1,6 @@
 # Reproducible CS evidence
 
-[All results](../docs/RESULTS.md) · [Problem coverage and gaps](COVERAGE.md)
+[All results](../docs/RESULTS.md) · [Problem coverage and gaps](COVERAGE.md) · [When a result has several proofs](../docs/RESULTS.md#when-a-result-has-several-proofs)
 
 These packets include held-out agent experiments and deterministic verifier comparisons. The agent trials preserve the original cases, protocol, responses, and scoring code. Each run records the conclusions supported by its offline replay.
 
