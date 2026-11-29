@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 52 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 53 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 45 |
+| Published synthetic experiment cases | 46 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -49,7 +49,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.automata.weighted-word-expressions` | Exact equality of signed rational word expressions | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Check weighted expressions without forgetting letter order](../evidence/weighted-automata-cauchy/README.md), [Check the typed semantics of canonical word expressions](../evidence/weighted-automata-compiler/README.md) | Scalar and letter coefficients, addition, ordered Cauchy product, and optional external letter costs. Dual-kernel operator proofs and exact serialized replay. | The canonical bridge binds unpriced binary ASTs through proper star. Native reciprocal and priced syntax need typed admission. Both general inverse identities have kernel replay. |
 | `cs.graph.labeled-path-equivalence` | Equality and least-price distinction of labeled graph path counts | `exact-replay`, `kernel-replay` · [Transfer labeled DAG path counts to weighted automata](../evidence/weighted-automata-labeled-dag/README.md), [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md) | Forward DAG input, positive integer parallel multiplicities and additive letter prices. Typed adjacency aggregation and ordered-word reversal compose with the exact automata span. | The finite edge-to-matrix input encoder and end-to-end graph serialization remain exact replay. Larger graphs share the core state limit. |
 | `cs.routing.three-pair-summary-compatibility` | Composing pairwise cost summaries across three fixed routes | `exact-replay`, `kernel-replay` · [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md), [Distinguish three-path feasibility from pairwise spectra](../evidence/three-pair-marginals/README.md) | Three fixed terminal pairs with commodity-specific edge masks and two routes per commodity. Exact graph replay and a kernel-checked Boolean compatibility argument. | Pair-only spectra lose three-way compatibility. Use the three-route recurrence to retain the required route identities. |
-| `cs.routing.three-route-signed-spectrum` | Signed cost spectra and cutoffs for three fixed routes | `exact-replay`, `kernel-replay` · [Replay exact signed cost cutoffs for three fixed routes](../evidence/three-route-cutoff/README.md), [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md) | Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks the feasible cost spectrum and the earliest collision by exact route subset. Both kernels check gluing and staged cutoff. | Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, lower working support, and more than three pairs. |
+| `cs.routing.three-route-signed-spectrum` | Signed cost spectra and cutoffs for three fixed routes | `exact-replay`, `kernel-replay` · [Replay exact signed cost cutoffs for three fixed routes](../evidence/three-route-cutoff/README.md), [Tighten three-route cutoff replay with commodity suffix costs](../evidence/three-route-suffix-potentials/README.md), [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md) | Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks the feasible cost spectrum and the earliest collision by exact route subset. Both kernels check gluing and staged cutoff. | Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, reducing retained rows, and more than three pairs. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
 | `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
@@ -447,6 +447,14 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `three-route-cutoff/simultaneous-collision` | `cs.routing.three-route-signed-spectrum` | Four feasible triples with optimum three. The one simultaneous three-way collision has cost minus two and its exact mask rejects relabeling | [Counted](../evidence/three-route-cutoff/scored.json) |
 | `three-route-cutoff/negative-exit-then-single-feasible-triple` | `cs.routing.three-route-signed-spectrum` | Extending the signed negative-exit construction to three routes preserves the optimum of minus eight under a two-term cap | Continuation of `disjoint-dag-cost-cap/negative-exit-with-expensive-decoys` |
 | `three-route-cutoff/wrong-mask-at-a-shared-junction` | `cs.routing.three-route-signed-spectrum` | The original graph excludes triples through minus three, and a certificate from the graph with unrestricted ownership rejects | — |
+
+### Signed lane diamonds with suffix potentials
+
+[Source collection](../evidence/three-route-suffix-potentials/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `three-route-suffix-potentials/three-lanes-signed-diamonds` | `cs.routing.three-route-signed-spectrum` | A three-lane, 67-vertex graph has 32,768 optimal triples at minus eight. Suffix potentials replay the same cutoff certificate in four terms | [Counted](../evidence/three-route-suffix-potentials/scored.json) |
 
 ### Flow continuation claims
 

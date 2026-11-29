@@ -1,0 +1,35 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "three-lanes-signed-diamonds",
+  "provenance": "In-house continuation of the three-route signed cutoff study, frozen before testing suffix potentials.",
+  "construction": {
+    "lane_count": 3,
+    "stages": 5,
+    "branch_offsets": [10, 17, 24],
+    "decoy_floor": 9,
+    "decoy_lane_stride": 2,
+    "exit_savings": [8, 5, 3],
+    "description": "Each lane has five serial stages with two cost-zero branches and one decoy. The first zero branch pays branch_offsets[lane]+stage, then its negative. The second has two zero arcs. The decoy pays zero, then decoy_floor+decoy_lane_stride*lane+stage. The only shared vertex is an optional exit with the stated savings. Each stage allocates its three branch vertices and output consecutively for lane 0, lane 1, then lane 2."
+  },
+  "comparison": {
+    "methods": ["shared-potential-first-event", "suffix-potential-first-event", "complete-joint-frontier"],
+    "cutoffs": ["-17", "-16", "-9", "-8", "-7"],
+    "metrics": ["coefficient_updates", "peak_retained_states", "peak_retained_coefficients", "certificate_bytes"],
+    "verify": "Compare all independent, first collision and disjoint coefficients; also compare cutoffs with an analytic product of the 15 local stage cost histograms.",
+    "controls": {
+      "kept_decoy": "Change lane 0 stage 0 decoy cost from 9 to 8. At cutoff minus 8 it contributes 16384 extra tuples to collision mask 7 and no additional disjoint tuple.",
+      "no_route": "Remove both arcs on which lane 2 reaches its sink. All independent and disjoint spectra are empty."
+    }
+  },
+  "expected": {
+    "vertex_count": 67,
+    "routes_per_lane": 486,
+    "independent_count": "114791256",
+    "feasible_count": "57395628",
+    "independent_floor": "-16",
+    "optimum": "-8",
+    "optimal_count": "32768",
+    "cutoff_feasible_counts": ["0", "0", "0", "32768", "32768"],
+    "first_collision_at_optimum": [[3, "-13", "32768"], [5, "-11", "32768"], [6, "-8", "32768"], [7, "-16", "32768"]]
+  }
+}
