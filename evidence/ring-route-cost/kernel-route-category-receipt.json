@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "ring_route_category_lower_bound",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "5782bbfba5aca799fc83c5403a45e58e44c050e92923de34e7fea1cd0623d9e7",
+  "submitted_source_sha256": "3c0bc1cf207404a48558730067bb424ab475c4e81487971ed90fc18e547e46e3",
+  "challenge_export_sha256": "9a74376b9303cf7ef8a9ebd7310177991dfd2342e4259f64791dd1108dfa30b9",
+  "solution_export_sha256": "1c8f9c97fc0e7574be8b4155294104532ea4d5c1cd897b37259ff154fd389d3c",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

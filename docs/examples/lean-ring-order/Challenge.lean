@@ -199,3 +199,38 @@ theorem triple_agreement_iff_anchored {count : Nat} (width : Int)
       (forwardOffset width (sources anchor) (sources b) < forwardOffset width (sources anchor) (sources c) ↔
        forwardOffset width (targets anchor) (targets b) < forwardOffset width (targets anchor) (targets c))) := by
   sorry
+
+def ringArcDeviates {width : Nat} (arc : RingArc width) : Bool :=
+  (ringArcSurplus 0 arc).isSome
+
+def ringRouteCandidates {width : Nat} (arcs : List (RingArc width))
+    (previous : Fin width → Bool → Option Int) (destination : Fin width) (deviated : Bool) : List Int :=
+  [false, true].flatMap fun before =>
+    arcs.filterMap fun arc =>
+      if arc.destination = destination ∧ (before || ringArcDeviates arc) = deviated
+      then (previous arc.origin before).map (· + arc.cost)
+      else none
+
+def ringRouteMin {width length : Nat} (graph : Fin length → List (RingArc width))
+    (source : Fin width) : Nat → Fin width → Bool → Option Int
+  | 0, destination, deviated => if destination = source ∧ deviated = false then some 0 else none
+  | layer + 1, destination, deviated =>
+    (ringRouteCandidates (ringArcLayer graph layer) (ringRouteMin graph source layer) destination deviated).min?
+
+def ringPaidPrefix {width length routes : Nat} {graph : Fin length → List (RingArc width)}
+    (paths : RingPathFamily (routes := routes) graph) (label : Fin routes) : Nat → Int × Bool
+  | 0 => (0, false)
+  | layer + 1 =>
+    let prior := ringPaidPrefix paths label layer
+    if inside : layer < length then
+      let arc := paths.move ⟨layer, inside⟩ label
+      (prior.1 + arc.cost, prior.2 || ringArcDeviates arc)
+    else prior
+
+theorem ring_route_category_lower_bound {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (label : Fin routes) (layer : Nat) (inside : layer ≤ length) :
+    ∃ lower, ringRouteMin graph (paths.positions 0 label) layer (paths.positions layer label)
+      (ringPaidPrefix paths label layer).2 = some lower ∧ lower ≤ (ringPaidPrefix paths label layer).1 := by
+  sorry

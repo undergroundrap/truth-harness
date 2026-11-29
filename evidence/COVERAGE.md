@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 21 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 23 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 14 |
+| Published synthetic experiment cases | 16 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -40,7 +40,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.routing.independent-assignment` | Independent routes into assignment | `exact-replay`, `agent-trial` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md), [scored replay](../evidence/assignment-transfer/scored-replay.json) | Nonnegative shortest pair costs with additive charges, free edge sharing, and distinct destinations. | A kernel-checked composition for the full original routing claim. |
 | `cs.routing.capacitated-flow` | Shared-capacity routing and capacity changes | `exact-replay`, `agent-trial` · [Exact capacitated routing certificates](../docs/CAPACITATED_ROUTING_CERTIFICATES.md), [lineage](../evidence/capacitated-routing/lineage.json), [resume scored](../evidence/capacitated-routing/resume-scored.json) | Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes. | Typed admission of an accepted routing receipt into the general claim ledger. |
 | `cs.routing.fixed-pairs` | Shared-capacity routing with fixed pairs | `exact-replay`, `agent-trial`, `gap` · [Fixed-pair routing evidence](../docs/FIXED_ROUTING_BOUNDS.md), [Bottleneck branch bounds for fixed routing](../docs/BOTTLENECK_ROUTING_BOUNDS.md), [Two-bottleneck branch bounds for fixed routing](../docs/TWO_BOTTLENECK_ROUTING_BOUNDS.md), [scored](../evidence/interacting-bottlenecks/scored.json) | For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or one or two capacity-one arcs. Equal bounds close the original optimum. | Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility. |
-| `cs.routing.layered-shortest-paths` | Fixed-pair vertex-disjoint routing on layered DAGs | `exact-replay`, `kernel-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md), [Exact layered routing certificates](../docs/LAYERED_ROUTING_CERTIFICATES.md), [Rotation Lock · November 29, 2026](../evidence/layered-routing-frontiers/README.md), [Cyclic-order bounds for layered routing](../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md), [Ring with Vacancies · November 29, 2026](../evidence/cyclic-order-routing/README.md), [Four-Label Reversal · November 29, 2026](../evidence/ring-triple-projection/README.md), [Reachable deviation surcharges · November 29, 2026](../evidence/ring-reachable-surcharge/README.md), [Weighted cyclic-order surcharges · November 29, 2026](../evidence/ring-weighted-surcharge/README.md), [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check the typed ring cost bound, paid-arc reachability, projected deviations, and anchored cyclic order. Exact replay checks weighted cyclic deletion against small hitting-set oracles. | Verification of the JSON-to-Lean conversion and weighted dynamic program, tighter whole-route charges, and small certificates for arbitrary DAGs. |
+| `cs.routing.layered-shortest-paths` | Fixed-pair vertex-disjoint routing on layered DAGs | `exact-replay`, `kernel-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md), [Exact layered routing certificates](../docs/LAYERED_ROUTING_CERTIFICATES.md), [Rotation Lock · November 29, 2026](../evidence/layered-routing-frontiers/README.md), [Cyclic-order bounds for layered routing](../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md), [Ring with Vacancies · November 29, 2026](../evidence/cyclic-order-routing/README.md), [Four-Label Reversal · November 29, 2026](../evidence/ring-triple-projection/README.md), [Reachable deviation surcharges · November 29, 2026](../evidence/ring-reachable-surcharge/README.md), [Weighted cyclic-order surcharges · November 29, 2026](../evidence/ring-weighted-surcharge/README.md), [Whole-route deviation costs · November 29, 2026](../evidence/ring-route-cost/README.md), [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, paid-arc reachability, and the two-state whole-route recurrence. Exact replay checks weighted cyclic deletion and composes route costs in each deviation category. | Verification of the JSON-to-Lean conversion and weighted dynamic program, bounds that account for inter-route collisions, and small certificates for arbitrary DAGs. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
 | `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
@@ -170,6 +170,15 @@ The source collections own the problem statements, scope and provenance. Agent v
 | --- | --- | --- | --- |
 | `ring-weighted-surcharge/shifted-asymmetric-reversal` | `cs.routing.layered-shortest-paths` | A route-specific cost of 2 and a second charge of at least 9 close [8, 15] at 15 | [Counted](../evidence/ring-weighted-surcharge/scored.json) |
 | `ring-weighted-surcharge/asymmetric-local-swap` | `cs.routing.layered-shortest-paths` | A changed triple forces a label other than the cheapest candidate and closes [21, 27] at 27 | [Counted](../evidence/ring-weighted-surcharge/scored.json) |
+
+### In-house whole-route deviation costs
+
+[Source collection](../evidence/ring-route-cost/suite.json) · [Replay results](../evidence/ring-route-cost/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `ring-route-cost/chained-deviations` | `cs.routing.layered-shortest-paths` | Two-state independent route minima close [2, 7] at 7 by accounting for both necessary deviations on one route | [Counted](../evidence/ring-route-cost/scored.json) |
+| `ring-route-cost/cheap-arc-expensive-exit` | `cs.routing.layered-shortest-paths` | Complete deviating path prices account for an expensive exit and close [7, 11] at 11 | [Counted](../evidence/ring-route-cost/scored.json) |
 
 ### Flow continuation claims
 
