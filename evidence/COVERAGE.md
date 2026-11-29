@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 16 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 17 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 9 |
+| Published synthetic experiment cases | 10 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -40,7 +40,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.routing.independent-assignment` | Independent routes into assignment | `exact-replay`, `agent-trial` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md), [scored replay](../evidence/assignment-transfer/scored-replay.json) | Nonnegative shortest pair costs with additive charges, free edge sharing, and distinct destinations. | A kernel-checked composition for the full original routing claim. |
 | `cs.routing.capacitated-flow` | Shared-capacity routing and capacity changes | `exact-replay`, `agent-trial` · [Exact capacitated routing certificates](../docs/CAPACITATED_ROUTING_CERTIFICATES.md), [lineage](../evidence/capacitated-routing/lineage.json), [resume scored](../evidence/capacitated-routing/resume-scored.json) | Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes. | Typed admission of an accepted routing receipt into the general claim ledger. |
 | `cs.routing.fixed-pairs` | Shared-capacity routing with fixed pairs | `exact-replay`, `agent-trial`, `gap` · [Fixed-pair routing evidence](../docs/FIXED_ROUTING_BOUNDS.md), [Bottleneck branch bounds for fixed routing](../docs/BOTTLENECK_ROUTING_BOUNDS.md), [Two-bottleneck branch bounds for fixed routing](../docs/TWO_BOTTLENECK_ROUTING_BOUNDS.md), [scored](../evidence/interacting-bottlenecks/scored.json) | For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or one or two capacity-one arcs. Equal bounds close the original optimum. | Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility. |
-| `cs.routing.layered-shortest-paths` | Vertex-disjoint shortest paths on layered DAGs | `exact-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md) | A three-pair positive-integer DAG where per-pair distances and independent layer matchings pass. Conditioned Hall witnesses rule out jointly shortest routes. | A kernel-checked graph-to-assignment binding and compact evidence across many layer assignments. |
+| `cs.routing.layered-shortest-paths` | Fixed-pair vertex-disjoint routing on layered DAGs | `exact-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md), [Exact layered routing certificates](../docs/LAYERED_ROUTING_CERTIFICATES.md), [Rotation Lock · November 29, 2026](../evidence/layered-routing-frontiers/README.md) | Conditioned Hall witnesses rule out jointly shortest routes in Crossed Layers. Complete position frontiers certify optimality or infeasibility on bounded adjacent-layer graphs with signed costs. | Kernel-checked bindings and small certificates for wide layers or arbitrary DAGs. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
 | `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
@@ -137,6 +137,14 @@ The source collections own the problem statements, scope and provenance. Agent v
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
 | `layered-shortest-paths/crossed-layers` | `cs.routing.layered-shortest-paths` | Pairwise routes and independent layer matchings pass. Two conditioned Hall witnesses and a disjoint family close the optimum at 13 | [Counted](../evidence/layered-shortest-paths/scored.json) |
+
+### In-house layer-by-layer routing
+
+[Source collection](../evidence/layered-routing-frontiers/suite.json) · [Replay results](../evidence/layered-routing-frontiers/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `layered-routing-frontiers/rotation-lock` | `cs.routing.layered-shortest-paths` | Every three-step window passes. Complete layer frontiers certify optimum 19 and infeasibility when the swap edge is removed | [Counted](../evidence/layered-routing-frontiers/scored.json) |
 
 ### Flow continuation claims
 
