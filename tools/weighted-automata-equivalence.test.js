@@ -140,3 +140,16 @@ describe("exact trace scaling discovery", () => {
     expect(replayWeightedAutomataMinimum(query, JSON.stringify(found.certificate))).toEqual(found.verification);
   });
 });
+
+describe("shifted Hankel transition traces", () => {
+  test("excludes a nonnegative realization at the signed minimum", () => {
+    const { query, certificate, unrestricted } = preparePeriodicRealization(["a"], 2, "1/4");
+    const { prefixes, suffixes, inverse } = unrestricted.certificate;
+    const packet = { ...certificate, prefixes, suffixes, transition_trace: { word: ["a", "a"], inverse } };
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(packet))).toMatchObject({
+      status: "accepted", minimum_nonnegative_states: 4, transition_trace: "-1" });
+    packet.transition_trace.word = ["a"];
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(packet))).toMatchObject({
+      status: "rejected", failure: { condition: "shifted_trace_nonnegative", trace: "1" } });
+  });
+});
