@@ -8,9 +8,12 @@ import {
   dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSignedDecimal, dagSpectrumTermLimit,
   dagVertexIndex, dagVertexLimit, readDagReplayPacket
 } from "./disjoint-dag-cost-spectrum.mjs";
+import { vertexPriceEntriesSchema, vertexPrices } from "./three-route-kernel-input.mjs";
 
 const queryVersion = "truth-harness.three-route-language-spectrum.v0";
 const certificateVersion = "truth-harness.three-route-language-certificate.v0";
+const disjointVersion = "truth-harness.three-route-language-disjoint-certificate.v0";
+const priceVersion = "truth-harness.three-route-language-prices.v0";
 const state = z.number().int().min(0).max(15);
 const letter = z.string().regex(/^[A-Za-z0-9_-]{1,16}$/u);
 const triple = schema => z.tuple([schema, schema, schema]);
@@ -27,6 +30,10 @@ const certificateSchema = z.strictObject({ schema_version: z.literal(certificate
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u), at_most: dagCostCeilingSchema.optional(),
   independent: spectrum, first_collision: z.array(z.tuple([dagVertexIndex, z.union([3, 5, 6, 7].map(mask => z.literal(mask))),
     spectrum.min(1)])).max(4 * dagVertexLimit), disjoint: spectrum });
+const disjointSchema = z.strictObject({ schema_version: z.literal(disjointVersion),
+  query_sha256: z.string().regex(/^[0-9a-f]{64}$/u), at_most: dagCostCeilingSchema.optional(), disjoint: spectrum });
+const pricesSchema = z.strictObject({ schema_version: z.literal(priceVersion),
+  query_sha256: z.string().regex(/^[0-9a-f]{64}$/u), prices: vertexPriceEntriesSchema });
 const hash = raw => createHash("sha256").update(raw).digest("hex");
 const report = fields => ({ schema_version: "truth-harness.three-route-language-report.v0",
   scope: "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
@@ -70,7 +77,7 @@ export function inspectThreeRouteLanguage(queryRaw) {
   return { query, query_sha256: hash(queryRaw), graph };
 }
 
-function acceptingSuffixes(query, rows, work) {
+function acceptingSuffixes(query, rows, work, fees) {
   return query.automata.map(({ accepting, transitions }, lane) => {
     const target = query.targets[lane];
     const costs = Array.from({ length: query.vertex_count + 1 }, () => Array(transitions.length));
@@ -78,11 +85,12 @@ function acceptingSuffixes(query, rows, work) {
     for (const state of accepting) costs[target][state] = 0n;
     for (let from = target - 1; from >= 0; from--) {
       for (const { to, cost, index } of rows[lane][from]) {
+        const priced = cost + (fees?.[to] ?? 0n);
         for (const [state, row] of transitions.entries()) {
           work.suffix_transition_checks++;
           const tail = costs[to][row[index]];
           if (tail === undefined) continue;
-          const candidate = cost + tail;
+          const candidate = priced + tail;
           if (costs[from][state] === undefined || candidate < costs[from][state]) costs[from][state] = candidate;
         }
       }
@@ -91,12 +99,16 @@ function acceptingSuffixes(query, rows, work) {
   });
 }
 
-function frontier(query, rows, suffix, ceiling, work) {
+function frontier(query, rows, suffix, ceiling, work, disjointOnly, fees) {
   const { vertex_count: done, sources, targets, automata } = query;
   const pending = Array.from({ length: done + 1 }, () => new Map());
   const transitions = automata.map(({ transitions }) => transitions);
   const independent = new Map(), disjoint = new Map(), collisions = new Map();
   let liveStates = 0, liveTerms = 0;
+  const feesAfter = fees && Array(done + 1).fill(0n);
+  if (fees) for (let vertex = done - 2; vertex >= 0; vertex--) {
+    feesAfter[vertex] = feesAfter[vertex + 1] + fees[vertex + 1];
+  }
 
   function addCost(row, cost, amount) {
     if (++work.coefficient_updates > dagCoefficientUpdateLimit) throw new LanguageLimit("coefficient_update_budget");
@@ -109,15 +121,23 @@ function frontier(query, rows, suffix, ceiling, work) {
 
   function insert(positions, states, event, cost, count) {
     if (++work.candidate_cost_checks > dagCoefficientUpdateLimit) throw new LanguageLimit("candidate_cost_budget");
+    if (disjointOnly && positions.some((vertex, lane) => vertex !== done && positions.indexOf(vertex) !== lane)) {
+      work.physical_collisions_pruned++;
+      return;
+    }
     const tails = lanes.map(lane => suffix[lane][positions[lane]][states[lane]]);
     if (tails.includes(undefined)) return;
-    if (ceiling !== undefined && cost + tails[0] + tails[1] + tails[2] > ceiling) {
+    const next = Math.min(...positions);
+    let available = feesAfter?.[next] ?? 0n;
+    if (fees) for (const vertex of positions) {
+      if (next < vertex && vertex < done) available -= fees[vertex];
+    }
+    if (ceiling !== undefined && cost + tails[0] + tails[1] + tails[2] - available > ceiling) {
       work.pruned_by_cost++;
       return;
     }
-    const next = Math.min(...positions);
     if (next === done) {
-      addCost(independent, cost, count);
+      if (!disjointOnly) addCost(independent, cost, count);
       if (event === 0) addCost(disjoint, cost, count);
       else {
         if (!collisions.has(event)) collisions.set(event, new Map());
@@ -170,11 +190,18 @@ function frontier(query, rows, suffix, ceiling, work) {
       advance(0, 0n);
     }
   }
+  if (disjointOnly) return { disjoint: serialize(disjoint) };
   return { independent: serialize(independent), first_collision: [...collisions].sort(([a], [b]) => a - b)
     .map(([event, row]) => [Math.floor(event / 8) - 1, event % 8, serialize(row)]), disjoint: serialize(disjoint) };
 }
 
-export function replayThreeRouteLanguage(queryRaw, certificateRaw, { atMost, termBudget = dagSpectrumTermLimit } = {}) {
+export function replayThreeRouteLanguage(queryRaw, certificateRaw, {
+  atMost, termBudget = dagSpectrumTermLimit, disjointOnly = false, pricesRaw
+} = {}) {
+  if (typeof disjointOnly !== "boolean") return report({ status: "invalid", error: "invalid_disjoint_mode" });
+  if (!disjointOnly && pricesRaw !== undefined) {
+    return report({ status: "invalid", error: "price_guidance_requires_disjoint_mode" });
+  }
   if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) {
     return report({ status: "invalid", error: "invalid_term_budget" });
   }
@@ -188,32 +215,46 @@ export function replayThreeRouteLanguage(queryRaw, certificateRaw, { atMost, ter
   if (graph.condition) return reject(graph);
   let submitted;
   if (certificateRaw !== undefined) {
-    submitted = readDagReplayPacket(certificateRaw, certificateSchema);
+    submitted = readDagReplayPacket(certificateRaw, disjointOnly ? disjointSchema : certificateSchema);
     if (!submitted) return report({ status: "invalid", query_sha256, error: "invalid_certificate_shape" });
     if (submitted.query_sha256 !== query_sha256) return reject({ condition: "query_digest_mismatch" });
     if (atMost !== undefined && submitted.at_most !== atMost) return reject({ condition: "cost_ceiling_mismatch" });
   }
   const cap = atMost ?? submitted?.at_most;
+  let fees, guidance;
+  if (pricesRaw !== undefined) {
+    if (cap === undefined) return report({ status: "invalid", query_sha256, error: "price_guidance_requires_cost_ceiling" });
+    const hints = readDagReplayPacket(pricesRaw, pricesSchema);
+    if (!hints) return reject({ condition: "invalid_physical_prices_shape" });
+    if (hints.query_sha256 !== query_sha256) return reject({ condition: "prices_query_digest_mismatch" });
+    const checked = vertexPrices(query, hints.prices);
+    if (checked.failure) return reject(checked.failure);
+    fees = checked.fee;
+    guidance = { prices_sha256: hash(pricesRaw), physical_prices: hints.prices.length, total_fee: String(checked.total) };
+  }
   const work = { term_budget: termBudget, coefficient_updates: 0, suffix_transition_checks: 0, pruned_by_cost: 0,
     candidate_cost_checks: 0, successor_bundles: 0, expanded_states: 0,
     peak_pending_states: 0, peak_pending_coefficients: 0, peak_row_support: 0 };
+  if (disjointOnly) work.physical_collisions_pruned = 0;
   let result;
   try {
-    const suffix = acceptingSuffixes(query, graph.rows, work);
-    result = frontier(query, graph.rows, suffix, cap === undefined ? undefined : BigInt(cap), work);
+    const suffix = acceptingSuffixes(query, graph.rows, work, fees);
+    result = frontier(query, graph.rows, suffix, cap === undefined ? undefined : BigInt(cap), work, disjointOnly, fees);
   } catch (error) {
     if (error instanceof LanguageLimit) return report({ status: "limited", query_sha256, reason: error.message, work });
     throw error;
   }
-  if (submitted) for (const field of ["independent", "first_collision", "disjoint"]) {
+  if (submitted) for (const field of Object.keys(result)) {
     if (!isDeepStrictEqual(submitted[field], result[field])) return reject({ condition: "spectrum_mismatch", field });
   }
-  const certificate = { schema_version: certificateVersion, query_sha256, ...(cap === undefined ? {} : { at_most: cap }), ...result };
+  const certificate = { schema_version: disjointOnly ? disjointVersion : certificateVersion, query_sha256,
+    ...(cap === undefined ? {} : { at_most: cap }), ...result };
   const bytes = JSON.stringify(certificate);
   if (Buffer.byteLength(bytes) > dagPacketByteLimit) return report({ status: "limited", query_sha256, reason: "certificate_byte_budget", work });
   const count = String(result.disjoint.reduce((sum, [, count]) => sum + BigInt(count), 0n));
   const optimum = result.disjoint[0];
   return report({ status: "accepted", query_sha256, work, certificate, certificate_sha256: hash(bytes),
+    ...(disjointOnly ? { mode: "disjoint", ...(guidance ? { guidance } : {}) } : {}),
     ...(cap === undefined ? { triple_count: count } : { triple_count_at_or_below: count }),
     ...(optimum ? { conclusion: "optimal", objective: optimum[0], optimal_count: optimum[1] } :
       cap === undefined ? { conclusion: "infeasible" } : { conclusion: "no-triple-at-or-below", lower_bound: String(BigInt(cap) + 1n) }) });
@@ -223,19 +264,31 @@ const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const args = process.argv.slice(2);
-  let atMost;
-  if (args[0] === "--at-most") {
-    args.shift();
-    atMost = args.shift() ?? "";
+  let atMost, pricesFile, disjointOnly = false;
+  const seen = new Set();
+  let invalid = false;
+  while (!invalid && args[0]?.startsWith("--")) {
+    const flag = args.shift();
+    if (seen.has(flag)) { invalid = true; break; }
+    seen.add(flag);
+    if (flag === "--disjoint") { disjointOnly = true; continue; }
+    if (flag === "--at-most" || flag === "--prices") {
+      const value = args.shift();
+      if (!value || value.startsWith("--")) { invalid = true; break; }
+      if (flag === "--at-most") atMost = value;
+      else pricesFile = value;
+    } else invalid = true;
   }
   let result;
-  if (args.length < 1 || args.length > 2 || args.some(arg => !arg || arg.startsWith("--")) ||
-      args.filter(arg => arg === "-").length > 1) {
-    result = report({ status: "invalid", error: "Usage: three-route-language.mjs [--at-most N] <query.json|-> [certificate.json|-]" });
+  if (invalid || args.length < 1 || args.length > 2 || args.some(arg => !arg || arg.startsWith("--")) ||
+      [...args, pricesFile].filter(arg => arg === "-").length > 1) {
+    result = report({ status: "invalid", error:
+      "Usage: three-route-language.mjs [--at-most N] [--disjoint] [--prices <packet>] <query.json|-> [certificate.json|-]" });
   } else {
     try {
-      const [query, certificate] = await Promise.all(args.map(input => boundedInput(input)));
-      result = replayThreeRouteLanguage(query, certificate, { atMost });
+      const [query, certificate, pricesRaw] = await Promise.all([args[0], args[1], pricesFile].map(input =>
+        input === undefined ? undefined : boundedInput(input)));
+      result = replayThreeRouteLanguage(query, certificate, { atMost, disjointOnly, pricesRaw });
     } catch {
       result = report({ status: "invalid", error: "input_read_failed" });
     }

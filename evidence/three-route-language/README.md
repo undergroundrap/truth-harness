@@ -21,6 +21,8 @@ Six private binary diamonds per commodity add **18** binary choices without chan
 
 The test suite checks the frozen small case with exhaustive paths and separately compares 72 generated inputs and 216 cutoff replays. A corrupted collision mask, a witness using three copies of one gate, and a rejected label word each fail their respective checks. The normal API returns a resource refusal when its work or term budget is reached. The dual-kernel receipts prove the two canonical optima. The full counting frontier and the DFA replacement have exact replay. This problem family adds one to the tally, and the wider input is a continuation.
 
+The gate price also guides a smaller disjoint-only replay on a case with different savings per route. [Price-guided cutoff](../three-route-language-priced-cutoff/README.md)
+
 ## Replay
 
 ```powershell

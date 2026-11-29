@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 import { replayThreeRouteLanguage } from "./three-route-language.mjs";
 import { prepareThreeRouteLanguageOptimum } from "./three-route-language-optimum.mjs";
@@ -26,4 +28,14 @@ test("the wide optimum regenerates the admitted typed input and witness", () => 
   const prepared = prepareThreeRouteLanguageOptimum(read("holdout-query.json"), read("holdout-witness.json"), read("holdout-prices.json"));
   expect(prepared).toMatchObject({ status: "prepared", lower_bound: "6", upper_bound: "6",
     challenge_sha256: receipt.challenge_sha256, solution_sha256: receipt.submitted_source_sha256 });
+});
+
+test("the CLI replays a disjoint cutoff with bound prices and no successors", () => {
+  const tool = fileURLToPath(new URL("./three-route-language.mjs", import.meta.url));
+  const root = new URL("../evidence/three-route-language-priced-cutoff/", import.meta.url);
+  const file = name => fileURLToPath(new URL(name, root));
+  const run = JSON.parse(execFileSync(process.execPath, [tool, "--disjoint", "--prices", file("prices.json"),
+    "--at-most", "-3", file("query.json")], { encoding: "utf8" }));
+  expect(run).toMatchObject({ status: "accepted", mode: "disjoint", lower_bound: "-2", work: { successor_bundles: 0 } });
+  expect(run.certificate).not.toHaveProperty("first_collision");
 });

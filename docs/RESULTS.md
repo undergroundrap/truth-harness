@@ -53,6 +53,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Serial bottlenecks beyond a single cut](../evidence/three-route-serial-cuts/README.md) | Exact mixtures obstruct each of 21 single cuts. A two-cut tree reuses the earlier prices and proves optimum zero in both kernels. |
 | [Signed spectra across mandatory bridges](../evidence/three-route-series/README.md) | A 48-vertex graph with four distinct blocks takes 3,827 coefficient updates through separator composition versus 121,643 in the full recurrence. Lean and NanoDa check the resulting optimum of 624. |
 | [Language-constrained routes with physical capacity](../evidence/three-route-language/README.md) | Three accepting routes can occupy distinct DFA states at one physical gate. Both kernels check the optimum of 6 with a shared gate price. A 71-vertex holdout has 1,048,576 feasible triples. |
+| [Price-guided disjoint cutoff](../evidence/three-route-language-priced-cutoff/README.md) | Reusing a checked gate price drops updates from 2,214 to 434 with identical disjoint evidence. Both kernels check the optimum of −2 and the charge-budget lemma. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
