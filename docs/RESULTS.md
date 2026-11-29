@@ -13,6 +13,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Weighted path certificate soundness](WEIGHTED_PATH_CERTIFICATE.md#offline-lean-replay) | Ranked predecessors and edge bounds certify nonnegative weighted distances, including zero-weight cycles. |
 | [Assignment and Hall witness soundness](EXACT_ASSIGNMENT_CERTIFICATES.md#replay-the-general-theorem) | Tight feasible assignments meet their dual lower bound. A deficient row set certifies infeasibility. |
 | [Adjacent lift inequality](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) | Two distinct integer positions that start in order stay ordered after steps of zero or one, provided their destinations differ. The separate-container checker replays the formal lemma with Lean and NanoDa. |
+| [Cyclic-order preservation](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-cyclic-order) | A finite collision-free ring schedule that changes the label order requires a transition other than staying or advancing one position. The theorem reuses the adjacent-lift lemma and covers wraparound. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
