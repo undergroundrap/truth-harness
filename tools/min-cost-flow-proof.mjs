@@ -11,6 +11,16 @@ const maxBytes = 65536;
 const integer = /^(?:0|-?[1-9]\d{0,31})$/u;
 const hash = raw => createHash("sha256").update(raw).digest("hex");
 const modelPath = new URL("../docs/examples/lean-min-cost-flow/Model.lean", import.meta.url);
+const cutPath = new URL("../docs/examples/lean-min-cost-flow/Cut.lean", import.meta.url);
+const arcChunkSize = 16;
+const int = n => BigInt(n) < 0n ? `(${n})` : String(n);
+const list = items => `[${items.join(", ")}]`;
+const decision = (name, proposition) => "private theorem " + name + " : " + proposition + " := by decide +kernel";
+const charge = (balances, potentials) => balances.reduce((sum, b, i) => sum + b * BigInt(potentials[i]), 0n);
+const lowerContribution = (arc, potentials, cost) => {
+  const reduced = cost + BigInt(potentials[arc.source]) - BigInt(potentials[arc.target]);
+  return reduced * (reduced < 0n ? arc.upper : arc.lower);
+};
 
 export function parseBFlowProblem(raw) {
   if (typeof raw !== "string" || Buffer.byteLength(raw) > maxBytes || raw.charCodeAt(0) === 0xfeff) {
@@ -43,12 +53,21 @@ function readCertificate(raw, queryHash, { vertices, arcs }) {
     throw new Error("Expected a bounded UTF-8 certificate without a byte-order mark");
   }
   const certificate = parseUniqueJson(raw);
+  if (!certificate || typeof certificate !== "object" || Array.isArray(certificate) || certificate.query_sha256 !== queryHash) {
+    throw new Error("Invalid flow certificate or input digest");
+  }
+  if (Object.hasOwn(certificate, "cut")) {
+    const { cut, direction } = certificate;
+    if (Object.keys(certificate).length !== 3 || !["upper", "lower"].includes(direction) ||
+        !Array.isArray(cut) || cut.length < 1 || cut.length > vertices.length ||
+        cut.some(vertex => !Number.isInteger(vertex) || vertex < 0 || vertex >= vertices.length) ||
+        new Set(cut).size !== cut.length) throw new Error("Invalid flow cut certificate");
+    return certificate;
+  }
   const valid = (values, size) => Array.isArray(values) && values.length === size &&
     values.every(value => typeof value === "string" && integer.test(value));
   const keys = ["query_sha256", "objective", "flows", "potentials"];
-  if (!certificate || typeof certificate !== "object" || Array.isArray(certificate) ||
-      Object.keys(certificate).length !== keys.length || keys.some(key => !Object.hasOwn(certificate, key)) ||
-      certificate.query_sha256 !== queryHash ||
+  if (Object.keys(certificate).length !== keys.length || keys.some(key => !Object.hasOwn(certificate, key)) ||
       typeof certificate.objective !== "string" || !integer.test(certificate.objective) ||
       !valid(certificate.flows, arcs.length) || !valid(certificate.potentials, vertices.length)) {
     throw new Error("Invalid flow certificate or input digest");
@@ -59,14 +78,19 @@ function readCertificate(raw, queryHash, { vertices, arcs }) {
 export function prepareBFlowProof(queryRaw, certificateRaw) {
   const query = parseBFlowProblem(queryRaw);
   const query_sha256 = hash(queryRaw);
-  const { objective, flows, potentials } = readCertificate(certificateRaw, query_sha256, query);
-  const theorem = "library_checker_bflow_optimum";
-  const model = readFileSync(modelPath, "utf8").replace(/\r\n/gu, "\n").trimEnd();
-  const { declarations, statement, before, proof } = chunkedProof({ ...query, optimum: objective, flows, potentials, theorem });
+  const certificate = readCertificate(certificateRaw, query_sha256, query);
+  const { objective, flows, potentials, cut, direction } = certificate;
+  const readModel = path => readFileSync(path, "utf8").replace(/\r\n/gu, "\n").trimEnd();
+  const theorem = cut ? "library_checker_bflow_infeasible" : "library_checker_bflow_optimum";
+  const model = readModel(modelPath) + (cut ? "\n\n" + readModel(cutPath) : "");
+  const { declarations, statement, before, proof, cutGap } = cut
+    ? chunkedCutProof(query, cut, direction, theorem)
+    : chunkedProof({ ...query, optimum: objective, flows, potentials, theorem });
   const common = model + "\n\n" + declarations + "\n";
   const challenge_source = common + statement + "  sorry\n";
   const solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") + before + "\n" + proof;
-  return { status: "prepared", proof_checker_backed: false, theorem, query_sha256, objective,
+  return { status: "prepared", proof_checker_backed: false, theorem, query_sha256,
+    ...(cut ? { claim: "infeasible", cut_gap: cutGap } : { objective }),
     challenge_sha256: hash(challenge_source), solution_sha256: hash(solution_source), challenge_source, solution_source };
 }
 
@@ -86,35 +110,33 @@ if (main) {
   }
 }
 
-function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, theorem }) {
-  const cap = 16;
+function chunkedGraph({ arcs, balances, vertices }) {
   const chunks = [];
-  for (let i = 0; i < Math.max(1, arcs.length); i += cap) chunks.push(arcs.slice(i, i + cap));
-  const int = n => BigInt(n) < 0n ? `(${n})` : String(n);
-  const list = items => `[${items.join(", ")}]`;
+  for (let i = 0; i < Math.max(1, arcs.length); i += arcChunkSize) chunks.push(arcs.slice(i, i + arcChunkSize));
   const names = chunks.map((_, i) => i);
-  const join = (items, prefix, fallback = "[]") => items.length ? items.map(i => prefix + i).join(" ++ ") : fallback;
   const declarations = [
     ...chunks.map((group, i) => "def edgeChunk" + i + " : List BFlowArc := " +
       list(group.map(({ source, target, lower, upper, cost }) => `⟨${[source, target, lower, upper, cost].map(int).join(", ")}⟩`))),
-    "def publishedArcs : List BFlowArc := " + join(names, "edgeChunk"),
+    "def publishedArcs : List BFlowArc := " + names.map(i => "edgeChunk" + i).join(" ++ "),
     "def publishedVertices : List Nat := " + list(vertices),
     "def publishedBalances : Array Int := #" + list(balances.map(int)),
     "def publishedBalance (vertex : Nat) : Int := publishedBalances[vertex]?.getD 0",
-    "def publishedOptimum : Int := " + int(optimum),
   ].join("\n") + "\n";
+  return { declarations, chunks, names };
+}
+
+function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, theorem }) {
+  const graph = chunkedGraph({ arcs, balances, vertices });
+  const { chunks, names } = graph;
+  const declarations = graph.declarations + "def publishedOptimum : Int := " + int(optimum) + "\n";
+  const join = (items, prefix, fallback = "[]") => items.length ? items.map(i => prefix + i).join(" ++ ") : fallback;
   const statement = [
     "theorem " + theorem + " :",
     "    (∃ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow ∧ bflowCost flow = publishedOptimum) ∧",
     "      (∀ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow → publishedOptimum ≤ bflowCost flow) := by"
   ].join("\n") + "\n";
-  const decision = (name, proposition) => "private theorem " + name + " : " + proposition + " := by decide +kernel";
   const value = (chunk, f) => chunk.reduce((total, arc, i) => total + f(arc, i), 0n);
   const command = (prefix, suffix = []) => [...prefix, ...suffix].join(", ");
-  const reducedFloor = a => {
-    const reduced = a.cost + BigInt(potentials[a.source]) - BigInt(potentials[a.target]);
-    return reduced * (reduced < 0n ? a.upper : a.lower);
-  };
   const interval = "fun row => decide (row.1.lower ≤ row.2 ∧ row.2 ≤ row.1.upper)";
   const netCheck = "fun v => decide (bflowNet winner v = publishedBalance v)";
   const before = [
@@ -122,19 +144,20 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
     "set_option maxHeartbeats 4000000",
     "private def prices : BFlowPrices := publishedVertices.zip " + list(potentials.map(int)),
     ...chunks.flatMap((group, i) => {
-      const offset = i * cap;
+      const offset = i * arcChunkSize;
       return [
         "private def flowChunk" + i + " : BFlow := edgeChunk" + i + ".zip " + list(flows.slice(offset, offset + group.length).map(int)),
         decision("align" + i, "flowChunk" + i + ".map Prod.fst = edgeChunk" + i),
         decision("within" + i, "flowChunk" + i + ".all (" + interval + ") = true"),
         decision("cost" + i, "bflowCost (flowChunk" + i + ") = " + int(value(group, (a, j) => a.cost * BigInt(flows[offset + j])))),
-        decision("floor" + i, "(edgeChunk" + i + ".map (bflowArcFloor prices)).sum = " + int(value(group, reducedFloor))),
+        decision("floor" + i, "(edgeChunk" + i + ".map (bflowArcFloor prices)).sum = " +
+          int(value(group, arc => lowerContribution(arc, potentials, arc.cost)))),
       ];
     }),
     "private def winner : BFlow := " + join(names, "flowChunk"),
     ...vertices.map(v => decision("net" + v, "decide (bflowNet winner " + v + " = publishedBalance " + v + ") = true")),
     decision("scope", "∀ row ∈ prices, row.1 ∈ publishedVertices"),
-    decision("charge", "bflowCharge prices publishedBalance = " + int(balances.reduce((sum, b, i) => sum + b * BigInt(potentials[i]), 0n))),
+    decision("charge", "bflowCharge prices publishedBalance = " + int(charge(balances, potentials))),
     "private theorem packedFeasible : BFlowFeasible publishedArcs publishedVertices publishedBalance winner := by",
     "  refine ⟨?_, ?_, ?_⟩",
     "  · simp only [" + command(["winner", "publishedArcs", "List.map_append"], names.map(i => "align" + i)) + "]",
@@ -158,4 +181,30 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
     "  exact bflow_certified_optimum publishedArcs publishedVertices publishedBalance prices scope winner\n" +
     "    packedFeasible publishedOptimum winnerCost floorCost\n";
   return { declarations, statement, before, proof };
+}
+
+function chunkedCutProof(query, cut, direction, theorem) {
+  const { declarations, chunks, names } = chunkedGraph(query);
+  const side = new Set(cut);
+  const mark = direction === "upper" ? -1 : 1;
+  const potentials = query.vertices.map(vertex => side.has(vertex) ? mark : 0);
+  const floorChunks = chunks.map(group => group.reduce((sum, arc) => sum + lowerContribution(arc, potentials, 0n), 0n));
+  const bill = charge(query.balances, potentials);
+  const statement = "theorem " + theorem + " :\n" +
+    "    ¬ ∃ flow, BFlowFeasible publishedArcs publishedVertices publishedBalance flow := by\n";
+  const before = [
+    "set_option maxRecDepth 16384",
+    "set_option maxHeartbeats 4000000",
+    "private def prices : BFlowPrices := " + list(cut.map(vertex => "(" + vertex + ", " + int(mark) + ")")),
+    decision("scope", "∀ row ∈ prices, row.1 ∈ publishedVertices"),
+    decision("charge", "bflowCharge prices publishedBalance = " + int(bill)),
+    ...names.map(i => decision("cutFloor" + i,
+      "((edgeChunk" + i + ".map bflowFreeArc).map (bflowArcFloor prices)).sum = " + int(floorChunks[i]))),
+    "private theorem deficit : 0 < bflowFloor (publishedArcs.map bflowFreeArc) publishedBalance prices := by",
+    "  simp only [" + ["bflowFloor", "publishedArcs", "List.map_append", "List.sum_append", "charge",
+      ...names.map(i => "cutFloor" + i)].join(", ") + "] <;> decide +kernel",
+  ].join("\n") + "\n";
+  const proof = statement + "  exact bflow_infeasible_from_floor publishedArcs publishedVertices publishedBalance prices scope deficit\n";
+  const cutGap = String(floorChunks.reduce((sum, value) => sum + value, 0n) - bill);
+  return { declarations, statement, before, proof, cutGap };
 }

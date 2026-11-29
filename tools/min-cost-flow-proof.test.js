@@ -35,3 +35,17 @@ it("prepares a zero-arc problem without adding an arc", () => {
   expect(result.challenge_source).toContain("def edgeChunk0 : List BFlowArc := []");
   expect(result.solution_source).toContain("def flowChunk0 : BFlow := edgeChunk0.zip []");
 });
+
+it("binds cut proofs to the same graph and rejects duplicate or out-of-range vertices", () => {
+  const raw = "2 1\n2\n-2\n0 1 0 1 55\n";
+  const cut = { query_sha256: digest(raw), cut: [0], direction: "upper" };
+  const upper = prepareBFlowProof(raw, JSON.stringify(cut));
+  const lower = prepareBFlowProof(raw, JSON.stringify({ ...cut, cut: [1], direction: "lower" }));
+  expect(upper.claim).toBe("infeasible");
+  expect(upper.proof_checker_backed).toBe(false);
+  expect(lower.challenge_sha256).toBe(upper.challenge_sha256);
+  expect(upper.cut_gap).toBe("1");
+  expect(lower.cut_gap).toBe(upper.cut_gap);
+  expect(() => prepareBFlowProof(raw, JSON.stringify({ ...cut, cut: [0, 0] }))).toThrow("Invalid flow cut");
+  expect(() => prepareBFlowProof(raw, JSON.stringify({ ...cut, cut: [2] }))).toThrow("Invalid flow cut");
+});

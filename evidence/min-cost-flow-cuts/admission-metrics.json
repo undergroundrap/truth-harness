@@ -1,0 +1,15 @@
+{
+  "export_bytes": {
+    "example_01": 5914708,
+    "example_02": 5915041,
+    "signed-lower-cut": 5917358,
+    "signed-lower-opposite": 5917358,
+    "signed-lower-edited-optimum": 6017576,
+    "assignment-hall-bridge": 5920835,
+    "cut-theorem": 5465713
+  },
+  "rejected": {
+    "nonviolating_cut": { "stage": "export", "exit": 1, "receipt_produced": false },
+    "feasible_edit_cut": { "stage": "export", "exit": 1, "receipt_produced": false }
+  }
+}

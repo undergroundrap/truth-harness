@@ -1,0 +1,343 @@
+{
+  "status": "replayed",
+  "freeze_sha256": "3f5456272f39e29b98411871f1ec968ca8a26fc144629812de0581350bdd509b",
+  "published": [
+    {
+      "id": "example_01",
+      "cut": [
+        1
+      ],
+      "direction": "upper",
+      "gap": "1",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_infeasible",
+        "query_sha256": "25251ccf38b633dc15cb278a47c2d95605cc01d34b3eb1f8ded524a28c3b6bc0",
+        "claim": "infeasible",
+        "cut_gap": "1",
+        "challenge_sha256": "ad90d5f8e72e0ec320bf06fd3c3d2bb3ede7a37164fab27e964ce4e59eababf8",
+        "solution_sha256": "92c26059bd848b4f3c19ef85d35753388cd5ebc44f332a52a07bdc35d4e15b73"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_infeasible",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "ad90d5f8e72e0ec320bf06fd3c3d2bb3ede7a37164fab27e964ce4e59eababf8",
+        "submitted_source_sha256": "92c26059bd848b4f3c19ef85d35753388cd5ebc44f332a52a07bdc35d4e15b73",
+        "challenge_export_sha256": "e0412fda40d6525ab5c6840ff8270a13e8bf01fe365068c78d9c598c6bc32ccf",
+        "solution_export_sha256": "3885e72a6625fd14d17284c90fb571d05bd741707af64db27e00b9cc71fe35b7",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 5914708,
+      "source_bytes": [
+        8128,
+        8880
+      ]
+    },
+    {
+      "id": "example_02",
+      "cut": [
+        0,
+        1
+      ],
+      "direction": "upper",
+      "gap": "1",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_infeasible",
+        "query_sha256": "162c42d5ba424edab60a0b005fb06dd271028c5d8439ae3ab99d679b4128da4b",
+        "claim": "infeasible",
+        "cut_gap": "1",
+        "challenge_sha256": "3e9dc6acc83b3d8046a1c82ab54b9b1a651ccec931a49f2ca3f163c1b040f035",
+        "solution_sha256": "fed6ae3e4be5f68f773f779964a87ca0694bb86e05d61956363277cb184d357d"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_infeasible",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "3e9dc6acc83b3d8046a1c82ab54b9b1a651ccec931a49f2ca3f163c1b040f035",
+        "submitted_source_sha256": "fed6ae3e4be5f68f773f779964a87ca0694bb86e05d61956363277cb184d357d",
+        "challenge_export_sha256": "a8ec28b14985232c1e4f9c688ae3497008d92c952e005ae9b3fa038d31ac1d9c",
+        "solution_export_sha256": "9f78bcb9e59fd45b4e1e3e71d59f3a6dd2397aee8f76b2863dacd67b7bb041f6",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 5915041,
+      "source_bytes": [
+        8127,
+        8890
+      ]
+    }
+  ],
+  "in_house": [
+    {
+      "id": "signed-lower-cut",
+      "cut": [
+        0,
+        1
+      ],
+      "direction": "upper",
+      "gap": "1",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_infeasible",
+        "query_sha256": "fc102c17f463ef4b807563c617e08254dba7dc1f3d97b83751c85966905b55de",
+        "claim": "infeasible",
+        "cut_gap": "1",
+        "challenge_sha256": "e7de98f007e1f90fe0a259f88ff89a41966204d355fb0da67298798b4fa6dba0",
+        "solution_sha256": "c84e1cad643e27f1d6eb2306e7a1c1dd819bd4b22c48e04647bd9fe2f277077e"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_infeasible",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e7de98f007e1f90fe0a259f88ff89a41966204d355fb0da67298798b4fa6dba0",
+        "submitted_source_sha256": "c84e1cad643e27f1d6eb2306e7a1c1dd819bd4b22c48e04647bd9fe2f277077e",
+        "challenge_export_sha256": "0b792aa2086b177e8cf36bfe14407babecd9c2affba358d344b466940d29aa96",
+        "solution_export_sha256": "7fc6dc70ce438e3a7177b9d94c86eb814d02837720f2f171cfb93479e97c0654",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 5917358,
+      "source_bytes": [
+        8254,
+        9020
+      ]
+    }
+  ],
+  "theorem": {
+    "prepared": {
+      "theorem": "bflow_infeasible_from_floor",
+      "challenge_sha256": "b8e8fe61c5d59ddfa0cf5351add2ff05b9b67fccdaed7329c52d7c5d51095719",
+      "solution_sha256": "df4e31f706c01eb83147339cef3bd55d13a2ec816c1c613ea114672aa59335d1"
+    },
+    "kernel": {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "bflow_infeasible_from_floor",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "b8e8fe61c5d59ddfa0cf5351add2ff05b9b67fccdaed7329c52d7c5d51095719",
+      "submitted_source_sha256": "df4e31f706c01eb83147339cef3bd55d13a2ec816c1c613ea114672aa59335d1",
+      "challenge_export_sha256": "569392dc82e3d87a25eb48c92e11cb4f35fc044e75e157080ca3e98bab4448a4",
+      "solution_export_sha256": "08756f5499b9ec041b3d1730012a9240564eaea19178460a6020ecd8ce77f67e",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    "export_bytes": 5465713,
+    "source_bytes": [
+      7048,
+      7707
+    ]
+  },
+  "controls": {
+    "alternate_direction": {
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_infeasible",
+        "query_sha256": "fc102c17f463ef4b807563c617e08254dba7dc1f3d97b83751c85966905b55de",
+        "claim": "infeasible",
+        "cut_gap": "1",
+        "challenge_sha256": "e7de98f007e1f90fe0a259f88ff89a41966204d355fb0da67298798b4fa6dba0",
+        "solution_sha256": "179213f0633bdaff83ac2e1e8eeb9c9015c17c6cec2172f5b405e9a3c504c730"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_infeasible",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e7de98f007e1f90fe0a259f88ff89a41966204d355fb0da67298798b4fa6dba0",
+        "submitted_source_sha256": "179213f0633bdaff83ac2e1e8eeb9c9015c17c6cec2172f5b405e9a3c504c730",
+        "challenge_export_sha256": "0b792aa2086b177e8cf36bfe14407babecd9c2affba358d344b466940d29aa96",
+        "solution_export_sha256": "0d9d177e0dccaeb363bde182a4e2642dc586f50fc14bde2906944098cc35891c",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 5917358,
+      "source_bytes": [
+        8254,
+        9014
+      ]
+    },
+    "singleton_violations": 0,
+    "nonviolating_cut": {
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false,
+      "gap": "-3",
+      "solution_sha256": "7d4cf1a82d8feaf2d1bf444fe0d88634fca26b63a3126322dbd5ca1c3efad6f5"
+    },
+    "feasible_edit_cut": {
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false,
+      "gap": "0",
+      "query_sha256": "55b0f72effb573c43e0de0e2e3c20ea0940d4d0e7cc56fdb8dd9660f47dfb859"
+    },
+    "feasible_edit_optimum": {
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_optimum",
+        "query_sha256": "55b0f72effb573c43e0de0e2e3c20ea0940d4d0e7cc56fdb8dd9660f47dfb859",
+        "objective": "13",
+        "challenge_sha256": "69bf4361aa7a533394acf2c22540152258eb9112416f055f826d40fb4ac4bb96",
+        "solution_sha256": "b20039982ad49a46c161f3458ed1b2399404693bb70aeb4aad6dd985fa729a8c"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "69bf4361aa7a533394acf2c22540152258eb9112416f055f826d40fb4ac4bb96",
+        "submitted_source_sha256": "b20039982ad49a46c161f3458ed1b2399404693bb70aeb4aad6dd985fa729a8c",
+        "challenge_export_sha256": "e638b1351bf9cf17ac08f62b73dd12f67c8446b6a7158aadb7e83ea8e5261941",
+        "solution_export_sha256": "4b4e87cf90212827a494002af03c0f152181826a82f6c35a8b0d22e52cc5d267",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 6017576,
+      "source_bytes": [
+        6472,
+        9086
+      ]
+    },
+    "assignment_hall_bridge": {
+      "assignment": {
+        "schema_version": "truth-harness.assignment-certificate-report.v0",
+        "scope": "supplied-square-assignment-with-signed-integer-costs",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "problem_sha256": "9e699da364373473870f17f663046091d34033a62fd72a28d301460873ad09c9",
+        "certificate_sha256": "e6505980e448ffdc21cd02c0bd07696c46f4b695b51f4847cfd0afac1523187b",
+        "size": 5,
+        "edge_count": 13,
+        "conclusion": "infeasible",
+        "witness": {
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "neighbor_columns": [
+            0,
+            1
+          ],
+          "deficiency": 1
+        }
+      },
+      "cut": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "gap": "1",
+      "prepared": {
+        "status": "prepared",
+        "proof_checker_backed": false,
+        "theorem": "library_checker_bflow_infeasible",
+        "query_sha256": "345db5ac3dd39bcad0ffcc92ba908804377274994df708cb9f21efc327aedf62",
+        "claim": "infeasible",
+        "cut_gap": "1",
+        "challenge_sha256": "09d87ac89ed96808248759187c80b6695be198a26f0246026fe7b0ed42531639",
+        "solution_sha256": "07c0c5f25c1b285a2baf225c94e6f0f4a321bdf8501a1231a7cbcacc800171ca"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "library_checker_bflow_infeasible",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "09d87ac89ed96808248759187c80b6695be198a26f0246026fe7b0ed42531639",
+        "submitted_source_sha256": "07c0c5f25c1b285a2baf225c94e6f0f4a321bdf8501a1231a7cbcacc800171ca",
+        "challenge_export_sha256": "a6ab29e4d3c4f93e369743dadaa87835a53676ef49dc581b4ede4873f31ac68c",
+        "solution_export_sha256": "2f8a72c7c6ed3a3ddbb272ab734e1ed7000600770ca6187710b52ef4ff848d26",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "export_bytes": 5920835,
+      "source_bytes": [
+        8458,
+        9254
+      ]
+    }
+  }
+}

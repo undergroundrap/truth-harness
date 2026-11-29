@@ -135,6 +135,8 @@ The published flow transfer keeps the original numeric data from Aizu Online Jud
 
 The reusable min-cost flow proof generator checks arbitrary submitted witnesses in the bounded input format. Both kernels use one residual cost theorem on three Library Checker instances. The 501-arc instance closes at −6,684,939 with a 7,034,683-byte proof export after partitioning the checks. [Published inputs and offline replay](../evidence/min-cost-flow-certificates/README.md)
 
+The same flow lower bound checks infeasibility after costs are set to zero. Both kernels certify two published cut cases and a signed in-house case where all singleton bounds pass. An existing Hall witness transfers to a flow cut with the same deficit. [Cut proofs and replay](../evidence/min-cost-flow-cuts/README.md)
+
 ## From a research question to a publication
 
 For a computer science research candidate, state the exact problem and proposed advance before investing in a proof. Search current papers, preprints, and references for equivalent formulations and the closest result. Record the search date, sources, assumptions, and best known bound. Use an existing solution as a reproduction exercise when it can strengthen the harness. Label an original benchmark as a constructed instance.

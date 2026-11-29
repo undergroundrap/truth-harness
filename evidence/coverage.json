@@ -39,8 +39,8 @@
       "problem_type": "Assignment infeasibility",
       "kinds": ["kernel-replay", "exact-replay"],
       "scope": "A submitted Hall-deficient row set with its neighbor set recomputed from the allowed edges.",
-      "evidence": ["docs/EXACT_ASSIGNMENT_CERTIFICATES.md"],
-      "gap": "A witness path for infeasibility when the model has shared route capacities."
+      "evidence": ["docs/EXACT_ASSIGNMENT_CERTIFICATES.md", "evidence/min-cost-flow-cuts/README.md"],
+      "gap": "A formal byte-to-model bridge from an assignment input to its flow encoding."
     },
     {
       "id": "cs.routing.independent-assignment",
@@ -64,7 +64,15 @@
       "kinds": ["kernel-replay", "engine-replay", "gap"],
       "scope": "Both kernels check an attaining flow and a universal integer lower bound given a potential certificate. The typed model supports cycles, parallel arcs and signed bounds, with checked instances through 501 arcs.",
       "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md"],
-      "gap": "Formal input parser equivalence, infeasible instances and performance at larger scales."
+      "gap": "Formal input parser equivalence and performance at larger scales."
+    },
+    {
+      "id": "cs.flow.infeasibility",
+      "problem_type": "Signed capacity cuts for integral flow infeasibility",
+      "kinds": ["kernel-replay", "exact-replay", "gap"],
+      "scope": "A submitted vertex subset produces a lower or upper cut contradiction with the original bounds and balances. The same certificate form accepts a translated Hall witness.",
+      "evidence": ["evidence/min-cost-flow-cuts/README.md"],
+      "gap": "Automatic cut discovery on large inputs and a formal input parser."
     },
     {
       "id": "cs.routing.fixed-pairs",
@@ -414,6 +422,65 @@
           }
         }
       }
+    },
+    {
+      "id": "min-cost-flow-cuts-public",
+      "title": "Published flow infeasibility instances",
+      "entries": "published",
+      "external_benchmarks": true,
+      "cases": {
+        "example_01": {
+          "family": "cs.flow.infeasibility",
+          "outcome": "Both kernels prove that an isolated supply vertex cannot satisfy its positive balance. Its self-loop leaves that balance unchanged",
+          "tally": {
+            "source": "evidence/min-cost-flow-cuts/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/published/0/id": "example_01",
+              "/published/0/gap": "1",
+              "/published/0/kernel/status": "accepted"
+            }
+          }
+        },
+        "example_02": {
+          "family": "cs.flow.infeasibility",
+          "outcome": "Both kernels prove that nonzero total balance is impossible using the full vertex set as a cut",
+          "tally": {
+            "source": "evidence/min-cost-flow-cuts/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/published/1/id": "example_02",
+              "/published/1/gap": "1",
+              "/published/1/kernel/status": "accepted"
+            }
+          }
+        }
+      },
+      "source": "evidence/min-cost-flow-cuts/scored.json"
+    },
+    {
+      "id": "min-cost-flow-cuts-in-house",
+      "title": "Signed lower bounds across grouped cuts",
+      "entries": "in_house",
+      "cases": {
+        "signed-lower-cut": {
+          "family": "cs.flow.infeasibility",
+          "outcome": "Both kernels prove a unit two-vertex deficit. Every singleton bound passes. A feasible capacity edit fails the old cut and has verified optimum thirteen",
+          "tally": {
+            "source": "evidence/min-cost-flow-cuts/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/in_house/0/id": "signed-lower-cut",
+              "/in_house/0/gap": "1",
+              "/in_house/0/kernel/status": "accepted",
+              "/controls/singleton_violations": 0,
+              "/controls/feasible_edit_optimum/kernel/status": "accepted",
+              "/controls/assignment_hall_bridge/gap": "1"
+            }
+          }
+        }
+      },
+      "source": "evidence/min-cost-flow-cuts/scored.json"
     },
     {
       "id": "assignment-transfer",
