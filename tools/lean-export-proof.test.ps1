@@ -114,3 +114,22 @@ $ringArgs.Packet = Join-Path $work 'ring-proof-cut'
 Require-Rejection 'missing adjacent-lift dependency' 'Proof stage failed (compare,' {
   & $runner @ringArgs -Solution $cut
 }
+
+$ringArgs.Theorem = 'ring_schedule_cost_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-cost'
+$costChecked = & $runner @ringArgs -Solution $ringSolution
+$costReplayed = & $runner @ringArgs -Replay
+if (($costChecked | ConvertFrom-Json).trust -cne 'proved' -or $costChecked -cne $costReplayed) {
+  throw 'The ring cost theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS ring cost lower bound and identical offline replay'
+
+$cutCostSource = [regex]::Replace($ringSource,
+  '(?ms)^(theorem requires_ring_deviation\b.*? := by\n).*?(?=^private theorem summed_floor\b)',
+  '${1}  sorry' + "`n`n")
+if ($cutCostSource -ceq $ringSource) { throw 'The ring deviation proof was left intact in the control.' }
+$cutCost = Fixture 'ring-cost-cut' $cutCostSource
+$ringArgs.Packet = Join-Path $work 'ring-cost-cut'
+Require-Rejection 'missing ring deviation dependency' 'Proof stage failed (compare,' {
+  & $runner @ringArgs -Solution $cutCost
+}

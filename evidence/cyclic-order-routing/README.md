@@ -4,6 +4,8 @@ This in-house case routes four labeled pairs through eleven layers of six ring p
 
 Any individual pair can reach its target using at most five forward moves and then stays, so its minimum is 10. Four disjoint routes using only unit arcs preserve cyclic order, even through the vacancies. The swap therefore requires the cost-3 arc, giving a lower bound of 42. The upper witness attains 42 by using the reverse arc while the adjacent route advances and the other two stay. The ring no-overtaking principle has established uses in exclusion models. This packet applies it to a constructed routing case. [Related ring model](https://arxiv.org/abs/0905.2795) · [Invariant and scope](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md)
 
+Lean and NanoDa independently checked the general argument that a forced deviation adds at least one surcharge above the summed transition floors. The binding from the serialized routing query to the theorem's assumptions remains open. [Theorem and replay](../../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-cost-bound) · [Recorded acceptance receipt](kernel-cost-receipt.json)
+
 ```truth-harness
 expect: exact-computed
 compute 4 * 10 + (3 - 1)

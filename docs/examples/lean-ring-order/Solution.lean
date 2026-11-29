@@ -88,3 +88,61 @@ theorem requires_ring_deviation {count : Nat} (width : Int) (length : Nat)
       simpa [steps, stay] using advance
   · intro t _ i
     by_cases stay : positions (t + 1) i = positions t i % width <;> simp [steps, stay, UnitStep]
+
+-- The full sum pays every floor and can carry the surplus of any one entry.
+private theorem summed_floor {n : Nat} (paid base : Fin n → Int)
+    (covered : ∀ i, base i ≤ paid i) :
+    (List.ofFn base).sum ≤ (List.ofFn paid).sum ∧
+      ∀ i, (List.ofFn base).sum + (paid i - base i) ≤ (List.ofFn paid).sum := by
+  induction n with
+  | zero => exact ⟨by simp, fun i => Fin.elim0 i⟩
+  | succ n previous =>
+    obtain ⟨tailFloor, tailExtra⟩ := previous (fun i => paid i.succ)
+      (fun i => base i.succ) (fun i => covered i.succ)
+    have headFloor := covered 0
+    simp only [List.ofFn_succ, List.sum_cons]
+    refine ⟨by omega, ?_⟩
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · omega
+    · have extra := tailExtra j
+      omega
+
+private theorem sum_constant (count : Nat) (value : Int) :
+    (List.ofFn (fun (_ : Fin count) => value)).sum = (count : Int) * value := by
+  induction count with
+  | zero => simp
+  | succ n previous => simp [List.ofFn_succ, previous, Int.add_mul, Int.add_comm]
+
+def ringScheduleCost {count length : Nat} (cost : Fin length → Fin count → Int) : Int :=
+  (List.ofFn fun t => (List.ofFn (cost t)).sum).sum
+
+def ringCostFloor {length : Nat} (count : Nat) (floor : Fin length → Int) : Int :=
+  (List.ofFn fun t => (count : Int) * floor t).sum
+
+theorem ring_schedule_cost_lower_bound {count length : Nat} (width : Int)
+    (positions : Nat → Fin count → Int) (cost : Fin length → Fin count → Int)
+    (floor : Fin length → Int) (surcharge : Int)
+    (initial : RingOrder width (positions 0))
+    (disjoint : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (changed : ¬ RingOrder width (positions length))
+    (coversFloor : ∀ t i, floor t ≤ cost t i)
+    (coversDeviation : ∀ t i,
+      positions (t.val + 1) i ≠ positions t.val i % width →
+      positions (t.val + 1) i ≠ (positions t.val i + 1) % width →
+      floor t + surcharge ≤ cost t i) :
+    ringCostFloor count floor + surcharge ≤ ringScheduleCost cost := by
+  obtain ⟨t, inRange, i, notStay, notAdvance⟩ :=
+    requires_ring_deviation width length positions initial disjoint changed
+  let step : Fin length := ⟨t, inRange⟩
+  have rows (s : Fin length) :=
+    summed_floor (cost s) (fun _ => floor s) (coversFloor s)
+  have floors (s : Fin length) : (count : Int) * floor s ≤ (List.ofFn (cost s)).sum := by
+    simpa only [sum_constant] using (rows s).1
+  have rowExtra := (rows step).2 i
+  rw [sum_constant] at rowExtra
+  have deviation := coversDeviation step i notStay notAdvance
+  have scheduleExtra := (summed_floor (fun s => (List.ofFn (cost s)).sum)
+    (fun s => (count : Int) * floor s) floors).2 step
+  unfold ringCostFloor ringScheduleCost
+  omega
