@@ -145,3 +145,9 @@ Append the `LeftChallenge.lean.inc` and `LeftSolution.lean.inc` fragments to rep
 For weighted automata of combined dimension `n`, disagreement implies a word of length below `n`. The same limit applies to the shortest cheapest word under nonnegative integer symbol prices, including zero. The [frozen 32-state example](../evidence/weighted-automata-horizon/README.md) first differs at length 31 and verifies minimal cost by a 31-row span.
 
 To replay `rational_shortest_nonzero_word_bound` or `rational_lex_cheapest_nonzero_word_bound`, assemble the base [automata files](examples/lean-weighted-automata-equivalence/) and the [minimization](../evidence/weighted-automata-minimization/) and [horizon](../evidence/weighted-automata-horizon/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and regression script give the exact steps.
+
+## Reuse weighted automata on labeled graph paths
+
+Construct one adjacency matrix per label, summing parallel-edge weights at each ordered vertex pair. Initial and final unit vectors select the path endpoints. The automata span checker can compare the full path profiles and verify cheapest distinctions. Reversing both graphs exchanges prefix and suffix work and can reduce certificate size. [Frozen graph transfer and holdout](../evidence/weighted-automata-labeled-dag/README.md)
+
+For the typed arguments, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) with the [minimization](../evidence/weighted-automata-minimization/) fragments followed by the path or reversal fragments. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and full regression script show the exact invocation.

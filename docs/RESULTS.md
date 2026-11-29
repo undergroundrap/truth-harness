@@ -44,6 +44,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Reachable observation projection](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bound-the-extra-states-from-bounded-output) | An invertible Hankel minor yields an onto rational projection that commutes with all shifts on reachable linear combinations. |
 | [Rational word-series inverse](WEIGHTED_AUTOMATA_EQUIVALENCE.md#check-reciprocals-of-word-expressions) | Both kernels verify both inverse identities under a nonzero empty coefficient. |
 | [Finite weighted witness horizon](WEIGHTED_AUTOMATA_EQUIVALENCE.md#check-when-a-distinguishing-word-must-exist) | Both kernels bound the length of a shortest nonzero word and a shortest cheapest one by independence of prefix rows. |
+| [Labeled graph path series](WEIGHTED_AUTOMATA_EQUIVALENCE.md#reuse-weighted-automata-on-labeled-graph-paths) | Both kernels verify adjacency aggregation and reversal of word semantics. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -88,6 +89,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Bounded-output shift trace | Output boundedness closes the six-phase gap at **6** and the decaying unary and multiletter holdouts at **7**. The amplifying control rejects the stronger rule. [Proof argument and exact replay](../evidence/weighted-automata-bounded-trace/README.md) |
 | Formal rational reciprocals | An exact all-word span certifies reversal of factor order and rejects a zero constant. The wrong order produces a checked `ab` distinction. [Exact cases, oracle and receipts](../evidence/weighted-automata-inverse/README.md) |
 | Tight finite witness horizon | The length-31 certificate covers more than **2.1 billion** shorter words with a 31-row span. [Frozen full-width case and controls](../evidence/weighted-automata-horizon/README.md) |
+| Labeled DAG path profiles | The exact automata checker compares two different graph layouts. Reversing the first pair cuts equality certificate size from **4,286** to **2,606** bytes. An edited edge first distinguishes at cost **10**. [Graph transfer and holdout](../evidence/weighted-automata-labeled-dag/README.md) |
 
 ## What agents demonstrated
 

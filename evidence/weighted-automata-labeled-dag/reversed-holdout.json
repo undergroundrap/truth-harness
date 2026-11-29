@@ -1,0 +1,42 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "layered-network-reversed-span-holdout",
+  "generator": "Use the frozen layered graph generator with these weights and synchronize the two networks by reversing every arc and exchanging their endpoints.",
+  "weights": [
+    "37",
+    "103",
+    "5",
+    "71",
+    "41",
+    "1009",
+    "2",
+    "53"
+  ],
+  "switch_stage": 4,
+  "expected": {
+    "forward_basis_rows": 12,
+    "reversed_basis_rows": 9,
+    "min_cost": "10",
+    "original_witness": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "reversed_witness": [
+      "a",
+      "a",
+      "a",
+      "b",
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "certificate_comparison": "reversed_smaller"
+  }
+}
