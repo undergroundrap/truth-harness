@@ -20,7 +20,7 @@ The proof carries over the checked adjacent-lift lemma. It applies the lemma to 
 
 The cost theorem uses the deviation forced by the change in order. It assumes every move pays at least its transition floor and every deviation pays at least that floor plus the surcharge. It proves that the sum of all actual move costs is at least the sum of the floors for every pair plus one surcharge. The argument allows signed integer costs. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/cyclic-order-routing/kernel-cost-receipt.json)
 
-The executable checker obtains the floors and the surcharge from the input arcs. A formal binding still needs to show that its parsed paths, arc costs, and computed endpoint orders satisfy the theorem's assumptions.
+The executable checker obtains the floors and the surcharge from the input arcs. The formal binding from parsed paths and arc charges to the schedule assumptions remains open.
 
 Build the [pinned Lean image](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof), then run the following commands from the repository root in PowerShell.
 
@@ -31,7 +31,22 @@ $packet = '.truth-harness/proofs/ring-cost-example'
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_schedule_cost_lower_bound -Packet $packet
 ```
 
-Both commands run offline and require acceptance from Lean and NanoDa. The acceptance suite, `./tools/lean-export-proof.test.ps1`, replays both statements. It checks that replacing the adjacent-lift proof causes the order theorem to fail and replacing the deviation proof causes the cost theorem to fail.
+Both commands run offline and require acceptance from Lean and NanoDa. The acceptance suite, `./tools/lean-export-proof.test.ps1`, also checks that replacing the adjacent-lift proof causes the order theorem to fail and replacing the deviation proof causes the cost theorem to fail.
+
+## Kernel replay of the endpoint test
+
+The checker sorts endpoint labels by their forward offset from label zero, computed as `(position - anchor + width) % width`. Parsed endpoint positions are distinct and lie in `[0, width)`. The sort-and-rotate regression check compares the two order calculations on all 805 supported endpoint tuples. [Checker](../tools/cyclic-order-routing-bound.mjs) · [Regression check](../tools/cyclic-order-routing-bound.test.js)
+
+Lean and NanoDa check the mathematical criterion for those sorted label arrays. Given two different arrays that start at label zero, cover all labels, and increase strictly by offset, relabeling both endpoints in the source array order gives valid source lifts and rules out target lifts in the same order. The proof uses the uniqueness of a strictly sorted enumeration and applies to any positive integer width. JavaScript parsing and sorting run through the exact checker and its tests. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/cyclic-order-routing/kernel-endpoint-receipt.json)
+
+Using the same pinned Lean image, run the endpoint check and replay from the repository root.
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-endpoint-example'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem relabeled_ring_endpoint_change -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem relabeled_ring_endpoint_change -Packet $packet
+```
 
 ## Replay
 

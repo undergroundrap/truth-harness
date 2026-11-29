@@ -133,3 +133,12 @@ $ringArgs.Packet = Join-Path $work 'ring-cost-cut'
 Require-Rejection 'missing ring deviation dependency' 'Proof stage failed (compare,' {
   & $runner @ringArgs -Solution $cutCost
 }
+
+$ringArgs.Theorem = 'relabeled_ring_endpoint_change'
+$ringArgs.Packet = Join-Path $work 'ring-endpoint-order'
+$endpointChecked = & $runner @ringArgs -Solution $ringSolution
+$endpointReplayed = & $runner @ringArgs -Replay
+if (($endpointChecked | ConvertFrom-Json).trust -cne 'proved' -or $endpointChecked -cne $endpointReplayed) {
+  throw 'The ring endpoint theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS sorted ring endpoints and identical offline replay'

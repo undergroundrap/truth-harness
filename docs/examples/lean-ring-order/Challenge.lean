@@ -37,3 +37,26 @@ theorem ring_schedule_cost_lower_bound {count length : Nat} (width : Int)
       floor t + surcharge ≤ cost t i) :
     ringCostFloor count floor + surcharge ≤ ringScheduleCost cost := by
   sorry
+
+def forwardOffset (width anchor position : Int) : Int :=
+  (position - anchor + width) % width
+
+def SortedRingLabels {count : Nat} (width : Int) (positions : Fin (count + 1) → Int)
+    (order : Fin (count + 1) → Fin (count + 1)) : Prop :=
+  order 0 = 0 ∧ (∀ label, ∃ i, order i = label) ∧
+    ∀ i j, i.val < j.val →
+      forwardOffset width (positions 0) (positions (order i)) <
+        forwardOffset width (positions 0) (positions (order j))
+
+theorem relabeled_ring_endpoint_change {count : Nat} (width : Int)
+    (sources targets : Fin (count + 1) → Int)
+    (sourceOrder targetOrder : Fin (count + 1) → Fin (count + 1))
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ sources i ∧ sources i < width)
+    (targetRange : ∀ i, 0 ≤ targets i ∧ targets i < width)
+    (sourceSorted : SortedRingLabels width sources sourceOrder)
+    (targetSorted : SortedRingLabels width targets targetOrder)
+    (different : sourceOrder ≠ targetOrder) :
+    RingOrder width (fun i => sources (sourceOrder i)) ∧
+      ¬ RingOrder width (fun i => targets (sourceOrder i)) := by
+  sorry
