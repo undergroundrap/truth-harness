@@ -5,6 +5,20 @@ The [results guide](../docs/RESULTS.md) explains how to review a proof or reprod
 
 This page is generated from [coverage.json](coverage.json). To update it, run `node tools/evidence-coverage.mjs --write` from the checkout.
 
+## Solved-problem tally
+
+**Ocean Bennett / Truth Harness · 15 distinct published problems solved**
+
+The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
+Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
+
+| Source | Count |
+| --- | ---: |
+| Public math probes | 7 |
+| Published synthetic experiment cases | 8 |
+
+The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
+
 ## Evidence key
 
 - **`kernel-replay`** A fixed, separately specified theorem has a Lean and NanoDa replay route. The claim is limited to the formal statement.
@@ -47,82 +61,82 @@ The source collections own the problem statements, scope and provenance. Agent v
 
 [Source collection](../packages/benchmarks/catalog/public-math-problem-catalog.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `public-math/project-euler-001` | `finite-combinatorics` | solved-by-local-receipt |
-| `public-math/project-euler-002` | `finite-recurrence` | solved-by-local-receipt |
-| `public-math/project-euler-006` | `finite-summation` | solved-by-local-receipt |
-| `public-math/project-euler-048` | `modular-arithmetic` | solved-by-local-receipt |
-| `public-math/project-euler-053` | `bounded-inequality` | solved-by-local-receipt |
-| `public-math/wikipedia-binomial-square-identity` | `symbolic-polynomial` | solved-by-local-receipt |
-| `public-math/wikipedia-pythagorean-trig-identity` | `symbolic-trigonometry` | solved-by-local-receipt |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `public-math/project-euler-001` | `finite-combinatorics` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-problem-probes.json) |
+| `public-math/project-euler-002` | `finite-recurrence` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-problem-probes.json) |
+| `public-math/project-euler-006` | `finite-summation` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-problem-probes.json) |
+| `public-math/project-euler-048` | `modular-arithmetic` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-problem-probes.json) |
+| `public-math/project-euler-053` | `bounded-inequality` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-problem-probes.json) |
+| `public-math/wikipedia-binomial-square-identity` | `symbolic-polynomial` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-symbolic-probes.json) |
+| `public-math/wikipedia-pythagorean-trig-identity` | `symbolic-trigonometry` | solved-by-local-receipt | [Counted](../packages/benchmarks/suites/public-symbolic-probes.json) |
 
 ### Millennium stress cases
 
 [Source collection](../packages/benchmarks/catalog/millennium-stress-test-catalog.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `millennium/millennium-riemann-hypothesis` | `analytic-number-theory` | unsupported-adapter-gap |
-| `millennium/millennium-p-vs-np` | `computational-complexity` | unsupported-adapter-gap |
-| `millennium/millennium-navier-stokes` | `partial-differential-equations` | unsupported-adapter-gap |
-| `millennium/millennium-birch-swinnerton-dyer` | `arithmetic-geometry` | unsupported-adapter-gap |
-| `millennium/millennium-hodge-conjecture` | `algebraic-geometry` | unsupported-adapter-gap |
-| `millennium/millennium-yang-mills-mass-gap` | `mathematical-physics` | unsupported-adapter-gap |
-| `millennium/millennium-poincare-conjecture` | `geometric-topology-known-solved` | external-review-needed |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `millennium/millennium-riemann-hypothesis` | `analytic-number-theory` | unsupported-adapter-gap | — |
+| `millennium/millennium-p-vs-np` | `computational-complexity` | unsupported-adapter-gap | — |
+| `millennium/millennium-navier-stokes` | `partial-differential-equations` | unsupported-adapter-gap | — |
+| `millennium/millennium-birch-swinnerton-dyer` | `arithmetic-geometry` | unsupported-adapter-gap | — |
+| `millennium/millennium-hodge-conjecture` | `algebraic-geometry` | unsupported-adapter-gap | — |
+| `millennium/millennium-yang-mills-mass-gap` | `mathematical-physics` | unsupported-adapter-gap | — |
+| `millennium/millennium-poincare-conjecture` | `geometric-topology-known-solved` | external-review-needed | — |
 
 ### Held-out shortest paths into assignment
 
 [Source collection](../evidence/assignment-transfer/suite.json) · [Replay results](../evidence/assignment-transfer/scored-replay.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `assignment-transfer/relay` | `cs.routing.independent-assignment` | Optimum replayed in both arms |
-| `assignment-transfer/proposal` | `cs.routing.independent-assignment` | False optimum refuted in both arms |
-| `assignment-transfer/crossing` | `cs.routing.capacitated-flow` | Relaxation gap replayed in both arms |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `assignment-transfer/relay` | `cs.routing.independent-assignment` | Optimum replayed in both arms | [Counted](../evidence/assignment-transfer/scored-replay.json) |
+| `assignment-transfer/proposal` | `cs.routing.independent-assignment` | False optimum refuted in both arms | [Counted](../evidence/assignment-transfer/scored-replay.json) |
+| `assignment-transfer/crossing` | `cs.routing.capacitated-flow` | Relaxation gap replayed in both arms | [Counted](../evidence/assignment-transfer/scored-replay.json) |
 
 ### Held-out routing into min-cost flow
 
 [Source collection](../evidence/capacitated-routing/suite.json) · [Replay results](../evidence/capacitated-routing/scored.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `capacitated-routing/canal` | `cs.routing.capacitated-flow` | Both arms replayed both optima using one potential vector |
-| `capacitated-routing/depot` | `cs.routing.fixed-pairs` | Control replayed both optima. Catalog chose an inapplicable verifier |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `capacitated-routing/canal` | `cs.routing.capacitated-flow` | Both arms replayed both optima using one potential vector | [Counted](../evidence/capacitated-routing/scored.json) |
+| `capacitated-routing/depot` | `cs.routing.fixed-pairs` | Control replayed both optima. Catalog chose an inapplicable verifier | [Counted](../evidence/capacitated-routing/scored.json) |
 
 ### Claim-bound fixed-routing composition
 
 [Source collection](../evidence/fixed-routing-composition/suite.json) · [Replay results](../evidence/fixed-routing-composition/scored.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `fixed-routing-composition/switchyard-tight` | `cs.routing.fixed-pairs` | Independent bounds meet at 6, establishing the fixed optimum |
-| `fixed-routing-composition/switchyard-gap` | `cs.routing.fixed-pairs` | Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7 |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `fixed-routing-composition/switchyard-tight` | `cs.routing.fixed-pairs` | Independent bounds meet at 6, establishing the fixed optimum | [Counted](../evidence/fixed-routing-composition/scored.json) |
+| `fixed-routing-composition/switchyard-gap` | `cs.routing.fixed-pairs` | Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7, then a bottleneck replay certifies 7 | [Counted](../evidence/bottleneck-routing/scored.json) |
 
 ### Source-specific bottleneck routing
 
 [Source collection](../evidence/bottleneck-routing/suite.json) · [Replay results](../evidence/bottleneck-routing/scored.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `bottleneck-routing/switchyard-bottleneck` | `cs.routing.fixed-pairs` | Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `bottleneck-routing/switchyard-bottleneck` | `cs.routing.fixed-pairs` | Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound | Continuation of `fixed-routing-composition/switchyard-gap` |
 
 ### Interacting routing bottlenecks
 
 [Source collection](../evidence/interacting-bottlenecks/suite.json) · [Replay results](../evidence/interacting-bottlenecks/scored.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `interacting-bottlenecks/double-gate` | `cs.routing.fixed-pairs` | Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `interacting-bottlenecks/double-gate` | `cs.routing.fixed-pairs` | Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end | [Counted](../evidence/interacting-bottlenecks/scored.json) |
 
 ### Flow continuation claims
 
 [Source collection](../evidence/capacitated-routing/lineage.json) · [Replay results](../evidence/capacitated-routing/resume-scored.json)
 
-| Problem key | Type | Recorded outcome |
-| --- | --- | --- |
-| `flow-lineage/canal-capacity-1` | `cs.routing.capacitated-flow` | Original optimum replayed |
-| `flow-lineage/canal-capacity-2` | `cs.routing.capacitated-flow` | Changed optimum replayed with the original potentials |
-| `flow-lineage/canal-capacity-3-inherited-bound` | `cs.routing.capacitated-flow` | Inherited lower bound was valid and loose |
-| `flow-lineage/canal-capacity-3` | `cs.routing.capacitated-flow` | Fresh agent reused the flow and replayed a new certificate |
-| `flow-lineage/depot-fixed-pair-gap` | `cs.routing.fixed-pairs` | Fixed and interchangeable minima differ in the checked instance |
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `flow-lineage/canal-capacity-1` | `cs.routing.capacitated-flow` | Original optimum replayed | Continuation of `capacitated-routing/canal` |
+| `flow-lineage/canal-capacity-2` | `cs.routing.capacitated-flow` | Changed optimum replayed with the original potentials | Continuation of `capacitated-routing/canal` |
+| `flow-lineage/canal-capacity-3-inherited-bound` | `cs.routing.capacitated-flow` | Inherited lower bound was valid and loose | Continuation of `capacitated-routing/canal` |
+| `flow-lineage/canal-capacity-3` | `cs.routing.capacitated-flow` | Fresh agent reused the flow and replayed a new certificate | Continuation of `capacitated-routing/canal` |
+| `flow-lineage/depot-fixed-pair-gap` | `cs.routing.fixed-pairs` | Fixed and interchangeable minima differ in the checked instance | Continuation of `capacitated-routing/depot` |

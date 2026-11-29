@@ -29,17 +29,37 @@ function evidenceLink(path) {
   return link(path, cell(title || fallback));
 }
 
+function checkedTallySource({ source, checks }, fallback, key) {
+  const path = source ?? fallback;
+  const record = read(path);
+  if (!checks || !Object.keys(checks).length) throw new Error(`Missing tally checks for ${key}`);
+  for (const [pointer, expected] of Object.entries(checks)) {
+    if (!pointer.startsWith("/") || !["string", "number", "boolean"].includes(typeof expected)) {
+      throw new Error(`Invalid tally check for ${key}`);
+    }
+    let actual = record;
+    for (const segment of pointer.slice(1).split("/")) {
+      const field = segment.replaceAll("~1", "/").replaceAll("~0", "~");
+      actual = actual != null && Object.hasOwn(actual, field) ? actual[field] : undefined;
+    }
+    if (actual !== expected) throw new Error(`Tally evidence no longer matches ${key} at ${path}#${pointer}`);
+  }
+  return path;
+}
+
 function render() {
   const index = read(indexPath);
   if (index.schema_version !== "truth-harness.public-problem-coverage.v0") throw new Error("Unknown coverage index version");
   const { evidence_kinds, families, problem_collections } = index;
   const familyIds = new Set();
   const collectionIds = new Set();
-  const lines = [
+  const header = [
     "# Problem coverage and gaps", "",
     "This page groups public evidence by problem type and lists the stable IDs from the linked catalogs and trial packets.",
     "The [results guide](../docs/RESULTS.md) explains how to review a proof or reproduce a result.", "",
     "This page is generated from [coverage.json](coverage.json). To update it, run `node tools/evidence-coverage.mjs --write` from the checkout.", "",
+  ];
+  const lines = [
     "## Evidence key", "",
     ...Object.entries(evidence_kinds).map(([kind, meaning]) => `- **\`${kind}\`** ${meaning}`), "",
     "## Problem families", "",
@@ -61,9 +81,13 @@ function render() {
 
   lines.push("", "## Public problem IDs", "",
     "The source collections own the problem statements, scope and provenance. Agent verdicts refer to the published runs.");
+  const counted = new Set();
+  const continuations = [];
+  let catalogCount = 0;
   for (const group of problem_collections) {
-    const { id, title, source, entries, cases, replay } = group;
+    const { id, title, source, entries, cases, replay, tally_catalog } = group;
     if (!/^[a-z0-9-]+$/u.test(id) || collectionIds.has(id)) throw new Error(`Invalid or duplicate collection ID ${id}`);
+    if (tally_catalog && (cases || entries !== "problems")) throw new Error(`Expected a benchmark catalog for ${id}`);
     collectionIds.add(id);
     const problems = read(source)[entries];
     if (!Array.isArray(problems) || !problems.length) throw new Error(`Missing entries for ${id}`);
@@ -73,16 +97,50 @@ function render() {
       throw new Error(`Case map does not match the frozen entries for ${id}`);
     }
     lines.push("", `### ${title}`, "", `${link(source, "Source collection")}${replay ? ` · ${link(replay, "Replay results")}` : ""}`, "",
-      "| Problem key | Type | Recorded outcome |", "| --- | --- | --- |");
+      "| Problem key | Type | Recorded outcome | Tally |", "| --- | --- | --- | --- |");
     for (const problem of problems) {
+      const key = `${id}/${problem.id}`;
       const current = cases ? cases[problem.id] : { family: problem.domain, outcome: problem.status };
       if (!current.family || !current.outcome || (cases && !familyIds.has(current.family))) {
-        throw new Error(`No type or outcome for ${id}/${problem.id}`);
+        throw new Error(`No type or outcome for ${key}`);
       }
-      lines.push(`| \`${id}/${problem.id}\` | \`${current.family}\` | ${cell(current.outcome)} |`);
+      let tally = "";
+      if (tally_catalog && problem.status === "solved-by-local-receipt") {
+        const tasks = read(problem.suitePath).tasks;
+        if (!problem.suiteTaskIds?.length || problem.suiteTaskIds.some(task => !tasks.some(entry => entry.id === task))) {
+          throw new Error(`Missing replay tasks for ${key}`);
+        }
+        counted.add(key);
+        catalogCount++;
+        tally = link(problem.suitePath, "Counted");
+      }
+      if (current.tally) {
+        if (current.continuation_of) throw new Error(`A continuation cannot earn a second tally for ${key}`);
+        const evidence = checkedTallySource(current.tally, replay, key);
+        counted.add(key);
+        tally = link(evidence, "Counted");
+      }
+      if (current.continuation_of) {
+        continuations.push([key,current.continuation_of]);
+        tally = `Continuation of \`${current.continuation_of}\``;
+      }
+      lines.push(`| \`${key}\` | \`${current.family}\` | ${cell(current.outcome)} | ${tally || "—"} |`);
     }
   }
-  return `${lines.join("\n")}\n`;
+  for (const [key, target] of continuations) {
+    if (!counted.has(target)) throw new Error(`Continuation ${key} must point to a counted problem`);
+  }
+  const tally = [
+    "## Solved-problem tally", "",
+    `**Ocean Bennett / Truth Harness · ${counted.size} distinct published problem${counted.size === 1 ? "" : "s"} solved**`, "",
+    "The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.",
+    "Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.", "",
+    "| Source | Count |", "| --- | ---: |",
+    `| Public math probes | ${catalogCount} |`,
+    `| Published synthetic experiment cases | ${counted.size - catalogCount} |`, "",
+    "The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.", "",
+  ];
+  return `${[...header,...tally,...lines].join("\n")}\n`;
 }
 
 const expected = render();

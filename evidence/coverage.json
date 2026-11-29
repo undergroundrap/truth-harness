@@ -168,7 +168,8 @@
       "id": "public-math",
       "title": "Public math probes",
       "source": "packages/benchmarks/catalog/public-math-problem-catalog.json",
-      "entries": "problems"
+      "entries": "problems",
+      "tally_catalog": true
     },
     {
       "id": "millennium",
@@ -183,9 +184,12 @@
       "entries": "cases",
       "replay": "evidence/assignment-transfer/scored-replay.json",
       "cases": {
-        "relay": { "family": "cs.routing.independent-assignment", "outcome": "Optimum replayed in both arms" },
-        "proposal": { "family": "cs.routing.independent-assignment", "outcome": "False optimum refuted in both arms" },
-        "crossing": { "family": "cs.routing.capacitated-flow", "outcome": "Relaxation gap replayed in both arms" }
+        "relay": { "family": "cs.routing.independent-assignment", "outcome": "Optimum replayed in both arms",
+          "tally": { "checks": {"/trials/0/case":"relay","/trials/0/accepted":true,"/trials/0/correctness":1} } },
+        "proposal": { "family": "cs.routing.independent-assignment", "outcome": "False optimum refuted in both arms",
+          "tally": { "checks": {"/trials/2/case":"proposal","/trials/2/accepted":true,"/trials/2/correctness":1} } },
+        "crossing": { "family": "cs.routing.capacitated-flow", "outcome": "Relaxation gap replayed in both arms",
+          "tally": { "checks": {"/trials/4/case":"crossing","/trials/4/accepted":true,"/trials/4/correctness":1} } }
       }
     },
     {
@@ -195,8 +199,10 @@
       "entries": "cases",
       "replay": "evidence/capacitated-routing/scored.json",
       "cases": {
-        "canal": { "family": "cs.routing.capacitated-flow", "outcome": "Both arms replayed both optima using one potential vector" },
-        "depot": { "family": "cs.routing.fixed-pairs", "outcome": "Control replayed both optima. Catalog chose an inapplicable verifier" }
+        "canal": { "family": "cs.routing.capacitated-flow", "outcome": "Both arms replayed both optima using one potential vector",
+          "tally": { "checks": {"/results/0/case":"canal","/results/0/accepted":true,"/results/0/correctness":2} } },
+        "depot": { "family": "cs.routing.fixed-pairs", "outcome": "Control replayed both optima. Catalog chose an inapplicable verifier",
+          "tally": { "checks": {"/results/2/case":"depot","/results/2/accepted":true,"/results/2/correctness":2} } }
       }
     },
     {
@@ -206,8 +212,12 @@
       "entries": "cases",
       "replay": "evidence/fixed-routing-composition/scored.json",
       "cases": {
-        "switchyard-tight": { "family": "cs.routing.fixed-pairs", "outcome": "Independent bounds meet at 6, establishing the fixed optimum" },
-        "switchyard-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7" }
+        "switchyard-tight": { "family": "cs.routing.fixed-pairs", "outcome": "Independent bounds meet at 6, establishing the fixed optimum",
+          "tally": { "checks": {"/results/0/id":"switchyard-tight","/results/0/joint/conclusion":"optimal","/results/0/joint/objective":"6"} } },
+        "switchyard-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7, then a bottleneck replay certifies 7",
+          "tally": { "source": "evidence/bottleneck-routing/scored.json", "checks": {
+            "/trials/agent-1/joint/claim/query_sha256":"f6c69d5b57ace97a6db4890db3b36697f040df547f86926ffe2420007acc5c30",
+            "/trials/agent-1/joint/conclusion":"optimal","/trials/agent-1/joint/objective":"7"} } }
       }
     },
     {
@@ -217,7 +227,8 @@
       "entries": "cases",
       "replay": "evidence/bottleneck-routing/scored.json",
       "cases": {
-        "switchyard-bottleneck": { "family": "cs.routing.fixed-pairs", "outcome": "Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound" }
+        "switchyard-bottleneck": { "family": "cs.routing.fixed-pairs", "outcome": "Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound",
+          "continuation_of": "fixed-routing-composition/switchyard-gap" }
       }
     },
     {
@@ -227,7 +238,8 @@
       "entries": "cases",
       "replay": "evidence/interacting-bottlenecks/scored.json",
       "cases": {
-        "double-gate": { "family": "cs.routing.fixed-pairs", "outcome": "Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end" }
+        "double-gate": { "family": "cs.routing.fixed-pairs", "outcome": "Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end",
+          "tally": { "checks": {"/trials/agent-2/score/closed":true,"/trials/agent-2/combined/conclusion":"optimal","/trials/agent-2/combined/objective":"22"} } }
       }
     },
     {
@@ -237,11 +249,11 @@
       "entries": "claims",
       "replay": "evidence/capacitated-routing/resume-scored.json",
       "cases": {
-        "canal-capacity-1": { "family": "cs.routing.capacitated-flow", "outcome": "Original optimum replayed" },
-        "canal-capacity-2": { "family": "cs.routing.capacitated-flow", "outcome": "Changed optimum replayed with the original potentials" },
-        "canal-capacity-3-inherited-bound": { "family": "cs.routing.capacitated-flow", "outcome": "Inherited lower bound was valid and loose" },
-        "canal-capacity-3": { "family": "cs.routing.capacitated-flow", "outcome": "Fresh agent reused the flow and replayed a new certificate" },
-        "depot-fixed-pair-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Fixed and interchangeable minima differ in the checked instance" }
+        "canal-capacity-1": { "family": "cs.routing.capacitated-flow", "outcome": "Original optimum replayed", "continuation_of": "capacitated-routing/canal" },
+        "canal-capacity-2": { "family": "cs.routing.capacitated-flow", "outcome": "Changed optimum replayed with the original potentials", "continuation_of": "capacitated-routing/canal" },
+        "canal-capacity-3-inherited-bound": { "family": "cs.routing.capacitated-flow", "outcome": "Inherited lower bound was valid and loose", "continuation_of": "capacitated-routing/canal" },
+        "canal-capacity-3": { "family": "cs.routing.capacitated-flow", "outcome": "Fresh agent reused the flow and replayed a new certificate", "continuation_of": "capacitated-routing/canal" },
+        "depot-fixed-pair-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Fixed and interchangeable minima differ in the checked instance", "continuation_of": "capacitated-routing/depot" }
       }
     }
   ]

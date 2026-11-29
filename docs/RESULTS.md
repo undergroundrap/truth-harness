@@ -36,6 +36,8 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 
 The [coverage key](../evidence/COVERAGE.md) lists stable problem-family IDs, evidence kinds, checked assumptions, and open gaps. It also lists IDs and outcomes from the [public math catalog](../packages/benchmarks/catalog/public-math-problem-catalog.json), [Millennium stress catalog](../packages/benchmarks/catalog/millennium-stress-test-catalog.json), and public trial packets. The [machine-readable index](../evidence/coverage.json) links to these sources for agents and other tools.
 
+The [Ocean Bennett / Truth Harness tally](../evidence/COVERAGE.md#solved-problem-tally) counts distinct published problems with checked answers or refutations. Each counted problem links to its evidence. Follow-up replays share the canonical problem key.
+
 ## Where evidence lives
 
 - `evidence/` holds public result packets with inputs, provenance, assumptions, dependency links, raw outputs, failures, and replay instructions. The [routing packets](../evidence/README.md) include the original preregistrations and saved receipts.
