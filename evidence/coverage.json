@@ -16,7 +16,7 @@
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
       "scope": "Check published networks over every binary input, replay the full 9-wire lower bound with an Isabelle-extracted checker, and check the full 4-wire optimum and multi-comparator prefix bounds with Lean, NanoDa, and RUP certificates.",
-      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md"],
+      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md"],
       "gap": "Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires."
     },
     {
@@ -362,7 +362,7 @@
         },
         "open-14-size-50": {
           "family": "cs.sorting.network-size",
-          "outcome": "Counterexamples exclude all 229551 scheduled deletion and single-replacement candidates. Both kernels rule out the fixed 47-comparator prefix with three more slots. Global existence remains open"
+          "outcome": "Cached and direct screens exclude all 506047500 scheduled two-replacement candidates after a deletion. Both kernels rule out the fixed 47-comparator prefix with three more slots. Global existence remains open"
         }
       }
     },
