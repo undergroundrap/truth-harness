@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "key": "sorting-network/published-9-size-lower-bound",
+  "status": "replayed",
+  "trust": "isabelle-extracted-checker",
+  "claim": { "wires": 9, "lowerBound": 25, "scope": "Every sorting network on nine wires" },
+  "source": { "repository": "https://github.com/jix/sortnetopt", "commit": "0b5d09c47446096f9e3a0812b35afc72b7f2a718", "paper": "https://arxiv.org/abs/2012.04400" },
+  "certificate": {
+    "steps": 12014,
+    "bytes": 1535264,
+    "sha256": "dac857a2615ef1339bc0561de1a0074c95d2b341109d08a0ee8a9460aa87fec2",
+    "gzipBytes": 547465,
+    "gzipSha256": "302eb3286ec581f4974fcfdf2e7fc434d22022e280134f9ef14cbaf011d5dfa6"
+  },
+  "solver": { "rustc": "1.89.0", "cargoLockSha256": "0912a48990bb2c0affdcd54dd6ea7388ef7cf8b6b0b56cd63b51edbbe62a0788", "cgroupPeakBytes": 43712512, "wallMillis": 15025 },
+  "replay": { "answer": "Just (9,25)", "ghcPackage": "9.0.2-4", "cgroupPeakBytes": 11730944, "wallMillis": 3298 },
+  "control": { "edit": "set the last step's lower bound to 26", "byteOffset": 1534694, "answer": "Nothing" },
+  "environment": { "network": "none", "memoryBytes": 1073741824, "cpus": 2, "pids": 64 }
+}

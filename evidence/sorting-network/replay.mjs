@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { prepareRupProof, sha256 } from "../../tools/rup-proof.mjs";
 import { checkSortingNetwork, prepareOneStepProof, selectOneStepInputs } from "../../tools/sorting-network-proof.mjs";
 import { searchDeletionNeighborhood } from "../../tools/sorting-network-search.mjs";
@@ -89,7 +90,18 @@ function replay() {
   }));
   const search = replaySearch();
   assert.deepEqual(search, JSON.parse(read("search-result.json")));
-  return { status: "replayed", constructions, recordedProofs, search, research: {
+  const recordedFullNine = JSON.parse(read("full-nine/receipt.json"));
+  assert.equal(recordedFullNine.key, nineLower.key);
+  assert.equal(recordedFullNine.claim.wires, nineLower.wires);
+  assert.equal(recordedFullNine.claim.lowerBound, nineLower.maxComparators + 1);
+  assert.equal(recordedFullNine.replay.answer, "Just (9,25)");
+  const gz = readFileSync(new URL("full-nine/proof.bin.gz", import.meta.url));
+  assert.equal(gz.length, recordedFullNine.certificate.gzipBytes);
+  assert.equal(sha256(gz), recordedFullNine.certificate.gzipSha256);
+  const certificate = gunzipSync(gz, { maxOutputLength: recordedFullNine.certificate.bytes });
+  assert.equal(certificate.length, recordedFullNine.certificate.bytes);
+  assert.equal(sha256(certificate), recordedFullNine.certificate.sha256);
+  return { status: "replayed", constructions, recordedProofs, recordedFullNine, search, research: {
     key: plan.target, status: search.solution ? "candidate" : "unresolved"
   } };
 }
