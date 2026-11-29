@@ -60,3 +60,16 @@ it("binds signed canonical bytes and rejects a whitespace variant in exact bindi
   expect(prepareBFlowProof(variant, cert).status).toBe("prepared");
   expect(() => prepareBFlowProof(variant, cert, { bindInput: true })).toThrow("canonical decimal rows");
 });
+
+it("prepares checked sparse updates and price lookups without changing the ordinary proof path", () => {
+  const proposal = JSON.stringify(certificate);
+  const ordinary = prepareBFlowProof(graph, proposal);
+  const sparse = prepareBFlowProof(graph, proposal, { sparseBalances: true, bindInput: true });
+  expect(sparse.balance_check).toBe("checked-arc-updates");
+  expect(sparse.checked_price_cache).toBe(true);
+  expect(sparse.canonical_input_bound).toBe(true);
+  expect(sparse.query_sha256).toBe(ordinary.query_sha256);
+  expect(sparse.solution_source).toContain("bflow_net_vector_sound winner");
+  expect(sparse.solution_source).toContain("bflow_lookup_floor prices cachedPrice");
+  expect(ordinary.solution_source).not.toContain("bflow_lookup_floor");
+});

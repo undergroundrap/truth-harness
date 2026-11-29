@@ -13,6 +13,8 @@ const hash = raw => createHash("sha256").update(raw).digest("hex");
 const modelPath = new URL("../docs/examples/lean-min-cost-flow/Model.lean", import.meta.url);
 const cutPath = new URL("../docs/examples/lean-min-cost-flow/Cut.lean", import.meta.url);
 const wirePath = new URL("../docs/examples/lean-min-cost-flow/Wire.lean", import.meta.url);
+const balancePath = new URL("../docs/examples/lean-min-cost-flow/Balance.lean", import.meta.url);
+const lookupPath = new URL("../docs/examples/lean-min-cost-flow/Lookup.lean", import.meta.url);
 const arcChunkSize = 16;
 const int = n => BigInt(n) < 0n ? `(${n})` : String(n);
 const list = items => `[${items.join(", ")}]`;
@@ -76,17 +78,22 @@ function readCertificate(raw, queryHash, { vertices, arcs }) {
   return certificate;
 }
 
-export function prepareBFlowProof(queryRaw, certificateRaw, { bindInput = false } = {}) {
+export function prepareBFlowProof(queryRaw, certificateRaw, {
+  bindInput = false, sparseBalances = false, checkedPriceCache = sparseBalances
+} = {}) {
   const query = parseBFlowProblem(queryRaw);
   const query_sha256 = hash(queryRaw);
   const certificate = readCertificate(certificateRaw, query_sha256, query);
   const { objective, flows, potentials, cut, direction } = certificate;
   const readModel = path => readFileSync(path, "utf8").replace(/\r\n/gu, "\n").trimEnd();
   const theorem = cut ? "library_checker_bflow_infeasible" : "library_checker_bflow_optimum";
-  const model = readModel(modelPath) + (cut ? "\n\n" + readModel(cutPath) : "");
+  if (cut && sparseBalances) throw new Error("Sparse balances apply to an attaining flow certificate");
+  if (checkedPriceCache && !sparseBalances) throw new Error("Checked price caching requires sparse balances");
+  const model = readModel(modelPath) + (cut ? "\n\n" + readModel(cutPath) : "") +
+    (sparseBalances ? "\n\n" + readModel(balancePath) : "") + (checkedPriceCache ? "\n\n" + readModel(lookupPath) : "");
   const { declarations, statement, before, proof, cutGap, claim } = cut
     ? chunkedCutProof(query, cut, direction, theorem)
-    : chunkedProof({ ...query, optimum: objective, flows, potentials, theorem });
+    : chunkedProof({ ...query, optimum: objective, flows, potentials, theorem, sparseBalances, checkedPriceCache });
   const common = model + "\n\n" + declarations + "\n";
   let challenge_source = common + statement + "  sorry\n";
   let solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") + before + "\n" + proof;
@@ -101,6 +108,8 @@ export function prepareBFlowProof(queryRaw, certificateRaw, { bindInput = false 
   return { status: "prepared", proof_checker_backed: false, theorem: exportedTheorem, query_sha256,
     ...(cut ? { claim: "infeasible", cut_gap: cutGap } : { objective }),
     ...(bindInput ? { canonical_input_bound: true } : {}),
+    ...(sparseBalances ? { balance_check: "checked-arc-updates" } : {}),
+    ...(checkedPriceCache ? { checked_price_cache: true } : {}),
     challenge_sha256: hash(challenge_source), solution_sha256: hash(solution_source), challenge_source, solution_source };
 }
 
@@ -109,13 +118,15 @@ const main = import.meta.main ?? (process.argv[1] &&
 if (main) {
   try {
     const args = process.argv.slice(2);
-    const bindInput = args[0] === "--bind-input";
-    if (bindInput) args.shift();
+    const bindInput = args.includes("--bind-input");
+    const sparseBalances = args.includes("--sparse-balances");
+    if (bindInput) args.splice(args.indexOf("--bind-input"), 1);
+    if (sparseBalances) args.splice(args.indexOf("--sparse-balances"), 1);
     if (args.length !== 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
-      throw new Error("Usage: min-cost-flow-proof.mjs [--bind-input] <query.in|-> <certificate.json|->");
+      throw new Error("Usage: min-cost-flow-proof.mjs [--bind-input] [--sparse-balances] <query.in|-> <certificate.json|->");
     }
     const [query, certificate] = await Promise.all(args.map(boundedInput));
-    console.log(JSON.stringify(prepareBFlowProof(query, certificate, { bindInput })));
+    console.log(JSON.stringify(prepareBFlowProof(query, certificate, { bindInput, sparseBalances })));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 2;
@@ -137,7 +148,7 @@ function chunkedGraph({ arcs, balances, vertices }) {
   return { declarations, chunks, names };
 }
 
-function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, theorem }) {
+function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, theorem, sparseBalances, checkedPriceCache }) {
   const graph = chunkedGraph({ arcs, balances, vertices });
   const { chunks, names } = graph;
   const declarations = graph.declarations + "def publishedOptimum : Int := " + int(optimum) + "\n";
@@ -151,10 +162,13 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
   const command = (prefix, suffix = []) => [...prefix, ...suffix].join(", ");
   const interval = "fun row => decide (row.1.lower ≤ row.2 ∧ row.2 ≤ row.1.upper)";
   const netCheck = "fun v => decide (bflowNet winner v = publishedBalance v)";
+  const sparse = sparseBalances ? proveSparseBalances(chunks, flows, vertices, names) : undefined;
+  const cache = checkedPriceCache ? provePriceCache(vertices, potentials) : undefined;
   const before = [
     "set_option maxRecDepth 16384",
     "set_option maxHeartbeats 4000000",
     "private def prices : BFlowPrices := publishedVertices.zip " + list(potentials.map(int)),
+    ...(cache?.checks ?? []),
     ...chunks.flatMap((group, i) => {
       const offset = i * arcChunkSize;
       return [
@@ -162,12 +176,14 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
         decision("align" + i, "flowChunk" + i + ".map Prod.fst = edgeChunk" + i),
         decision("within" + i, "flowChunk" + i + ".all (" + interval + ") = true"),
         decision("cost" + i, "bflowCost (flowChunk" + i + ") = " + int(value(group, (a, j) => a.cost * BigInt(flows[offset + j])))),
-        decision("floor" + i, "(edgeChunk" + i + ".map (bflowArcFloor prices)).sum = " +
-          int(value(group, arc => lowerContribution(arc, potentials, arc.cost)))),
+        ...(cache ? cache.floor(i, value(group, arc => lowerContribution(arc, potentials, arc.cost))) : [
+          decision("floor" + i, "(edgeChunk" + i + ".map (bflowArcFloor prices)).sum = " +
+            int(value(group, arc => lowerContribution(arc, potentials, arc.cost))))
+        ]),
       ];
     }),
     "private def winner : BFlow := " + join(names, "flowChunk"),
-    ...vertices.map(v => decision("net" + v, "decide (bflowNet winner " + v + " = publishedBalance " + v + ") = true")),
+    ...(sparse?.checks ?? vertices.map(v => decision("net" + v, "decide (bflowNet winner " + v + " = publishedBalance " + v + ") = true"))),
     decision("scope", "∀ row ∈ prices, row.1 ∈ publishedVertices"),
     decision("charge", "bflowCharge prices publishedBalance = " + int(charge(balances, potentials))),
     "private theorem packedFeasible : BFlowFeasible publishedArcs publishedVertices publishedBalance winner := by",
@@ -177,10 +193,12 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
     "    have checked : winner.all (" + interval + ") = true := by",
     "      simp only [" + command(["winner", "List.all_append", "Bool.and_self"], names.map(i => "within" + i)) + "]",
     "    exact of_decide_eq_true (List.all_eq_true.mp checked row member)",
-    "  · intro v member",
-    "    have checked : publishedVertices.all (" + netCheck + ") = true := by",
-    "      simp only [" + command(["publishedVertices", "List.all_cons", "List.all_nil", "Bool.and_self"], vertices.map(v => "net" + v)) + "]",
-    "    exact of_decide_eq_true (List.all_eq_true.mp checked v member)",
+    ...(sparse ? [sparse.proof] : [
+      "  · intro v member",
+      "    have checked : publishedVertices.all (" + netCheck + ") = true := by",
+      "      simp only [" + command(["publishedVertices", "List.all_cons", "List.all_nil", "Bool.and_self"], vertices.map(v => "net" + v)) + "]",
+      "    exact of_decide_eq_true (List.all_eq_true.mp checked v member)"
+    ]),
     "private theorem winnerCost : bflowCost winner = publishedOptimum := by",
     "  simp only [winner, publishedOptimum, bflowCost, List.map_append, List.sum_append]",
     "  change " + join(names, "bflowCost flowChunk", "0").replaceAll(" ++ ", " + ") + " = _",
@@ -193,6 +211,60 @@ function chunkedProof({ arcs, balances, vertices, optimum, flows, potentials, th
     "  exact bflow_certified_optimum publishedArcs publishedVertices publishedBalance prices scope winner\n" +
     "    packedFeasible publishedOptimum winnerCost floorCost\n";
   return { declarations, statement, before, proof, claim };
+}
+
+function provePriceCache(vertices, potentials) {
+  const n = vertices.length;
+  const checks = [
+    "private def cachedPrices : Array Int := #" + list(potentials.map(int)),
+    "private def cachedPrice (v : Nat) : Int := cachedPrices[v]?.getD 0",
+    decision("verticesRange", "publishedVertices = List.range " + n),
+    ...vertices.map(v => decision("price" + v, "decide (bflowPrice prices " + v + " = cachedPrice " + v + ") = true")),
+    "private theorem pricesAgree : ∀ v < " + n + ", bflowPrice prices v = cachedPrice v := by",
+    "  intro v bounded",
+    "  have member : v ∈ publishedVertices := by",
+    "    rw [verticesRange, List.mem_range]",
+    "    exact bounded",
+    "  have checked : publishedVertices.all (fun v => decide (bflowPrice prices v = cachedPrice v)) = true := by",
+    "    simp only [" + ["publishedVertices", "List.all_cons", "List.all_nil", "Bool.and_self", ...vertices.map(v => "price" + v)].join(", ") + "]",
+    "  exact of_decide_eq_true (List.all_eq_true.mp checked v member)",
+  ];
+  const floor = (i, expected) => [
+    decision("arcScope" + i, "∀ arc ∈ edgeChunk" + i + ", arc.source < " + n + " ∧ arc.target < " + n),
+    "private theorem floor" + i + " : (edgeChunk" + i + ".map (bflowArcFloor prices)).sum = " + int(expected) + " := by",
+    "  rw [bflow_lookup_floor prices cachedPrice edgeChunk" + i + " " + n + " pricesAgree arcScope" + i + "]",
+    "  decide +kernel",
+  ];
+  return { checks, floor };
+}
+
+function proveSparseBalances(chunks, flows, vertices, names) {
+  const n = vertices.length;
+  const net = vertices.map(() => 0n);
+  const seed = "(Array.replicate " + n + " 0)";
+  let previous = seed;
+  const checks = chunks.flatMap((group, i) => {
+    for (const [j, arc] of group.entries()) {
+      const flow = BigInt(flows[i * arcChunkSize + j]);
+      net[arc.source] += flow;
+      net[arc.target] -= flow;
+    }
+    const next = "balanceCheckpoint" + i;
+    const start = previous;
+    previous = next;
+    return [
+      "private def " + next + " : Array Int := #" + list(net.map(int)),
+      decision("balanceStep" + i, "flowChunk" + i + ".foldl bflowAccumulate " + start + " = " + next),
+    ];
+  });
+  checks.push(
+    decision("balanceScope", "∀ v ∈ publishedVertices, v < " + n),
+    decision("balanceFinal", previous + " = publishedBalances"),
+    "private theorem checkedBalances : winner.foldl bflowAccumulate " + seed + " = publishedBalances := by",
+    "  simp only [" + ["winner", "List.foldl_append", ...names.map(i => "balanceStep" + i), "balanceFinal"].join(", ") + "]",
+  );
+  const proof = "  · exact bflow_net_vector_sound winner publishedVertices publishedBalances " + n + " balanceScope checkedBalances";
+  return { checks, proof };
 }
 
 function chunkedCutProof(query, cut, direction, theorem) {

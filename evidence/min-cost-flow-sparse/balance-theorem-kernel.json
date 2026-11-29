@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "bflow_net_vector_sound",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "791b5483c622ae15582e5746c31c164c0c585ed7ccced9e0b31e06640f1ffd5a",
+  "submitted_source_sha256": "82e0fc13943783c2bd7d7be085924b8ffe53de42df655d50a343d469467d74bf",
+  "challenge_export_sha256": "ffc13d2718220afe3eee39898128a0307f6f2acda4e689be8287432ea0d033f4",
+  "solution_export_sha256": "64573f680ccb5b0a52d7fbc73286d0a3309eba53b4dd2993dc3951b720e5cf56",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

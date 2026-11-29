@@ -1,0 +1,16 @@
+{
+  "frozen_on": "2026-11-29",
+  "parent": "Library Checker handmade_03",
+  "parent_sha256": "cfa77d7baee7dfdeced3975a4bf2da18ad78695a4ebd8099eba9ab13e127fb83",
+  "goal": "Preserve the optimum and exact conservation check under the original kernel limits. Compare per-vertex incidence visits with two checked endpoint updates per arc. Verify an unpaid balance edit is rejected even though its arc capacities and objective agree.",
+  "stress": {
+    "vertices": 82,
+    "base_arcs": 501,
+    "arcs": 1000,
+    "added_fixed_self_loops": 499,
+    "vertex": "(37*i+5) mod 82",
+    "fixed_value": "(i mod 7)-3",
+    "cost": "(i mod 11)-5",
+    "count_in_tally": false
+  }
+}

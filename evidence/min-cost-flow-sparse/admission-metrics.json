@@ -1,0 +1,23 @@
+{
+  "export_bytes": {
+    "example_00": 6850426,
+    "handmade_03": 7886635,
+    "fixed-loop-scale": 9287803,
+    "fixed-loop-reduction": 7809461,
+    "balance-theorem": 4202070
+  },
+  "stress_runs": [
+    {"method": "sparse balance checks", "attempt": 1, "status": "timeout", "stage": "export", "receipt_produced": false},
+    {"method": "sparse balance checks", "attempt": 2, "isolated": true, "status": "timeout", "stage": "export", "receipt_produced": false},
+    {"method": "sparse balances and checked price lookup", "status": "accepted", "export_bytes": 9287803}
+  ],
+  "baseline": {
+    "method": "per-vertex conservation and direct price reduction",
+    "isolated": true,
+    "status": "timeout",
+    "stage": "export",
+    "receipt_produced": false,
+    "solution_sha256": "868f1f8a98418aa04c490ed2160b74707d44e457b85ebc263c50e4811692dc1f"
+  },
+  "changed_balance": {"stage": "export", "exit": 1, "receipt_produced": false}
+}
