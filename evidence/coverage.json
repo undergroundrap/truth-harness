@@ -102,7 +102,7 @@
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
         "evidence/weighted-automata-minimum-cost/README.md"
       ],
-      "gap": "Concrete serialized input-to-kernel binding and costs that depend on runs or model states."
+      "gap": "Other serialized formats, costs that depend on runs or model states, and broader kernel proof budgets."
     },
     {
       "id": "cs.automata.rational-weighted-minimization",
@@ -666,6 +666,34 @@
           "family": "cs.automata.nonnegative-rational-realization",
           "outcome": "The same scaling closes a 10^24 offset variant with a rational margin above five",
           "continuation_of": "weighted-automata-trace-discovery/misweighted-observables"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-wire",
+      "title": "Concrete canonical rational automata proofs",
+      "source": "evidence/weighted-automata-wire/scored.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-wire/scored.json",
+      "cases": {
+        "free-cancellation-canonical": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "Two kernels check the exact canonical input and price-3 distinction. The independent affine invariant proves both models agree on every free word",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "free-cancellation-canonical",
+              "/cases/0/exact/minimum_cost": "3",
+              "/cases/0/recorded_kernel/status": "accepted",
+              "/cases/0/recorded_kernel/trust": "proved",
+              "/cases/0/independent/minimum_cost": "3"
+            }
+          }
+        },
+        "free-cancellation-edited": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "A one-entry rational edit exposes a free distinguishing word and the original theorem fails comparison at the changed bytes",
+          "continuation_of": "weighted-automata-wire/free-cancellation-canonical"
         }
       }
     },

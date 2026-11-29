@@ -340,3 +340,18 @@ if (($traceChecked | ConvertFrom-Json).trust -cne 'proved' -or $traceChecked -cn
   throw 'The rational trace theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational trace state bound and identical offline replay'
+
+$wire = Join-Path $root 'evidence/weighted-automata-wire'
+$wireArgs = @{ Docker = $Docker; Image = $Image; Challenge = (Join-Path $wire 'Challenge.lean')
+  Theorem = 'weighted_wire_minimum_cost'; Packet = (Join-Path $work 'weighted-wire-original') }
+$wireChecked = & $runner @wireArgs -Solution (Join-Path $wire 'Solution.lean')
+$wireReplayed = & $runner @wireArgs -Replay
+if (($wireChecked | ConvertFrom-Json).trust -cne 'proved' -or $wireChecked -cne $wireReplayed) {
+  throw 'The canonical automata cost theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS canonical automata input theorem and identical offline replay'
+$wireArgs.Challenge = Join-Path $wire 'changed-Challenge.lean'
+$wireArgs.Packet = Join-Path $work 'weighted-wire-transplant'
+Require-Rejection 'changed canonical automata bytes' 'Proof stage failed (compare,' {
+  & $runner @wireArgs -Solution (Join-Path $wire 'Solution.lean')
+}

@@ -1,0 +1,229 @@
+{
+  "status": "replayed",
+  "suite_sha256": "45d59dff99ebce9145b2b1d66bd854948feb002cab8d584dbf6ca4d731c1a446",
+  "cases": [
+    {
+      "id": "free-cancellation-canonical",
+      "exact": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "f46b5ac4efcaa9742b1f46c012d19bd7f043c2018fefd34256a39f224155d352",
+        "certificate_sha256": "777f6261a8e149d339558f6548e8d4e0ca1c88328433a234062ef97ef35d7e1b",
+        "conclusion": "inequivalent",
+        "word": [
+          "x",
+          "y"
+        ],
+        "left_value": "2/5",
+        "right_value": "0",
+        "basis_rows": 2,
+        "closure_equalities": 2,
+        "minimum_cost": "3",
+        "work": {
+          "scalar_operations": 90,
+          "largest_scalar_digits": 4
+        }
+      },
+      "binding": {
+        "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+        "status": "prepared",
+        "query_sha256": "f46b5ac4efcaa9742b1f46c012d19bd7f043c2018fefd34256a39f224155d352",
+        "certificate_sha256": "86153ac6220cadac0e95ffb34acc712767bc87c3f8c1ee606b7e8aece052fd15",
+        "theorem": "weighted_wire_minimum_cost",
+        "minimum_cost": "3",
+        "left_value": "2/5",
+        "right_value": "0",
+        "challenge_sha256": "3e78b4ea9cdeb27f014113cf3309ce6dab19860064f2e592d7e061f6a7da3810",
+        "solution_sha256": "108e9fd14d12161fd5967d595245e2dfa0117c4752a523969b293b70d5119293"
+      },
+      "independent": {
+        "minimum_cost": "3",
+        "left_value": "2/5",
+        "right_value": "0",
+        "lower_oracle": "all-free-prefix-lengths"
+      },
+      "recorded_kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "weighted_wire_minimum_cost",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "3e78b4ea9cdeb27f014113cf3309ce6dab19860064f2e592d7e061f6a7da3810",
+        "submitted_source_sha256": "108e9fd14d12161fd5967d595245e2dfa0117c4752a523969b293b70d5119293",
+        "challenge_export_sha256": "9a790cbf4f706c589f2ffc28c2d9c7d00f1e6d02e131554978bc03a7cf61fb2a",
+        "solution_export_sha256": "40bbaacde7387c55f8d02c96fbdfccbe731d15e50dcff6b3c03735e4605ce067",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "certificate_bytes": 380
+    },
+    {
+      "id": "free-cancellation-edited",
+      "exact": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "795992d0471f22a71beeb3efb689cf059c765585b18677c8e1eec6aa7a297cae",
+        "certificate_sha256": "2361a8409a25b8d7a1214ae72b0b9ac2afeea272b654729e846593a56775b7f7",
+        "conclusion": "inequivalent",
+        "word": [
+          "x"
+        ],
+        "left_value": "1/9007199254740993",
+        "right_value": "0",
+        "basis_rows": 0,
+        "closure_equalities": 0,
+        "minimum_cost": "0",
+        "work": {
+          "scalar_operations": 16,
+          "largest_scalar_digits": 33
+        }
+      },
+      "binding": {
+        "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+        "status": "prepared",
+        "query_sha256": "795992d0471f22a71beeb3efb689cf059c765585b18677c8e1eec6aa7a297cae",
+        "certificate_sha256": "404f6bed87c5bc0a0301908b5b57353db313e3aa4aa52788f25ad8d33b1ed6fe",
+        "theorem": "weighted_wire_minimum_cost",
+        "minimum_cost": "0",
+        "left_value": "1/9007199254740993",
+        "right_value": "0",
+        "challenge_sha256": "44723ffd0eb16f50b6de2f18f27ee8c099e904c360a22bde0ecc3a6f27172b35",
+        "solution_sha256": "cbddbcd3fd230f80797a6e532b15fe46e6603c736906fda95e3a62738ddd6497"
+      },
+      "independent": {
+        "minimum_cost": "0",
+        "left_value": "1/9007199254740993",
+        "right_value": "0",
+        "lower_oracle": "nonnegative-cost"
+      },
+      "recorded_kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "weighted_wire_minimum_cost",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "44723ffd0eb16f50b6de2f18f27ee8c099e904c360a22bde0ecc3a6f27172b35",
+        "submitted_source_sha256": "cbddbcd3fd230f80797a6e532b15fe46e6603c736906fda95e3a62738ddd6497",
+        "challenge_export_sha256": "524e0e99067f688e329b1cf84793567246cb767554c33fd25a923263670b799d",
+        "solution_export_sha256": "30e1931985b276fe57b6e1abc82ba4c90e26f90c459b7d9909d7de1d82fadf49",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "certificate_bytes": 287
+    }
+  ],
+  "rejections": {
+    "wrong_witness_cost": {
+      "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "accepted_cost_certificate_required",
+        "checked": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "f46b5ac4efcaa9742b1f46c012d19bd7f043c2018fefd34256a39f224155d352",
+          "certificate_sha256": "df829a3b9abfff75db0715ebbc50b0699942731757cb28fdea85efac2d571c5b",
+          "failure": {
+            "condition": "word_cost"
+          },
+          "work": {
+            "scalar_operations": 28,
+            "largest_scalar_digits": 4
+          }
+        }
+      }
+    },
+    "changed_matrix_receipt": {
+      "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "accepted_cost_certificate_required",
+        "checked": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "795992d0471f22a71beeb3efb689cf059c765585b18677c8e1eec6aa7a297cae",
+          "certificate_sha256": "86153ac6220cadac0e95ffb34acc712767bc87c3f8c1ee606b7e8aece052fd15",
+          "failure": {
+            "condition": "query_digest_mismatch"
+          }
+        }
+      }
+    },
+    "noncanonical_query_bytes": {
+      "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+      "status": "rejected",
+      "query_sha256": "2fabcff8303bedabc8887048c58ebd30a0713ee6e2698a74fb0f78bfaec8d795",
+      "certificate_sha256": "c3de9e72a1cb987139204552d7529222e1889649b32f3d860134a42c6d20699b",
+      "failure": {
+        "condition": "canonical_query_bytes_required"
+      }
+    },
+    "noncanonical_certificate_bytes": {
+      "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+      "status": "rejected",
+      "query_sha256": "f46b5ac4efcaa9742b1f46c012d19bd7f043c2018fefd34256a39f224155d352",
+      "certificate_sha256": "777f6261a8e149d339558f6548e8d4e0ca1c88328433a234062ef97ef35d7e1b",
+      "failure": {
+        "condition": "canonical_certificate_bytes_required"
+      }
+    },
+    "unpriced_equivalence": {
+      "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-rational-automata-minimum-cost-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "accepted_cost_certificate_required",
+        "checked": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "a2fad746399f2190339193c4baa6c61fde328b4d9ea69c327da0433ebbfb99fb",
+          "certificate_sha256": "989e1b996933aecf529bbc4b63fd183239063a52678946ba2e9f03f8ade04c56",
+          "conclusion": "inequivalent",
+          "word": [
+            "z"
+          ],
+          "left_value": "1",
+          "right_value": "0",
+          "work": {
+            "scalar_operations": 8,
+            "largest_scalar_digits": 2
+          }
+        }
+      }
+    }
+  }
+}

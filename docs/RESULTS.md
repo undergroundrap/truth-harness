@@ -35,6 +35,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Hankel lower bound for rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-state-realizations) | Both kernels verify that a finite invertible Hankel minor forces any equivalent matrix model to have at least that many states. |
 | [Nonnegative state lower bound](WEIGHTED_AUTOMATA_EQUIVALENCE.md#nonnegative-state-bounds) | Both kernels verify a crossed-product criterion that forces distinct contributing states in any equivalent nonnegative model. |
 | [Nonnegative trace state lower bound](WEIGHTED_AUTOMATA_EQUIVALENCE.md#trace-lower-bounds) | Both kernels verify that the trace and trace of the square of a scaled Hankel block impose a lower bound on every nonnegative equivalent model. |
+| [Concrete automata input and minimum cost](WEIGHTED_AUTOMATA_EQUIVALENCE.md#prove-a-canonical-cost-query) | Both kernels check exact input and certificate serialization, both rational outputs, and the minimum word cost. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -70,6 +71,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Nonnegative automata state counts | Two periodic models need **3** and **6** signed states, and **4** and **10** nonnegative states. Every entry of the second lower block is positive. [State certificates and independent oracle](../evidence/weighted-automata-nonnegative/README.md) |
 | Trace bounds for nonnegative automata | Selected Hankel blocks close **4** and **8** states after the crossed-entry rule rejects them. A more weakly separated control retains **[3, 4]**. [Frozen comparisons and oracle](../evidence/weighted-automata-trace/README.md) |
 | Exact trace weight discovery | On a two-stage series the best uniform trace bound gives **5**. Discovered scaling and exact replay certify **6**, including a variant with a margin below floating-point precision. [Discovery and independent comparison](../evidence/weighted-automata-trace-discovery/README.md) |
+| Concrete automata input | The canonical models replay at minimum cost **3**. A one-entry edit creates a free distinction with output **1/9007199254740993**, and the old proof is rejected against it. [Exact bytes, proof sources, and replays](../evidence/weighted-automata-wire/README.md) |
 
 ## What agents demonstrated
 

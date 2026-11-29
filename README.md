@@ -42,6 +42,8 @@ Look for `exact-computed`, the result `10`, and `PASS replay`. Replace the expre
 
 Start with [Ring with Vacancies](evidence/cyclic-order-routing/README.md) to see a cyclic-order invariant and a complete routing checker independently certify the same optimum. The packet gives the input, the argument, the offline replay command, and a control where the invariant gives a weaker bound.
 
+The [canonical automata example](evidence/weighted-automata-wire/README.md) follows a concrete query and certificate into Lean and NanoDa, with source files, exact replay, and a changed-input control.
+
 The [coverage catalog](evidence/COVERAGE.md) lists checked problem types, known gaps, and the Ocean Bennett / Truth Harness solved-problem tally.
 
 ## Work with Truth Harness
