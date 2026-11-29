@@ -1,0 +1,55 @@
+#Requires -Version 7.4
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)][ValidateSet('units', 'nine', 'ten', 'fourteen', 'invalid', 'wrong-formula')][string]$Case,
+  [Parameter(Mandatory)][string]$Directory,
+  [switch]$Replay,
+  [string]$Docker = 'docker',
+  [string]$AppImage = 'truth-harness:sorting',
+  [string]$ProofImage = 'truth-harness:lean-export-admission'
+)
+
+$ErrorActionPreference = 'Stop'
+$docker = (Get-Command -CommandType Application -Name $Docker).Source
+$admit = Join-Path $PSScriptRoot '../../tools/lean-export-proof.ps1'
+$dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Directory)
+$packet = Join-Path $dir 'packet'
+$challenge = Join-Path $dir 'Challenge.lean'
+$solution = Join-Path $dir 'Solution.lean'
+$negative = $Case -in 'invalid', 'wrong-formula'
+if ($Replay -and $negative) { throw 'Choose a positive packet to replay.' }
+if (-not $Replay -and (Test-Path -LiteralPath $dir)) { throw 'Choose a new working directory.' }
+$limits = @('--pull=never', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
+  '--security-opt', 'no-new-privileges', '--memory', '1g', '--memory-swap', '1g', '--cpus', '2', '--pids-limit', '64')
+
+$raw = & $docker run @limits --entrypoint node $AppImage /workspace/evidence/sorting-network/replay.mjs --sources $Case
+if ($LASTEXITCODE -ne 0) { throw 'Offline source generation failed.' }
+$sources = $raw | ConvertFrom-Json
+
+if ($Replay) {
+  $expected = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($sources.challenge)))
+  if ((Get-FileHash -LiteralPath $challenge).Hash -ne $expected) { throw 'The regenerated trusted statement differs.' }
+  & $admit -Docker $docker -Image $ProofImage -Replay -Challenge $challenge -Theorem $sources.theorem -Packet $packet
+  return
+}
+
+New-Item -ItemType Directory -Path $dir | Out-Null
+[IO.File]::WriteAllText($challenge, $sources.challenge)
+[IO.File]::WriteAllText($solution, $sources.solution)
+if ($negative) {
+  $mount = 'type=bind,"source=' + $solution.Replace('"', '""') + '",target=/inputs/Solution.lean,readonly'
+  $diagnostic = & $docker run @limits --mount $mount --entrypoint lean $ProofImage /inputs/Solution.lean 2>&1
+  if ($LASTEXITCODE -ne 1 -or ($diagnostic -join "`n") -notmatch 'decide.+proved that the proposition') {
+    throw "Expected kernel reduction to refute acceptance.`n$diagnostic"
+  }
+  try {
+    & $admit -Docker $docker -Image $ProofImage -Challenge $challenge -Solution $solution -Theorem $sources.theorem -Packet $packet
+  } catch {
+    if ($_.Exception.Message -ne 'Proof stage failed (export, exit 1).' -or (Test-Path -LiteralPath $packet)) { throw }
+    [ordered]@{ case = $Case; status = 'rejected'; failure = 'kernel-reduction'; packetProduced = $false } | ConvertTo-Json
+    return
+  }
+  throw 'The negative certificate was accepted.'
+}
+
+& $admit -Docker $docker -Image $ProofImage -Challenge $challenge -Solution $solution -Theorem $sources.theorem -Packet $packet

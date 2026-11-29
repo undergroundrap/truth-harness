@@ -1,0 +1,280 @@
+{
+  "scheduled": 229551,
+  "evaluated": 229551,
+  "screened": 222808,
+  "fullChecks": 6743,
+  "witnesses": [
+    1,
+    4,
+    16,
+    64,
+    256,
+    1024,
+    4096,
+    7,
+    49,
+    211,
+    273,
+    1219,
+    4291,
+    2,
+    13,
+    61,
+    193,
+    205,
+    93,
+    52,
+    55,
+    196,
+    199,
+    87,
+    241,
+    304,
+    1233,
+    4305,
+    32,
+    784,
+    976,
+    95,
+    3265,
+    112,
+    3136,
+    5,
+    67,
+    496,
+    5313,
+    2048,
+    272,
+    1072,
+    4144,
+    529,
+    2243,
+    8387,
+    3,
+    79,
+    65,
+    17,
+    207,
+    2257,
+    8401,
+    319,
+    1008,
+    3073,
+    336,
+    592,
+    9409,
+    7168,
+    3312,
+    3295,
+    5120,
+    276
+  ],
+  "slices": [
+    {
+      "deletion": 0,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 1,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 2,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 3,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 4,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 5,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 6,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 7,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 8,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 9,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 10,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 11,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 12,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 13,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 14,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 15,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 16,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 17,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 18,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 19,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 20,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 21,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 22,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 23,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 24,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 25,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 26,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 27,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 28,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 29,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 30,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 31,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 32,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 33,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 34,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 35,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 36,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 37,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 38,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 39,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 40,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 41,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 42,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 43,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 44,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 45,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 46,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 47,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 48,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 49,
+      "evaluated": 4501
+    },
+    {
+      "deletion": 50,
+      "evaluated": 4501
+    }
+  ],
+  "solution": null,
+  "status": "neighborhood-exhausted"
+}

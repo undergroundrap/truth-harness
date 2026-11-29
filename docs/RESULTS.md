@@ -18,6 +18,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | --- | --- |
 | [Prefix-range sum](LEAN_PROOF_LANE.md#independent-checker-pilot) | Subtracting two prefix sums gives the half-open slice sum for an integer list and ordered indices. |
 | [BFS certificate soundness](BFS_CERTIFICATE.md#lean-soundness-theorem) | Unit-edge distance labels identify exact distances and unreachable vertices under the certificate conditions. |
+| [Sorting-network SAT certificates](../evidence/sorting-network/README.md) | Both kernels check the connection between a concrete CNF and a one-comparator suffix bound, plus a CaDiCaL RUP certificate for that formula. The 14-wire, 50-comparator search reports the exact neighborhood covered. |
 | [Weighted path certificate soundness](WEIGHTED_PATH_CERTIFICATE.md#offline-lean-replay) | Ranked predecessors and edge bounds certify nonnegative weighted distances, including zero-weight cycles. |
 | [Assignment and Hall witness soundness](EXACT_ASSIGNMENT_CERTIFICATES.md#replay-the-general-theorem) | Tight feasible assignments meet their dual lower bound. A deficient row set certifies infeasibility. |
 | [Adjacent lift inequality](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) | Two distinct integer positions that start in order stay ordered after steps of zero or one, provided their destinations differ. The separate-container checker replays the formal lemma with Lean and NanoDa. |

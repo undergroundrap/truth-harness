@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "environment": "Docker Desktop Linux containers, pinned Lean export admission image, offline",
+  "limits": { "cpus": 2, "pids": 64, "memoryBytes": 1073741824, "exportLimitBytes": 16777216, "stageSeconds": 60 },
+  "standardLrat": { "formula": "Contradictory unit clauses", "solutionExportBytes": 27491986, "gateOutcome": "export-size-limit" },
+  "rup": {
+    "units": { "solverPropagations": 1, "solverCgroupPeakBytes": 14868480, "lratBytes": 10, "solutionExportBytes": 2611507, "admissionMillis": 11315, "replayMillis": 5838 },
+    "nine": { "solverPropagations": 37, "solverCgroupPeakBytes": 15446016, "lratBytes": 125, "compileCgroupPeakBytes": 192405504, "solutionExportBytes": 6067422, "admissionMillis": 12839, "replayMillis": 10291 },
+    "ten": { "solverPropagations": 46, "solverCgroupPeakBytes": 15745024, "lratBytes": 152, "compileCgroupPeakBytes": 225267712, "solutionExportBytes": 6076425, "admissionMillis": 19819, "replayMillis": 9748 },
+    "fourteen": { "solverPropagations": 92, "solverCgroupPeakBytes": 18710528, "lratBytes": 290, "compileCgroupPeakBytes": 657014784, "solutionExportBytes": 6134028, "admissionMillis": 22575, "replayMillis": 14229 }
+  },
+  "negativeControls": {
+    "invalid": { "status": "rejected", "failure": "kernel-reduction", "packetProduced": false, "wallMillis": 4532 },
+    "wrong-formula": { "status": "rejected", "failure": "kernel-reduction", "packetProduced": false, "wallMillis": 4464 }
+  },
+  "neighborhoodSearch": { "processMillis": 454, "wallMillis": 973, "cgroupPeakBytes": 23064576, "scheduledEvaluations": 229551, "witnessScreened": 222808, "fullChecks": 6743 }
+}
