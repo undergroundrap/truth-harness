@@ -94,6 +94,39 @@ capacity, congestion, interacting routes, and arbitrary mathematical claims
 are outside this reduction. Runtime receipts remain
 `proof_checker_backed: false`.
 
+### Compact V1 submission
+
+For larger graphs, keep one graph in the same V0 query and use a
+[graph-once submission](../fixtures/assignments/weighted-handoff-submission-v1.json).
+
+```sh
+node tools/weighted-assignment-handoff.mjs replay fixtures/assignments/weighted-handoff-query.json fixtures/assignments/weighted-handoff-submission-v1.json
+```
+
+Use schema `truth-harness.weighted-assignment-handoff-submission.v1` with
+`query_sha256`, `problem_json`, and `certificate_json` as before. Replace
+`distance_requests_json` with `distance_labels_json`, one original JSON
+string per source. Each inner packet has schema
+`truth-harness.weighted-assignment-handoff-labels.v1`, `query_sha256`,
+`graph_sha256` (both from `plan`), `source`, and `labels`. Each label remains
+`null` or a weighted-path `{distance, rank}` object. Do not include edges,
+graph replacements, or both formats in a packet.
+
+Replay checks each binding and raw label shape before reconstructing a
+bounded V0 weighted request from the validated query graph. The unchanged
+weighted checker still validates the source, labels, and ranked predecessors.
+V1 reports use `truth-harness.weighted-assignment-handoff-report.v1` after
+the submission envelope is accepted. On success, `distance_inputs` records
+each source's exact `labels_sha256` and the generated `request_sha256`. The
+nested weighted receipts describe those generated requests, not the raw
+label packets. The nested assignment receipt still binds the exact
+submitted problem and certificate bytes.
+
+The 64 KiB cap applies to each outer packet and to every reconstructed
+checker request. V1 removes repeated edges from the submission; it does not
+raise the cap or trust labels without replay. `plan` and V0 submissions keep
+their existing report and exit behavior.
+
 ## Replay the general theorem
 
 With the locally reviewed Lean 4.36.0 / NanoDa pilot base available, build

@@ -23,11 +23,22 @@ const querySchema = z.strictObject({
   schema_version: z.literal("truth-harness.weighted-assignment-handoff-query.v0"),
   graph: graphSchema, source_vertices: vertices, target_vertices: vertices,
 });
-const submissionSchema = z.strictObject({
-  schema_version: z.literal("truth-harness.weighted-assignment-handoff-submission.v0"),
-  query_sha256: z.string().regex(/^[0-9a-f]{64}$/u),
+const digest = z.string().regex(/^[0-9a-f]{64}$/u);
+const submissionFields = { query_sha256: digest, problem_json: z.string(), certificate_json: z.string() };
+const compactVersion = "truth-harness.weighted-assignment-handoff-submission.v1";
+const submissionV0 = z.strictObject({
+  schema_version: z.literal("truth-harness.weighted-assignment-handoff-submission.v0"), ...submissionFields,
   distance_requests_json: z.array(z.string()).max(maxAssignments),
-  problem_json: z.string(), certificate_json: z.string(),
+});
+const submissionV1 = z.strictObject({
+  schema_version: z.literal(compactVersion), ...submissionFields,
+  distance_labels_json: z.array(z.string()).max(maxAssignments),
+});
+const distanceLabelSchema = z.strictObject({ distance: weight, rank: vertex });
+const labelsSchema = z.strictObject({
+  schema_version: z.literal("truth-harness.weighted-assignment-handoff-labels.v1"),
+  query_sha256: digest, graph_sha256: digest, source: vertex,
+  labels: z.array(z.unknown()).max(maxVertices),
 });
 const problemVersion = "truth-harness.assignment-problem.v0";
 const problemSchema = z.strictObject({
@@ -45,11 +56,12 @@ const report = fields => ({
 });
 const ownsOnly = (x, shape) => x && typeof x === "object" && !Array.isArray(x)
   && Object.keys(x).every(k => Object.hasOwn(shape,k));
-function read(raw, schema) {
+function read(raw, ...schemas) {
   if (typeof raw !== "string" || Buffer.byteLength(raw) > maxBytes) return null;
   try {
     const data = parseUniqueJson(raw, { naturalNumbersOnly: true });
-    if (!ownsOnly(data,schema.shape) || (schema === querySchema && !ownsOnly(data.graph,graphSchema.shape))) return null;
+    const schema = schemas.find(candidate => candidate.shape.schema_version.safeParse(data?.schema_version).success);
+    if (!schema || !ownsOnly(data,schema.shape) || (schema === querySchema && !ownsOnly(data.graph,graphSchema.shape))) return null;
     const parsed = schema.safeParse(data);
     return parsed.success ? parsed.data : null;
   } catch {
@@ -98,34 +110,61 @@ export function planWeightedAssignmentHandoff(queryRaw) {
     distance_request_count: source_vertices.length, packet_byte_limit: maxBytes });
 }
 
+function expandLabels(raw, graph, binding) {
+  const packet = read(raw,labelsSchema);
+  if (!packet) return { status: "invalid", error: "invalid_distance_labels" };
+  const { source, labels } = packet;
+  const detail = { source, labels_sha256: sha(raw) };
+  if (packet.query_sha256 !== binding.query_sha256) return { status: "rejected", error: "labels_query_digest_mismatch", detail };
+  if (packet.graph_sha256 !== binding.graph_sha256) return { status: "rejected", error: "labels_graph_digest_mismatch", detail };
+
+  // Do not let reconstruction coerce an invalid raw value into a null label.
+  if (!labels.every(label => label === null ||
+      (ownsOnly(label,distanceLabelSchema.shape) && distanceLabelSchema.safeParse(label).success))) {
+    return { status: "invalid", error: "invalid_distance_labels", detail };
+  }
+  const requestRaw = JSON.stringify({ schema_version: "truth-harness.weighted-path-certificate.v0",
+    ...graph, source, labels });
+  if (Buffer.byteLength(requestRaw) > maxBytes) {
+    return { status: "invalid", error: "reconstructed_distance_request_exceeds_byte_limit", detail };
+  }
+  return { requestRaw, detail };
+}
+
 export function replayWeightedAssignmentHandoff(queryRaw, submissionRaw) {
   const { query, graph_key, binding, failure } = prepare(queryRaw);
   if (failure) return failure;
-  const submission = read(submissionRaw, submissionSchema);
+  const submission = read(submissionRaw, submissionV0, submissionV1);
   if (!submission) return report({ status: "invalid", ...binding, error: "invalid_submission" });
-  const context = { ...binding, submission_sha256: sha(submissionRaw) };
+  const compact = submission.schema_version === compactVersion;
+  const context = { ...(compact ? { schema_version: "truth-harness.weighted-assignment-handoff-report.v1" } : {}),
+    ...binding, submission_sha256: sha(submissionRaw) };
   const fail = (status, error, detail = {}) => report({ status, ...context, error, ...detail });
   if (submission.query_sha256 !== binding.query_sha256) return fail("rejected","query_digest_mismatch");
   const { source_vertices, target_vertices } = query;
   const size = source_vertices.length;
-  if (submission.distance_requests_json.length !== size) return fail("rejected","distance_source_count_mismatch");
+  const inputs = compact ? submission.distance_labels_json : submission.distance_requests_json;
+  if (inputs.length !== size) return fail("rejected","distance_source_count_mismatch");
 
   const distances = new Map();
-  for (const [request_index,raw] of submission.distance_requests_json.entries()) {
+  for (const [request_index,raw] of inputs.entries()) {
+    const expanded = compact ? expandLabels(raw,query.graph,binding) : { requestRaw: raw };
+    const detail = { request_index, ...expanded.detail };
+    if (expanded.error) return fail(expanded.status,expanded.error,detail);
     let checked;
     try {
-      checked = inspectWeightedPathCertificate(raw);
+      checked = inspectWeightedPathCertificate(expanded.requestRaw);
     } catch {
-      return fail("invalid","invalid_distance_request",{ request_index });
+      return fail("invalid","invalid_distance_request",detail);
     }
     const { source, labels } = checked.request;
-    if (!source_vertices.includes(source)) return fail("rejected","unexpected_distance_source",{ request_index, source });
-    if (distances.has(source)) return fail("rejected","duplicate_distance_source",{ request_index, source });
-    if (graphKey(checked.request) !== graph_key) return fail("rejected","distance_graph_mismatch",{ request_index, source });
+    if (!source_vertices.includes(source)) return fail("rejected","unexpected_distance_source",{ ...detail, source });
+    if (distances.has(source)) return fail("rejected","duplicate_distance_source",{ ...detail, source });
+    if (!compact && graphKey(checked.request) !== graph_key) return fail("rejected","distance_graph_mismatch",{ request_index, source });
     if (checked.report.status !== "accepted") {
-      return fail("rejected","distance_certificate_rejected",{ request_index, source, distance_receipt: checked.report });
+      return fail("rejected","distance_certificate_rejected",{ ...detail, source, distance_receipt: checked.report });
     }
-    distances.set(source,{ labels, receipt: checked.report });
+    distances.set(source,{ labels, receipt: checked.report, labels_sha256: expanded.detail?.labels_sha256 });
   }
 
   // Edge prices come only from the accepted receipt for their declared row.
@@ -143,8 +182,13 @@ export function replayWeightedAssignmentHandoff(queryRaw, submissionRaw) {
   }
   const assignment = checkAssignmentCertificate(submission.problem_json, submission.certificate_json);
   if (assignment.status !== "accepted") return fail(assignment.status,"assignment_certificate_not_accepted",{ assignment });
+  const distance_receipts = source_vertices.map(source => distances.get(source).receipt);
+  const labelBindings = compact ? { distance_inputs: source_vertices.map(source => {
+    const { labels_sha256, receipt } = distances.get(source);
+    return { source, labels_sha256, request_sha256: receipt.request_sha256 };
+  }) } : {};
   return report({ status: "replayed", ...context, derived_problem_sha256, assignment_problem,
-    distance_receipts: source_vertices.map(source => distances.get(source).receipt), assignment });
+    distance_receipts, ...labelBindings, assignment });
 }
 
 const main = import.meta.main ?? (process.argv[1] &&
