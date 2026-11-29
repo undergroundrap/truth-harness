@@ -15,8 +15,8 @@
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
-      "scope": "Check published networks over every binary input, replay the full 9-wire lower bound with an Isabelle-extracted checker, and check the full 4-wire optimum and multi-comparator prefix bounds with Lean, NanoDa, and RUP certificates.",
-      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md"],
+      "scope": "Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, and verify the 4-wire optimum and scoped prefix bounds with RUP certificates.",
+      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/packed-constructions/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md"],
       "gap": "Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires."
     },
     {
@@ -357,8 +357,13 @@
         },
         "published-14-size-51": {
           "family": "cs.sorting.network-size",
-          "outcome": "The 51-comparator construction sorts all 16384 binary inputs",
+          "outcome": "The construction sorts all 16384 binary inputs. Both kernels verify that it sorts every natural-number input",
           "tally": { "checks": { "/status": "replayed", "/constructions/3/key": "sorting-network/published-14-size-51", "/constructions/3/sorts": true, "/constructions/3/comparators": 51 } }
+        },
+        "published-16-size-60": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The frozen 60-comparator construction sorts all 65536 binary inputs and both kernels check the natural-number sorting theorem",
+          "tally": { "source": "evidence/sorting-network/packed-constructions/scored.json", "checks": { "/status": "replayed", "/cases/sixteen/key": "sorting-network/published-16-size-60", "/cases/sixteen/sorts": true, "/cases/sixteen/comparators": 60, "/cases/sixteen/receipt/status": "accepted" } }
         },
         "open-14-size-50": {
           "family": "cs.sorting.network-size",

@@ -8,6 +8,7 @@
     { "id": "broken-3", "statement": "The frozen two-comparator network on 3 wires sorts.", "source": "evidence/sorting-network/frozen.json" },
     { "id": "published-10-size-29", "statement": "The published 10-wire list of 29 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N10L29D8" },
     { "id": "published-14-size-51", "statement": "The published 14-wire list of 51 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N14L51D10" },
+    { "id": "published-16-size-60", "statement": "The published 16-wire list of 60 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N16L60D10" },
     { "id": "open-14-size-50", "statement": "A sorting network on 14 wires with at most 50 comparators exists.", "source": "https://www.mefyi.com/papers/sorting-networks-14-inputs-50/" }
   ]
 }

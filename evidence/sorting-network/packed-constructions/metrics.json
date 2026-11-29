@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "limits": { "sourceBytes": 1048576, "exportBytes": 16777216, "memoryBytes": 1073741824, "stageSeconds": 60, "cpus": 2, "pids": 64 },
+  "nine": { "binaryInputs": 512, "compileCgroupPeakBytes": 679849984, "solutionExportBytes": 7445888, "admissionMillis": 11128, "replayMillis": 7603 },
+  "ten": { "binaryInputs": 1024, "compileCgroupPeakBytes": 125857792, "solutionExportBytes": 7449074, "admissionMillis": 10775, "replayMillis": 7899 },
+  "fourteen": { "binaryInputs": 16384, "compileCgroupPeakBytes": 136708096, "solutionExportBytes": 7471719, "admissionMillis": 10327, "replayMillis": 7548 },
+  "sixteen": { "binaryInputs": 65536, "compileCgroupPeakBytes": 145489920, "solutionExportBytes": 7478634, "admissionMillis": 11152, "replayMillis": 8105 },
+  "negative": { "key": "sorting-network/broken-3", "kernelReduction": "rejected", "counterexample": [1,1,0], "output": [1,0,1] }
+}
