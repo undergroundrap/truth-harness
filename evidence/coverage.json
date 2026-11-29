@@ -185,9 +185,9 @@
       "id": "cs.routing.three-route-signed-spectrum",
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks the feasible cost spectrum and the earliest collision by exact route subset. Both kernels check gluing and staged cutoff.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
-      "gap": "Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, reducing retained rows, and more than three pairs."
+      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks feasible spectra, exact first-collision subsets, and explicit optimal triples. Both kernels check gluing, staged cutoff, and monotone-cut partitions.",
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Typed graph-to-checker correspondence, reducing retained rows and witness probes, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1058,6 +1058,31 @@
               "/cases/0/capped/3/certificate_bytes": 393,
               "/cases/0/capped/3/suffix/work/peak_support": 4,
               "/controls/shared_refusal": "term_budget"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "three-route-cut-witness",
+      "title": "Optimal three-route witnesses through monotone cuts",
+      "source": "evidence/three-route-cut-witness/scored.json",
+      "entries": "cases",
+      "cases": {
+        "signed-correlated-gate": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Two correlated gate assignments give 8,192 optima at minus eight. Cut-based extraction recovers one checked triple in 43 probes",
+          "tally": {
+            "source": "evidence/three-route-cut-witness/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "signed-correlated-gate",
+              "/cases/0/optimum": "-8",
+              "/cases/0/optimal_count": "8192",
+              "/cases/0/extraction/cut/found/status": "accepted",
+              "/cases/0/extraction/cut/found/verification/upper_bound": "-8",
+              "/controls/joint": "0",
+              "/controls/rejected/ownership/condition": "witness_commodity_mask"
             }
           }
         }

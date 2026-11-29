@@ -62,6 +62,12 @@ function graphRows({ vertex_count, sources, targets, edges }) {
   return { forward };
 }
 
+export function inspectThreeRouteQuery(raw) {
+  const query = readDagReplayPacket(raw, querySchema);
+  if (!query) return { error: "invalid_query_shape" };
+  return { query, query_sha256: hash(raw), graph: graphRows(query) };
+}
+
 function maskedForward(forward, label) {
   return forward.map(row => row.filter(([, , mask]) => mask & (1 << label))
     .map(([to, cost]) => [to, cost]));
@@ -276,11 +282,11 @@ export function replayThreeRouteSpectrum(queryRaw, certificateRaw, {
   if (potential !== "shared" && potential !== "suffix") {
     return report({ status: "invalid", error: "invalid_potential" });
   }
-  const query = readDagReplayPacket(queryRaw, querySchema);
-  if (!query) return report({ status: "invalid", error: "invalid_query_shape" });
-  const context = { query_sha256: hash(queryRaw) };
+  const input = inspectThreeRouteQuery(queryRaw);
+  if (input.error) return report({ status: "invalid", error: input.error });
+  const { query, query_sha256, graph } = input;
+  const context = { query_sha256 };
   const reject = failure => report({ status: "rejected", ...context, failure });
-  const graph = graphRows(query);
   if (graph.failure) return reject(graph.failure);
   let submitted;
   if (certificateRaw !== undefined) {

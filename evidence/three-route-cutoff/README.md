@@ -53,4 +53,4 @@ foreach ($theorem in @('three_route_first_event_glue', 'three_route_staged_cutof
 }
 ```
 
-The held-out comparison uses per-commodity suffix potentials to lower coefficient work. Reconstructing an explicit cheapest triple, formal binding to submitted graph bytes, larger commodity sets, and reducing retained prefix rows remain open. [Suffix-potential replay](../three-route-suffix-potentials/README.md)
+The held-out comparison uses per-commodity suffix potentials to lower coefficient work. Monotone cuts and replayed counts also recover an explicit cheapest triple. Formal binding to submitted graph bytes, larger commodity sets, and reducing retained prefix rows remain open. [Suffix-potential replay](../three-route-suffix-potentials/README.md) · [Explicit witness replay](../three-route-cut-witness/README.md)

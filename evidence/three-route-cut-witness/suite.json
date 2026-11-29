@@ -1,0 +1,36 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "signed-correlated-gate",
+  "provenance": "In-house masked DAG for exact extraction at a monotone cut. The gate charges, counts, and controls were frozen before extraction was run.",
+  "construction": {
+    "lanes": 3,
+    "stages_before_gate": 2,
+    "stages_after_gate": 2,
+    "paid_branch_start": 7,
+    "paid_branch_lane_stride": 3,
+    "decoy_start": 2,
+    "decoy_lane_stride": 2,
+    "gate_costs": [[-5, -4, 6], [-4, -3, 9], [12, 4, 0]],
+    "description": "Allocate three sources. Each stage allocates four vertices consecutively for each lane: paid branch, free branch, decoy and output. The paid branch costs paid_branch_start+paid_branch_lane_stride*lane+stage, then its negative. The free branch costs zero. The decoy costs zero, then decoy_start+decoy_lane_stride*lane+stage. Between the before and after stages allocate three shared gates, then three lane-private outputs. The three gate entry charges come from the row for that lane. Exit arcs cost zero and return only to that lane's output."
+  },
+  "comparison": {
+    "methods": ["grouped-mask-deletion", "ordered-monotone-cut"],
+    "metrics": ["cutoff_probes", "coefficient_updates_across_probes", "witness_bytes", "witness_arcs"],
+    "controls": {
+      "independent_gate_choice": "Fix routes 0 and 1 to gate 0. Each choice has 4096 optimal completions separately, but their combination has none.",
+      "probe_budget": 1,
+      "wrong_mask": "Replace one selected route-0 gate exit with the shared gate's legal route-1 exit and keep the original terminal."
+    }
+  },
+  "expected": {
+    "vertex_count": 57,
+    "gate_cut_after": 26,
+    "independent_full_count": "14348907",
+    "disjoint_full_count": "3188646",
+    "optimum": "-8",
+    "optimal_count": "8192",
+    "first_collision_before_optimum": ["-9", "4096"],
+    "gate_assignments": [[0, 1, 2], [1, 0, 2]],
+    "path_arcs_per_lane": 10
+  }
+}
