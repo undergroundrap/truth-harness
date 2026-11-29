@@ -39,3 +39,14 @@ Use `--at-most C` to check coefficients through the supplied signed integer cuto
 A capped certificate carries its cutoff in `at_most`. Replay reads that value automatically and checks any explicit cutoff against it. All displayed costs are converted back to the original units. A nonempty disjoint spectrum gives an exact global optimum and its multiplicity, along with `pair_count_at_or_below`. An empty capped spectrum yields `no-pair-at-or-below` and the integer lower bound `C + 1`. Uncapped replay still reports `pair_count` and gives global infeasibility when the complete spectrum is empty. [Signed negative-exit case and capped controls](../evidence/disjoint-dag-cost-cap/README.md)
 
 Lean and NanoDa check telescoping for typed walks and that filtering nonnegative factors preserves every convolution coefficient through the cutoff. Exact replay validates the reduced edges, integer arithmetic, and the cutoff in the serialized certificate. [Telescoping receipt](../evidence/disjoint-dag-cost-cap/kernel-potential-receipt.json) · [Truncation receipt](../evidence/disjoint-dag-cost-cap/kernel-cap-convolution-receipt.json)
+
+## Recover and check an optimal path pair
+
+```text
+node tools/disjoint-dag-witness.mjs find query.json spectrum-certificate.json
+node tools/disjoint-dag-witness.mjs check query.json witness.json
+```
+
+The search starts by replaying a full or capped spectrum that certifies an optimum. It tries deleting a group of edges and runs a capped spectrum on the smaller graph at the known optimum. A positive count lets it keep the deletion. A group that cannot be removed is divided until each kept edge is necessary. Further deletions preserve the failure of a rejected single-edge deletion. At completion, any remaining optimal pair uses every kept edge. Vertex disjointness then identifies its two paths in the reduced graph. This is an exact self-reduction based on edge removal. [Cao, Qi, and Wang on extraction from path polynomials](https://arxiv.org/html/2611.02154v1#S1)
+
+Save the `witness` field and pass it to `check`. The checker binds the input query bytes and verifies the two paths, endpoints, disjointness, and original cost without running the spectrum algorithm. Its feasible upper bound meets the spectrum's lower bound. The search defaults to 128 deletion probes, supports a `--max-probes` limit and `--term-budget`, and accepts `--individual` for the per-edge baseline. Resource-limited searches retain the checked lower bound. [Frozen probe comparison and replays](../evidence/disjoint-dag-witness/README.md)

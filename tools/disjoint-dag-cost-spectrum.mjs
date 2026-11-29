@@ -72,6 +72,14 @@ function graphRows({ vertex_count, sources, targets, edges }) {
   return { forward, backward };
 }
 
+export { maxVertices as dagVertexLimit, index as dagVertexIndex, readPacket as readDagReplayPacket };
+
+export function inspectDisjointDagQuery(raw) {
+  const query = readPacket(raw, querySchema);
+  if (!query) return { error: "invalid_query_shape" };
+  return { query, query_sha256: sha256(raw), graph: graphRows(query) };
+}
+
 function reweightAtMost(query, { forward }, threshold) {
   const potential = forward.map(() => 0n);
   for (const [from, arcs] of forward.entries()) {
@@ -174,7 +182,8 @@ function computeSpectra(query, { forward, backward }, work, { maximum, offset = 
   checkNonnegative(disjoint);
   return {
     independent: orderedTerms(independent, offset),
-    first_collision: partitions.map(({ vertex, contribution }) => [vertex, orderedTerms(contribution, offset)]),
+    first_collision: partitions.filter(({ contribution }) => contribution.size)
+      .map(({ vertex, contribution }) => [vertex, orderedTerms(contribution, offset)]),
     disjoint: orderedTerms(disjoint, offset)
   };
 }
@@ -186,13 +195,12 @@ export function replayDisjointDagSpectrum(queryRaw, certificateRaw, { termBudget
   if (atMost !== undefined && !costCeilingSchema.safeParse(atMost).success) {
     return report({ status: "invalid", error: "invalid_cost_ceiling" });
   }
-  const query = readPacket(queryRaw, querySchema);
-  if (!query) return report({ status: "invalid", error: "invalid_query_shape" });
+  const input = inspectDisjointDagQuery(queryRaw);
+  if (input.error) return report({ status: "invalid", error: input.error });
+  const { query, query_sha256, graph } = input;
 
-  const query_sha256 = sha256(queryRaw);
   let submitted;
   const context = { query_sha256 };
-  const graph = graphRows(query);
   const reject = failure => report({ status: "rejected", ...context, failure });
   if (graph.failure) return reject(graph.failure);
   if (certificateRaw !== undefined) {

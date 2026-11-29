@@ -61,3 +61,14 @@ theorem dag_cost_cap_convolution (first second : List Int) (cap target : Int)
       (second.filter fun value => decide (value ≤ cap)).map (x + ·)).count target =
       (first.flatMap fun x => second.map (x + ·)).count target := by
   sorry
+
+theorem dag_rejected_deletion_stays_rejected {Edge Family : Type}
+    (valid : Family → Prop) (uses : Family → Edge → Prop)
+    (earlier later : Edge → Prop) (selected : Edge)
+    (shrunk : ∀ edge, later edge → earlier edge)
+    (rejected : ¬∃ family, valid family ∧
+      ∀ edge, uses family edge → earlier edge ∧ edge ≠ selected)
+    (family : Family) (admissible : valid family)
+    (fits : ∀ edge, uses family edge → later edge) :
+    uses family selected := by
+  sorry

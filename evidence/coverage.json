@@ -78,9 +78,9 @@
       "id": "cs.routing.disjoint-dag-cost-spectrum",
       "problem_type": "Signed cost counts for two fixed vertex-disjoint DAG routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Topologically numbered DAGs with signed integer costs. Exact replay counts fixed-pair costs and first collisions, including below a cutoff after potential reweighting. Both kernels check classification, gluing, partition, convolution, and the cutoff lemmas.",
-      "evidence": ["docs/DISJOINT_DAG_COST_SPECTRA.md", "evidence/disjoint-dag-cost-spectrum/README.md", "evidence/disjoint-dag-cost-cap/README.md"],
-      "gap": "Constructing an optimum route witness from a count, tightening cost cutoffs with route-specific information, and verifying the serialized executable-to-kernel conversion."
+      "scope": "Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cost cutoffs, and optimal route witnesses. Both kernels check the path classification, coefficient, cutoff, and deletion rules.",
+      "evidence": ["docs/DISJOINT_DAG_COST_SPECTRA.md", "evidence/disjoint-dag-cost-spectrum/README.md", "evidence/disjoint-dag-cost-cap/README.md", "evidence/disjoint-dag-witness/README.md"],
+      "gap": "Binding concrete serialized graphs to typed optimum statements, tightening cutoffs with route-specific information, and reducing searches on dense tied optima."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -427,6 +427,17 @@
       "cases": {
         "negative-exit-with-expensive-decoys": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "A two-term capped check preserves the unique optimum minus 10. Full support needs 40 terms and an independent oracle checks 52 unrestricted pairs",
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"negative-exit-with-expensive-decoys","/cases/0/full/objective":"-10","/cases/0/limited_full/status":"limited","/cases/0/capped/replay/status":"accepted","/cases/0/capped/replay/conclusion":"optimal","/cases/0/capped/replay/objective":"-10","/cases/0/capped/replay/optimal_count":"1"} } }
+      }
+    },
+    {
+      "id": "disjoint-dag-witness",
+      "title": "In-house recovery of fixed-pair witnesses from exact counts",
+      "source": "evidence/disjoint-dag-witness/suite.json",
+      "entries": "cases",
+      "replay": "evidence/disjoint-dag-witness/scored.json",
+      "cases": {
+        "two-tied-optima-with-decoys": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "Two optimal disjoint pairs cost minus 5. Grouped deletion finds a checkable pair in 17 probes, compared with 58 for single-edge deletion",
+          "tally": { "checks": {"/status":"replayed","/cases/0/id":"two-tied-optima-with-decoys","/cases/0/spectrum/status":"accepted","/cases/0/spectrum/objective":"-5","/cases/0/spectrum/optimal_count":"2","/cases/0/grouped/search/conclusion":"optimal","/cases/0/grouped/replay/status":"accepted","/cases/0/grouped/replay/upper_bound":"-5"} } }
       }
     },
     {

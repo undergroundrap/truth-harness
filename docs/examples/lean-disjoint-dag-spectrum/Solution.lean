@@ -177,3 +177,21 @@ theorem dag_cost_cap_convolution (first second : List Int) (cap target : Int)
       simp [okay, tail, dag_kept_count second cap (target - value) secondKept]
     · have missing : target - value < 0 := by omega
       simp [okay, tail, dag_negative_count_zero second (target - value) secondNonnegative missing]
+
+theorem dag_rejected_deletion_stays_rejected {Edge Family : Type}
+    (valid : Family → Prop) (uses : Family → Edge → Prop)
+    (earlier later : Edge → Prop) (selected : Edge)
+    (shrunk : ∀ edge, later edge → earlier edge)
+    (rejected : ¬∃ family, valid family ∧
+      ∀ edge, uses family edge → earlier edge ∧ edge ≠ selected)
+    (family : Family) (admissible : valid family)
+    (fits : ∀ edge, uses family edge → later edge) :
+    uses family selected := by
+  apply Classical.byContradiction
+  intro absent
+  apply rejected
+  refine ⟨family, admissible, ?_⟩
+  intro edge used
+  refine ⟨shrunk edge (fits edge used), ?_⟩
+  intro same
+  exact absent (same ▸ used)
