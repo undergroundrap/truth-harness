@@ -1,0 +1,125 @@
+{
+  "status": "replayed",
+  "suite_sha256": "a5b68abb90b6a15fa4be4101c230ba00c7f78769a59096c7703ce23f189f1054",
+  "cases": [
+    {
+      "id": "four-block-shared-alternative-gate",
+      "optimum": "-5",
+      "optimal_count": "48",
+      "vertices": 52,
+      "proof": {
+        "theorem": "three_wire_sparse_crossing_optimum",
+        "work": {
+          "path_nodes": 246,
+          "local_tuple_products": 270,
+          "distinct_profiles": 10,
+          "checked_successors": 663
+        },
+        "state_counts": [
+          1,
+          6,
+          9,
+          9,
+          1
+        ],
+        "challenge_sha256": "fdb2d9f8b1d3cff0f83c1d38436a1039c36517dca5e9ae14a321a007a9efb332",
+        "solution_sha256": "95b7e599763542c55fc60b067b23f1641401159c1d9858a0942460048a1699a0"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_sparse_crossing_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "fdb2d9f8b1d3cff0f83c1d38436a1039c36517dca5e9ae14a321a007a9efb332",
+        "submitted_source_sha256": "95b7e599763542c55fc60b067b23f1641401159c1d9858a0942460048a1699a0",
+        "challenge_export_sha256": "a19a9ce0ce79115b64037e99e931adbcac4914d61c747cb49d0843977544bb2f",
+        "solution_export_sha256": "2e2d12f80d2256fa9fb7d5ed498084157ec098d8db14a7a45bf22e6d7ddc0550",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "certificate_sha256": "d70ca05eb88f5d23630c675f332f2d8f85f646630956b8a0c441fd882d8fa4a8",
+      "source_bytes": [
+        89211,
+        112751
+      ],
+      "export_bytes": 12291733
+    },
+    {
+      "id": "nine-block-shared-alternative-gate",
+      "optimum": "-14",
+      "optimal_count": "14336",
+      "vertices": 117,
+      "proof": {
+        "theorem": "three_wire_sparse_crossing_optimum",
+        "work": {
+          "path_nodes": 616,
+          "local_tuple_products": 675,
+          "distinct_profiles": 25,
+          "checked_successors": 2418
+        },
+        "state_counts": [
+          1,
+          6,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          1
+        ],
+        "challenge_sha256": "fe6a0203ea4724205e7310368fc38ac935794a2c54856ccc7091628bb9c27dcf",
+        "solution_sha256": "d1340716588032d1d38e2f92ebf26071eacb693e91fa3d5cac7873f70cd0235f"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_sparse_crossing_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "fe6a0203ea4724205e7310368fc38ac935794a2c54856ccc7091628bb9c27dcf",
+        "submitted_source_sha256": "d1340716588032d1d38e2f92ebf26071eacb693e91fa3d5cac7873f70cd0235f",
+        "challenge_export_sha256": "a3c0e7e830917be631a8b420bf3c78a409ad22d6bdb1028a5a2f12c4335bca87",
+        "solution_export_sha256": "be235931030e8e206933904bac90e6e2741d1ac00d9b438048bf2738fe360e87",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "certificate_sha256": "ee9fe4c53f2830fa46b51ec4a1648fde9e4c4998c2a25a4740ad84ad2c932ba6",
+      "source_bytes": [
+        94146,
+        170778
+      ],
+      "export_bytes": 12614361
+    }
+  ],
+  "controls": {
+    "missing_successor": {
+      "status": "rejected",
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false,
+      "challenge_sha256": "fdb2d9f8b1d3cff0f83c1d38436a1039c36517dca5e9ae14a321a007a9efb332",
+      "solution_sha256": "ee63a9f8b2bd762f9d3f7eb821abbfc0682d6682a6fa68ee42096ab0cf929cda"
+    }
+  }
+}

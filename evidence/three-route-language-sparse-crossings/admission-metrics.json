@@ -1,0 +1,12 @@
+{
+  "export_bytes": [
+    12291733,
+    12614361
+  ],
+  "missing_successor": {
+    "status": "rejected",
+    "stage": "export",
+    "exit": 1,
+    "receipt_produced": false
+  }
+}
