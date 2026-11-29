@@ -68,11 +68,11 @@
     },
     {
       "id": "cs.routing.layered-shortest-paths",
-      "problem_type": "Vertex-disjoint shortest paths on layered DAGs",
+      "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay"],
-      "scope": "A three-pair positive-integer DAG where per-pair distances and independent layer matchings pass. Conditioned Hall witnesses rule out jointly shortest routes.",
-      "evidence": ["evidence/layered-shortest-paths/README.md"],
-      "gap": "A kernel-checked graph-to-assignment binding and compact evidence across many layer assignments."
+      "scope": "Conditioned Hall witnesses rule out jointly shortest routes in Crossed Layers. Complete position frontiers certify optimality or infeasibility on bounded adjacent-layer graphs with signed costs.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md"],
+      "gap": "Kernel-checked bindings and small certificates for wide layers or arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -259,6 +259,17 @@
       "cases": {
         "crossed-layers": { "family": "cs.routing.layered-shortest-paths", "outcome": "Pairwise routes and independent layer matchings pass. Two conditioned Hall witnesses and a disjoint family close the optimum at 13",
           "tally": { "checks": {"/case":"crossed-layers","/status":"replayed","/conclusion":"optimal","/objective":"13","/lower_bound":"13"} } }
+      }
+    },
+    {
+      "id": "layered-routing-frontiers",
+      "title": "In-house layer-by-layer routing",
+      "source": "evidence/layered-routing-frontiers/suite.json",
+      "entries": "cases",
+      "replay": "evidence/layered-routing-frontiers/scored.json",
+      "cases": {
+        "rotation-lock": { "family": "cs.routing.layered-shortest-paths", "outcome": "Every three-step window passes. Complete layer frontiers certify optimum 19 and infeasibility when the swap edge is removed",
+          "tally": { "checks": {"/case":"rotation-lock","/status":"replayed","/weighted/status":"accepted","/weighted/conclusion":"optimal","/weighted/objective":"19","/weighted/lower_bound":"19"} } }
       }
     },
     {

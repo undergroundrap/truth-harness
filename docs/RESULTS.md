@@ -25,6 +25,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Fixed routing with a unit bottleneck | A source-specific branch bound and the original fixed witness meet at **7** on the previously open bound join. [Bottleneck replay](../evidence/bottleneck-routing/README.md) |
 | Interacting routing bottlenecks | Either arc alone leaves **[19, 22]**. Conditioning on both certifies the fixed optimum **22**. One of two fresh submissions replayed end to end. [Double Gate experiment](../evidence/interacting-bottlenecks/README.md) |
 | Layered vertex-disjoint routing | Crossed Layers is a constructed instance with an independent lower bound of **12**. Two conditioned Hall witnesses and a disjoint route family certify the optimum **13**. [Crossed Layers replay](../evidence/layered-shortest-paths/README.md) |
+| Layer-by-layer routing certificates | In Rotation Lock, all three-step windows fit individually shortest routes. Checking the complete layer states certifies the global optimum **19** and shows infeasibility when the swap edge is removed. [Rotation Lock replay](../evidence/layered-routing-frontiers/README.md) |
 
 ## What agents demonstrated
 
