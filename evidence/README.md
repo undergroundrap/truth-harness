@@ -58,6 +58,8 @@ A six-leaf vertex-split certificate closes Four-Crossing Price Gap at **8**. On 
 
 Three Crossing Blocks composes bounds across forced positions and certifies **22**. The check reduces route arc relaxations from **2,981** to **567** and scans **984** arcs to establish the two cuts. A control with ambiguous positions is rejected. [Forced separator replay](ring-segments/README.md)
 
+Separator tables handle multiple possible labeled assignments at each cut. Separate minima give **0** on a new two-cut problem, while composing compatible entries certifies **3**. The earlier cycle control now replays at **25**. [Separator tables and controls](ring-separator-tables/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

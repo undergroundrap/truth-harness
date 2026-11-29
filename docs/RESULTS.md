@@ -25,6 +25,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Mixture ceiling for vertex prices](CYCLIC_ORDER_ROUTING_BOUNDS.md#certify-a-price-ceiling) | If a weighted family of relaxed paths meets capacity on average, its mean original cost caps every admissible vertex-price lower bound. |
 | [Vertex-split tree composition](CYCLIC_ORDER_ROUTING_BOUNDS.md#split-on-vertex-visits) | Every disjoint schedule satisfies one leaf's visit constraints. The minimum finite leaf bound holds for all schedules. |
 | [Forced routing separators](CYCLIC_ORDER_ROUTING_BOUNDS.md#compose-bounds-at-forced-separators) | Unique per-label reachability at an interior layer fixes each feasible family's positions. Bounds on the adjacent slices add. |
+| [Ambiguous routing separators](CYCLIC_ORDER_ROUTING_BOUNDS.md#compose-bounds-at-ambiguous-separators) | A minimum-cost chain through finite interface tables bounds every compatible sequence when each entry is a sound slice bound. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -49,6 +50,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Four-crossing price gap | The complete frontier certifies **8**. A checked mixture of two cost-zero families proves that every admissible vertex-price lower bound is at most **0**. [Counterexample and replay](../evidence/ring-price-ceiling/README.md) |
 | Vertex-split routing | A six-leaf policy closes **[0, 8]**. On a new toll-gate case, the best single split gives **3** and seven leaves certify **11**. [Policies and independent replays](../evidence/ring-vertex-splits/README.md) |
 | Routing through forced separators | Three segment policies certify **22** with 567 route arc relaxations and 984 reachability arc checks. The flat tree needs 2,981 route arc relaxations. An ambiguous cut is rejected. [Comparison and controls](../evidence/ring-segments/README.md) |
+| Routing through ambiguous separators | Separate slice minima give **0**. Matching cut assignments across slices certifies **3**, and a signed control closes at **−4**. The earlier ambiguous cut is resolved at **25**. [Matrix checks and independent frontiers](../evidence/ring-separator-tables/README.md) |
 
 ## What agents demonstrated
 

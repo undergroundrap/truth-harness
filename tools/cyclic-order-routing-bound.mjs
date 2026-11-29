@@ -138,20 +138,24 @@ function slicePrices(prices, from, to) {
   return { table, total: charged.reduce((sum, amount) => sum + amount, 0n), count: charged.length };
 }
 
+function checkSplitSlice(query, outgoing, width, prices, { from, to, sources, targets, tree }) {
+  const slice = {
+    widths: query.widths.slice(from, to + 1),
+    sources,
+    targets,
+    transitions: query.transitions.slice(from, to)
+  };
+  const orders = { source_order: cyclicOrder(sources, width), target_order: cyclicOrder(targets, width) };
+  return checkVertexSplitRouting(slice, outgoing.slice(from, to), width, orders, undefined,
+    slicePrices(prices, from, to), tree);
+}
+
 function checkSegmentedSplitRouting(query, outgoing, width, bounds, upper, prices, policy) {
   const { boundaries, trees } = policy;
   const parts = trees.map((tree, index) => {
     const { layer: from, positions: sources } = boundaries[index];
     const { layer: to, positions: targets } = boundaries[index + 1];
-    const slice = {
-      widths: query.widths.slice(from, to + 1),
-      sources,
-      targets,
-      transitions: query.transitions.slice(from, to)
-    };
-    const orders = { source_order: cyclicOrder(sources, width), target_order: cyclicOrder(targets, width) };
-    const replay = checkVertexSplitRouting(slice, outgoing.slice(from, to), width, orders, undefined,
-      slicePrices(prices, from, to), tree);
+    const replay = checkSplitSlice(query, outgoing, width, prices, { from, to, sources, targets, tree });
     return {
       from_layer: from, to_layer: to, lower_bound: replay.lower_bound ?? null, ...replay.vertex_splits
     };
@@ -166,6 +170,43 @@ function checkSegmentedSplitRouting(query, outgoing, width, bounds, upper, price
     segments: parts
   };
   return finishSplitRouting(bounds, arcsChecked, lower, upper, "no_feasible_segment");
+}
+
+function checkInterfaceTableRouting(query, outgoing, width, bounds, upper, prices, policy) {
+  const { interfaces, matrices } = policy;
+  let prior = [0n];
+  let routeRelaxations = 0;
+  const segmentCosts = [];
+  for (const [segment, matrix] of matrices.entries()) {
+    const { layer: from, states: sourceStates } = interfaces[segment];
+    const { layer: to, states: targetStates } = interfaces[segment + 1];
+    const next = Array(targetStates.length);
+    const costs = [];
+    for (const [row, sources] of sourceStates.entries()) {
+      for (const [column, targets] of targetStates.entries()) {
+        const tree = matrix[row * targetStates.length + column];
+        const slice = checkSplitSlice(query, outgoing, width, prices, { from, to, sources, targets, tree });
+        const lower = slice.lower_bound;
+        routeRelaxations += slice.vertex_splits.arc_relaxations;
+        costs.push(lower ?? null);
+        if (lower !== undefined && prior[row] !== undefined) {
+          next[column] = minimum(next[column], prior[row] + BigInt(lower));
+        }
+      }
+    }
+    prior = next;
+    segmentCosts.push(costs);
+  }
+  const arcsChecked = query.transitions.reduce((sum, arcs) => sum + arcs.length, 0);
+  bounds.joint_states_enumerated = interfaces.slice(1, -1).reduce((sum, cut) => sum + cut.states.length, 0);
+  bounds.interface_tables = {
+    interfaces,
+    segment_costs: segmentCosts,
+    transitions_checked: matrices.reduce((sum, matrix) => sum + matrix.length, 0),
+    reachability_arc_checks: 2 * query.sources.length * arcsChecked,
+    arc_relaxations: routeRelaxations
+  };
+  return finishSplitRouting(bounds, arcsChecked, prior[0], upper, "no_feasible_interface_chain");
 }
 
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
@@ -218,6 +259,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (tripleProjection && sources.length === 4 && orderChanged) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
+  if (splitPolicy?.interfaces) return checkInterfaceTableRouting(query, outgoing, width, bounds, upper, prices, splitPolicy);
   if (splitPolicy?.boundaries) return checkSegmentedSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy);
   if (splitPolicy?.tree) return checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy.tree);
   if (wholeRoute) return checkWholeRouteCost(query, outgoing, width, bounds, upper, prices);

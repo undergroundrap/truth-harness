@@ -306,3 +306,33 @@ theorem ring_forced_separator_lower_bound {width length routes : Nat}
     (∀ label, paths.positions cut.val label = candidate label) ∧
       prefixLower + suffixLower ≤ ringPaidCost paths := by
   sorry
+
+def ringInterfaceMoves {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int)
+    (previous : Fin states → Option Int) (step : Fin steps) (target : Fin states) : List Int :=
+  ((List.ofFn fun source =>
+    (previous source).bind fun prefixCost =>
+      (weight step source target).map (prefixCost + ·))).filterMap id
+
+def ringInterfaceMin {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int) (start : Fin states) :
+    Nat → Fin states → Option Int
+  | 0, state => if state = start then some 0 else none
+  | layer + 1, state =>
+    if inside : layer < steps then
+      (ringInterfaceMoves weight (ringInterfaceMin weight start layer) ⟨layer, inside⟩ state).min?
+    else none
+
+def ringInterfacePaidPrefix (pay : Nat → Int) : Nat → Int
+  | 0 => 0
+  | layer + 1 => ringInterfacePaidPrefix pay layer + pay layer
+
+theorem ring_interface_table_lower_bound {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int)
+    (positions : Nat → Fin states) (pay : Nat → Int)
+    (edges : ∀ step : Fin steps, ∃ lower,
+      weight step (positions step.val) (positions (step.val + 1)) = some lower ∧ lower ≤ pay step.val)
+    (layer : Nat) (inside : layer ≤ steps) :
+    ∃ lower, ringInterfaceMin weight (positions 0) layer (positions layer) = some lower ∧
+      lower ≤ ringInterfacePaidPrefix pay layer := by
+  sorry

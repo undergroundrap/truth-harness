@@ -957,3 +957,56 @@ theorem ring_forced_separator_lower_bound {width length routes : Nat}
   change prefixLower ≤ (rows.take cut.val).sum at prefixBound
   change suffixLower ≤ (rows.drop cut.val).sum at suffixBound
   omega
+
+def ringInterfaceMoves {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int)
+    (previous : Fin states → Option Int) (step : Fin steps) (target : Fin states) : List Int :=
+  ((List.ofFn fun source =>
+    (previous source).bind fun prefixCost =>
+      (weight step source target).map (prefixCost + ·))).filterMap id
+
+def ringInterfaceMin {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int) (start : Fin states) :
+    Nat → Fin states → Option Int
+  | 0, state => if state = start then some 0 else none
+  | layer + 1, state =>
+    if inside : layer < steps then
+      (ringInterfaceMoves weight (ringInterfaceMin weight start layer) ⟨layer, inside⟩ state).min?
+    else none
+
+def ringInterfacePaidPrefix (pay : Nat → Int) : Nat → Int
+  | 0 => 0
+  | layer + 1 => ringInterfacePaidPrefix pay layer + pay layer
+
+theorem ring_interface_table_lower_bound {steps states : Nat}
+    (weight : Fin steps → Fin states → Fin states → Option Int)
+    (positions : Nat → Fin states) (pay : Nat → Int)
+    (edges : ∀ step : Fin steps, ∃ lower,
+      weight step (positions step.val) (positions (step.val + 1)) = some lower ∧ lower ≤ pay step.val)
+    (layer : Nat) (inside : layer ≤ steps) :
+    ∃ lower, ringInterfaceMin weight (positions 0) layer (positions layer) = some lower ∧
+      lower ≤ ringInterfacePaidPrefix pay layer := by
+  induction layer with
+  | zero => exact ⟨0, by simp [ringInterfaceMin], by simp [ringInterfacePaidPrefix]⟩
+  | succ layer previous =>
+    have beforeEnd : layer < steps := by omega
+    let step : Fin steps := ⟨layer, beforeEnd⟩
+    obtain ⟨prefixCost, prefixFound, prefixLower⟩ := previous (by omega)
+    obtain ⟨localCost, localFound, localLower⟩ := edges step
+    let candidates := ringInterfaceMoves weight (ringInterfaceMin weight (positions 0) layer)
+      step (positions (layer + 1))
+    have paidCandidate : prefixCost + localCost ∈ candidates := by
+      apply List.mem_filterMap.mpr
+      refine ⟨some (prefixCost + localCost), List.mem_ofFn.mpr ?_, rfl⟩
+      exact ⟨positions layer, by simpa [step, prefixFound] using localFound⟩
+    cases scanned : candidates.min? with
+    | none =>
+      have empty := List.min?_eq_none_iff.mp scanned
+      simp [empty] at paidCandidate
+    | some lower =>
+      refine ⟨lower, ?_, ?_⟩
+      · simpa [ringInterfaceMin, beforeEnd, step, candidates] using scanned
+      · have minimum := (List.min?_eq_some_iff.mp scanned).2 _ paidCandidate
+        change localCost ≤ pay layer at localLower
+        rw [ringInterfacePaidPrefix]
+        omega
