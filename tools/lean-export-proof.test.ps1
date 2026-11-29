@@ -234,3 +234,17 @@ if (($tableChecked | ConvertFrom-Json).trust -cne 'proved' -or $tableChecked -cn
   throw 'The interface table theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS interface table bound and identical offline replay'
+
+$dag = Join-Path $root 'docs/examples/lean-disjoint-dag-spectrum'
+$dagArgs = @{ Docker = $Docker; Image = $Image; Challenge = (Join-Path $dag 'Challenge.lean') }
+$dagSolution = Join-Path $dag 'Solution.lean'
+foreach ($theorem in @('dag_first_collision_classification', 'dag_collision_coefficient_partition', 'dag_first_collision_glue', 'dag_cost_count_convolution')) {
+  $dagArgs.Theorem = $theorem
+  $dagArgs.Packet = Join-Path $work $theorem
+  $dagChecked = & $runner @dagArgs -Solution $dagSolution
+  $dagReplayed = & $runner @dagArgs -Replay
+  if (($dagChecked | ConvertFrom-Json).trust -cne 'proved' -or $dagChecked -cne $dagReplayed) {
+    throw "The DAG spectrum theorem failed acceptance or identical replay ($theorem)."
+  }
+  Write-Output "PASS $theorem and identical offline replay"
+}
