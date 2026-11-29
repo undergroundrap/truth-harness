@@ -1,0 +1,90 @@
+{
+  "frozenOn": "2026-11-29",
+  "checkpoint": "6ca665ef4929ae4b5121267d25a1d2dcf6ab0c65",
+  "wireConvention": "Zero-based. A comparator sends the smaller value to the first wire, which must have the lower index. Read layers in order and comparators left to right within a layer.",
+  "cases": [
+    {
+      "key": "sorting-network/published-9-size-25",
+      "source": "https://bertdobbelaere.github.io/sorting_networks.html#N9L25D7",
+      "wires": 9,
+      "layers": [
+        [[0,3],[1,7],[2,5],[4,8]],
+        [[0,7],[2,4],[3,8],[5,6]],
+        [[0,2],[1,3],[4,5],[7,8]],
+        [[1,4],[3,6],[5,7]],
+        [[0,1],[2,4],[3,5],[6,8]],
+        [[2,3],[4,5],[6,7]],
+        [[1,2],[3,4],[5,6]]
+      ],
+      "expected": { "sorts": true, "comparators": 25, "binaryInputs": 512 }
+    },
+    {
+      "key": "sorting-network/published-9-size-lower-bound",
+      "source": "https://arxiv.org/abs/1405.5754",
+      "wires": 9,
+      "maxComparators": 24,
+      "expected": { "exists": false },
+      "fallback": { "prefixOf": "sorting-network/published-9-size-25", "prefixComparators": 23, "expected": { "exists": false } }
+    },
+    {
+      "key": "sorting-network/broken-3",
+      "wires": 3,
+      "layers": [[[0,1]],[[1,2]]],
+      "expected": { "sorts": false, "witness": [1,1,0], "output": [1,0,1] }
+    },
+    {
+      "key": "sorting-network/published-10-size-29",
+      "source": "https://bertdobbelaere.github.io/sorting_networks.html#N10L29D8",
+      "wires": 10,
+      "layers": [
+        [[0,8],[1,9],[2,7],[3,5],[4,6]],
+        [[0,2],[1,4],[5,8],[7,9]],
+        [[0,3],[2,4],[5,7],[6,9]],
+        [[0,1],[3,6],[8,9]],
+        [[1,5],[2,3],[4,8],[6,7]],
+        [[1,2],[3,5],[4,6],[7,8]],
+        [[2,3],[4,5],[6,7]],
+        [[3,4],[5,6]]
+      ],
+      "expected": { "sorts": true, "comparators": 29, "binaryInputs": 1024 },
+      "transfer": { "prefixComparators": 27, "maxComparators": 28, "expected": { "exists": false } }
+    },
+    {
+      "key": "sorting-network/published-14-size-51",
+      "source": "https://bertdobbelaere.github.io/sorting_networks.html#N14L51D10",
+      "wires": 14,
+      "layers": [
+        [[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13]],
+        [[0,2],[1,3],[4,8],[5,9],[10,12],[11,13]],
+        [[0,4],[1,2],[3,7],[5,8],[6,10],[9,13],[11,12]],
+        [[0,6],[1,5],[3,9],[4,10],[7,13],[8,12]],
+        [[2,10],[3,11],[4,6],[7,9]],
+        [[1,3],[2,8],[5,11],[6,7],[10,12]],
+        [[1,4],[2,6],[3,5],[7,11],[8,10],[9,12]],
+        [[2,4],[3,6],[5,8],[7,10],[9,11]],
+        [[3,4],[5,6],[7,8],[9,10]],
+        [[6,7]]
+      ],
+      "expected": { "sorts": true, "comparators": 51, "binaryInputs": 16384 }
+    },
+    {
+      "key": "sorting-network/open-14-size-50",
+      "lowerBoundSource": "https://www.mefyi.com/papers/sorting-networks-14-inputs-50/",
+      "upperBound": "sorting-network/published-14-size-51",
+      "wires": 14,
+      "maxComparators": 50
+    },
+    {
+      "key": "sat/contradictory-units-valid-lrat",
+      "dimacs": "p cnf 1 2\n1 0\n-1 0\n",
+      "lrat": "3 0 1 2 0\n",
+      "expected": { "accepted": true }
+    },
+    {
+      "key": "sat/contradictory-units-invalid-lrat",
+      "dimacs": "p cnf 1 2\n1 0\n-1 0\n",
+      "lrat": "3 0 1 0\n",
+      "expected": { "accepted": false }
+    }
+  ]
+}

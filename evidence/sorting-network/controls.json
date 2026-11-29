@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sat/contradictory-units-proof-on-satisfiable-formula",
+  "dimacs": "p cnf 1 2\n1 0\n1 0\n",
+  "logFrom": "sat/contradictory-units-valid-lrat",
+  "satisfyingAssignment": [true],
+  "expected": { "accepted": false, "failedStage": "kernel-reduction" }
+}

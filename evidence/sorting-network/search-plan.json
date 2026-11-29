@@ -1,0 +1,13 @@
+{
+  "frozenOn": "2026-11-29",
+  "target": "sorting-network/open-14-size-50",
+  "baseline": "sorting-network/published-14-size-51",
+  "deletions": 51,
+  "replacementsPerDeletion": 4500,
+  "maxCandidateEvaluations": 229551,
+  "witnessLimit": 64,
+  "order": "Increasing deleted comparator index. Check that deletion, then replace each remaining comparator in increasing index order with each different legal pair in lexicographic order.",
+  "screen": "Replay previously discovered binary counterexamples first. If those pass, check all 16384 binary inputs. Add the least failing binary word if the pool has space. Stop early on a passing candidate and save its network.",
+  "proofScope": { "prefixComparators": 49, "maxComparators": 50, "remainingComparators": 1 },
+  "limits": { "seconds": 120, "memoryBytes": 1073741824, "cpus": 2, "pids": 64 }
+}

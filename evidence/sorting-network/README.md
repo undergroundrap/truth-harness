@@ -1,0 +1,57 @@
+# Sorting-network certificates and the 14-wire search
+
+On November 29, 2026, Truth Harness froze comparator lists, expected outcomes, and negative controls before replay. All wires are zero-based, and a comparator sends the smaller value to the lower wire. The [catalog](../../packages/benchmarks/catalog/sorting-network-catalog.json) links each claim to its source and frozen input. The two independent executable checks agreed on the published constructions and on the broken network, which maps `[1,1,0]` to `[1,0,1]`. [Frozen inputs](frozen.json) · [Exact replay](scored.json)
+
+| Claim | Scope checked offline |
+| --- | --- |
+| Published 9-wire construction | 25 comparators sort all 512 binary words. |
+| Published 10-wire construction | 29 comparators sort all 1,024 binary words. |
+| Published 14-wire construction | 51 comparators sort all 16,384 binary words. |
+| 9-wire lower-bound subcase | With the first 23 comparators of the frozen construction fixed, no tail of zero or one comparators sorts. Lean and NanoDa. |
+| 10-wire transfer | With the first 27 comparators fixed, no tail of zero or one comparators sorts. Lean and NanoDa. |
+| 14-wire lower-bound subcase | With the first 49 comparators fixed, no tail of zero or one comparators sorts. Lean and NanoDa. |
+
+## Why the SAT proof supports a sorting claim
+
+The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.
+
+The [one-step encoding](../../docs/examples/lean-sorting-network/OneStep.lean) includes the empty tail and every legal pair on the given wires. One variable represents each option. A clause requires at least one option, and a negative unit eliminates an option only if a listed binary word refutes it. If any tail sorts all inputs, setting only its variable true satisfies the formula. The admitted theorem equates the literal, ordered CNF in the submitted file with that scoped encoding. The proof uses the equality to carry UNSAT to the sorting statement. Each scope uses two binary words. The fixed prefixes are explicit hypotheses of the results.
+
+CaDiCaL 2.1.2 produced the ASCII LRAT logs with `--lrat --no-binary --plain`. The [Lean checker](../../docs/examples/lean-sorting-network/Rup.lean) proves soundness of the reverse unit propagation (RUP) steps and of the final empty clause. The [input parser](../../tools/rup-proof.mjs) accepts bounded ASCII DIMACS with one clause per line and LRAT additions with positive hint IDs. It tracks deletions and rejects references to removed records. The Lean model retains the entailed clauses. RAT additions and other LRAT encodings are outside this adapter's scope. The public replay computes source hashes from the CNF and log, and the separate-kernel command rechecks the generated proof. [Invalid log](frozen.json) · [Wrong formula control](controls.json)
+
+## Measured replay
+
+The standard Lean LRAT checker proved the two-clause contradiction during kernel reduction. Its solution export was 27,491,986 bytes, above the 16 MiB admission gate. On the same formula the RUP proof exports 2,611,507 bytes, a 90.5% reduction, and both kernels accepted it. Removing a hint or pairing the valid log with a satisfiable formula failed kernel reduction and produced no packet. [Metrics](measurements.json)
+
+| RUP proof | Solver propagations | LRAT bytes | Lean compile peak (bytes) | Solution export (bytes) | Independent replay (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Contradictory units | 1 | 10 | — | 2,611,507 | 5.84 |
+| 9-wire prefix | 37 | 125 | 192,405,504 | 6,067,422 | 10.29 |
+| 10-wire prefix | 46 | 152 | 225,267,712 | 6,076,425 | 9.75 |
+| 14-wire prefix | 92 | 290 | 657,014,784 | 6,134,028 | 14.23 |
+
+## Reproduce offline
+
+Build the two images once. This preparation may fetch pinned dependencies.
+
+```powershell
+docker build --target dev -t truth-harness:sorting .
+docker build --platform linux/amd64 --target export-admission -f tools/lean-prefix-check.Dockerfile -t truth-harness:lean-export-admission .
+```
+
+Run the executable evidence and search offline. The replay compares the generated sources to the published receipts, and the next command runs the kernels.
+
+```powershell
+docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g --memory-swap 1g --cpus 2 --pids-limit 64 truth-harness:sorting node evidence/sorting-network/replay.mjs
+$p = '.truth-harness/sorting-9-replay'
+./evidence/sorting-network/replay-proof.ps1 -Case nine -Directory $p
+./evidence/sorting-network/replay-proof.ps1 -Case nine -Directory $p -Replay
+```
+
+Use `ten`, `fourteen`, or `units` with a fresh directory to check the other accepted packets. Use `invalid` and `wrong-formula` with fresh directories to run the rejection controls. The first call exports the proof, and `-Replay` checks that export against a freshly generated trusted statement in new containers. Complete exports are regenerated locally from the published source and certificate files.
+
+## Research status
+
+The preprint reports a lower bound of 50, and the published 51-comparator network replays locally. The frozen target asks whether a network of size at most 50 exists. The deletion-and-replacement search completed all 229,551 scheduled evaluations. It used binary witnesses to reject 222,808 candidates before full enumeration and exhaustively checked the remaining 6,743. The saved slices report each deleted index and the work done. Neither this neighborhood nor the 49-comparator prefix admits a candidate. Other 50-comparator networks remain unresolved. [Search plan](search-plan.json) · [Replay result](search-result.json) · [Preprint and author artifacts](https://www.mefyi.com/papers/sorting-networks-14-inputs-50/)
+
+The published 9-wire optimality result has broader coverage than the one fixed prefix replayed here. The original SAT argument covers 914,444 representative prefixes of length 14, and the author's independent generate-and-prune oracle log is 747 MB compressed. The full coverage and its translation to small checkable proof components remain open in this lane. [Original proof](https://arxiv.org/abs/1405.5754) · [Author logs and verification](https://imada.sdu.dk/u/petersk/sn/)

@@ -1,0 +1,451 @@
+{
+  "status": "replayed",
+  "constructions": [
+    {
+      "key": "sorting-network/published-9-size-25",
+      "sorts": true,
+      "comparators": 25,
+      "binaryInputs": 512
+    },
+    {
+      "key": "sorting-network/broken-3",
+      "sorts": false,
+      "witness": [
+        1,
+        1,
+        0
+      ],
+      "output": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "key": "sorting-network/published-10-size-29",
+      "sorts": true,
+      "comparators": 29,
+      "binaryInputs": 1024
+    },
+    {
+      "key": "sorting-network/published-14-size-51",
+      "sorts": true,
+      "comparators": 51,
+      "binaryInputs": 16384
+    }
+  ],
+  "recordedProofs": {
+    "units": {
+      "dimacsSha256": "ac42a371b5a124286c410ed5dfa2e3be7ee7d5b1feac6f08e7e1715f0c3669a8",
+      "lratSha256": "2e9bf73f333fd3624376d1eb676ce8d6240ba39924936c22bc1a522bfb01b8cc",
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "rup_unsat",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "f8e93d7e69aad4e1b42d46251d08276dd29d0d037c4aed4a502bdabd2d3b26c8",
+        "submitted_source_sha256": "e265506ad9e65be5a7ad28f6e4df0502049509ad7c8acf4828fe8f6bcd648281",
+        "challenge_export_sha256": "717576dac568b6bbf44f85947b2e6e4133ea39e7695b371ce07cb90dbaf4c128",
+        "solution_export_sha256": "648981ae434ef719ef68dfac94fbf111b43d8330581bc848bc0e36de5b2d23af",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "nine": {
+      "dimacsSha256": "793ddf07f3f373a2183f9d307182250c94efc8a69a98560da50151c703e0a73f",
+      "lratSha256": "804cbd2dc4bd95b8d43fa1dc037fe65297bc47d45bc3fe2c115463a1f9f1599e",
+      "key": "sorting-network/published-9-size-25",
+      "prefixComparators": 23,
+      "maxComparators": 24,
+      "testedWords": [
+        11,
+        55
+      ],
+      "actions": 37,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "one_step_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "c72afe7358218acb9ca0476cb3e48a4470380d74d25776c7deba5a702a9a5360",
+        "submitted_source_sha256": "a06f51bdad63d7c3dbe3b0eb206769c1d3cdca5385f745813b96946c48fcc6ce",
+        "challenge_export_sha256": "29d16409ecafdecf40a866799db28a613f7c88a2415ad7e915608066563189b0",
+        "solution_export_sha256": "957d205d40f4f6c29cb7d0e12ed751a6399486853033e1b10983adb248780e0e",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "ten": {
+      "dimacsSha256": "5f06a2c680a79727d274cde98f8400961753b83da720e6f334b3504182254604",
+      "lratSha256": "e2a3e8b480df7dc3f17c7e5e8acf2a43412164db64591a232bc9b2fa89d72ae2",
+      "key": "sorting-network/published-10-size-29",
+      "prefixComparators": 27,
+      "maxComparators": 28,
+      "testedWords": [
+        15,
+        63
+      ],
+      "actions": 46,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "one_step_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "00e57cfaf72cff44a3c895e58a1ffe1f4b3bffdfe128f472399ec3d7f225b3a3",
+        "submitted_source_sha256": "28765cc6d24c5a6793ed9ce0a2b3777876a283a2664798836fdccb7dce1d1ac8",
+        "challenge_export_sha256": "fb0d461a3a966ae6f8d284928e7a7d7e571cb8e1a88c56b57976d34098068d7f",
+        "solution_export_sha256": "41c0ba4021f2bcd141dcba92502b7d59d500ab382e568298b1021b56192252f4",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "fourteen": {
+      "dimacsSha256": "5fb5ac9ce0566af2bd63f55cea38b508eae0a7faa11e16599149929332068ffe",
+      "lratSha256": "c71faf686879ab8cd49b73152f0ff834ea9e4f36254b5cad2b48a608f5dfc210",
+      "key": "sorting-network/published-14-size-51",
+      "prefixComparators": 49,
+      "maxComparators": 50,
+      "testedWords": [
+        23,
+        223
+      ],
+      "actions": 92,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "one_step_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "01d731e48094bca3347029192cfbb633780384d44792206f090a780f2340fc3f",
+        "submitted_source_sha256": "fcd0c2da3fdc7f7ff08edb88c1e360768399732a7195402e3f4bdd01be5cf9eb",
+        "challenge_export_sha256": "bb0979413ad9843df4dad5b12cfe82ed8e6df1c5a4bf4b6c922d727e031dfbfb",
+        "solution_export_sha256": "863210fa2a39e1a8406971fdee9030dfc6a88ee3d2c242fdfdecb9f2ced850ed",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  },
+  "search": {
+    "scheduled": 229551,
+    "evaluated": 229551,
+    "screened": 222808,
+    "fullChecks": 6743,
+    "witnesses": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096,
+      7,
+      49,
+      211,
+      273,
+      1219,
+      4291,
+      2,
+      13,
+      61,
+      193,
+      205,
+      93,
+      52,
+      55,
+      196,
+      199,
+      87,
+      241,
+      304,
+      1233,
+      4305,
+      32,
+      784,
+      976,
+      95,
+      3265,
+      112,
+      3136,
+      5,
+      67,
+      496,
+      5313,
+      2048,
+      272,
+      1072,
+      4144,
+      529,
+      2243,
+      8387,
+      3,
+      79,
+      65,
+      17,
+      207,
+      2257,
+      8401,
+      319,
+      1008,
+      3073,
+      336,
+      592,
+      9409,
+      7168,
+      3312,
+      3295,
+      5120,
+      276
+    ],
+    "slices": [
+      {
+        "deletion": 0,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 1,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 2,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 3,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 4,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 5,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 6,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 7,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 8,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 9,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 10,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 11,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 12,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 13,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 14,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 15,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 16,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 17,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 18,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 19,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 20,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 21,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 22,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 23,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 24,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 25,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 26,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 27,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 28,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 29,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 30,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 31,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 32,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 33,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 34,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 35,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 36,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 37,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 38,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 39,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 40,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 41,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 42,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 43,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 44,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 45,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 46,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 47,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 48,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 49,
+        "evaluated": 4501
+      },
+      {
+        "deletion": 50,
+        "evaluated": 4501
+      }
+    ],
+    "solution": null,
+    "status": "neighborhood-exhausted"
+  },
+  "research": {
+    "key": "sorting-network/open-14-size-50",
+    "status": "unresolved"
+  }
+}

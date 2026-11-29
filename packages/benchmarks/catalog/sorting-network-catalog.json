@@ -1,0 +1,12 @@
+{
+  "title": "Sorting-network reproductions and open target",
+  "frozenInputs": "evidence/sorting-network/frozen.json",
+  "problems": [
+    { "id": "published-9-size-25", "statement": "The published 9-wire list of 25 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N9L25D7" },
+    { "id": "published-9-size-lower-bound", "statement": "No sorting network on 9 wires has at most 24 comparators.", "source": "https://arxiv.org/abs/1405.5754" },
+    { "id": "broken-3", "statement": "The frozen two-comparator network on 3 wires sorts.", "source": "evidence/sorting-network/frozen.json" },
+    { "id": "published-10-size-29", "statement": "The published 10-wire list of 29 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N10L29D8" },
+    { "id": "published-14-size-51", "statement": "The published 14-wire list of 51 comparators sorts.", "source": "https://bertdobbelaere.github.io/sorting_networks.html#N14L51D10" },
+    { "id": "open-14-size-50", "statement": "A sorting network on 14 wires with at most 50 comparators exists.", "source": "https://www.mefyi.com/papers/sorting-networks-14-inputs-50/" }
+  ]
+}

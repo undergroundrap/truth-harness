@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 69 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 72 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -16,10 +16,10 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | --- | ---: |
 | In-house synthetic experiment cases | 55 |
 | Known public math probes | 7 |
-| Externally published benchmark instances | 7 |
+| Externally published benchmark instances | 10 |
 | Publicly open research problems with a checked resolution | 0 |
 
-The research watchlist tracks 6 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
+The research watchlist tracks 7 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -37,6 +37,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 
 | Stable ID | Problem type | Evidence | Checked scope | Gap |
 | --- | --- | --- | --- | --- |
+| `cs.sorting.network-size` | Sorting-network verification and size lower bounds | `exact-replay`, `kernel-replay`, `gap` · [Sorting-network certificates and the 14-wire search](../evidence/sorting-network/README.md) | Check published networks on every binary input; prove the zero–one principle and one-comparator suffix encoding; replay RUP certificates for named 9-, 10-, and 14-wire prefixes. | Global 9-wire lower-bound coverage through this lane and the existence of a 50-comparator network for 14 wires. |
 | `cs.graph.unit-distance` | Unweighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [BFS Distance Certificate](../docs/BFS_CERTIFICATE.md) | A directed unit-edge graph and one source. Verify finite distance labels and unreachable vertices. | A proof that the executable checker implements the formal model. |
 | `cs.graph.weighted-distance` | Weighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [Weighted Shortest-Path Certificate](../docs/WEIGHTED_PATH_CERTIFICATE.md) | One source and nonnegative integer edge weights. Ranked tight predecessors handle zero-weight cycles. | Signed-weight shortest paths and negative-cycle certificates. |
 | `cs.assignment.optimality` | Minimum-cost assignment | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | Square one-to-one assignment with signed integer costs and optional forbidden pairs. Check a matching and dual potentials. | Formal binding from a supplied routing or scheduling problem into the assignment model. |
@@ -73,6 +74,19 @@ The problem tables below link each counted key to its replay evidence or benchma
 ## Public problem IDs
 
 The source collections own the problem statements, scope and provenance. Agent verdicts refer to the published runs.
+
+### Sorting-network benchmarks and research target
+
+[Source collection](../packages/benchmarks/catalog/sorting-network-catalog.json) · [Replay results](../evidence/sorting-network/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `sorting-network/published-9-size-25` | `cs.sorting.network-size` | The frozen 25-comparator network sorts all 512 binary inputs by two executable checks | [Counted](../evidence/sorting-network/scored.json) |
+| `sorting-network/published-9-size-lower-bound` | `cs.sorting.network-size` | Both kernels rule out finishing a fixed 23-comparator prefix with at most one more comparator. Full coverage remains unresolved here | — |
+| `sorting-network/broken-3` | `cs.sorting.network-size` | The input [1,1,0] gives the unsorted output [1,0,1] | — |
+| `sorting-network/published-10-size-29` | `cs.sorting.network-size` | The 29-comparator construction sorts all 1024 binary inputs. Both kernels check the separate fixed 27-comparator prefix bound | [Counted](../evidence/sorting-network/scored.json) |
+| `sorting-network/published-14-size-51` | `cs.sorting.network-size` | The 51-comparator construction sorts all 16384 binary inputs | [Counted](../evidence/sorting-network/scored.json) |
+| `sorting-network/open-14-size-50` | `cs.sorting.network-size` | Counterexamples exclude all 229551 scheduled deletion and single-replacement candidates. Both kernels rule out one specific 49-comparator prefix. Global existence remains open | — |
 
 ### Public math probes
 

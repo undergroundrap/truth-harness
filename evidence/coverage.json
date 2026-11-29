@@ -11,6 +11,14 @@
   },
   "families": [
     {
+      "id": "cs.sorting.network-size",
+      "problem_type": "Sorting-network verification and size lower bounds",
+      "kinds": ["exact-replay", "kernel-replay", "gap"],
+      "scope": "Check published networks on every binary input; prove the zero–one principle and one-comparator suffix encoding; replay RUP certificates for named 9-, 10-, and 14-wire prefixes.",
+      "evidence": ["evidence/sorting-network/README.md"],
+      "gap": "Global 9-wire lower-bound coverage through this lane and the existence of a 50-comparator network for 14 wires."
+    },
+    {
       "id": "cs.graph.unit-distance",
       "problem_type": "Unweighted shortest paths and reachability",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -313,6 +321,44 @@
     }
   ],
   "problem_collections": [
+    {
+      "id": "sorting-network",
+      "title": "Sorting-network benchmarks and research target",
+      "source": "packages/benchmarks/catalog/sorting-network-catalog.json",
+      "entries": "problems",
+      "replay": "evidence/sorting-network/scored.json",
+      "external_benchmarks": true,
+      "open_problem_ids": ["open-14-size-50"],
+      "cases": {
+        "published-9-size-25": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The frozen 25-comparator network sorts all 512 binary inputs by two executable checks",
+          "tally": { "checks": { "/status": "replayed", "/constructions/0/key": "sorting-network/published-9-size-25", "/constructions/0/sorts": true, "/constructions/0/comparators": 25 } }
+        },
+        "published-9-size-lower-bound": {
+          "family": "cs.sorting.network-size",
+          "outcome": "Both kernels rule out finishing a fixed 23-comparator prefix with at most one more comparator. Full coverage remains unresolved here"
+        },
+        "broken-3": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The input [1,1,0] gives the unsorted output [1,0,1]"
+        },
+        "published-10-size-29": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The 29-comparator construction sorts all 1024 binary inputs. Both kernels check the separate fixed 27-comparator prefix bound",
+          "tally": { "checks": { "/status": "replayed", "/constructions/2/key": "sorting-network/published-10-size-29", "/constructions/2/sorts": true, "/constructions/2/comparators": 29 } }
+        },
+        "published-14-size-51": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The 51-comparator construction sorts all 16384 binary inputs",
+          "tally": { "checks": { "/status": "replayed", "/constructions/3/key": "sorting-network/published-14-size-51", "/constructions/3/sorts": true, "/constructions/3/comparators": 51 } }
+        },
+        "open-14-size-50": {
+          "family": "cs.sorting.network-size",
+          "outcome": "Counterexamples exclude all 229551 scheduled deletion and single-replacement candidates. Both kernels rule out one specific 49-comparator prefix. Global existence remains open"
+        }
+      }
+    },
     {
       "id": "public-math",
       "title": "Public math probes",
