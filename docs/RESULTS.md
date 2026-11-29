@@ -29,6 +29,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [First collisions and cost counts](DISJOINT_DAG_COST_SPECTRA.md) | Earliest shared vertices partition intersecting route pairs. Later suffixes preserve the first collision, and signed-cost convolution counts concatenations. |
 | [Truncation of signed-cost counting](DISJOINT_DAG_COST_SPECTRA.md#check-a-cost-ceiling) | Potential shifts telescope to an endpoint quantity. Truncating nonnegative factors preserves all coefficients through the cutoff. |
 | [Optimal route witness recovery](DISJOINT_DAG_COST_SPECTRA.md#recover-and-check-an-optimal-path-pair) | A rejected single-edge deletion stays rejected as the candidate graph shrinks. The remaining paths replay independently. |
+| [Optimum for concrete graph and witness bytes](DISJOINT_DAG_COST_SPECTRA.md#bind-an-optimum-proof-to-concrete-input) | Both kernels check exact canonical serialization, a paid path witness, and the matching lower bound derived from vertex potentials. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -57,6 +58,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Signed DAG route counts | A signed non-layered DAG has six vertex-disjoint route pairs. Their costs are **−2, 1, 2, 5**, and the optimum has multiplicity one. [Coefficient replay and oracle](../evidence/disjoint-dag-cost-spectrum/README.md) |
 | Low-cost replay on signed DAGs | Reweighting preserves a unique optimum of **−10** under a two-term budget. The full spectrum peaks at 40 terms, and a lower cutoff certifies **−10** as a lower bound. [Signed control and replay](../evidence/disjoint-dag-cost-cap/README.md) |
 | Witness recovery from a signed cost count | Both recovery strategies find a disjoint pair at the checked optimum **−5**. Grouped removal takes 17 probes and individual removal takes 58. [Recovered paths, oracle, and controls](../evidence/disjoint-dag-witness/README.md) |
+| Concrete signed DAG proof | The exact canonical graph and witness prove optimum **3** in Lean and NanoDa. After a one-unit graph edit the exact optimum is **4**, and the old proof fails against the changed claim. [Concrete proof and controls](../evidence/disjoint-dag-kernel-input/README.md) |
 
 ## What agents demonstrated
 

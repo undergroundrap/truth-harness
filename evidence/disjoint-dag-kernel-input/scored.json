@@ -1,0 +1,324 @@
+{
+  "status": "replayed",
+  "suite_sha256": "50ef2a1d8b6e5e367271b45c245d62005ccbe88e93d4488df44ae2fb0cd5e19e",
+  "cases": [
+    {
+      "id": "wide-integer-detour",
+      "binding": {
+        "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+        "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+        "status": "prepared",
+        "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+        "witness_sha256": "9dcc0bf108c27a38cc8ec5556d0ac11159cdf8c1b9db94458073a77617b80d4b",
+        "price_sha256": "51d2d4225da2f254e7ad28b455606121dd9bfe19b658dfa57ff4456691de84ea",
+        "theorem": "dag_wire_optimum",
+        "lower_bound": "3",
+        "upper_bound": "3",
+        "challenge_sha256": "166116aca45dd5db131a6ce453d4f1f757dd58ac115c13913a8648a5755a4e44",
+        "solution_sha256": "46ecbe56b3435ee0517b51f4edefac242f1272152bcc302218794c3317a0b53a"
+      },
+      "recorded_kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "dag_wire_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "166116aca45dd5db131a6ce453d4f1f757dd58ac115c13913a8648a5755a4e44",
+        "submitted_source_sha256": "46ecbe56b3435ee0517b51f4edefac242f1272152bcc302218794c3317a0b53a",
+        "challenge_export_sha256": "230f3920ec399e0ab9427328fa2bf432d783a2912203fb28d3bbb5cc4eaec2cb",
+        "solution_export_sha256": "6ed59faa14d75de594760d82ec03d61f0ad543a1c8837991fb448c5bedf76cb7",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "spectrum": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+        "certificate_sha256": "94da8aa4b7a66c3c2a5bdcb2ba39feafd59ffb06eda9689743df703c3655b039",
+        "pair_count": "3",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 4,
+          "coefficient_updates": 28,
+          "path_runs": 5,
+          "common_vertices": 1
+        },
+        "conclusion": "optimal",
+        "objective": "3",
+        "optimal_count": "1",
+        "certificate": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+          "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+          "independent": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "3",
+              "1"
+            ],
+            [
+              "7",
+              "1"
+            ],
+            [
+              "10",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              2,
+              [
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "3",
+              "1"
+            ],
+            [
+              "7",
+              "1"
+            ],
+            [
+              "10",
+              "1"
+            ]
+          ]
+        }
+      },
+      "route": {
+        "schema_version": "truth-harness.disjoint-dag-witness-report.v0",
+        "scope": "two-fixed-vertex-disjoint-routes-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+        "witness_sha256": "9dcc0bf108c27a38cc8ec5556d0ac11159cdf8c1b9db94458073a77617b80d4b",
+        "conclusion": "feasible-upper-bound",
+        "upper_bound": "3",
+        "arcs_checked": 4
+      },
+      "oracle": {
+        "independent": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "7",
+            "1"
+          ],
+          [
+            "10",
+            "1"
+          ]
+        ],
+        "disjoint": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "7",
+            "1"
+          ],
+          [
+            "10",
+            "1"
+          ]
+        ],
+        "first_collision": [
+          [
+            2,
+            [
+              [
+                "0",
+                "1"
+              ]
+            ]
+          ]
+        ],
+        "individual_paths": [
+          2,
+          2
+        ],
+        "route_pairs": 4
+      }
+    }
+  ],
+  "changed_spectrum": {
+    "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+    "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "448a4a0234863c06d8d869c0539ccb569b10518c087f2d349ef37062b877dc5b",
+    "certificate_sha256": "a2cb8ac39ba6f11421cb12038e341aebb437232244962562df65120fcb9587d7",
+    "pair_count": "3",
+    "work": {
+      "term_budget": 1024,
+      "peak_support": 4,
+      "coefficient_updates": 28,
+      "path_runs": 5,
+      "common_vertices": 1
+    },
+    "conclusion": "optimal",
+    "objective": "4",
+    "optimal_count": "1",
+    "certificate": {
+      "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+      "query_sha256": "448a4a0234863c06d8d869c0539ccb569b10518c087f2d349ef37062b877dc5b",
+      "independent": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "1"
+        ],
+        [
+          "7",
+          "1"
+        ],
+        [
+          "11",
+          "1"
+        ]
+      ],
+      "first_collision": [
+        [
+          2,
+          [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "disjoint": [
+        [
+          "4",
+          "1"
+        ],
+        [
+          "7",
+          "1"
+        ],
+        [
+          "11",
+          "1"
+        ]
+      ]
+    }
+  },
+  "rejections": {
+    "changed_query_bytes": {
+      "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "valid_witness_required",
+        "witness": {
+          "schema_version": "truth-harness.disjoint-dag-witness-report.v0",
+          "scope": "two-fixed-vertex-disjoint-routes-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "448a4a0234863c06d8d869c0539ccb569b10518c087f2d349ef37062b877dc5b",
+          "witness_sha256": "9dcc0bf108c27a38cc8ec5556d0ac11159cdf8c1b9db94458073a77617b80d4b",
+          "failure": {
+            "condition": "query_digest_mismatch"
+          }
+        }
+      }
+    },
+    "changed_witness_cost": {
+      "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "valid_witness_required",
+        "witness": {
+          "schema_version": "truth-harness.disjoint-dag-witness-report.v0",
+          "scope": "two-fixed-vertex-disjoint-routes-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+          "witness_sha256": "988d6e1f091ea0c817be43149412e4a8756558229ec1c173786a61d0d39e764e",
+          "failure": {
+            "condition": "witness_cost",
+            "actual_cost": "3"
+          }
+        }
+      }
+    },
+    "above_true_lower_bound": {
+      "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+      "status": "rejected",
+      "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+      "witness_sha256": "9dcc0bf108c27a38cc8ec5556d0ac11159cdf8c1b9db94458073a77617b80d4b",
+      "price_sha256": "4c32e755f4fc005023f4201f10e29b367d0b67db4be3d3f8c3f062ab45404774",
+      "failure": {
+        "condition": "priced_edge_bound",
+        "label": 1,
+        "origin": 2,
+        "destination": 5
+      }
+    },
+    "colliding_paths": {
+      "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+      "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+      "status": "rejected",
+      "failure": {
+        "condition": "valid_witness_required",
+        "witness": {
+          "schema_version": "truth-harness.disjoint-dag-witness-report.v0",
+          "scope": "two-fixed-vertex-disjoint-routes-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "6db4507fc1d63ac63e7c18c745ddc520bcf10e22403c3173ea6f6616937e04c6",
+          "witness_sha256": "e5c241a192011920067bae62caff8cad065557c02cc6c8ab89dbb6d2969fbeaf",
+          "failure": {
+            "condition": "witness_vertex_collision",
+            "label": 1,
+            "step": 1,
+            "vertex": 2
+          }
+        }
+      }
+    }
+  },
+  "noncanonical": {
+    "schema_version": "truth-harness.disjoint-dag-kernel-input-report.v0",
+    "scope": "preparation-of-a-canonical-graph-and-path-optimum-claim",
+    "status": "rejected",
+    "query_sha256": "58ba7f20cb826645d04c0959decd677dca7cab82dbb8624a69ccbe28448e8ba4",
+    "witness_sha256": "5e8909441ae6fd07e166c6910bba69adf6a78830e2bdcdbb1a0b16801a538f94",
+    "failure": {
+      "condition": "canonical_query_bytes_required"
+    }
+  }
+}

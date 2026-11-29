@@ -249,3 +249,24 @@ foreach ($theorem in @('dag_first_collision_classification', 'dag_collision_coef
   }
   Write-Output "PASS $theorem and identical offline replay"
 }
+
+$canonical = Join-Path $root 'evidence/disjoint-dag-kernel-input'
+$canonicalChallenge = Join-Path $canonical 'Challenge.lean'
+$canonicalSolution = Join-Path $canonical 'Solution.lean'
+$canonicalArgs = @{ Docker = $Docker; Image = $Image; Challenge = $canonicalChallenge; Theorem = 'dag_wire_optimum'
+  Packet = (Join-Path $work 'canonical-dag-optimum') }
+$canonicalChecked = & $runner @canonicalArgs -Solution $canonicalSolution
+$canonicalReplayed = & $runner @canonicalArgs -Replay
+if (($canonicalChecked | ConvertFrom-Json).trust -cne 'proved' -or $canonicalChecked -cne $canonicalReplayed) {
+  throw 'The canonical DAG optimum failed acceptance or identical replay.'
+}
+Write-Output 'PASS canonical DAG optimum and identical offline replay'
+
+$canonicalText = [IO.File]::ReadAllText($canonicalChallenge)
+$changedCanonical = $canonicalText.Replace('9007199254741093', '9007199254741094')
+if ($changedCanonical -ceq $canonicalText) { throw 'The canonical graph control is missing.' }
+$canonicalArgs.Challenge = Fixture 'canonical-dag-changed-input' $changedCanonical
+$canonicalArgs.Packet = Join-Path $work 'canonical-dag-changed-input'
+Require-Rejection 'changed canonical graph bytes' 'Proof stage failed (compare,' {
+  & $runner @canonicalArgs -Solution $canonicalSolution
+}
