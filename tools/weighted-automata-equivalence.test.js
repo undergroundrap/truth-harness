@@ -192,3 +192,18 @@ test("reconstructs a tagged cost span from links and checks its required transit
   expect(replayWeightedAutomata(query, JSON.stringify(compact)))
     .toMatchObject({ status: "rejected", failure: { condition: "missing_cost_transition" } });
 });
+
+test("calibrates the extra-state correction from a checked weighted growth witness", () => {
+  const input = preparePeriodicRealization(["a"], 3, "1/4");
+  const { prefixes, suffixes, inverse } = input.unrestricted.certificate;
+  const evidence = { ...input.certificate, prefixes, suffixes, transition_trace: {
+    word: ["a", "a", "a"], inverse, growth: { rate: "1", potential: Array(6).fill("1") }
+  } };
+  expect(replayWeightedAutomataMinimum(input.query, JSON.stringify(evidence))).toMatchObject({
+    status: "accepted", minimum_nonnegative_states: 6, shift_growth: "1", normalized_deficit: "2"
+  });
+  evidence.transition_trace.growth.rate = "1/2";
+  expect(replayWeightedAutomataMinimum(input.query, JSON.stringify(evidence))).toMatchObject({
+    status: "rejected", failure: { condition: "upper_transition_exceeds_growth" }
+  });
+});

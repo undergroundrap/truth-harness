@@ -106,6 +106,8 @@ Labeled DAG path profiles transfer graph multiplicities to the automata checker.
 
 Tagged prefix links reuse the least-cost invariant when dense rational coefficients exceed the byte limit. [Wide least-cost comparison](weighted-automata-compact-cost/README.md)
 
+A rational potential certifies a faster decay rate even after diagonal scaling. The normalized trace uses it to close the exact state interval. [Weighted growth](weighted-automata-growth-trace/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
