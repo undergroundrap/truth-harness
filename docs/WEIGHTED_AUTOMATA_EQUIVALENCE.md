@@ -139,3 +139,9 @@ The exact compiler accepts `{"op":"inverse","body":...}` if its operand’s empt
 To replay `rational_automata_right_inverse`, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) followed by the Cauchy, proper-star, compiler and [reciprocal](../evidence/weighted-automata-inverse/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and test script give the exact assembly.
 
 Append the `LeftChallenge.lean.inc` and `LeftSolution.lean.inc` fragments to replay `rational_automata_left_inverse` using the same source chain.
+
+## Check when a distinguishing word must exist
+
+For weighted automata of combined dimension `n`, disagreement implies a word of length below `n`. The same limit applies to the shortest cheapest word under nonnegative integer symbol prices, including zero. The [frozen 32-state example](../evidence/weighted-automata-horizon/README.md) first differs at length 31 and verifies minimal cost by a 31-row span.
+
+To replay `rational_shortest_nonzero_word_bound` or `rational_lex_cheapest_nonzero_word_bound`, assemble the base [automata files](examples/lean-weighted-automata-equivalence/) and the [minimization](../evidence/weighted-automata-minimization/) and [horizon](../evidence/weighted-automata-horizon/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and regression script give the exact steps.

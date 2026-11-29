@@ -43,6 +43,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Nonnegative matrix entry sandwich](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bound-the-extra-states-from-bounded-output) | Both kernels verify that one nonnegative transition contribution is bounded by the entire weighted output. |
 | [Reachable observation projection](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bound-the-extra-states-from-bounded-output) | An invertible Hankel minor yields an onto rational projection that commutes with all shifts on reachable linear combinations. |
 | [Rational word-series inverse](WEIGHTED_AUTOMATA_EQUIVALENCE.md#check-reciprocals-of-word-expressions) | Both kernels verify both inverse identities under a nonzero empty coefficient. |
+| [Finite weighted witness horizon](WEIGHTED_AUTOMATA_EQUIVALENCE.md#check-when-a-distinguishing-word-must-exist) | Both kernels bound the length of a shortest nonzero word and a shortest cheapest one by independence of prefix rows. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -86,6 +87,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Wide rational automata | A 16-row span fits in **3,408 bytes** through prefix links. The 240,614-byte dense serialization exceeds the packet cap. [Size, work, oracle and controls](../evidence/weighted-automata-compact/README.md) |
 | Bounded-output shift trace | Output boundedness closes the six-phase gap at **6** and the decaying unary and multiletter holdouts at **7**. The amplifying control rejects the stronger rule. [Proof argument and exact replay](../evidence/weighted-automata-bounded-trace/README.md) |
 | Formal rational reciprocals | An exact all-word span certifies reversal of factor order and rejects a zero constant. The wrong order produces a checked `ab` distinction. [Exact cases, oracle and receipts](../evidence/weighted-automata-inverse/README.md) |
+| Tight finite witness horizon | The length-31 certificate covers more than **2.1 billion** shorter words with a 31-row span. [Frozen full-width case and controls](../evidence/weighted-automata-horizon/README.md) |
 
 ## What agents demonstrated
 
