@@ -25,6 +25,8 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 
 The cutoff interface accepts signed ceilings and can feed its certificate to the earlier disjoint-only frontier. [Disjoint replay](../three-route-language-priced-cutoff/README.md)
 
+The next holdout uses eight different block costs and certifies the exact suffix value for each residue. [Residue-conditioned bounds](../three-route-language-residue-bound/README.md)
+
 ```text
 node tools/three-route-language-series.mjs --at-most 0 evidence/three-route-language-series/holdout-query.json
 ```

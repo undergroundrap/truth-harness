@@ -1,0 +1,8 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "heterogeneous-residue-table-with-edited-bridge",
+  "base": "eight-distinct-parity-blocks-with-a-modular-language",
+  "edit": [9, 12, "a"],
+  "derivation": "The changed bridge adds one to lane zero. Its fallback count may be five. Lane one uses the three cheapest fallbacks and must cover exactly the three unused first-lane blocks. Each block again has two compatible choices.",
+  "expected": { "optimum": "0", "optimal_count": "256", "at_most": "0", "below_optimum": "-1" }
+}

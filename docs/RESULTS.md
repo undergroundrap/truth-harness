@@ -55,6 +55,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Language-constrained routes with physical capacity](../evidence/three-route-language/README.md) | Three accepting routes can occupy distinct DFA states at one physical gate. Both kernels check the optimum of 6 with a shared gate price. A 71-vertex holdout has 1,048,576 feasible triples. |
 | [Price-guided disjoint cutoff](../evidence/three-route-language-priced-cutoff/README.md) | Reusing a checked gate price drops updates from 2,214 to 434 with identical disjoint evidence. Both kernels check the optimum of −2 and the charge-budget lemma. |
 | [Language state across signed separators](../evidence/three-route-language-series/README.md) | An 84-vertex case has 13,440 optima at −1. State-aware composition matches the direct certificate in 4,605 updates versus 20,090, and both kernels check the bridge, word and residue lemmas. |
+| [Residue-conditioned suffix bounds](../evidence/three-route-language-residue-bound/README.md) | A finite table closes a 96-vertex continuation at 1 and reduces cutoff products from 1,463 to 70. An edited bridge refutes the frozen prediction of 0 with a feasible triple at −14. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
