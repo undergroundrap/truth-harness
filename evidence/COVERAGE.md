@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 35 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 36 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 28 |
+| Published synthetic experiment cases | 29 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -42,6 +42,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.routing.fixed-pairs` | Shared-capacity routing with fixed pairs | `exact-replay`, `agent-trial`, `gap` · [Fixed-pair routing evidence](../docs/FIXED_ROUTING_BOUNDS.md), [Bottleneck branch bounds for fixed routing](../docs/BOTTLENECK_ROUTING_BOUNDS.md), [Two-bottleneck branch bounds for fixed routing](../docs/TWO_BOTTLENECK_ROUTING_BOUNDS.md), [scored](../evidence/interacting-bottlenecks/scored.json) | For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or one or two capacity-one arcs. Equal bounds close the original optimum. | Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility. |
 | `cs.routing.layered-shortest-paths` | Fixed-pair vertex-disjoint routing on layered DAGs | `exact-replay`, `kernel-replay` · [Crossed Layers · November 29, 2026](../evidence/layered-shortest-paths/README.md), [Exact layered routing certificates](../docs/LAYERED_ROUTING_CERTIFICATES.md), [Rotation Lock · November 29, 2026](../evidence/layered-routing-frontiers/README.md), [Cyclic-order bounds for layered routing](../docs/CYCLIC_ORDER_ROUTING_BOUNDS.md), [Ring with Vacancies · November 29, 2026](../evidence/cyclic-order-routing/README.md), [Four-Label Reversal · November 29, 2026](../evidence/ring-triple-projection/README.md), [Reachable deviation surcharges · November 29, 2026](../evidence/ring-reachable-surcharge/README.md), [Weighted cyclic-order surcharges · November 29, 2026](../evidence/ring-weighted-surcharge/README.md), [Whole-route deviation costs · November 29, 2026](../evidence/ring-route-cost/README.md), [Vertex price certificates · November 29, 2026](../evidence/ring-vertex-prices/README.md), [Vertex price discovery · November 29, 2026](../evidence/ring-price-discovery/README.md), [Four-Crossing Price Gap · November 29, 2026](../evidence/ring-price-ceiling/README.md), [Vertex-split routing certificates](../evidence/ring-vertex-splits/README.md), [Routing bounds across forced separators](../evidence/ring-segments/README.md), [Routing bounds across ambiguous separators](../evidence/ring-separator-tables/README.md), [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check ring order, reachability, route recurrence, prices, vertex-split trees, and separator composition. Exact replay checks graph bounds, interface tables, and witnesses. | Verification of the JSON-to-Lean conversion and weighted dynamic program, finding and compressing wide separators, and small certificates for arbitrary DAGs. |
 | `cs.routing.disjoint-dag-cost-spectrum` | Signed cost counts for two fixed vertex-disjoint DAG routes | `exact-replay`, `kernel-replay` · [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md), [First-collision replay on signed DAGs](../evidence/disjoint-dag-cost-spectrum/README.md), [Low-cost replay for a signed DAG](../evidence/disjoint-dag-cost-cap/README.md), [Recover a path pair from an exact cost count](../evidence/disjoint-dag-witness/README.md), [A concrete signed DAG optimum in Lean and NanoDa](../evidence/disjoint-dag-kernel-input/README.md) | Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cutoffs, and path witnesses. Both kernels also replay concrete canonical inputs when a single price closes the signed optimum. | Concrete optimum proofs when a single price leaves a gap, broader serialized graph encodings, and reducing searches on dense tied optima. |
+| `cs.automata.rational-weighted-equivalence` | Equivalence and refutation of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Rational automata equivalence and a two-letter refutation](../evidence/weighted-automata-equivalence/README.md) | Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem. | Concrete serialized input-to-kernel binding, minimum-cost counterexamples under nonuniform letter costs, and replayable minimal state counts. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
 | `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
@@ -268,6 +269,15 @@ The source collections own the problem statements, scope and provenance. Agent v
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
 | `disjoint-dag-kernel-input/wide-integer-detour` | `cs.routing.disjoint-dag-cost-spectrum` | Lean and NanoDa certify optimum 3 for the canonical graph and witness bytes. One unit changes the exact optimum to 4 and the old proof is rejected | [Counted](../evidence/disjoint-dag-kernel-input/scored.json) |
+
+### In-house rational automata equivalence and falsification
+
+[Source collection](../evidence/weighted-automata-equivalence/suite.json) · [Replay results](../evidence/weighted-automata-equivalence/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `weighted-automata-equivalence/hidden-rational-split` | `cs.automata.rational-weighted-equivalence` | A checked three-row invariant certifies equality for all words. The Python oracle checks 31 words and the basis is reused after changing the initial mixture | [Counted](../evidence/weighted-automata-equivalence/scored.json) |
+| `weighted-automata-equivalence/two-letter-weight-mismatch` | `cs.automata.rational-weighted-equivalence` | Changing one transition row yields the checked counterexample ab with values 1/6 and 1/4 | Continuation of `weighted-automata-equivalence/hidden-rational-split` |
 
 ### Flow continuation claims
 

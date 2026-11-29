@@ -30,6 +30,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Truncation of signed-cost counting](DISJOINT_DAG_COST_SPECTRA.md#check-a-cost-ceiling) | Potential shifts telescope to an endpoint quantity. Truncating nonnegative factors preserves all coefficients through the cutoff. |
 | [Optimal route witness recovery](DISJOINT_DAG_COST_SPECTRA.md#recover-and-check-an-optimal-path-pair) | A rejected single-edge deletion stays rejected as the candidate graph shrinks. The remaining paths replay independently. |
 | [Optimum for concrete graph and witness bytes](DISJOINT_DAG_COST_SPECTRA.md#bind-an-optimum-proof-to-concrete-input) | Both kernels check exact canonical serialization, a paid path witness, and the matching lower bound derived from vertex potentials. |
+| [Equivalence of rational weighted automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md) | Both kernels verify the signed block reduction and the matrix conditions that imply equality on every word. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -59,6 +60,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Low-cost replay on signed DAGs | Reweighting preserves a unique optimum of **−10** under a two-term budget. The full spectrum peaks at 40 terms, and a lower cutoff certifies **−10** as a lower bound. [Signed control and replay](../evidence/disjoint-dag-cost-cap/README.md) |
 | Witness recovery from a signed cost count | Both recovery strategies find a disjoint pair at the checked optimum **−5**. Grouped removal takes 17 probes and individual removal takes 58. [Recovered paths, oracle, and controls](../evidence/disjoint-dag-witness/README.md) |
 | Concrete signed DAG proof | The exact canonical graph and witness prove optimum **3** in Lean and NanoDa. After a one-unit graph edit the exact optimum is **4**, and the old proof fails against the changed claim. [Concrete proof and controls](../evidence/disjoint-dag-kernel-input/README.md) |
+| Rational automata equivalence | A three-row invariant proves all-word equality for two rational models. One changed transition yields **1/6** and **1/4** on `ab`. [Certificates, independent oracle and reuse](../evidence/weighted-automata-equivalence/README.md) |
 
 ## What agents demonstrated
 

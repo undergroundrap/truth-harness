@@ -83,6 +83,14 @@
       "gap": "Concrete optimum proofs when a single price leaves a gap, broader serialized graph encodings, and reducing searches on dense tied optima."
     },
     {
+      "id": "cs.automata.rational-weighted-equivalence",
+      "problem_type": "Equivalence and refutation of rational weighted automata",
+      "kinds": ["exact-replay", "kernel-replay"],
+      "scope": "Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem.",
+      "evidence": ["docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md", "evidence/weighted-automata-equivalence/README.md"],
+      "gap": "Concrete serialized input-to-kernel binding, minimum-cost counterexamples under nonuniform letter costs, and replayable minimal state counts."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -449,6 +457,19 @@
       "cases": {
         "wide-integer-detour": { "family": "cs.routing.disjoint-dag-cost-spectrum", "outcome": "Lean and NanoDa certify optimum 3 for the canonical graph and witness bytes. One unit changes the exact optimum to 4 and the old proof is rejected",
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"wide-integer-detour","/cases/0/binding/status":"prepared","/cases/0/recorded_kernel/status":"accepted","/cases/0/recorded_kernel/trust":"proved","/cases/0/recorded_kernel/proof_checker_backed":true,"/cases/0/spectrum/objective":"3","/cases/0/route/upper_bound":"3"} } }
+      }
+    },
+    {
+      "id": "weighted-automata-equivalence",
+      "title": "In-house rational automata equivalence and falsification",
+      "source": "evidence/weighted-automata-equivalence/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-equivalence/scored.json",
+      "cases": {
+        "hidden-rational-split": { "family": "cs.automata.rational-weighted-equivalence", "outcome": "A checked three-row invariant certifies equality for all words. The Python oracle checks 31 words and the basis is reused after changing the initial mixture",
+          "tally": { "checks": {"/status":"replayed","/cases/0/id":"hidden-rational-split","/cases/0/replay/status":"accepted","/cases/0/replay/conclusion":"equivalent","/cases/0/replay/basis_rows":3,"/cases/0/oracle/words_examined":31,"/reused_initial/rebase/status":"accepted"} } },
+        "two-letter-weight-mismatch": { "family": "cs.automata.rational-weighted-equivalence", "outcome": "Changing one transition row yields the checked counterexample ab with values 1/6 and 1/4",
+          "continuation_of": "weighted-automata-equivalence/hidden-rational-split" }
       }
     },
     {
