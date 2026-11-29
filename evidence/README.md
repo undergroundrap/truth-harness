@@ -48,6 +48,8 @@ Per-label reachability closes both unreachable-arc variants at **22**. Weighted 
 
 Whole-route costs account for multiple deviations on one label and ordinary arcs needed to complete a deviating path. They close two new cases at **7** and **11**. Exhaustive individual paths verify the two cost categories and independent joint frontiers verify the optima. [Whole-route cases and controls](ring-route-cost/README.md)
 
+Vertex prices account for a shared arrival position. The unpriced order bound is **1** and the priced independent bound is **0** on Priced Clockwise Swap. Composing the two certifies **5**, which the complete frontier independently matches. [Price certificates and controls](ring-vertex-prices/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

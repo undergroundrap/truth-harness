@@ -189,3 +189,12 @@ if (($routeChecked | ConvertFrom-Json).trust -cne 'proved' -or $routeChecked -cn
   throw 'The whole-route category theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS whole-route category bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_vertex_price_discount_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-vertex-prices'
+$priceChecked = & $runner @ringArgs -Solution $ringSolution
+$priceReplayed = & $runner @ringArgs -Replay
+if (($priceChecked | ConvertFrom-Json).trust -cne 'proved' -or $priceChecked -cne $priceReplayed) {
+  throw 'The vertex price theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS vertex price discount bound and identical offline replay'
