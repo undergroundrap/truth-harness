@@ -36,7 +36,7 @@ Look for `exact-computed`, the result `10`, and `PASS replay`. Replace the expre
 
 - **Exact computation and counterexamples.** Replay arithmetic traces and certificates for supported problems such as shortest paths, assignment, and routing. [Results and evidence](docs/RESULTS.md)
 - **Symbolic and constraint checks.** Run local SymPy, Maxima, Z3, and cvc5 checks in Docker. Receipts identify the backend and the scope of the result. [Docker workflow](docs/DOCKER.md)
-- **Formal proofs.** The Lean pilot replays reviewed statements with Lean and NanoDa. The general Lean command reports compilation as `unverified`. [Lean proof lane](docs/LEAN_PROOF_LANE.md) · [Trust labels](docs/TRUST_LABELS.md)
+- **Formal proofs.** Check a submitted Lean proof against a trusted statement and replay the accepted export with Lean and NanoDa. The compilation-only command reports `unverified`. [Lean proof lane](docs/LEAN_PROOF_LANE.md) · [Trust labels](docs/TRUST_LABELS.md)
 
 ## Explore the evidence
 
