@@ -37,10 +37,10 @@ function verifyIdentity(proof, kernel) {
   assert.equal(kernel.submitted_source_sha256, proof.solution_sha256);
 }
 
-function countSources(spec, corruptCount = false) {
+function countSources(spec, { corruptCount = false, physicalUpper = false } = {}) {
   const { raw, witness, cuts } = carriedCase(spec);
   return prepareBranchedOptimum(raw, canonical(witness), cuts,
-    { allowSkips: true, expectedCount: spec.optimal_count, corruptCount });
+    { allowSkips: true, expectedCount: spec.optimal_count, corruptCount, physicalUpper });
 }
 
 const args = process.argv.slice(2);
@@ -49,13 +49,13 @@ if (args.length > 0) {
   assert.ok(args.length === 2 || (flag === "--proof" && args.length === 3 && control === "--wrong-count"));
   if (flag === "--identity") console.log(JSON.stringify(identitySources(id)));
   else {
-    assert.equal(flag, "--proof");
+    assert.ok(flag === "--proof" || flag === "--physical-upper");
     const selected = suite.cases.find(spec => spec.id === id);
     assert.ok(selected, "unknown frozen case ID");
-    console.log(JSON.stringify(countSources(selected, Boolean(control))));
+    console.log(JSON.stringify(countSources(selected, { corruptCount: Boolean(control), physicalUpper: flag === "--physical-upper" })));
   }
 } else {
-  const { export_bytes, corrupted_count } = json("admission-metrics.json");
+  const { export_bytes, physical_upper_export_bytes, corrupted_count } = json("admission-metrics.json");
   const cases = suite.cases.map((spec, index) => {
     const { id, optimum, optimal_count, expected_vertices } = spec;
     const { challenge_source, solution_source, ...counted } = countSources(spec);
@@ -69,9 +69,16 @@ if (args.length > 0) {
     const optimumReceipt = JSON.parse(read("../three-route-language-carried-ports/kernel-" + expected_vertices + ".json"));
     assert.equal(optimumReceipt.status, "accepted");
     assert.ok(Number.isInteger(export_bytes[index]) && export_bytes[index] > 0 && export_bytes[index] <= 16 * 1024 * 1024);
+    const { challenge_source: upperChallenge, solution_source: upperSolution, ...upper } = countSources(spec, { physicalUpper: true });
+    const upperKernel = json("physical-upper-" + expected_vertices + "-kernel.json");
+    verifyIdentity(upper, upperKernel);
+    const upperBytes = physical_upper_export_bytes[index];
+    assert.ok(Number.isInteger(upperBytes) && upperBytes > 0 && upperBytes <= 16 * 1024 * 1024);
     return { id, vertices: expected_vertices, optimum, transition_histories: optimal_count,
       independent_physical_route_count: direct.optimal_count, direct_certificate_sha256: direct.certificate_sha256,
       counted, kernel, canonical_optimum_proof_sha256: optimumReceipt.submitted_source_sha256,
+      physical_upper: { ...upper, kernel: upperKernel, source_bytes: [Buffer.byteLength(upperChallenge), Buffer.byteLength(upperSolution)],
+        export_bytes: upperBytes },
       source_bytes: [Buffer.byteLength(challenge_source), Buffer.byteLength(solution_source)], export_bytes: export_bytes[index] };
   });
   const identities = support.map(theorem => {
@@ -80,7 +87,7 @@ if (args.length > 0) {
     verifyIdentity(proof, kernel);
     return kernel;
   });
-  const bad = countSources(suite.cases[0], true);
+  const bad = countSources(suite.cases[0], { corruptCount: true });
   assert.equal(bad.challenge_sha256, cases[0].counted.challenge_sha256);
   assert.notEqual(bad.solution_sha256, cases[0].counted.solution_sha256);
   assert.deepEqual(corrupted_count, { status: "rejected", stage: "export", exit: 1, receipt_produced: false });

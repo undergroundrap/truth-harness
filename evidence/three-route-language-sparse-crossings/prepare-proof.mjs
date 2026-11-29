@@ -98,10 +98,11 @@ const statement = [
 ].join("\n");
 
 export function prepareBranchedOptimum(raw, witnessRaw, cuts, {
-  missingCell = false, allowSkips = false, expectedCount, corruptCount = false
+  missingCell = false, allowSkips = false, expectedCount, corruptCount = false, physicalUpper = false
 } = {}) {
   if (typeof missingCell !== "boolean" || typeof allowSkips !== "boolean" || typeof corruptCount !== "boolean" ||
-      (corruptCount && expectedCount === undefined)) throw new Error("invalid proof preparation options");
+      typeof physicalUpper !== "boolean" || (corruptCount && expectedCount === undefined) ||
+      (physicalUpper && (!allowSkips || expectedCount === undefined))) throw new Error("invalid proof preparation options");
   const input = inspectRegularWireOptimumInputs(raw, witnessRaw);
   if (input.failure) throw new Error(input.failure.condition);
   const { query, witness } = input;
@@ -129,16 +130,18 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, {
   }
   const stepName = allowSkips ? "rwTransitStep" : "rwBranchedStep";
   const stageListName = allowSkips ? "rwTransitStages" : "rwBranchedStages";
-  const theorem = countMode ? "three_wire_graph_transition_count" :
+  const theorem = physicalUpper ? "three_wire_physical_count_upper" : countMode ? "three_wire_graph_transition_count" :
     allowSkips ? "three_wire_carried_port_optimum" : "three_wire_sparse_crossing_optimum";
   const theoremStatement = countMode ? [
     "set_option maxRecDepth 16384 in",
     "set_option maxHeartbeats 2500000 in",
-    "theorem three_wire_graph_transition_count :",
+    "theorem " + theorem + " :",
     "    ∃ query, rwJsonQuery query = canonicalRegularQuery ∧ query.alphabet = canonicalRegularAlphabet ∧",
     "      rwQueryWellFormed query = true ∧",
-    "      rwExactSuffixCount rwBranchedDone (" + stageListName + " (rwForgetLastTwoLanguages query) canonicalCuts)",
-    "        (rwBranchedInitial (rwForgetLastTwoLanguages query)) canonicalRegularCost = canonicalCount := by"
+    ...(physicalUpper ? ["      RWPhysicalMultiplicityAtMost query canonicalRegularCost canonicalCount := by"] : [
+      "      rwExactSuffixCount rwBranchedDone (" + stageListName + " (rwForgetLastTwoLanguages query) canonicalCuts)",
+      "        (rwBranchedInitial (rwForgetLastTwoLanguages query)) canonicalRegularCost = canonicalCount := by"
+    ])
   ].join("\n") : statement.replace("three_wire_sparse_crossing_optimum", theorem);
   const { trusted, decoded, proof } = renderRegularWireOptimumInputs(input);
   const frames = rows.slice(1).map((_, i) => "stageFrame" + i);
@@ -257,7 +260,10 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, {
       "  have counted := rw_sparse_tight_count_sound rwBranchedDone (" + stageListName + " relaxedGraph " + tails[0] +
         ") floorLayer0 " + pending,
       "    countLayer0 " + counterTail + " sparseProof countsProof (rwBranchedInitial relaxedGraph) canonicalRegularCost (by decide)",
-      "  exact counted.trans (by decide)"
+      ...(physicalUpper ? [
+        "  exact rw_checked_count_gives_physical_upper regularQuery canonicalCuts canonicalRegularCost canonicalCount",
+        "    (by decide) (by decide) (by decide) (counted.trans (by decide))"
+      ] : ["  exact counted.trans (by decide)"])
     );
   }
   const models = new URL("../../docs/examples/lean-three-route-wire/", import.meta.url);
@@ -269,7 +275,8 @@ export function prepareBranchedOptimum(raw, witnessRaw, cuts, {
   }).join("\n\n");
   const commonModel = base + "\n\n" + readModel("RegularMulti.lean") + "\n\n" + readModel("RegularSparse.lean") +
     (allowSkips ? "\n\n" + readModel("RegularTransit.lean") : "") +
-    (countMode ? "\n\n" + readModel("RegularCount.lean") : "");
+    (countMode ? "\n\n" + readModel("RegularCount.lean") : "") +
+    (physicalUpper ? "\n\n" + readModel("RegularPhysicalCount.lean") : "");
   const common = commonModel.trimEnd() + "\n\n" + trusted.join("\n") + "\n\n";
   const challenge_source = common + theoremStatement + "\n  sorry\n";
   const solution_source = common.replace("import Std\n", "import Std\n\nset_option Elab.async false\n") +

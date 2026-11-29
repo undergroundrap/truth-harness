@@ -3,6 +3,10 @@
     10055717,
     10357984
   ],
+  "physical_upper_export_bytes": [
+    12985892,
+    13287743
+  ],
   "corrupted_count": {
     "status": "rejected",
     "stage": "export",

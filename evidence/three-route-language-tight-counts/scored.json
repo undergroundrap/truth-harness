@@ -52,6 +52,53 @@
         ]
       },
       "canonical_optimum_proof_sha256": "8cc27cecb1439a83d3c307a0056d5f75d37a4239dc053451c93503e8b39753d1",
+      "physical_upper": {
+        "theorem": "three_wire_physical_count_upper",
+        "work": {
+          "path_nodes": 355,
+          "local_tuple_products": 369,
+          "distinct_profiles": 15,
+          "checked_successors": 1212
+        },
+        "state_counts": [
+          1,
+          6,
+          15,
+          9,
+          9,
+          1
+        ],
+        "count": "64",
+        "challenge_sha256": "87e5cac06c8a2f0fbcdc850a3bef0dbcd9e2bc03ffcb87f2f9b426116f769212",
+        "solution_sha256": "8457593e6e1109c62baee6d3a05e6d2170fba83b8bf506094daddf29618f50a0",
+        "kernel": {
+          "schema_version": "truth-harness.lean-export-proof.v0",
+          "status": "accepted",
+          "trust": "proved",
+          "proof_checker_backed": true,
+          "scope": "trusted-formal-statement-and-accepted-export",
+          "theorem": "three_wire_physical_count_upper",
+          "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+          "challenge_sha256": "87e5cac06c8a2f0fbcdc850a3bef0dbcd9e2bc03ffcb87f2f9b426116f769212",
+          "submitted_source_sha256": "8457593e6e1109c62baee6d3a05e6d2170fba83b8bf506094daddf29618f50a0",
+          "challenge_export_sha256": "daac4554c6f2bae08d75b05565512a233435f8e48d11c2361f5275334c62701b",
+          "solution_export_sha256": "92c407e3a8d31c15efd30a7c5cc39e21744733b0419c81a70c2205e60eebe68b",
+          "kernels": [
+            "lean",
+            "nanoda"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        },
+        "source_bytes": [
+          119848,
+          162879
+        ],
+        "export_bytes": 12985892
+      },
       "source_bytes": [
         107773,
         150637
@@ -112,6 +159,57 @@
         ]
       },
       "canonical_optimum_proof_sha256": "a27080e2ab85fef7842aa58045355f31dc74e609923b196c0cfab972485607dd",
+      "physical_upper": {
+        "theorem": "three_wire_physical_count_upper",
+        "work": {
+          "path_nodes": 651,
+          "local_tuple_products": 693,
+          "distinct_profiles": 27,
+          "checked_successors": 2694
+        },
+        "state_counts": [
+          1,
+          6,
+          9,
+          9,
+          9,
+          15,
+          9,
+          9,
+          9,
+          1
+        ],
+        "count": "512",
+        "challenge_sha256": "c1d251c840b08f1969f0518f6dfa35f7f9b62bc3aa30a3384a74615f2a129901",
+        "solution_sha256": "f222d5104188fe50334f2bf01002af82b680235e6d0bf676f8fdb22a89848f0f",
+        "kernel": {
+          "schema_version": "truth-harness.lean-export-proof.v0",
+          "status": "accepted",
+          "trust": "proved",
+          "proof_checker_backed": true,
+          "scope": "trusted-formal-statement-and-accepted-export",
+          "theorem": "three_wire_physical_count_upper",
+          "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+          "challenge_sha256": "c1d251c840b08f1969f0518f6dfa35f7f9b62bc3aa30a3384a74615f2a129901",
+          "submitted_source_sha256": "f222d5104188fe50334f2bf01002af82b680235e6d0bf676f8fdb22a89848f0f",
+          "challenge_export_sha256": "15a162a66b1f9300d8f4a3a75204f1c071eb0be8cbd8f8dae61a502695eb11cd",
+          "solution_export_sha256": "616dd2ae6fea7260bda8cf97e21a6970be3ef9e830784c63ffcd414989f5c4d7",
+          "kernels": [
+            "lean",
+            "nanoda"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ]
+        },
+        "source_bytes": [
+          123830,
+          219550
+        ],
+        "export_bytes": 13287743
+      },
       "source_bytes": [
         111755,
         207308
