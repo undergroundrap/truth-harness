@@ -407,6 +407,32 @@ def ringMoveDeviates {count : Nat} (width : Int) (positions : Nat → Fin count 
   positions (t + 1) i ≠ positions t i % width ∧
     positions (t + 1) i ≠ (positions t i + 1) % width
 
+theorem changed_projected_triple_has_deviation {count : Nat} (width : Int) (length : Nat)
+    (positions : Nat → Fin count → Int) (labels : Fin 3 → Fin count)
+    (sourceOrder targetOrder : Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : Function.Injective labels)
+    (sourceSorted : SortedRingLabels width (fun i => positions 0 (labels i)) sourceOrder)
+    (targetSorted : SortedRingLabels width (fun i => positions length (labels i)) targetOrder)
+    (changed : sourceOrder ≠ targetOrder) :
+    ∃ t, t < length ∧ ∃ i, ringMoveDeviates width positions t (labels i) := by
+  let project (t : Nat) (i : Fin 3) := positions t (labels (sourceOrder i))
+  obtain ⟨initial, final⟩ := relabeled_ring_endpoint_change width
+    (fun i => positions 0 (labels i)) (fun i => positions length (labels i))
+    sourceOrder targetOrder positive
+    (fun i => sourceRange (labels i)) (fun i => targetRange (labels i))
+    sourceSorted targetSorted changed
+  have sorted := sorted_ring_labels_injective sourceSorted
+  have disjoint (t) (within : t < length) (i j) (different : i ≠ j) :
+      project (t + 1) i ≠ project (t + 1) j :=
+    distinct t within _ _ (fun eq => different (sorted (embeds eq)))
+  obtain ⟨t, within, i, notStay, notAdvance⟩ :=
+    requires_ring_deviation width length project initial disjoint final
+  exact ⟨t, within, sourceOrder i, notStay, notAdvance⟩
+
 theorem changed_triples_force_two_deviators (width : Int) (length : Nat)
     (positions : Nat → Fin 4 → Int)
     (label : Fin 4 → Fin 3 → Fin 4)
@@ -426,19 +452,10 @@ theorem changed_triples_force_two_deviators (width : Int) (length : Nat)
       ringMoveDeviates width positions t i ∧ ringMoveDeviates width positions s j := by
   have forced (omitted : Fin 4) :
       ∃ t, t < length ∧ ∃ i, i ≠ omitted ∧ ringMoveDeviates width positions t i := by
-    let project (t : Nat) (i : Fin 3) := positions t (label omitted (sourceOrder omitted i))
-    obtain ⟨initial, final⟩ := relabeled_ring_endpoint_change width
-      (fun i => positions 0 (label omitted i)) (fun i => positions length (label omitted i))
-      (sourceOrder omitted) (targetOrder omitted) positive
-      (fun i => sourceRange (label omitted i)) (fun i => targetRange (label omitted i))
-      (sourceSorted omitted) (targetSorted omitted) (changed omitted)
-    have sorted := sorted_ring_labels_injective (sourceSorted omitted)
-    have disjoint (t) (within : t < length) (i j) (different : i ≠ j) :
-        project (t + 1) i ≠ project (t + 1) j :=
-      distinct t within _ _ (fun eq => different (sorted (embeds omitted eq)))
-    obtain ⟨t, within, i, notStay, notAdvance⟩ :=
-      requires_ring_deviation width length project initial disjoint final
-    exact ⟨t, within, label omitted (sourceOrder omitted i), skips omitted _, notStay, notAdvance⟩
+    obtain ⟨t, within, i, deviates⟩ := changed_projected_triple_has_deviation width length positions
+      (label omitted) (sourceOrder omitted) (targetOrder omitted) positive sourceRange targetRange
+      distinct (embeds omitted) (sourceSorted omitted) (targetSorted omitted) (changed omitted)
+    exact ⟨t, within, label omitted i, skips omitted i, deviates⟩
   obtain ⟨t, withinT, i, _, deviatesI⟩ := forced 0
   obtain ⟨s, withinS, j, different, deviatesJ⟩ := forced i
   exact ⟨t, withinT, s, withinS, i, j, Ne.symm different, deviatesI, deviatesJ⟩
@@ -586,3 +603,65 @@ theorem ring_paid_arc_passes_reachability {width length routes : Nat}
     exact forward t.val (by omega)
   · rw [used.2.2]
     exact backward (length - (t.val + 1)) (t.val + 1) (by omega)
+
+private theorem forward_offset_translate (width anchor origin destination : Int) :
+    forwardOffset width (forwardOffset width anchor origin) (forwardOffset width anchor destination) =
+      forwardOffset width origin destination := by
+  unfold forwardOffset
+  simp only [Int.add_emod_right]
+  rw [← Int.sub_emod]
+  congr 1
+  omega
+
+private theorem forward_offset_piecewise (width origin destination : Int)
+    (hOrigin : 0 ≤ origin ∧ origin < width) (hDest : 0 ≤ destination ∧ destination < width) :
+    forwardOffset width origin destination =
+      if origin ≤ destination then destination - origin else destination - origin + width := by
+  unfold forwardOffset
+  by_cases h : origin ≤ destination
+  · simp only [h, ite_true, Int.add_emod_right]
+    exact Int.emod_eq_of_lt (by omega) (by omega)
+  · simp only [h, ite_false]
+    exact Int.emod_eq_of_lt (by omega) (by omega)
+
+private theorem forward_offset_comparison (width anchor left right : Int)
+    (hAnchor : 0 ≤ anchor ∧ anchor < width)
+    (hLeft : 0 ≤ left ∧ left < width) (hRight : 0 ≤ right ∧ right < width) :
+    forwardOffset width anchor left < forwardOffset width anchor right ↔
+      (right < anchor ∧ anchor ≤ left) ∨ ((anchor ≤ left ↔ anchor ≤ right) ∧ left < right) := by
+  rw [forward_offset_piecewise width anchor left hAnchor hLeft,
+    forward_offset_piecewise width anchor right hAnchor hRight]
+  by_cases leftAfter : anchor ≤ left <;> by_cases rightAfter : anchor ≤ right <;>
+    simp [leftAfter, rightAfter] <;> omega
+
+theorem triple_agreement_iff_anchored {count : Nat} (width : Int)
+    (sources targets : Fin count → Int) (keep : Fin count → Prop)
+    (anchor : Fin count) (kept : keep anchor) (positive : 0 < width) :
+    (∀ a b c, keep a → keep b → keep c →
+      (forwardOffset width (sources a) (sources b) < forwardOffset width (sources a) (sources c) ↔
+       forwardOffset width (targets a) (targets b) < forwardOffset width (targets a) (targets c))) ↔
+    (∀ b c, keep b → keep c →
+      (forwardOffset width (sources anchor) (sources b) < forwardOffset width (sources anchor) (sources c) ↔
+       forwardOffset width (targets anchor) (targets b) < forwardOffset width (targets anchor) (targets c))) := by
+  constructor
+  · intro all b c hb hc
+    exact all anchor b c kept hb hc
+  · intro anchored a b c ha hb hc
+    let s (i : Fin count) := forwardOffset width (sources anchor) (sources i)
+    let t (i : Fin count) := forwardOffset width (targets anchor) (targets i)
+    have sRange (i) : 0 ≤ s i ∧ s i < width :=
+      ⟨Int.emod_nonneg _ (by omega), Int.emod_lt_of_pos _ positive⟩
+    have tRange (i) : 0 ≤ t i ∧ t i < width :=
+      ⟨Int.emod_nonneg _ (by omega), Int.emod_lt_of_pos _ positive⟩
+    have ltAB : s a < s b ↔ t a < t b := anchored a b ha hb
+    have ltAC : s a < s c ↔ t a < t c := anchored a c ha hc
+    have ltBC : s b < s c ↔ t b < t c := anchored b c hb hc
+    have ltBA : s b < s a ↔ t b < t a := anchored b a hb ha
+    have ltCA : s c < s a ↔ t c < t a := anchored c a hc ha
+    have comparison :
+        (forwardOffset width (s a) (s b) < forwardOffset width (s a) (s c)) ↔
+        (forwardOffset width (t a) (t b) < forwardOffset width (t a) (t c)) := by
+      rw [forward_offset_comparison width (s a) (s b) (s c) (sRange a) (sRange b) (sRange c),
+        forward_offset_comparison width (t a) (t b) (t c) (tRange a) (tRange b) (tRange c)]
+      omega
+    simpa only [s, t, forward_offset_translate] using comparison

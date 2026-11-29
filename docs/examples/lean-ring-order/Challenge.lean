@@ -110,6 +110,20 @@ def ringMoveDeviates {count : Nat} (width : Int) (positions : Nat → Fin count 
   positions (t + 1) i ≠ positions t i % width ∧
     positions (t + 1) i ≠ (positions t i + 1) % width
 
+theorem changed_projected_triple_has_deviation {count : Nat} (width : Int) (length : Nat)
+    (positions : Nat → Fin count → Int) (labels : Fin 3 → Fin count)
+    (sourceOrder targetOrder : Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : Function.Injective labels)
+    (sourceSorted : SortedRingLabels width (fun i => positions 0 (labels i)) sourceOrder)
+    (targetSorted : SortedRingLabels width (fun i => positions length (labels i)) targetOrder)
+    (changed : sourceOrder ≠ targetOrder) :
+    ∃ t, t < length ∧ ∃ i, ringMoveDeviates width positions t (labels i) := by
+  sorry
+
 theorem changed_triples_force_two_deviators (width : Int) (length : Nat)
     (positions : Nat → Fin 4 → Int)
     (label : Fin 4 → Fin 3 → Fin 4)
@@ -173,4 +187,15 @@ theorem ring_paid_arc_passes_reachability {width length routes : Nat}
     ringForwardReach graph (paths.positions 0 label) t.val (paths.move t label).origin = true ∧
       ringBackwardReach graph (paths.positions length label) (length - (t.val + 1))
         (t.val + 1) (paths.move t label).destination = true := by
+  sorry
+
+theorem triple_agreement_iff_anchored {count : Nat} (width : Int)
+    (sources targets : Fin count → Int) (keep : Fin count → Prop)
+    (anchor : Fin count) (kept : keep anchor) (positive : 0 < width) :
+    (∀ a b c, keep a → keep b → keep c →
+      (forwardOffset width (sources a) (sources b) < forwardOffset width (sources a) (sources c) ↔
+       forwardOffset width (targets a) (targets b) < forwardOffset width (targets a) (targets c))) ↔
+    (∀ b c, keep b → keep c →
+      (forwardOffset width (sources anchor) (sources b) < forwardOffset width (sources anchor) (sources c) ↔
+       forwardOffset width (targets anchor) (targets b) < forwardOffset width (targets anchor) (targets c))) := by
   sorry

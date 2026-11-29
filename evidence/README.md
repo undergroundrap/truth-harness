@@ -44,6 +44,8 @@ On Double Gate, either marked arc alone leaves **[19, 22]**, while treating both
 
 Four-Label Reversal composes the cyclic-order theorem across overlapping triples. The one-surcharge bound leaves **[19, 22]**. Two surcharges close the optimum at **22** with zero joint states. A cheaper unreachable deviation leaves **[18, 22]**, and the colliding witness is rejected. [Frozen comparison and offline replay](ring-triple-projection/README.md)
 
+Per-label reachability closes both unreachable-arc variants at **22**. Weighted surcharges also close the usable cheap arc at **20**, where the reachable pooled bound is **18**. The weighted checker closes two new cases at **15** and **27**. [Reachability controls](ring-reachable-surcharge/README.md) · [Weighted cases and exact oracle](ring-weighted-surcharge/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

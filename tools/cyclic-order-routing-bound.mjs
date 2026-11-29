@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { boundedInput } from "./pit-witness.mjs";
 import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
+import { minimumCyclicDeletion } from "./ring-cyclic-deletion.mjs";
 
 const witnessSchema = z.strictObject({
   schema_version: z.literal("truth-harness.layered-routing-witness.v0"),
@@ -92,7 +93,7 @@ function checkWitness(query, outgoing, paths) {
 }
 
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
-  tripleProjection = false, reachableSurcharge = false
+  tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false
 } = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
@@ -124,7 +125,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (tripleProjection && sources.length === 4) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
-  const reachability = reachableSurcharge
+  const reachability = reachableSurcharge || weightedSurcharge
     ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))
     : undefined;
   const labelMinima = sources.map(() => undefined);
@@ -175,7 +176,21 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   });
 
   const deviations = bounds.triple_projection?.required_distinct_deviating_labels ?? 1;
-  const lower = floorTotal + BigInt(deviations) * surcharge;
+  let extra = BigInt(deviations) * surcharge;
+  if (weightedSurcharge) {
+    const { penalty, keptLabels, states, rankComparisons } = minimumCyclicDeletion(source_order, target_order, labelMinima);
+    bounds.weighted_surcharge = {
+      kept_labels: keptLabels,
+      deletion_cost: penalty?.toString() ?? null,
+      anchored_states: states,
+      rank_comparisons: rankComparisons
+    };
+    if (penalty === undefined) return report({
+      status: "accepted", ...bounds, conclusion: "infeasible", reason: "no_eligible_deviation_cover", arcs_checked: arcsChecked
+    });
+    extra = penalty;
+  }
+  const lower = floorTotal + extra;
   const numeric = { cost_floor: String(floorTotal), change_surcharge: String(surcharge), lower_bound: String(lower) };
   if (upper === undefined) return report({
     status: "accepted", ...bounds, ...numeric, conclusion: "lower-bound", arcs_checked: arcsChecked
@@ -195,7 +210,8 @@ if (main) {
   const args = process.argv.slice(2);
   const flags = new Map([
     ["--triple-projection", "tripleProjection"],
-    ["--reachable-surcharge", "reachableSurcharge"]
+    ["--reachable-surcharge", "reachableSurcharge"],
+    ["--weighted-surcharge", "weightedSurcharge"]
   ]);
   const options = {};
   while (flags.has(args[0]) && !options[flags.get(args[0])]) {
@@ -205,7 +221,7 @@ if (main) {
   if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
     result = report({
       status: "invalid",
-      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] <query.json|-> [witness.json|-]"
+      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] <query.json|-> [witness.json|-]"
     });
   } else {
     try {

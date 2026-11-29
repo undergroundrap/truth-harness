@@ -157,3 +157,28 @@ it("replays the frozen prefix, suffix, usable arc, and colliding witness control
     .toEqual([["22", "22"], ["22", "22"], ["18", "20"]]);
   expect(scored.rejected_witness.status).toBe("rejected");
 });
+
+it("detects an uncovered changed triple through the weighted CLI", () => {
+  const checker = fileURLToPath(new URL("./cyclic-order-routing-bound.mjs", import.meta.url));
+  const query = JSON.stringify({ ...model, widths: [4, 4, 4, 4], sources: [0, 1, 2, 3], targets: [0, 2, 1, 3],
+    transitions: [[...ordinaryArcs, [0, 2, "-1"]], ordinaryArcs, ordinaryArcs] });
+  const run = spawnSync(process.execPath, [checker, "--weighted-surcharge", "-"], { input: query, encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(JSON.parse(run.stdout)).toMatchObject({
+    status: "accepted", conclusion: "infeasible", reason: "no_eligible_deviation_cover",
+    reachable_surcharge: { label_minima: ["1", null, null, null] },
+    weighted_surcharge: { deletion_cost: null }
+  });
+});
+
+it("replays the weighted holdouts, continuation, rejection, and independent hitting-set oracle", () => {
+  const root = new URL("../evidence/ring-weighted-surcharge/", import.meta.url);
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("replay.mjs", root))], { encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toBe(readFileSync(new URL("scored.json", root), "utf8"));
+  const scored = JSON.parse(run.stdout);
+  expect(scored.oracle).toMatchObject({ orders: 874, instances: 4370, subsets_checked: 503630, infeasible: 1227 });
+  expect(scored.cases.map(entry => [entry.pooled.lower_bound, entry.weighted.objective])).toEqual([["8", "15"], ["21", "27"]]);
+  expect(scored.continuation.weighted.objective).toBe("20");
+  expect(scored.rejected_witness.failure).toEqual({ condition: "witness_positions", layer: 1 });
+});
