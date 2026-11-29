@@ -1,0 +1,1250 @@
+{
+  "status": "replayed",
+  "frozen_sha256": [
+    "da21b847e98160d3b231392e6e45f8977b96eb89a625cc840a88766958922c14",
+    "36d3d8a14cac53e19e7bb856b7dd8773cc9564e6d09894689c0486a19f0b6c39"
+  ],
+  "cases": [
+    {
+      "id": "reset-then-increment",
+      "vertices": 48,
+      "optimum": "-6",
+      "optimal_count": "16",
+      "query_sha256": "40845ddf92b2328c302bdba6f5690be515f4e320f77d270d7826586740778270",
+      "witness_sha256": "fc8be776e3d47e9dcf85e14fb04ff6ac2148b4819d16fcef2a4a5ff378253a72",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 109,
+        "suffix_transition_checks": 279,
+        "pruned_by_cost": 20,
+        "candidate_cost_checks": 149,
+        "successor_bundles": 148,
+        "expanded_states": 104,
+        "peak_pending_states": 8,
+        "peak_pending_coefficients": 8,
+        "peak_row_support": 1,
+        "physical_collisions_pruned": 20
+      },
+      "direct_certificate_sha256": "f652a565e44354eeec57963c1558c491132613655b597bdd637de029bb5c030d",
+      "ordered": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "40845ddf92b2328c302bdba6f5690be515f4e320f77d270d7826586740778270",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          1,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          1,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 28,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 24,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 12,
+          "ordered_bound_cells": 5
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "40845ddf92b2328c302bdba6f5690be515f4e320f77d270d7826586740778270",
+          "at_most": "-6",
+          "disjoint": [
+            [
+              "-6",
+              "16"
+            ]
+          ]
+        },
+        "certificate_sha256": "f652a565e44354eeec57963c1558c491132613655b597bdd637de029bb5c030d",
+        "unconditioned_floor": "-6",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-6"
+        },
+        "triple_count_at_or_below": "16",
+        "conclusion": "optimal",
+        "objective": "-6",
+        "optimal_count": "16"
+      },
+      "below": {
+        "lower_bound": "-6",
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 0,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 0,
+          "peak_transfer_coefficients": 0,
+          "ordered_bound_trials": 12,
+          "ordered_bound_cells": 5
+        }
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 4,
+          "local_tuple_checks": 108,
+          "local_disjoint_tuples": 52,
+          "min_plus_trials": 1053
+        },
+        "challenge_sha256": "48de52e907c33fe6c08fb51610e9b062ba4b21bea148152fae6ba417c48badbd",
+        "solution_sha256": "f883c5e2c3e39a1d49597305ef53fe2918e16d9f1d6157f40c0edea575f28e76"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "48de52e907c33fe6c08fb51610e9b062ba4b21bea148152fae6ba417c48badbd",
+        "submitted_source_sha256": "f883c5e2c3e39a1d49597305ef53fe2918e16d9f1d6157f40c0edea575f28e76",
+        "challenge_export_sha256": "cbdb5e67fc8d11c2111a0f1f0ac5c151a035ef8e0a8f75d529fd5dc50fb3129a",
+        "solution_export_sha256": "293849cfa000f6f9034b1001724f904606e6bc127b681cee4751adc57197ea7b",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        62642,
+        93429
+      ]
+    },
+    {
+      "id": "increment-then-reset",
+      "vertices": 48,
+      "optimum": "-3",
+      "optimal_count": "16",
+      "query_sha256": "0aa74c04c33abef575a42def1d046035aef40147fb6556fd80abb292c18a09cf",
+      "witness_sha256": "2f6323fae3e3d857934a34c288d710619cf60bb7506dbc1ac239785321de1cc7",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 390,
+        "suffix_transition_checks": 279,
+        "pruned_by_cost": 64,
+        "candidate_cost_checks": 540,
+        "successor_bundles": 513,
+        "expanded_states": 351,
+        "peak_pending_states": 34,
+        "peak_pending_coefficients": 34,
+        "peak_row_support": 2,
+        "physical_collisions_pruned": 86
+      },
+      "direct_certificate_sha256": "0a7282604e5fc1808c0d77caef60a640c8104c32aafc7ffa643b9e3c459e146a",
+      "ordered": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "0aa74c04c33abef575a42def1d046035aef40147fb6556fd80abb292c18a09cf",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          1,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          1,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "694082ebf6e07e68fc1a4fb475f28a773d2da711fd5b6130d5e6c2379c188b2c",
+            "signatures": 2,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 28,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 24,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 14,
+          "ordered_bound_cells": 7
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "0aa74c04c33abef575a42def1d046035aef40147fb6556fd80abb292c18a09cf",
+          "at_most": "-3",
+          "disjoint": [
+            [
+              "-3",
+              "16"
+            ]
+          ]
+        },
+        "certificate_sha256": "0a7282604e5fc1808c0d77caef60a640c8104c32aafc7ffa643b9e3c459e146a",
+        "unconditioned_floor": "-6",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-3"
+        },
+        "triple_count_at_or_below": "16",
+        "conclusion": "optimal",
+        "objective": "-3",
+        "optimal_count": "16"
+      },
+      "below": {
+        "lower_bound": "-3",
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 0,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 0,
+          "peak_transfer_coefficients": 0,
+          "ordered_bound_trials": 14,
+          "ordered_bound_cells": 7
+        }
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 4,
+          "local_tuple_checks": 108,
+          "local_disjoint_tuples": 52,
+          "min_plus_trials": 1170
+        },
+        "challenge_sha256": "f8d33c505f3eb93ab9535604069298aab6c925cf8ee133c575e5df295d3a6705",
+        "solution_sha256": "52dce27b5dd2f534410924a6267b493e09a705f21aec76e6d3fed13120c9f994"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "f8d33c505f3eb93ab9535604069298aab6c925cf8ee133c575e5df295d3a6705",
+        "submitted_source_sha256": "52dce27b5dd2f534410924a6267b493e09a705f21aec76e6d3fed13120c9f994",
+        "challenge_export_sha256": "2a39670513c6d228ff5c959bfe6c642752b22d0ffbab15df587060a67e78091e",
+        "solution_export_sha256": "9f30f5e4e0578e438065b9553152f88a44c1e7e5f586396c2d5579fa49db1e6b",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        62642,
+        93402
+      ]
+    },
+    {
+      "id": "wide-reset-then-increment",
+      "vertices": 96,
+      "optimum": "-14",
+      "optimal_count": "256",
+      "query_sha256": "8f742851a6da782d30c89fd3782cdfe25e790036c0a091ea4c566d832155743c",
+      "witness_sha256": "fa8c9506dbdae88e63ab2a357b3de81190ef54f257df334997a60242420d7238",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 245,
+        "suffix_transition_checks": 567,
+        "pruned_by_cost": 46,
+        "candidate_cost_checks": 343,
+        "successor_bundles": 342,
+        "expanded_states": 236,
+        "peak_pending_states": 8,
+        "peak_pending_coefficients": 8,
+        "peak_row_support": 1,
+        "physical_collisions_pruned": 52
+      },
+      "direct_certificate_sha256": "3fef71ac92038b55d2bc642d02380ceed7ece15c33e17f9bf0ef6fdc561acde4",
+      "ordered": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "8f742851a6da782d30c89fd3782cdfe25e790036c0a091ea4c566d832155743c",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 83,
+            "crossings": [
+              [
+                81,
+                84,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                82,
+                85,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                83,
+                86,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-14",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          3,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          3,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "f7a0391f3e1bcf8a6dd02403625d58052e98099aa66d088a129f694b88794488",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "cbb1d301021096f7ed5bbfa672b1ad0349bbd893717bb11108128aa518c4fa87",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "77d6c0b450301cd096d2ef1b146934e3d405e7ef0419bb89bc80d4e03ca59490",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "4145af3fe70ea8e65e399f7b149b85aa79c31749c3345054fa65208bfa7eccce",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "6f9d15d94866a496585e7d9cbc976045b09f8f5858269209a3a2a6d0793ecda5",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "8c268830a97b3eaf21b36b47db210f6d8dcb80bbe1ab0b6947e5d5ea29db26c9",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "4a88cf926411137d4a642a5ede64b51069a61599b73b4e473f42b27b9ff5d7db",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 84,
+            "query_sha256": "ace6d4e8aa7238b6b5cdedeb5afc7a28c0e5bf8e45ce00f102c7e157b88ccf16",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 8,
+          "block_runs": 8,
+          "block_coefficient_updates": 776,
+          "convolution_updates": 56,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 48,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 200,
+          "ordered_bound_cells": 46
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "8f742851a6da782d30c89fd3782cdfe25e790036c0a091ea4c566d832155743c",
+          "at_most": "-14",
+          "disjoint": [
+            [
+              "-14",
+              "256"
+            ]
+          ]
+        },
+        "certificate_sha256": "3fef71ac92038b55d2bc642d02380ceed7ece15c33e17f9bf0ef6fdc561acde4",
+        "unconditioned_floor": "-14",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-14"
+        },
+        "triple_count_at_or_below": "256",
+        "conclusion": "optimal",
+        "objective": "-14",
+        "optimal_count": "256"
+      },
+      "below": {
+        "lower_bound": "-14",
+        "work": {
+          "term_budget": 1024,
+          "block_count": 8,
+          "block_runs": 8,
+          "block_coefficient_updates": 776,
+          "convolution_updates": 0,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 0,
+          "peak_transfer_coefficients": 0,
+          "ordered_bound_trials": 200,
+          "ordered_bound_cells": 46
+        }
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 8,
+          "local_tuple_checks": 216,
+          "local_disjoint_tuples": 104,
+          "min_plus_trials": 2301
+        },
+        "challenge_sha256": "ec3f1392954204765dd4d5edee44a5e631221ffa4f9fb376c20353841cffb2e3",
+        "solution_sha256": "7610eb48ea0863ec8959f170a2c3d6676e03f7c0e4665c64051ab63e96a2255f"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "ec3f1392954204765dd4d5edee44a5e631221ffa4f9fb376c20353841cffb2e3",
+        "submitted_source_sha256": "7610eb48ea0863ec8959f170a2c3d6676e03f7c0e4665c64051ab63e96a2255f",
+        "challenge_export_sha256": "325ef784d41d224d5e2a833521291d00e2ed234cee64332d376a70542893187a",
+        "solution_export_sha256": "c55ac1f0a757c30df837232b7283d8348bfb97a270f526ea471e732effbaa3cf",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        66122,
+        125616
+      ]
+    },
+    {
+      "id": "wide-increment-then-reset",
+      "vertices": 96,
+      "optimum": "-8",
+      "optimal_count": "256",
+      "query_sha256": "1895794a4176c0930ad0f13fc4e5615ded977fb4b260170f37b65475276a0d2f",
+      "witness_sha256": "2684232082b8678eaf3d982a48d4cb6872a82f5380a5a8d48e149a252fad08a4",
+      "direct_work": {
+        "term_budget": 1024,
+        "coefficient_updates": 835,
+        "suffix_transition_checks": 567,
+        "pruned_by_cost": 103,
+        "candidate_cost_checks": 1108,
+        "successor_bundles": 1083,
+        "expanded_states": 764,
+        "peak_pending_states": 32,
+        "peak_pending_coefficients": 32,
+        "peak_row_support": 2,
+        "physical_collisions_pruned": 170
+      },
+      "direct_certificate_sha256": "e7b48a5aacac4a007fb2c5ece8de46faed446af44cf24d82add4740e07fe52c9",
+      "ordered": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-ordered-DFA-transformations-and-mandatory-bridges",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "1895794a4176c0930ad0f13fc4e5615ded977fb4b260170f37b65475276a0d2f",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 83,
+            "crossings": [
+              [
+                81,
+                84,
+                "-9007199254741137",
+                1,
+                "r"
+              ],
+              [
+                82,
+                85,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                83,
+                86,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-14",
+        "initial_states": [
+          2,
+          0,
+          0
+        ],
+        "effective_state_counts": [
+          3,
+          3,
+          1
+        ],
+        "transformation_counts": [
+          6,
+          3,
+          1
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "f7a0391f3e1bcf8a6dd02403625d58052e98099aa66d088a129f694b88794488",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "cbb1d301021096f7ed5bbfa672b1ad0349bbd893717bb11108128aa518c4fa87",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "77d6c0b450301cd096d2ef1b146934e3d405e7ef0419bb89bc80d4e03ca59490",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "4145af3fe70ea8e65e399f7b149b85aa79c31749c3345054fa65208bfa7eccce",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "6f9d15d94866a496585e7d9cbc976045b09f8f5858269209a3a2a6d0793ecda5",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "8c268830a97b3eaf21b36b47db210f6d8dcb80bbe1ab0b6947e5d5ea29db26c9",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "4a88cf926411137d4a642a5ede64b51069a61599b73b4e473f42b27b9ff5d7db",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 84,
+            "query_sha256": "ace6d4e8aa7238b6b5cdedeb5afc7a28c0e5bf8e45ce00f102c7e157b88ccf16",
+            "signatures": 4,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 8,
+          "block_runs": 8,
+          "block_coefficient_updates": 776,
+          "convolution_updates": 56,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 48,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 1,
+          "peak_transfer_coefficients": 1,
+          "ordered_bound_trials": 212,
+          "ordered_bound_cells": 52
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-language-disjoint-certificate.v0",
+          "query_sha256": "1895794a4176c0930ad0f13fc4e5615ded977fb4b260170f37b65475276a0d2f",
+          "at_most": "-8",
+          "disjoint": [
+            [
+              "-8",
+              "256"
+            ]
+          ]
+        },
+        "certificate_sha256": "e7b48a5aacac4a007fb2c5ece8de46faed446af44cf24d82add4740e07fe52c9",
+        "unconditioned_floor": "-14",
+        "ordered_bound": {
+          "status": "finite",
+          "lower_bound": "-8"
+        },
+        "triple_count_at_or_below": "256",
+        "conclusion": "optimal",
+        "objective": "-8",
+        "optimal_count": "256"
+      },
+      "below": {
+        "lower_bound": "-8",
+        "work": {
+          "term_budget": 1024,
+          "block_count": 8,
+          "block_runs": 8,
+          "block_coefficient_updates": 776,
+          "convolution_updates": 0,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_transfer_states": 0,
+          "peak_transfer_coefficients": 0,
+          "ordered_bound_trials": 212,
+          "ordered_bound_cells": 52
+        }
+      },
+      "proof": {
+        "theorem": "three_wire_language_separator_optimum",
+        "metrics": {
+          "local_word_replays": 8,
+          "local_tuple_checks": 216,
+          "local_disjoint_tuples": 104,
+          "min_plus_trials": 2379
+        },
+        "challenge_sha256": "e6f44f4dec5ef045ebf2c8705b2a1de19743b4e35edd0323d526324c16816a68",
+        "solution_sha256": "c7ab61f235685070f57b56027d7a2a51187eabdb1d2fe3e0f94d75a32af5661e"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_separator_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e6f44f4dec5ef045ebf2c8705b2a1de19743b4e35edd0323d526324c16816a68",
+        "submitted_source_sha256": "c7ab61f235685070f57b56027d7a2a51187eabdb1d2fe3e0f94d75a32af5661e",
+        "challenge_export_sha256": "59c0287343e48d0c9da8b2cb9ceca344394e0205a7c5a2b2289f13f2a7f885c5",
+        "solution_export_sha256": "bcbdf48116a23ead60ea37ace00498f6f5e64a44406c877f1ecddf76b4a531e3",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        66120,
+        125450
+      ]
+    }
+  ],
+  "controls": {
+    "swapped": [
+      {
+        "old_optimum": "-6",
+        "changed_optimum": "-3",
+        "old_witness": "path_word_rejected"
+      },
+      {
+        "old_optimum": "-14",
+        "changed_optimum": "-8",
+        "old_witness": "path_word_rejected"
+      }
+    ],
+    "monoid_limit": {
+      "schema_version": "truth-harness.three-route-language-series-report.v0",
+      "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+      "proof_checker_backed": false,
+      "status": "limited",
+      "query_sha256": "16ead53f687a3c6c224054255cdba60aa6b050ae89a634466e4bb0d4c4173a42",
+      "reason": "transformation_monoid_limit",
+      "lane": 0,
+      "transformation_limit": 16
+    },
+    "cyclic_overlap": "bc89113498de3a118d4fa23bcbd79dff622c9d37f8c25587a4bea0ebda06180b"
+  }
+}

@@ -14,11 +14,12 @@ const queryVersion = "truth-harness.three-route-language-spectrum.v0";
 const certificateVersion = "truth-harness.three-route-language-certificate.v0";
 const disjointVersion = "truth-harness.three-route-language-disjoint-certificate.v0";
 const priceVersion = "truth-harness.three-route-language-prices.v0";
-const state = z.number().int().min(0).max(15);
+export const dagLanguageStateLimit = 16;
+const state = z.number().int().min(0).max(dagLanguageStateLimit - 1);
 const letter = z.string().regex(/^[A-Za-z0-9_-]{1,16}$/u);
 const triple = schema => z.tuple([schema, schema, schema]);
-const dfa = z.strictObject({ initial: state, accepting: z.array(state).max(16),
-  transitions: z.array(z.array(state).min(1).max(8)).min(1).max(16) });
+const dfa = z.strictObject({ initial: state, accepting: z.array(state).max(dagLanguageStateLimit),
+  transitions: z.array(z.array(state).min(1).max(8)).min(1).max(dagLanguageStateLimit) });
 const querySchema = z.strictObject({ schema_version: z.literal(queryVersion),
   vertex_count: z.number().int().min(1).max(dagVertexLimit), sources: triple(dagVertexIndex), targets: triple(dagVertexIndex),
   alphabet: z.array(letter).min(1).max(8), automata: triple(dfa),

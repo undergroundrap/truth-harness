@@ -1,0 +1,139 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "routing-mandatory-bridge-order-under-a-reset-automaton",
+  "provenance": "Use the four-block signed parity graph. Lane zero counts fallback symbols modulo three since the most recent reset. Compare two orders of the same two bridge labels; other lanes accept all states.",
+  "physical_seed": "evidence/three-route-language-series/query.json",
+  "cuts": [
+    11,
+    23,
+    35
+  ],
+  "alphabet": [
+    "a",
+    "b",
+    "r"
+  ],
+  "automata": [
+    {
+      "initial": 2,
+      "accepting": [
+        0
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0,
+        1,
+        2
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0,
+        1,
+        2
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "bridge_positions": [
+    [
+      21,
+      24
+    ],
+    [
+      33,
+      36
+    ]
+  ],
+  "cases": [
+    {
+      "id": "reset-then-increment",
+      "labels": [
+        "r",
+        "a"
+      ],
+      "expected_optimum": "-6",
+      "expected_optimum_count": "16",
+      "expected_patterns": [
+        "10",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "increment-then-reset",
+      "labels": [
+        "a",
+        "r"
+      ],
+      "expected_optimum": "-3",
+      "expected_optimum_count": "16",
+      "expected_patterns": [
+        "10",
+        "10",
+        "10",
+        "01"
+      ]
+    }
+  ],
+  "expectations": {
+    "cyclic_translation_checker": "cyclic_state_translations_required",
+    "old_witness_fails_after_reorder": "path_word_rejected",
+    "strictly_lower_cutoff_empty": true
+  },
+  "reasoning": "The last-two-bridge order changes the accepted language even with identical totals of each bridge label. Reset then increment accepts the cheapest first-lane fallback in both of the last two blocks. Increment then reset rejects a first-lane fallback in the last block and pays three for switching to the next cheapest lane. Each of the four fixed patterns admits two cheapest local triples."
+}

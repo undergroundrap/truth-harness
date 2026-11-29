@@ -1,0 +1,144 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "wide-signed-routing-with-last-reset-and-second-lane-congruence",
+  "provenance": "Reuse the eight heterogeneous physical bottleneck blocks with lane-one fallback surcharges. Lane zero counts fallback symbols modulo three since the last reset. Lane one retains its mod-three language. Lane two admits every state.",
+  "physical_seed": "evidence/three-route-language-residue-bound/query.json",
+  "cuts": [
+    11,
+    23,
+    35,
+    47,
+    59,
+    71,
+    83
+  ],
+  "alphabet": [
+    "a",
+    "b",
+    "r"
+  ],
+  "automata": [
+    {
+      "initial": 2,
+      "accepting": [
+        0
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "initial": 0,
+      "accepting": [
+        0,
+        1,
+        2
+      ],
+      "transitions": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "bridge_positions": [
+    [
+      69,
+      72
+    ],
+    [
+      81,
+      84
+    ]
+  ],
+  "cases": [
+    {
+      "id": "wide-reset-then-increment",
+      "labels": [
+        "r",
+        "a"
+      ],
+      "expected_optimum": "-14",
+      "expected_optimum_count": "256",
+      "expected_patterns": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "wide-increment-then-reset",
+      "labels": [
+        "a",
+        "r"
+      ],
+      "expected_optimum": "-8",
+      "expected_optimum_count": "256",
+      "expected_patterns": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "001"
+      ]
+    }
+  ],
+  "reasoning": "The original unconstrained minima sum to minus fourteen. Increment then reset forbids lane zero's final fallback. At the last block, lane one's fallback surcharge is 4096, while lane two's fallback adds six over the unconstrained local minimum. The cheapest local patterns leave two disjoint triples per block."
+}
