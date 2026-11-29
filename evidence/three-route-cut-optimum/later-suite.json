@@ -1,0 +1,21 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "two-origins-beyond-a-signed-prefix",
+  "continuation_of": "three-pair-marginals/consistent-three-pair-spectra",
+  "base": "parity-gates-with-signed-fallbacks",
+  "derivation": "Insert private vertices 3 and 4 for commodity 0 before every old first arc. Shift old vertices at least 3 by two. A route through vertex 3 pays the large prefix charge, which is refunded on its next arc. The route through vertex 4 pays no prefix charge. Both prefixes can reach each of the old first-arc destinations. The other commodities retain their original choices.",
+  "prefix_charge": "9007199254741093",
+  "source_cut": 0,
+  "later_cut": 4,
+  "expected": {
+    "vertex_count": 14,
+    "independent_count": "54",
+    "feasible_count": "26",
+    "optimum": "0",
+    "optimal_count": "4",
+    "source_cut_price_bounds": ["-1", "-1"],
+    "later_crossing_arcs": [[3, 5], [4, 5], [3, 6], [4, 6], [3, 11], [4, 11]],
+    "branch_optima": ["3", "3", "3", "3", "0", "0"]
+  },
+  "controls": ["leave_out_a_paid_prefix_group", "omit_one_fallback_crossing", "inactive_cut_rejects"]
+}

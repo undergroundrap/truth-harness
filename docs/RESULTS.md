@@ -48,6 +48,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Weighted series growth](WEIGHTED_AUTOMATA_EQUIVALENCE.md#calibrate-shifted-traces-with-a-weighted-growth-bound) | Both kernels check the weighted output bound and its transfer to the contribution of a prefix, middle transition, and suffix. |
 | [Three-route Boolean compatibility](DISJOINT_DAG_COST_SPECTRA.md#check-where-pairwise-cost-spectra-stop-composing) | Both kernels check the Boolean compatibility condition for all three pairs. |
 | [Concrete masked three-route optimum](../evidence/three-route-kernel-bound/README.md) | Both kernels check exact query and witness bytes, masked arc membership, and a multi-price lower bound that matches a feasible triple. The admitted holdout has 57 vertices and a 30-arc witness. |
+| [Masked optimum through a complete cut](../evidence/three-route-cut-optimum/README.md) | Both kernels check the full list of crossing arcs and the price bound in each branch. The interior cut closes a parity case where both source branches still have a price gap. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 

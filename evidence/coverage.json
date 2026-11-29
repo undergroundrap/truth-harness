@@ -186,8 +186,8 @@
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
       "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, and explicit optimal triples. Both kernels check canonical graph and witness bytes when a vertex-price bound meets the witness.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
-      "gap": "Typed optimality when vertex prices leave a gap, executable checker equivalence, reducing retained rows and witness probes, and more than three pairs."
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "evidence/three-route-cut-optimum/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Typed optimality beyond one price-conditioned cut, executable checker equivalence, reducing retained rows and witness probes, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1123,6 +1123,24 @@
         "parity-gates-with-signed-fallbacks": {
           "family": "cs.routing.three-route-signed-spectrum",
           "outcome": "Two relaxed route families cap every vertex-price bound at minus one although the signed optimum is zero. Three other cases close with solver proposals",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        }
+      }
+    },
+    {
+      "id": "three-route-cut-optimum",
+      "title": "Typed optimum through a complete monotone cut",
+      "source": "evidence/three-route-cut-optimum/scored.json",
+      "entries": "cases",
+      "cases": {
+        "source-arc-split-on-parity-fallback": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Three crossing branches with bounds three, three, and zero yield an optimum of zero in both kernels",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        },
+        "two-origins-beyond-a-signed-prefix": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Both early branches retain a price ceiling of minus one. A later six-arc cut closes the optimum at zero in both kernels",
           "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
         }
       }
