@@ -11,7 +11,7 @@ Both widths use four local replays after caching word transformations. The wider
 
 The old mandatory-bridge checker correctly rejects this structure. The witness claiming −7 in the smaller case uses a shared gate twice and fails physical-capacity checking. Requiring both routes to take that gate makes the graph infeasible. An arc that skips a block and a cut above the four-arc per-lane budget each fail their own guards. When a word-transformation monoid is too large, the checker uses the same local verifier with each actual initial state.
 
-Lean and NanoDa check that every feasible triple splits at one owned crossing per lane, that its crossing ports are distinct, and that the split preserves exact signed costs and word state. They also check that erasing a lane's language is a valid lower-bound relaxation. The full concrete counts and optimum bounds here have independent exact replay. [Typed crossing and relaxation lemmas](../../docs/examples/lean-three-route-wire/RegularMulti.lean)
+Lean and NanoDa check that every feasible triple splits at one owned crossing per lane, that its crossing ports are distinct, and that the split preserves exact signed costs and word state. They also check that erasing a lane's language is a valid lower-bound relaxation. The concrete counts and optimum bounds have independent exact replay. A follow-up uses these lemmas to admit the complete optima in both kernels. [Typed crossing and relaxation lemmas](../../docs/examples/lean-three-route-wire/RegularMulti.lean) · [Full sparse proof](../three-route-language-sparse-crossings/README.md)
 
 ## Replay
 

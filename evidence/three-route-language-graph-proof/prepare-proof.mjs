@@ -15,7 +15,7 @@ const arc = ([u, v, cost, mask, symbol]) => "⟨⟨" + [u, v, int(cost), mask].j
 const pack = states => states.reduce((key, state) => 3 * key + state, 0);
 const states = Array.from({ length: 27 }, (_, state) => [Math.floor(state / 9), Math.floor(state / 3) % 3, state % 3]);
 
-function localWords({ offset, query }, budget) {
+export function enumerateDisjointLocalWords({ offset, query }, budget) {
   const outgoing = Array.from({ length: query.vertex_count }, () => []);
   for (const edge of query.edges) outgoing[edge[0]].push(edge);
   function paths(lane, vertex) {
@@ -40,7 +40,7 @@ function bellmanHints(query, plan) {
   const { blocks, separators } = plan;
   const layers = Array(blocks.length + 1);
   const budget = { remaining: 100000, local_tuple_checks: 0 };
-  const words = blocks.map(block => localWords(block, budget));
+  const words = blocks.map(block => enumerateDisjointLocalWords(block, budget));
   const metrics = { local_word_replays: words.length, local_tuple_checks: budget.local_tuple_checks,
     local_disjoint_tuples: words.reduce((sum, row) => sum + row.length, 0), min_plus_trials: 0 };
   const initialMap = new Map(query.alphabet.map((symbol, index) => [symbol, index]));
