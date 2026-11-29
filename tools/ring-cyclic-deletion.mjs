@@ -1,3 +1,13 @@
+export function cyclicOrder(positions, width) {
+  const anchor = positions[0];
+  const offsets = positions.map(position => (position - anchor + width) % width);
+  return Array.from(positions.keys()).sort((left, right) => offsets[left] - offsets[right]);
+}
+
+export function ordersDiffer(first, second) {
+  return first.some((label, index) => label !== second[index]);
+}
+
 // The orders are permutations of the same nonempty set of zero-based labels.
 // Costs are nonnegative BigInts. An undefined cost means deletion is forbidden.
 export function minimumCyclicDeletion(sourceOrder, targetOrder, labelCosts) {

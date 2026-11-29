@@ -52,6 +52,8 @@ Vertex prices account for a shared arrival position. The unpriced order bound is
 
 The offline price producer finds the two prices needed to certify **10** on a new two-bottleneck case. A capped search leaves **[6, 10]**, and its relaxed path certificate verifies the capped ceiling. [Discovery and standalone replay](ring-price-discovery/README.md)
 
+Four-Crossing Price Gap has a checked optimum of **8**. An accepted mixture shows that **0** is the strongest lower bound this vertex-price relaxation can produce on the case. This identifies a gap for a stronger method to close. [Price-ceiling counterexample](ring-price-ceiling/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

@@ -4,14 +4,15 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { boundedInput } from "./pit-witness.mjs";
 import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
-import { minimumCyclicDeletion } from "./ring-cyclic-deletion.mjs";
+import { cyclicOrder, minimumCyclicDeletion, ordersDiffer } from "./ring-cyclic-deletion.mjs";
 import { ringArcDeviates, routeCategoryCosts } from "./ring-route-cost.mjs";
 import { readVertexPrices } from "./ring-vertex-prices.mjs";
+import { layeredRoutingPaths, checkLayeredPathFamily } from "./layered-routing-paths.mjs";
 
 const witnessSchema = z.strictObject({
   schema_version: z.literal("truth-harness.layered-routing-witness.v0"),
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u),
-  paths: z.array(z.array(z.number().int().nonnegative()).min(2).max(32)).min(1).max(4)
+  paths: layeredRoutingPaths
 });
 const report = fields => ({
   schema_version: "truth-harness.cyclic-order-routing-report.v0",
@@ -19,16 +20,6 @@ const report = fields => ({
   proof_checker_backed: false,
   ...fields
 });
-
-function cyclicOrder(positions, width) {
-  const anchor = positions[0];
-  const offsets = positions.map(position => (position - anchor + width) % width);
-  return Array.from(positions.keys()).sort((left, right) => offsets[left] - offsets[right]);
-}
-
-function ordersDiffer(first, second) {
-  return first.some((label, index) => label !== second[index]);
-}
 
 function compareTriples(sources, targets, width) {
   const labels = Array.from(sources.keys());
@@ -132,29 +123,6 @@ function checkWholeRouteCost(query, outgoing, width, bounds, upper, prices) {
   return checkCostInterval(bounds, { cost_floor: String(floor), lower_bound: String(lower) }, arcsChecked, lower, upper);
 }
 
-function checkWitness(query, outgoing, paths) {
-  const { widths, sources, targets } = query;
-  if (paths.length !== sources.length || paths.some((path, pair) =>
-    path.length !== widths.length || path[0] !== sources[pair] || path.at(-1) !== targets[pair])) {
-    return { condition: "witness_terminals_or_dimensions" };
-  }
-  let cost = 0n;
-  for (const [layer, width] of widths.entries()) {
-    const positions = paths.map(path => path[layer]);
-    if (positions.some(position => position >= width) || new Set(positions).size !== paths.length) {
-      return { condition: "witness_positions", layer };
-    }
-    if (layer === 0) continue;
-    for (const [pair, to] of positions.entries()) {
-      const from = paths[pair][layer - 1];
-      const arc = outgoing[layer - 1][from].find(([end]) => end === to);
-      if (!arc) return { condition: "witness_missing_arc", layer: layer - 1, pair, from, to };
-      cost += arc[1];
-    }
-  }
-  return { cost };
-}
-
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   tripleProjection = false, reachableSurcharge = false, weightedSurcharge = false, routeCostSurcharge = false,
   vertexPricesRaw
@@ -189,7 +157,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
     context.witness_sha256 = createHash("sha256").update(witnessRaw).digest("hex");
     const reject = failure => report({ status: "rejected", ...context, failure });
     if (witness.query_sha256 !== query_sha256) return reject({ condition: "query_digest_mismatch" });
-    const checked = checkWitness(query, outgoing, witness.paths);
+    const checked = checkLayeredPathFamily(query, outgoing, witness.paths);
     if ("condition" in checked) return reject(checked);
     upper = checked.cost;
   }

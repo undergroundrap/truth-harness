@@ -170,3 +170,22 @@ The producer begins with a checked feasible witness and the unpriced lower bound
 For any tested prices, the shortest-path predecessors and the chosen cyclic deletion set recover a family attaining the relaxed priced cost. The paths satisfy the terminals and the changed-triple conditions. They may collide. Each relaxed family gives an affine upper bound on the price-dependent lower bound. Its constant is the original route cost, and its slope at each price is the number of visits minus one. The producer asks Z3 whether a target bound can satisfy every accumulated affine constraint. A proposed price is then checked by the independent vertex-price verifier. A matching lower bound and witness close the original optimum.
 
 The report contains `price_packet` as an exact JSON string and `verification` as the checked receipt. Pass those price bytes to `--vertex-prices` for standalone replay. The search trace separately records priced relaxed families and solver results. Solver failures leave the best independently checked interval. The reported search ceiling concerns the bounded price search. [Frozen search, standalone replay, and capped control](../evidence/ring-price-discovery/README.md)
+
+## Certify a price ceiling
+
+```text
+node tools/ring-price-ceiling.mjs <query.json> <mixture.json>
+```
+
+A packet with schema version `truth-harness.layered-routing-price-ceiling.v0` binds `query_sha256` and up to 16 `families`. Each family supplies a positive decimal integer `weight` and one path per label. Replay checks the endpoints and original arc costs for every path. Each family must hit all changed triples, which is equivalent to the ordinary-only labels retaining the same cyclic order. Overlaps within a family are allowed. At every arrival vertex the weighted occupancy must be at most the total weight.
+
+At any nonnegative prices the relaxed minimum is at most the adjusted cost of each checked family. Average those upper bounds using the packet weights. The averaged occupancy condition makes the net price term nonpositive. The original weighted mean cost therefore caps the lower bound obtainable with any admissible price packet. The receipt reports the exact numerator and denominator and rounds the mean down for integer price bounds. An independent feasible witness or complete frontier checks the cost of collision-free routes. [Frozen counterexample and controls](../evidence/ring-price-ceiling/README.md)
+
+Lean and NanoDa check the weighted-sum inequality under the occupancy and per-family premises. The executable validates the premises for supplied families and checks the exact arithmetic. [Acceptance receipt](../evidence/ring-price-ceiling/kernel-mixture-ceiling-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-price-mixture'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_price_mixture_ceiling -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_price_mixture_ceiling -Packet $packet
+```

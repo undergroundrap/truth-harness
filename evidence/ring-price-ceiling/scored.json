@@ -1,0 +1,177 @@
+{
+  "status": "replayed",
+  "suite_sha256": "793f494142d00318c11679667a4e109c5cf4980142608e82e18c8249a463088f",
+  "cases": [
+    {
+      "id": "four-crossing-price-gap",
+      "frontier_state_entries": 30,
+      "frontier_certificate_bytes": 535,
+      "mixture_certificate_bytes": 276,
+      "witness_bytes": 185,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+        "certificate_sha256": "4fe8a9ab9b35fc4d1381dca5c87a59989ae1b76d64a1e5394c5fb20fd2fbf105",
+        "frontier_sizes": [
+          1,
+          6,
+          5,
+          5,
+          5,
+          6,
+          2
+        ],
+        "conclusion": "optimal",
+        "objective": "8",
+        "lower_bound": "8"
+      },
+      "zero_price": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+        "price_sha256": "bec8c4b789af3b51f70c10dee656e271baaa80b390acec016f35b6a6d6569f30",
+        "witness_sha256": "1576f18d73610d7364bdf52e22563657568ba7c139387d9699717ea9abeb3d53",
+        "source_order": [
+          0,
+          1
+        ],
+        "target_order": [
+          0,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "route_costs": {
+          "label_minima": [
+            {
+              "ordinary": null,
+              "deviating": "0"
+            },
+            {
+              "ordinary": null,
+              "deviating": "0"
+            }
+          ],
+          "arc_relaxations": 43
+        },
+        "vertex_prices": {
+          "entries": 0,
+          "total_price": "0",
+          "priced_independent_cost": "0"
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0
+          ],
+          "deletion_cost": "0",
+          "anchored_states": 4,
+          "rank_comparisons": 0
+        },
+        "cost_floor": "0",
+        "lower_bound": "0",
+        "upper_bound": "8",
+        "arcs_checked": 30,
+        "conclusion": "bounded"
+      },
+      "ceiling": {
+        "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+        "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+        "mixture_sha256": "1304dd276da0f397af9a7d4f11dabcd2d25980c7ff224512a87fd60779e5f941",
+        "families_checked": 2,
+        "cost_numerator": "0",
+        "average_denominator": "2",
+        "integer_ceiling": "0"
+      },
+      "without_bypass": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "41cea93e9bcc36e7c44e75f5f974bf8651248bddc1a5109ba16637124fa90133",
+        "certificate_sha256": "2d5e1a89672feda0ffa3420039adfddc7c6b8ec7b8636934c2432488db6466d3",
+        "frontier_sizes": [
+          1,
+          4,
+          3,
+          3,
+          2,
+          3,
+          1
+        ],
+        "conclusion": "infeasible"
+      }
+    }
+  ],
+  "rejections": {
+    "wrong_query": {
+      "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+      "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+      "mixture_sha256": "3a2e7a1ac9070dd56bc1706ee95093dea075cf3098fc839d4d0ce9c20d164ccb",
+      "failure": {
+        "condition": "mixture_query_digest_mismatch"
+      }
+    },
+    "over_capacity": {
+      "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+      "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+      "mixture_sha256": "a6afe089249ac40eba265719b270f882f38ac4cfbf27bc423282e3e473fa1a8c",
+      "failure": {
+        "condition": "average_vertex_capacity",
+        "layer": 2,
+        "vertex": 0,
+        "load": "4",
+        "capacity": "2"
+      }
+    },
+    "wrong_path_target": {
+      "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+      "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+      "mixture_sha256": "12e77adc3844fcbadcc33db4c351e9e7f2ab920028d004a32e0e8e51b44a45e8",
+      "failure": {
+        "condition": "witness_terminals_or_dimensions",
+        "family": 0
+      }
+    },
+    "missed_changed_triple": {
+      "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+      "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "98e7acd999fc4d52e2649eb36b4407ee74dc267b89a98216755fe11e6069d43f",
+      "mixture_sha256": "fb2d245931cb7191bb528e4119965fbd7c270df2ed21c412030ae4e8d8385665",
+      "failure": {
+        "condition": "missed_changed_triple",
+        "family": 0,
+        "ordinary": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "invalid_weight": {
+      "schema_version": "truth-harness.layered-routing-price-ceiling-report.v0",
+      "scope": "upper-bound-on-the-cyclic-order-relaxation-for-all-nonnegative-vertex-prices",
+      "proof_checker_backed": false,
+      "status": "invalid",
+      "query_sha256": "ce6900ad5aebd77332e4f55592f25bced5f66c4d64da6c47d2a79a26ffad78e9",
+      "error": "invalid_mixture_shape"
+    }
+  }
+}
