@@ -76,6 +76,8 @@ A three-row invariant certifies equality on all words for models with two and th
 
 Tagged spans certify cheapest distinguishing words at **4**, **2**, and **3**. They handle infinitely many free prefixes and exact cancellation between state walks. The shortest one-letter witness in the first case costs **9**. [Cost certificates, dual-kernel theorem, and controls](weighted-automata-minimum-cost/README.md)
 
+A Hankel minor and a checked equivalent model close the state count at **2** for a five-state input. A single weight change of `1/10^24` raises the exact minimum to **3**. [Minimized models, lower witnesses, and independent oracle](weighted-automata-minimization/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

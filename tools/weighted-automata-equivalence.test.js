@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { findWeightedAutomataCertificate, replayWeightedAutomata } from "./weighted-automata-equivalence.mjs";
+import { findWeightedAutomataCertificate, findWeightedAutomataMinimum, replayWeightedAutomata, replayWeightedAutomataMinimum } from "./weighted-automata-equivalence.mjs";
 
 const version = "truth-harness.weighted-automata-equivalence.v0";
 const suite = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-equivalence/suite.json", import.meta.url)));
@@ -61,5 +61,32 @@ describe("cost-tagged rational automata", () => {
     const found = findWeightedAutomataCertificate(query);
     expect(found).toMatchObject({ status: "accepted", certificate: { kind: "span" },
       verification: { conclusion: "equivalent", basis_rows: 3 } });
+  });
+});
+
+const minimumSuite = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-minimization/suite.json", import.meta.url)));
+
+describe("Hankel lower and invariant upper state bounds", () => {
+  const query = { schema_version: "truth-harness.weighted-automata-minimization.v0",
+    alphabet: minimumSuite.alphabet, model: minimumSuite.cases[0].model };
+
+  test("certifies the two-state realization and refuses a singular witness", () => {
+    const raw = JSON.stringify(query);
+    const found = findWeightedAutomataMinimum(raw);
+    expect(found).toMatchObject({ status: "accepted", verification: { minimum_states: 2, hankel_minor_order: 2 } });
+    expect(replayWeightedAutomataMinimum(raw, JSON.stringify(found.certificate))).toEqual(found.verification);
+
+    const invalid = structuredClone(found.certificate);
+    invalid.suffixes[1] = invalid.suffixes[0];
+    expect(replayWeightedAutomataMinimum(raw, JSON.stringify(invalid))).toMatchObject({
+      status: "rejected", failure: { condition: "hankel_inverse" } });
+  });
+
+  test("keeps a mode exposed by a rational perturbation smaller than machine precision", () => {
+    const changed = structuredClone(query);
+    const { initial_index, new_value } = minimumSuite.cases[1].edit;
+    changed.model.initial[initial_index] = new_value;
+    expect(findWeightedAutomataMinimum(JSON.stringify(changed))).toMatchObject({
+      status: "accepted", verification: { minimum_states: 3, hankel_minor_order: 3 } });
   });
 });

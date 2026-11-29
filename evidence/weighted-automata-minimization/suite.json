@@ -1,0 +1,148 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "cases": [
+    {
+      "id": "hidden-cancelling-modes",
+      "model": {
+        "initial": [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        "transitions": [
+          [
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1/4",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "-2"
+            ]
+          ],
+          [
+            [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/3",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "2/3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "2/3",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "3"
+            ]
+          ]
+        ],
+        "final": [
+          "1",
+          "0",
+          "1",
+          "-1",
+          "2"
+        ]
+      },
+      "expected": {
+        "original_states": 5,
+        "minimum_states": 2,
+        "reachable_rank": 3,
+        "observable_rank": 4,
+        "minor_words": [
+          [],
+          [
+            "a"
+          ]
+        ],
+        "minor_determinant": "1"
+      }
+    },
+    {
+      "id": "tiny-visible-mode",
+      "edit": {
+        "initial_index": 3,
+        "new_value": "999999999999999999999999/1000000000000000000000000"
+      },
+      "expected": {
+        "original_states": 5,
+        "minimum_states": 3,
+        "reachable_rank": 3,
+        "observable_rank": 4,
+        "minor_words": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ]
+        ],
+        "minor_determinant": "9/10240000000000000000000000"
+      }
+    }
+  ],
+  "controls": {
+    "wrong_equivalent_model": "reject",
+    "singular_minor": "reject",
+    "claimed_smaller_dimension": "reject",
+    "stale_query_binding": "reject",
+    "zero_series": "minimum_one_nonempty_state"
+  }
+}

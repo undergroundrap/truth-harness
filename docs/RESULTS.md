@@ -32,6 +32,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Optimum for concrete graph and witness bytes](DISJOINT_DAG_COST_SPECTRA.md#bind-an-optimum-proof-to-concrete-input) | Both kernels check exact canonical serialization, a paid path witness, and the matching lower bound derived from vertex potentials. |
 | [Equivalence of rational weighted automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md) | Both kernels verify the signed block reduction and the matrix conditions that imply equality on every word. |
 | [Minimum-cost distinction of rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-cost-distinction) | Both kernels verify the tagged span proof that a distinguishing word has minimum external letter cost. |
+| [Hankel lower bound for rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-state-realizations) | Both kernels verify that a finite invertible Hankel minor forces any equivalent matrix model to have at least that many states. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -63,6 +64,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Concrete signed DAG proof | The exact canonical graph and witness prove optimum **3** in Lean and NanoDa. After a one-unit graph edit the exact optimum is **4**, and the old proof fails against the changed claim. [Concrete proof and controls](../evidence/disjoint-dag-kernel-input/README.md) |
 | Rational automata equivalence | A three-row invariant proves all-word equality for two rational models. One changed transition yields **1/6** and **1/4** on `ab`. [Certificates, independent oracle and reuse](../evidence/weighted-automata-equivalence/README.md) |
 | Least-cost rational automata distinction | Two-row certificates prove costs **4**, **2**, and **3**, including free prefixes and cancellation of cheaper weighted paths. [Independent oracles and controls](../evidence/weighted-automata-minimum-cost/README.md) |
+| Minimal rational automata | A five-state model minimizes to **2** states. An initial weight edit of `1/10^24` exposes a third state, which the exact minor certifies. [Models, minors and replay](../evidence/weighted-automata-minimization/README.md) |
 
 ## What agents demonstrated
 

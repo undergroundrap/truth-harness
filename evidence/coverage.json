@@ -88,7 +88,7 @@
       "kinds": ["exact-replay", "kernel-replay"],
       "scope": "Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem.",
       "evidence": ["docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md", "evidence/weighted-automata-equivalence/README.md"],
-      "gap": "Concrete serialized input-to-kernel binding and replayable minimal state counts."
+      "gap": "Concrete serialized input-to-kernel binding and unrestricted matrix sizes."
     },
     {
       "id": "cs.automata.rational-weighted-least-cost",
@@ -103,6 +103,20 @@
         "evidence/weighted-automata-minimum-cost/README.md"
       ],
       "gap": "Concrete serialized input-to-kernel binding and costs that depend on runs or model states."
+    },
+    {
+      "id": "cs.automata.rational-weighted-minimization",
+      "problem_type": "Minimum-state realization of rational weighted automata",
+      "kinds": [
+        "exact-replay",
+        "kernel-replay"
+      ],
+      "scope": "A recomputed finite Hankel minor certifies a dimension lower bound. An all-word rational span independently verifies the upper model. Both kernels verify the general lower bound.",
+      "evidence": [
+        "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
+        "evidence/weighted-automata-minimization/README.md"
+      ],
+      "gap": "Nonnegative weight constraints and concrete serialized models inside the formal checker."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -534,6 +548,34 @@
               "/cases/2/oracle/oracle": "exhaustive-walks"
             }
           }
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-minimization",
+      "title": "In-house minimum-state rational realizations",
+      "source": "evidence/weighted-automata-minimization/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-minimization/scored.json",
+      "cases": {
+        "hidden-cancelling-modes": {
+          "family": "cs.automata.rational-weighted-minimization",
+          "outcome": "A two-state realization of a five-state model matches an invertible order-two Hankel minor",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "hidden-cancelling-modes",
+              "/cases/0/replay/status": "accepted",
+              "/cases/0/replay/minimum_states": 2,
+              "/cases/0/replay/hankel_minor_order": 2,
+              "/cases/0/oracle/minor_determinant": "1"
+            }
+          }
+        },
+        "tiny-visible-mode": {
+          "family": "cs.automata.rational-weighted-minimization",
+          "outcome": "A rational change of 1/10^24 leaves a mode visible and raises the exact minimum to three",
+          "continuation_of": "weighted-automata-minimization/hidden-cancelling-modes"
         }
       }
     },

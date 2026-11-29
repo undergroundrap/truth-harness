@@ -30,3 +30,18 @@ Starting at cost zero, multiplying by a symbol preserves a representation using 
 Discovery processes queued vector words in increasing cost and extends only independent rows. A discarded row is a combination of rows already reached at no greater cost. Its extensions are therefore covered at no greater cost. At most one queued extension per symbol is created for each independent row. Equivalent models can still use the ordinary all-word span certificate. Lean and NanoDa check the minimum-cost implication for a supplied typed certificate. The executable checker validates the serialized matrices and coordinates independently.
 
 Letter costs here are fixed external prices on symbols. Kiefer et al. study weighted automata whose costs depend on each run and discuss equivalence and isolation-based counterexample generation. The proof here applies to the external nonnegative letter-cost model. [Kiefer et al., Sections 3 and 4](https://people.mpi-sws.org/~joel/publications/equivprobaut12.pdf) · [Independent replay and controls](../evidence/weighted-automata-minimum-cost/README.md)
+
+## Minimum-state realizations
+
+```text
+node tools/weighted-automata-equivalence.mjs minimize model.json
+node tools/weighted-automata-equivalence.mjs check-minimum model.json certificate.json
+```
+
+A `truth-harness.weighted-automata-minimization.v0` query supplies an ordered `alphabet` and one `model` in the matrix format above. Save the `certificate` field from `minimize` to pass to `check-minimum`.
+
+For prefixes P and suffixes S, the Hankel entry H(p,s) is the original value on the concatenated word ps. Any equivalent machine with n states factors this matrix through its n-state space. The row for a prefix is its reachable row. The column for a suffix is the output obtained by starting in each state and reading that suffix. A square submatrix with a checked right inverse therefore certifies a lower bound equal to its order. A smaller model and an ordinary all-word span certificate give the upper bound.
+
+Discovery constructs forward and backward bases by exact elimination, selects independent rows and columns of their product, and expresses the new model in coordinates on that minor. Replay recomputes the minor entries and verifies their product with the supplied `inverse` equals the identity. It then checks the supplied `equivalence` span against the original model and the candidate `minimized` model. The Hankel word arrays are `prefixes` and `suffixes`. The zero series uses the smallest permitted model size of one, with an empty lower witness.
+
+Carlyle and Paz established the finite-rank realization characterization. The current tool checks signed rational realizations within the stated size budgets, with exact instance replay and a dual-kernel rank implication. Minimum size under nonnegative weight constraints is a separate problem. [Carlyle and Paz](https://doi.org/10.1016/S0022-0000(71)80005-3) · [Kiefer, Sections 3–4](https://arxiv.org/pdf/2009.01217) · [Frozen minimization replay](../evidence/weighted-automata-minimization/README.md)
