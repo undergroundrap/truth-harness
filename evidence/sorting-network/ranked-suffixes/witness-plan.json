@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-29",
+  "source": "The cold suffix trials with prefix lengths 46, 44, and 42, max total 50",
+  "order": "Try to remove each word in the frozen discovery order. Keep a removal only if the remaining selected words still have no permitted continuation.",
+  "maxTransitionsPerTrial": 3000000,
+  "maxStatesPerTrial": 200000,
+  "limits": { "seconds": 120, "memoryBytes": 1073741824, "cpus": 2, "pids": 64 }
+}
