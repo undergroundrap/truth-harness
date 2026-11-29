@@ -149,7 +149,7 @@
         "evidence/weighted-automata-cauchy/README.md",
         "evidence/weighted-automata-compiler/README.md"
       ],
-      "gap": "The canonical bridge binds unpriced binary ASTs. Larger compiled models and native typed support for priced expressions remain open."
+      "gap": "The canonical bridge binds unpriced binary ASTs through proper star. Native reciprocal and priced syntax need typed admission. Both general inverse identities have kernel replay."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -850,6 +850,23 @@
         "amplifying-six-phase": {
           "family": "cs.automata.nonnegative-rational-realization",
           "outcome": "The stronger obstruction rejects as a transition row exceeds the verified unit bound"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-inverse",
+      "title": "Formal rational reciprocals of ordered expressions",
+      "source": "evidence/weighted-automata-inverse/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-inverse/scored.json",
+      "cases": {
+        "inverse-reverses-factor-order": {
+          "family": "cs.automata.weighted-word-expressions",
+          "outcome": "The known reciprocal law holds and a three-row invariant covers all words"
+        },
+        "incorrect-inverse-order": {
+          "family": "cs.automata.weighted-word-expressions",
+          "outcome": "Reversing the reciprocal composition changes the value on ab from zero to 1/36"
         }
       }
     },

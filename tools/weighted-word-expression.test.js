@@ -44,3 +44,17 @@ describe("proper repetition", () => {
     }))).toMatchObject({ status: "rejected", failure: { condition: "improper_star_operand" } });
   });
 });
+
+test("checks reciprocal order exactly and rejects a zero constant", () => {
+  const packet = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-inverse/suite.json", import.meta.url)));
+  const source = ({ left, right }) => JSON.stringify({
+    schema_version: "truth-harness.weighted-word-expression.v0", alphabet: packet.alphabet, left, right
+  });
+  expect(findWeightedWordExpressionCertificate(source(packet.cases[1]))).toMatchObject({
+    status: "accepted", verification: { verification: { conclusion: "inequivalent", word: ["a", "b"],
+      left_value: "0", right_value: "1/36" } }
+  });
+  expect(findWeightedWordExpressionCertificate(source(packet.controls.singular))).toMatchObject({
+    status: "rejected", failure: { condition: "singular_inverse_constant" }
+  });
+});

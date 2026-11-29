@@ -24,7 +24,8 @@ const operators = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("letter"), symbol, weight: coefficient }),
   z.strictObject({ op: z.literal("add"), terms: z.array(expression).min(2).max(maxStates) }),
   z.strictObject({ op: z.literal("concat"), factors: z.array(expression).min(2).max(maxStates) }),
-  z.strictObject({ op: z.literal("star"), body: expression })
+  z.strictObject({ op: z.literal("star"), body: expression }),
+  z.strictObject({ op: z.literal("inverse"), body: expression })
 ]);
 const querySchema = z.strictObject({ schema_version: z.literal(queryVersion),
   alphabet: z.array(symbol).min(1).max(maxSymbols), left: expression, right: expression,
@@ -74,7 +75,8 @@ function arithmetic() {
     return value;
   };
   return {
-    work, multiply: (a, b) => measure(a.multiply(b)), add: (a, b) => measure(a.add(b))
+    work, multiply: (a, b) => measure(a.multiply(b)), add: (a, b) => measure(a.add(b)),
+    divide: (a, b) => measure(a.divide(b))
   };
 }
 
@@ -133,6 +135,21 @@ function properStar(model, ops) {
   };
 }
 
+function scaleModel(model, weight, ops) {
+  return { ...model, initial: model.initial.map(value =>
+    value.numerator === 0n ? zero : ops.multiply(value, weight)) };
+}
+
+function inverseModel(model, alphabet, ops) {
+  if (model.initial.length + 2 > maxStates) throw new CompileStop("limited", "compiled_state_budget");
+  const constant = dot(model.initial, model.final, ops);
+  if (constant.numerator === 0n) throw new CompileStop("rejected", "singular_inverse_constant", { constant: "0" });
+  const reciprocal = ops.divide(one, constant);
+  const identity = { initial: [one], transitions: alphabet.map(() => [[zero]]), final: [one] };
+  const proper = directSum(identity, scaleModel(model, reciprocal.negate(), ops));
+  return scaleModel(properStar(proper, ops), reciprocal, ops);
+}
+
 function compile(expression, alphabet, ops) {
   const { op } = expression;
   if (op === "scalar") {
@@ -146,6 +163,7 @@ function compile(expression, alphabet, ops) {
       transitions: alphabet.map(letter => [[zero, letter === expression.symbol ? one : zero], [zero, zero]]) };
   }
   if (op === "star") return properStar(compile(expression.body, alphabet, ops), ops);
+  if (op === "inverse") return inverseModel(compile(expression.body, alphabet, ops), alphabet, ops);
   const [first, ...rest] = op === "add" ? expression.terms : expression.factors;
   return rest.reduce((left, term) => {
     const right = compile(term, alphabet, ops);

@@ -175,6 +175,7 @@ function canonicalExpression(node) {
     const body = canonicalExpression(node.body);
     return body && { op: "star", body };
   }
+  if (node.op !== "add" && node.op !== "concat") return undefined;
   const key = node.op === "add" ? "terms" : "factors";
   if (node[key].length !== 2) return undefined;
   const children = node[key].map(canonicalExpression);

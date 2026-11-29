@@ -1,0 +1,321 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "cases": [
+    {
+      "id": "inverse-reverses-factor-order",
+      "left": {
+        "op": "inverse",
+        "body": {
+          "op": "concat",
+          "factors": [
+            {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            },
+            {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "3"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "b",
+                  "weight": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "3"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "b",
+                  "weight": "1"
+                }
+              ]
+            }
+          },
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "conclusion": "equivalent",
+        "left_states": 8,
+        "right_states": 10,
+        "oracle_words": 63
+      }
+    },
+    {
+      "id": "incorrect-inverse-order",
+      "left": {
+        "op": "inverse",
+        "body": {
+          "op": "concat",
+          "factors": [
+            {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            },
+            {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "3"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "b",
+                  "weight": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            }
+          },
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "3"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "b",
+                  "weight": "1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "conclusion": "inequivalent",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "0",
+        "right_value": "1/36",
+        "oracle_words": 63
+      }
+    }
+  ],
+  "controls": {
+    "normalized_geometric": {
+      "left": {
+        "op": "inverse",
+        "body": {
+          "op": "add",
+          "terms": [
+            {
+              "op": "scalar",
+              "value": "2"
+            },
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "1"
+            }
+          ]
+        }
+      },
+      "right": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "scalar",
+            "value": "1/2"
+          },
+          {
+            "op": "star",
+            "body": {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "-1/2"
+            }
+          }
+        ]
+      },
+      "conclusion": "equivalent"
+    },
+    "right_unit": {
+      "left": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "add",
+            "terms": [
+              {
+                "op": "scalar",
+                "value": "2"
+              },
+              {
+                "op": "letter",
+                "symbol": "a",
+                "weight": "1"
+              }
+            ]
+          },
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "right": {
+        "op": "scalar",
+        "value": "1"
+      },
+      "conclusion": "equivalent"
+    },
+    "left_unit": {
+      "left": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "inverse",
+            "body": {
+              "op": "add",
+              "terms": [
+                {
+                  "op": "scalar",
+                  "value": "2"
+                },
+                {
+                  "op": "letter",
+                  "symbol": "a",
+                  "weight": "1"
+                }
+              ]
+            }
+          },
+          {
+            "op": "add",
+            "terms": [
+              {
+                "op": "scalar",
+                "value": "2"
+              },
+              {
+                "op": "letter",
+                "symbol": "a",
+                "weight": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "right": {
+        "op": "scalar",
+        "value": "1"
+      },
+      "conclusion": "equivalent"
+    },
+    "singular": {
+      "left": {
+        "op": "inverse",
+        "body": {
+          "op": "letter",
+          "symbol": "a",
+          "weight": "1"
+        }
+      },
+      "right": {
+        "op": "scalar",
+        "value": "0"
+      },
+      "condition": "singular_inverse_constant"
+    }
+  }
+}
