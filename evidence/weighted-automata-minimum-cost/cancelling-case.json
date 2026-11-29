@@ -1,0 +1,91 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "cancelling-cheap-words",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "letter_costs": [
+    "1",
+    "2"
+  ],
+  "left": {
+    "initial": [
+      "1",
+      "1",
+      "0"
+    ],
+    "transitions": [
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        [
+          "1/3",
+          "0",
+          "0"
+        ]
+      ]
+    ],
+    "final": [
+      "1",
+      "-1",
+      "0"
+    ]
+  },
+  "right": {
+    "initial": [
+      "1"
+    ],
+    "transitions": [
+      [
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "1"
+        ]
+      ]
+    ],
+    "final": [
+      "0"
+    ]
+  },
+  "expected": {
+    "minimum_cost": "3",
+    "word": [
+      "a",
+      "b"
+    ],
+    "left_value": "2/3",
+    "right_value": "0",
+    "cheaper_words": 4,
+    "nonzero_contributions_cancel": true
+  }
+}

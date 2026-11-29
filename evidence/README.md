@@ -74,6 +74,8 @@ On Wide Integer Detour, both proof kernels certify the optimum **3** for the exa
 
 A three-row invariant certifies equality on all words for models with two and three states. A changed transition yields **1/6** and **1/4** on `ab`. A new initial mixture reuses the basis and transition coordinates after checking its initial coordinates. [Frozen cases and offline replay](weighted-automata-equivalence/README.md)
 
+Tagged spans certify cheapest distinguishing words at **4**, **2**, and **3**. They handle infinitely many free prefixes and exact cancellation between state walks. The shortest one-letter witness in the first case costs **9**. [Cost certificates, dual-kernel theorem, and controls](weighted-automata-minimum-cost/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

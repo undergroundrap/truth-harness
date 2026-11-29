@@ -88,7 +88,21 @@
       "kinds": ["exact-replay", "kernel-replay"],
       "scope": "Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem.",
       "evidence": ["docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md", "evidence/weighted-automata-equivalence/README.md"],
-      "gap": "Concrete serialized input-to-kernel binding, minimum-cost counterexamples under nonuniform letter costs, and replayable minimal state counts."
+      "gap": "Concrete serialized input-to-kernel binding and replayable minimal state counts."
+    },
+    {
+      "id": "cs.automata.rational-weighted-least-cost",
+      "problem_type": "Least-cost distinction of rational weighted automata",
+      "kinds": [
+        "exact-replay",
+        "kernel-replay"
+      ],
+      "scope": "Finite rational matrix models with nonnegative external letter costs. Tagged coordinates certify agreement below a verified witness, including zero-cost cycles and cancellation.",
+      "evidence": [
+        "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
+        "evidence/weighted-automata-minimum-cost/README.md"
+      ],
+      "gap": "Concrete serialized input-to-kernel binding and costs that depend on runs or model states."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -470,6 +484,57 @@
           "tally": { "checks": {"/status":"replayed","/cases/0/id":"hidden-rational-split","/cases/0/replay/status":"accepted","/cases/0/replay/conclusion":"equivalent","/cases/0/replay/basis_rows":3,"/cases/0/oracle/words_examined":31,"/reused_initial/rebase/status":"accepted"} } },
         "two-letter-weight-mismatch": { "family": "cs.automata.rational-weighted-equivalence", "outcome": "Changing one transition row yields the checked counterexample ab with values 1/6 and 1/4",
           "continuation_of": "weighted-automata-equivalence/hidden-rational-split" }
+      }
+    },
+    {
+      "id": "weighted-automata-minimum-cost",
+      "title": "In-house least-cost rational automata distinctions",
+      "source": "evidence/weighted-automata-minimum-cost/scored.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-minimum-cost/scored.json",
+      "cases": {
+        "shortest-is-not-cheapest": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "The first one-letter distinction costs 9. A two-letter word reaches the checked minimum cost 4",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "shortest-is-not-cheapest",
+              "/cases/0/replay/status": "accepted",
+              "/cases/0/replay/minimum_cost": "4",
+              "/cases/0/oracle/minimum_cost": "4",
+              "/cases/0/oracle/oracle": "support-dijkstra"
+            }
+          }
+        },
+        "free-letter-loop": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "A two-row invariant handles arbitrarily many free prefixes and certifies minimum cost 2",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/1/id": "free-letter-loop",
+              "/cases/1/replay/status": "accepted",
+              "/cases/1/replay/minimum_cost": "2",
+              "/cases/1/oracle/minimum_cost": "2",
+              "/cases/1/oracle/oracle": "support-dijkstra"
+            }
+          }
+        },
+        "cancelling-cheap-words": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "Exact walk contributions cancel on cheaper words. The checked minimum is 3",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/2/id": "cancelling-cheap-words",
+              "/cases/2/replay/status": "accepted",
+              "/cases/2/replay/minimum_cost": "3",
+              "/cases/2/oracle/minimum_cost": "3",
+              "/cases/2/oracle/oracle": "exhaustive-walks"
+            }
+          }
+        }
       }
     },
     {

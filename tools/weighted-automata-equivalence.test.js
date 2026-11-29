@@ -39,3 +39,27 @@ describe("exact rational weighted automata", () => {
     });
   });
 });
+
+const pricedSuite = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-minimum-cost/suite.json", import.meta.url)));
+
+describe("cost-tagged rational automata", () => {
+  test.each(pricedSuite.cases)("certifies the minimum price for $id", ({ alphabet, left, right, letter_costs, expected }) => {
+    const query = JSON.stringify({ schema_version: version, alphabet, left, right, letter_costs });
+    const found = findWeightedAutomataCertificate(query);
+    expect(found).toMatchObject({ status: "accepted", certificate: { kind: "cost-word", word: expected.word },
+      verification: { minimum_cost: expected.minimum_cost, basis_rows: 2 } });
+    expect(replayWeightedAutomata(query, JSON.stringify(found.certificate))).toEqual(found.verification);
+
+    const { schema_version, query_sha256, word } = found.certificate;
+    const inequality = replayWeightedAutomata(query, JSON.stringify({ schema_version, query_sha256, kind: "word", word }));
+    expect(inequality).toMatchObject({ status: "accepted", conclusion: "inequivalent" });
+    expect(inequality.minimum_cost).toBeUndefined();
+  });
+
+  test("returns a full invariant for equivalent machines even with a free symbol", () => {
+    const query = JSON.stringify({ ...original, letter_costs: ["0", "3"] });
+    const found = findWeightedAutomataCertificate(query);
+    expect(found).toMatchObject({ status: "accepted", certificate: { kind: "span" },
+      verification: { conclusion: "equivalent", basis_rows: 3 } });
+  });
+});
