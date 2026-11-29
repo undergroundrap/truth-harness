@@ -149,3 +149,28 @@ theorem ring_triple_cost_lower_bound {length : Nat} (width : Int)
     (coversDeviation : ∀ t i, ringMoveDeviates width positions t.val i → floor t + surcharge ≤ cost t i) :
     ringCostFloor 4 floor + 2 * surcharge ≤ ringScheduleCost cost := by
   sorry
+
+def ringArcLayer {width length : Nat} (graph : Fin length → List (RingArc width))
+    (layer : Nat) : List (RingArc width) :=
+  if inside : layer < length then graph ⟨layer, inside⟩ else []
+
+def ringForwardReach {width length : Nat} (graph : Fin length → List (RingArc width))
+    (source : Fin width) : Nat → Fin width → Bool
+  | 0, destination => decide (destination = source)
+  | layer + 1, destination => (ringArcLayer graph layer).any fun arc =>
+    decide (arc.destination = destination) && ringForwardReach graph source layer arc.origin
+
+def ringBackwardReach {width length : Nat} (graph : Fin length → List (RingArc width))
+    (target : Fin width) : Nat → Nat → Fin width → Bool
+  | 0, _, origin => decide (origin = target)
+  | remaining + 1, layer, origin => (ringArcLayer graph layer).any fun arc =>
+    decide (arc.origin = origin) && ringBackwardReach graph target remaining (layer + 1) arc.destination
+
+theorem ring_paid_arc_passes_reachability {width length routes : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := routes) graph)
+    (t : Fin length) (label : Fin routes) :
+    ringForwardReach graph (paths.positions 0 label) t.val (paths.move t label).origin = true ∧
+      ringBackwardReach graph (paths.positions length label) (length - (t.val + 1))
+        (t.val + 1) (paths.move t label).destination = true := by
+  sorry

@@ -160,3 +160,12 @@ if (($tripleChecked | ConvertFrom-Json).trust -cne 'proved' -or $tripleChecked -
   throw 'The ring triple cost theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS four-route triple bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_paid_arc_passes_reachability'
+$ringArgs.Packet = Join-Path $work 'ring-reachable-arc'
+$reachChecked = & $runner @ringArgs -Solution $ringSolution
+$reachReplayed = & $runner @ringArgs -Replay
+if (($reachChecked | ConvertFrom-Json).trust -cne 'proved' -or $reachChecked -cne $reachReplayed) {
+  throw 'The paid-arc reachability theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS paid arc survives both reachability passes and identical offline replay'

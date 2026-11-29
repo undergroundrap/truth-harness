@@ -1,0 +1,57 @@
+{
+  "base_suite_sha256": "f99b2b222cd981b63d60feb11acc854ae41d955fb04bcce08421e7905380a14e",
+  "cases": [
+    {
+      "id": "unreachable-prefix",
+      "layer": 0,
+      "arc": [
+        5,
+        3,
+        "-1"
+      ],
+      "expected": {
+        "optimum": "22",
+        "unfiltered_lower": "18",
+        "reachable_lower": "22",
+        "excluded": 1
+      }
+    },
+    {
+      "id": "unreachable-suffix",
+      "layer": 8,
+      "arc": [
+        0,
+        5,
+        "3"
+      ],
+      "expected": {
+        "optimum": "22",
+        "unfiltered_lower": "18",
+        "reachable_lower": "22",
+        "excluded": 1
+      }
+    },
+    {
+      "id": "usable-cheap-deviation",
+      "layer": 0,
+      "arc": [
+        1,
+        4,
+        "-1"
+      ],
+      "witness_change": {
+        "pair": 1,
+        "layer": 1,
+        "position": 4
+      },
+      "expected": {
+        "optimum": "20",
+        "unfiltered_lower": "18",
+        "reachable_lower": "18",
+        "excluded": 0,
+        "cheap_label": 1,
+        "cheap_surcharge": "1"
+      }
+    }
+  ]
+}

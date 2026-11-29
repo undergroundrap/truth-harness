@@ -134,3 +134,26 @@ it("reproduces the frozen four-route result and its unreachable and colliding co
     tampered_witness: { status: "rejected", failure: { condition: "witness_positions", layer: 2 } }
   });
 });
+
+it("checks both reachability flags through the CLI and detects that every deviation is unusable", () => {
+  const checker = fileURLToPath(new URL("./cyclic-order-routing-bound.mjs", import.meta.url));
+  const query = JSON.stringify({ ...model, transitions: [[...ordinaryArcs, [3, 1, "-1"]]] });
+  const run = spawnSync(process.execPath, [checker, "--reachable-surcharge", "--triple-projection", "-"],
+    { input: query, encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(JSON.parse(run.stdout)).toMatchObject({
+    status: "accepted", conclusion: "infeasible", reason: "no_reachable_deviation",
+    reachable_surcharge: { label_minima: [null, null, null], excluded_deviation_arcs: 1 }
+  });
+});
+
+it("replays the frozen prefix, suffix, usable arc, and colliding witness controls", () => {
+  const root = new URL("../evidence/ring-reachable-surcharge/", import.meta.url);
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("replay.mjs", root))], { encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toBe(readFileSync(new URL("scored.json", root), "utf8"));
+  const scored = JSON.parse(run.stdout);
+  expect(scored.cases.map(entry => [entry.filtered.lower_bound, entry.filtered.upper_bound]))
+    .toEqual([["22", "22"], ["22", "22"], ["18", "20"]]);
+  expect(scored.rejected_witness.status).toBe("rejected");
+});
