@@ -185,9 +185,9 @@
       "id": "cs.routing.three-route-signed-spectrum",
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, explicit optimal triples, and mixture-guided cut exclusions. Both kernels bind the canonical graph and witness to vertex-price bounds over one cut and a complete two-cut tree.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "evidence/three-route-cut-optimum/README.md", "evidence/three-route-cut-discovery/README.md", "evidence/three-route-serial-cuts/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
-      "gap": "Discovery and compression of deeper cut proofs, executable checker equivalence, reducing retained rows and witness probes, and more than three pairs."
+      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, explicit optimal triples, mixture-guided cut exclusions, and series convolution through mandatory bridges. Both kernels check concrete optima from cut trees and serial block bounds.",
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "evidence/three-route-price-discovery/README.md", "evidence/three-route-cut-optimum/README.md", "evidence/three-route-cut-discovery/README.md", "evidence/three-route-serial-cuts/README.md", "evidence/three-route-series/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Separators with multiple ports, discovery of deeper cut proofs, kernel-checked spectrum convolution, executable checker equivalence, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1167,6 +1167,24 @@
         "serial-parity-blocks": {
           "family": "cs.routing.three-route-signed-spectrum",
           "outcome": "Exact mixtures obstruct all 21 single cuts. A typed nine-leaf tree reuses the original prices and proves the optimum at zero",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        }
+      }
+    },
+    {
+      "id": "three-route-series",
+      "title": "Compose block optima and spectra across signed mandatory bridges",
+      "source": "evidence/three-route-series/scored.json",
+      "entries": "cases",
+      "cases": {
+        "four-parity-blocks-with-signed-bridges": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "A single cached block spectrum and three verified separators close the 48-vertex optimum at minus six in both kernels",
+          "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        },
+        "four-distinct-parity-blocks-with-wide-signed-shifts": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Four distinct blocks reproduce the flat spectrum in 3,827 updates and prove optimum 624 with twelve local bounds",
           "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
         }
       }

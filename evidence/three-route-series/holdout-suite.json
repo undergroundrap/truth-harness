@@ -1,0 +1,18 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "four-distinct-parity-blocks-with-wide-signed-shifts",
+  "continuation_of": "three-pair-marginals/consistent-three-pair-spectra",
+  "derivation": "Use the four-block separator graph. Add the indicated amount to every first-commodity arc leaving the source of each block. Each route pays exactly one such arc. This keeps every block structurally usable but gives all four different canonical input bytes, so the composition cannot use a cached spectrum for another block.",
+  "first_route_entry_shifts": ["1079", "-451", "9007199254741171", "-9007199254741169"],
+  "expected": {
+    "vertices": 48,
+    "mandatory_separators": [11, 23, 35],
+    "bridge_cost": "-6",
+    "independent": "531441",
+    "feasible": "28561",
+    "minimum": "624",
+    "minimum_count": "16",
+    "unique_block_replays": 4,
+    "fewer_coefficient_updates_than_flat": true
+  }
+}
