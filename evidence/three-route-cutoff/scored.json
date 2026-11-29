@@ -1,0 +1,2077 @@
+{
+  "status": "replayed",
+  "suite_sha256": "0fcff17bcb87c4e07fb40bcfc55de74914d1b1aab3342277be0a3ad81b666d26",
+  "cases": [
+    {
+      "id": "simultaneous-collision",
+      "exhaustive_paths_per_route": [
+        2,
+        2,
+        2
+      ],
+      "full": {
+        "certificate_bytes": 395,
+        "frontier_work": {
+          "coefficient_updates": 45,
+          "pruned_by_cost": 0,
+          "peak_retained_states": 8,
+          "peak_retained_coefficients": 8,
+          "max_support": 4,
+          "reachability_arc_checks": 12
+        },
+        "replay": {
+          "schema_version": "truth-harness.three-route-spectrum-report.v0",
+          "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+          "certificate_sha256": "4f9c19ae9a8e2624fd16bfbfa80f047b39269220214b315da131ec820beb547d",
+          "triple_count": "4",
+          "conclusion": "optimal",
+          "objective": "3",
+          "optimal_count": "1",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 69,
+            "pruned_by_cost": 0,
+            "reweight_arc_checks": 0,
+            "path_runs": 6,
+            "event_vertices": 1,
+            "peak_support": 8,
+            "peak_retained_states": 37,
+            "peak_retained_coefficients": 43
+          },
+          "certificate": {
+            "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+            "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+            "independent": [
+              [
+                "-2",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "1"
+              ],
+              [
+                "5",
+                "1"
+              ],
+              [
+                "7",
+                "1"
+              ]
+            ],
+            "first_collision": [
+              [
+                3,
+                3,
+                [
+                  [
+                    "2",
+                    "1"
+                  ]
+                ]
+              ],
+              [
+                3,
+                5,
+                [
+                  [
+                    "0",
+                    "1"
+                  ]
+                ]
+              ],
+              [
+                3,
+                6,
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              [
+                3,
+                7,
+                [
+                  [
+                    "-2",
+                    "1"
+                  ]
+                ]
+              ]
+            ],
+            "disjoint": [
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "1"
+              ],
+              [
+                "5",
+                "1"
+              ],
+              [
+                "7",
+                "1"
+              ]
+            ]
+          }
+        }
+      },
+      "capped": [
+        {
+          "certificate_bytes": 219,
+          "frontier_work": {
+            "coefficient_updates": 2,
+            "pruned_by_cost": 2,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+            "cost_ceiling": {
+              "at_most": "-3",
+              "shift": "6",
+              "reduced_at_most": "3"
+            },
+            "certificate_sha256": "dac3df58aed33b1bdbb7b08103a85d00b0bb22f745db7947332fff614ce0bd82",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-2",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 41,
+              "pruned_by_cost": 9,
+              "reweight_arc_checks": 18,
+              "path_runs": 6,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 28,
+              "peak_retained_coefficients": 30
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+              "at_most": "-3",
+              "independent": [],
+              "first_collision": [],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 247,
+          "frontier_work": {
+            "coefficient_updates": 10,
+            "pruned_by_cost": 3,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+            "cost_ceiling": {
+              "at_most": "-2",
+              "shift": "6",
+              "reduced_at_most": "4"
+            },
+            "certificate_sha256": "d7b6103cdfcba5d5ef19ef17458349d23a06abf4cfaadba641953817635b955b",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 50,
+              "pruned_by_cost": 7,
+              "reweight_arc_checks": 18,
+              "path_runs": 6,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 31,
+              "peak_retained_coefficients": 35
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+              "at_most": "-2",
+              "independent": [
+                [
+                  "-2",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  7,
+                  [
+                    [
+                      "-2",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 349,
+          "frontier_work": {
+            "coefficient_updates": 34,
+            "pruned_by_cost": 3,
+            "peak_retained_states": 5,
+            "peak_retained_coefficients": 5,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+            "cost_ceiling": {
+              "at_most": "3",
+              "shift": "6",
+              "reduced_at_most": "9"
+            },
+            "certificate_sha256": "9a182512e179c56ea8f138159182df9c35ef01789438b7532b0869e0100f6006",
+            "triple_count_at_or_below": "1",
+            "conclusion": "optimal",
+            "objective": "3",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 69,
+              "pruned_by_cost": 3,
+              "reweight_arc_checks": 18,
+              "path_runs": 6,
+              "event_vertices": 1,
+              "peak_support": 5,
+              "peak_retained_states": 37,
+              "peak_retained_coefficients": 43
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+              "at_most": "3",
+              "independent": [
+                [
+                  "-2",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "1"
+                ],
+                [
+                  "3",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "2",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  5,
+                  [
+                    [
+                      "0",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  6,
+                  [
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  7,
+                  [
+                    [
+                      "-2",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "3",
+                  "1"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "certificate_bytes": 409,
+          "frontier_work": {
+            "coefficient_updates": 45,
+            "pruned_by_cost": 0,
+            "peak_retained_states": 8,
+            "peak_retained_coefficients": 8,
+            "max_support": 4,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+            "cost_ceiling": {
+              "at_most": "7",
+              "shift": "6",
+              "reduced_at_most": "13"
+            },
+            "certificate_sha256": "3839c45edfa3bc416432d99754a0a5247931887ba0d93385b4e31c7562fdcafc",
+            "triple_count_at_or_below": "4",
+            "conclusion": "optimal",
+            "objective": "3",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 69,
+              "pruned_by_cost": 0,
+              "reweight_arc_checks": 18,
+              "path_runs": 6,
+              "event_vertices": 1,
+              "peak_support": 8,
+              "peak_retained_states": 37,
+              "peak_retained_coefficients": 43
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "3167ed11a427f1d5b9ea75d591a71c8acc03fef1aefd1aacbc3c640daf7742f2",
+              "at_most": "7",
+              "independent": [
+                [
+                  "-2",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "1"
+                ],
+                [
+                  "3",
+                  "1"
+                ],
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "5",
+                  "1"
+                ],
+                [
+                  "7",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "2",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  5,
+                  [
+                    [
+                      "0",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  6,
+                  [
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                [
+                  3,
+                  7,
+                  [
+                    [
+                      "-2",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "3",
+                  "1"
+                ],
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "5",
+                  "1"
+                ],
+                [
+                  "7",
+                  "1"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative-exit-then-single-feasible-triple",
+      "exhaustive_paths_per_route": [
+        26,
+        2,
+        1
+      ],
+      "full": {
+        "certificate_bytes": 979,
+        "frontier_work": {
+          "coefficient_updates": 310,
+          "pruned_by_cost": 0,
+          "peak_retained_states": 52,
+          "peak_retained_coefficients": 52,
+          "max_support": 34,
+          "reachability_arc_checks": 58
+        },
+        "replay": {
+          "schema_version": "truth-harness.three-route-spectrum-report.v0",
+          "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+          "certificate_sha256": "a3315d8dabc685a7b17f84efdf7c4d161a10d44fff3485e779bed583fc6437e9",
+          "triple_count": "51",
+          "conclusion": "optimal",
+          "objective": "-8",
+          "optimal_count": "1",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 187,
+            "pruned_by_cost": 0,
+            "reweight_arc_checks": 0,
+            "path_runs": 5,
+            "event_vertices": 1,
+            "peak_support": 35,
+            "peak_retained_states": 48,
+            "peak_retained_coefficients": 100
+          },
+          "certificate": {
+            "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "independent": [
+              [
+                "-15",
+                "1"
+              ],
+              [
+                "-8",
+                "1"
+              ],
+              [
+                "-1",
+                "1"
+              ],
+              [
+                "6",
+                "1"
+              ],
+              [
+                "15",
+                "1"
+              ],
+              [
+                "16",
+                "1"
+              ],
+              [
+                "17",
+                "1"
+              ],
+              [
+                "18",
+                "1"
+              ],
+              [
+                "19",
+                "1"
+              ],
+              [
+                "20",
+                "1"
+              ],
+              [
+                "21",
+                "1"
+              ],
+              [
+                "22",
+                "2"
+              ],
+              [
+                "23",
+                "2"
+              ],
+              [
+                "24",
+                "2"
+              ],
+              [
+                "25",
+                "2"
+              ],
+              [
+                "26",
+                "2"
+              ],
+              [
+                "27",
+                "2"
+              ],
+              [
+                "28",
+                "2"
+              ],
+              [
+                "29",
+                "2"
+              ],
+              [
+                "30",
+                "2"
+              ],
+              [
+                "31",
+                "2"
+              ],
+              [
+                "32",
+                "2"
+              ],
+              [
+                "33",
+                "2"
+              ],
+              [
+                "34",
+                "2"
+              ],
+              [
+                "35",
+                "2"
+              ],
+              [
+                "36",
+                "2"
+              ],
+              [
+                "37",
+                "2"
+              ],
+              [
+                "38",
+                "2"
+              ],
+              [
+                "39",
+                "1"
+              ],
+              [
+                "40",
+                "1"
+              ],
+              [
+                "41",
+                "1"
+              ],
+              [
+                "42",
+                "1"
+              ],
+              [
+                "43",
+                "1"
+              ],
+              [
+                "44",
+                "1"
+              ],
+              [
+                "45",
+                "1"
+              ]
+            ],
+            "first_collision": [
+              [
+                3,
+                3,
+                [
+                  [
+                    "-15",
+                    "1"
+                  ]
+                ]
+              ]
+            ],
+            "disjoint": [
+              [
+                "-8",
+                "1"
+              ],
+              [
+                "-1",
+                "1"
+              ],
+              [
+                "6",
+                "1"
+              ],
+              [
+                "15",
+                "1"
+              ],
+              [
+                "16",
+                "1"
+              ],
+              [
+                "17",
+                "1"
+              ],
+              [
+                "18",
+                "1"
+              ],
+              [
+                "19",
+                "1"
+              ],
+              [
+                "20",
+                "1"
+              ],
+              [
+                "21",
+                "1"
+              ],
+              [
+                "22",
+                "2"
+              ],
+              [
+                "23",
+                "2"
+              ],
+              [
+                "24",
+                "2"
+              ],
+              [
+                "25",
+                "2"
+              ],
+              [
+                "26",
+                "2"
+              ],
+              [
+                "27",
+                "2"
+              ],
+              [
+                "28",
+                "2"
+              ],
+              [
+                "29",
+                "2"
+              ],
+              [
+                "30",
+                "2"
+              ],
+              [
+                "31",
+                "2"
+              ],
+              [
+                "32",
+                "2"
+              ],
+              [
+                "33",
+                "2"
+              ],
+              [
+                "34",
+                "2"
+              ],
+              [
+                "35",
+                "2"
+              ],
+              [
+                "36",
+                "2"
+              ],
+              [
+                "37",
+                "2"
+              ],
+              [
+                "38",
+                "2"
+              ],
+              [
+                "39",
+                "1"
+              ],
+              [
+                "40",
+                "1"
+              ],
+              [
+                "41",
+                "1"
+              ],
+              [
+                "42",
+                "1"
+              ],
+              [
+                "43",
+                "1"
+              ],
+              [
+                "44",
+                "1"
+              ],
+              [
+                "45",
+                "1"
+              ]
+            ]
+          }
+        }
+      },
+      "capped": [
+        {
+          "certificate_bytes": 220,
+          "frontier_work": {
+            "coefficient_updates": 26,
+            "pruned_by_cost": 26,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "-16",
+              "shift": "120",
+              "reduced_at_most": "104"
+            },
+            "certificate_sha256": "9a87b49adb31032a152e1b877cc2caf6959404dd4a9208437935c13e09e7a021",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-15",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 60,
+              "pruned_by_cost": 26,
+              "reweight_arc_checks": 110,
+              "path_runs": 3,
+              "event_vertices": 0,
+              "peak_support": 2,
+              "peak_retained_states": 35,
+              "peak_retained_coefficients": 37
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "-16",
+              "independent": [],
+              "first_collision": [],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 250,
+          "frontier_work": {
+            "coefficient_updates": 33,
+            "pruned_by_cost": 26,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "-15",
+              "shift": "120",
+              "reduced_at_most": "105"
+            },
+            "certificate_sha256": "3a185f357584595142547243ad7ade4ecb5b1fd4c045082678460e98d95b16bc",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-14",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 78,
+              "pruned_by_cost": 26,
+              "reweight_arc_checks": 110,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 48,
+              "peak_retained_coefficients": 50
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "-15",
+              "independent": [
+                [
+                  "-15",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-15",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 249,
+          "frontier_work": {
+            "coefficient_updates": 33,
+            "pruned_by_cost": 26,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "-9",
+              "shift": "120",
+              "reduced_at_most": "111"
+            },
+            "certificate_sha256": "abcedd06567607815f638ec0c3ab405719c8d49f525951da9b6f9c5d7b60950d",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-8",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 78,
+              "pruned_by_cost": 26,
+              "reweight_arc_checks": 110,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 48,
+              "peak_retained_coefficients": 50
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "-9",
+              "independent": [
+                [
+                  "-15",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-15",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 270,
+          "frontier_work": {
+            "coefficient_updates": 38,
+            "pruned_by_cost": 25,
+            "peak_retained_states": 2,
+            "peak_retained_coefficients": 2,
+            "max_support": 1,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "-8",
+              "shift": "120",
+              "reduced_at_most": "112"
+            },
+            "certificate_sha256": "dc234df9069db19aca601b06f5c4dc4f4d4c7d21d4abcb032dc879a8b2de44f6",
+            "triple_count_at_or_below": "1",
+            "conclusion": "optimal",
+            "objective": "-8",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 79,
+              "pruned_by_cost": 25,
+              "reweight_arc_checks": 110,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 48,
+              "peak_retained_coefficients": 50
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "-8",
+              "independent": [
+                [
+                  "-15",
+                  "1"
+                ],
+                [
+                  "-8",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-15",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "-8",
+                  "1"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "certificate_bytes": 292,
+          "frontier_work": {
+            "coefficient_updates": 45,
+            "pruned_by_cost": 25,
+            "peak_retained_states": 3,
+            "peak_retained_coefficients": 3,
+            "max_support": 2,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "-1",
+              "shift": "120",
+              "reduced_at_most": "119"
+            },
+            "certificate_sha256": "b84fb722eaad7f29e98d2200ce82d82b659a0c291546f747e6cc86761a70c9f0",
+            "triple_count_at_or_below": "2",
+            "conclusion": "optimal",
+            "objective": "-8",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 83,
+              "pruned_by_cost": 25,
+              "reweight_arc_checks": 110,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 3,
+              "peak_retained_states": 48,
+              "peak_retained_coefficients": 52
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "-1",
+              "independent": [
+                [
+                  "-15",
+                  "1"
+                ],
+                [
+                  "-8",
+                  "1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-15",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "-8",
+                  "1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "certificate_bytes": 994,
+          "frontier_work": {
+            "coefficient_updates": 310,
+            "pruned_by_cost": 0,
+            "peak_retained_states": 52,
+            "peak_retained_coefficients": 52,
+            "max_support": 34,
+            "reachability_arc_checks": 58
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+            "cost_ceiling": {
+              "at_most": "45",
+              "shift": "120",
+              "reduced_at_most": "165"
+            },
+            "certificate_sha256": "64372fa1d6efd342ca9f21c42bca5d6ec262890a2e608b6a9a2d7e254aa2ac4d",
+            "triple_count_at_or_below": "51",
+            "conclusion": "optimal",
+            "objective": "-8",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 187,
+              "pruned_by_cost": 0,
+              "reweight_arc_checks": 110,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 35,
+              "peak_retained_states": 48,
+              "peak_retained_coefficients": 100
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+              "at_most": "45",
+              "independent": [
+                [
+                  "-15",
+                  "1"
+                ],
+                [
+                  "-8",
+                  "1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "6",
+                  "1"
+                ],
+                [
+                  "15",
+                  "1"
+                ],
+                [
+                  "16",
+                  "1"
+                ],
+                [
+                  "17",
+                  "1"
+                ],
+                [
+                  "18",
+                  "1"
+                ],
+                [
+                  "19",
+                  "1"
+                ],
+                [
+                  "20",
+                  "1"
+                ],
+                [
+                  "21",
+                  "1"
+                ],
+                [
+                  "22",
+                  "2"
+                ],
+                [
+                  "23",
+                  "2"
+                ],
+                [
+                  "24",
+                  "2"
+                ],
+                [
+                  "25",
+                  "2"
+                ],
+                [
+                  "26",
+                  "2"
+                ],
+                [
+                  "27",
+                  "2"
+                ],
+                [
+                  "28",
+                  "2"
+                ],
+                [
+                  "29",
+                  "2"
+                ],
+                [
+                  "30",
+                  "2"
+                ],
+                [
+                  "31",
+                  "2"
+                ],
+                [
+                  "32",
+                  "2"
+                ],
+                [
+                  "33",
+                  "2"
+                ],
+                [
+                  "34",
+                  "2"
+                ],
+                [
+                  "35",
+                  "2"
+                ],
+                [
+                  "36",
+                  "2"
+                ],
+                [
+                  "37",
+                  "2"
+                ],
+                [
+                  "38",
+                  "2"
+                ],
+                [
+                  "39",
+                  "1"
+                ],
+                [
+                  "40",
+                  "1"
+                ],
+                [
+                  "41",
+                  "1"
+                ],
+                [
+                  "42",
+                  "1"
+                ],
+                [
+                  "43",
+                  "1"
+                ],
+                [
+                  "44",
+                  "1"
+                ],
+                [
+                  "45",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-15",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "-8",
+                  "1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "6",
+                  "1"
+                ],
+                [
+                  "15",
+                  "1"
+                ],
+                [
+                  "16",
+                  "1"
+                ],
+                [
+                  "17",
+                  "1"
+                ],
+                [
+                  "18",
+                  "1"
+                ],
+                [
+                  "19",
+                  "1"
+                ],
+                [
+                  "20",
+                  "1"
+                ],
+                [
+                  "21",
+                  "1"
+                ],
+                [
+                  "22",
+                  "2"
+                ],
+                [
+                  "23",
+                  "2"
+                ],
+                [
+                  "24",
+                  "2"
+                ],
+                [
+                  "25",
+                  "2"
+                ],
+                [
+                  "26",
+                  "2"
+                ],
+                [
+                  "27",
+                  "2"
+                ],
+                [
+                  "28",
+                  "2"
+                ],
+                [
+                  "29",
+                  "2"
+                ],
+                [
+                  "30",
+                  "2"
+                ],
+                [
+                  "31",
+                  "2"
+                ],
+                [
+                  "32",
+                  "2"
+                ],
+                [
+                  "33",
+                  "2"
+                ],
+                [
+                  "34",
+                  "2"
+                ],
+                [
+                  "35",
+                  "2"
+                ],
+                [
+                  "36",
+                  "2"
+                ],
+                [
+                  "37",
+                  "2"
+                ],
+                [
+                  "38",
+                  "2"
+                ],
+                [
+                  "39",
+                  "1"
+                ],
+                [
+                  "40",
+                  "1"
+                ],
+                [
+                  "41",
+                  "1"
+                ],
+                [
+                  "42",
+                  "1"
+                ],
+                [
+                  "43",
+                  "1"
+                ],
+                [
+                  "44",
+                  "1"
+                ],
+                [
+                  "45",
+                  "1"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-mask-at-a-shared-junction",
+      "exhaustive_paths_per_route": [
+        2,
+        2,
+        1
+      ],
+      "full": {
+        "certificate_bytes": 291,
+        "frontier_work": {
+          "coefficient_updates": 27,
+          "pruned_by_cost": 0,
+          "peak_retained_states": 4,
+          "peak_retained_coefficients": 4,
+          "max_support": 3,
+          "reachability_arc_checks": 12
+        },
+        "replay": {
+          "schema_version": "truth-harness.three-route-spectrum-report.v0",
+          "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+          "certificate_sha256": "0836a76431f6f754239f0642b43cd0bdd5d9dde9aa5422cb10b2b7783ecbc19d",
+          "triple_count": "3",
+          "conclusion": "optimal",
+          "objective": "0",
+          "optimal_count": "1",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 38,
+            "pruned_by_cost": 0,
+            "reweight_arc_checks": 0,
+            "path_runs": 5,
+            "event_vertices": 1,
+            "peak_support": 4,
+            "peak_retained_states": 26,
+            "peak_retained_coefficients": 30
+          },
+          "certificate": {
+            "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+            "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+            "independent": [
+              [
+                "-5",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "8",
+                "1"
+              ]
+            ],
+            "first_collision": [
+              [
+                3,
+                3,
+                [
+                  [
+                    "-5",
+                    "1"
+                  ]
+                ]
+              ]
+            ],
+            "disjoint": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "8",
+                "1"
+              ]
+            ]
+          }
+        }
+      },
+      "capped": [
+        {
+          "certificate_bytes": 247,
+          "frontier_work": {
+            "coefficient_updates": 10,
+            "pruned_by_cost": 2,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+            "cost_ceiling": {
+              "at_most": "-5",
+              "shift": "12",
+              "reduced_at_most": "7"
+            },
+            "certificate_sha256": "af28a6e935b9104aace5d198e43b03ed48b97c18c29c4cd684f2976d54183ef9",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-4",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 30,
+              "pruned_by_cost": 2,
+              "reweight_arc_checks": 18,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 1,
+              "peak_retained_states": 26,
+              "peak_retained_coefficients": 26
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+              "at_most": "-5",
+              "independent": [
+                [
+                  "-5",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-5",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 247,
+          "frontier_work": {
+            "coefficient_updates": 10,
+            "pruned_by_cost": 2,
+            "peak_retained_states": 1,
+            "peak_retained_coefficients": 1,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+            "cost_ceiling": {
+              "at_most": "-3",
+              "shift": "12",
+              "reduced_at_most": "9"
+            },
+            "certificate_sha256": "719352dcd0457505901fab4d46206d9c4f4179bc85df061cb47c685f887dc056",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-2",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 32,
+              "pruned_by_cost": 2,
+              "reweight_arc_checks": 18,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 26,
+              "peak_retained_coefficients": 28
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+              "at_most": "-3",
+              "independent": [
+                [
+                  "-5",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-5",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": []
+            }
+          }
+        },
+        {
+          "certificate_bytes": 265,
+          "frontier_work": {
+            "coefficient_updates": 16,
+            "pruned_by_cost": 1,
+            "peak_retained_states": 2,
+            "peak_retained_coefficients": 2,
+            "max_support": 1,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+            "cost_ceiling": {
+              "at_most": "0",
+              "shift": "12",
+              "reduced_at_most": "12"
+            },
+            "certificate_sha256": "00571895baf44227087026e59b19b14217508300dbcb1d9ea245f10cb541938c",
+            "triple_count_at_or_below": "1",
+            "conclusion": "optimal",
+            "objective": "0",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 36,
+              "pruned_by_cost": 2,
+              "reweight_arc_checks": 18,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 2,
+              "peak_retained_states": 26,
+              "peak_retained_coefficients": 30
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+              "at_most": "0",
+              "independent": [
+                [
+                  "-5",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-5",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "certificate_bytes": 305,
+          "frontier_work": {
+            "coefficient_updates": 27,
+            "pruned_by_cost": 0,
+            "peak_retained_states": 4,
+            "peak_retained_coefficients": 4,
+            "max_support": 3,
+            "reachability_arc_checks": 12
+          },
+          "replay": {
+            "schema_version": "truth-harness.three-route-spectrum-report.v0",
+            "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+            "cost_ceiling": {
+              "at_most": "8",
+              "shift": "12",
+              "reduced_at_most": "20"
+            },
+            "certificate_sha256": "824fe947f7468c6355c9b5cee9f8fae675f6da192620408427ae9c6d6227a671",
+            "triple_count_at_or_below": "3",
+            "conclusion": "optimal",
+            "objective": "0",
+            "optimal_count": "1",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 38,
+              "pruned_by_cost": 0,
+              "reweight_arc_checks": 18,
+              "path_runs": 5,
+              "event_vertices": 1,
+              "peak_support": 4,
+              "peak_retained_states": 26,
+              "peak_retained_coefficients": 30
+            },
+            "certificate": {
+              "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+              "query_sha256": "2ba7f93c70a4cd8a84bcb2d9f9c8e6ef9e178c584c1843be6de75b19f9ec5f27",
+              "at_most": "8",
+              "independent": [
+                [
+                  "-5",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1"
+                ],
+                [
+                  "3",
+                  "1"
+                ],
+                [
+                  "8",
+                  "1"
+                ]
+              ],
+              "first_collision": [
+                [
+                  3,
+                  3,
+                  [
+                    [
+                      "-5",
+                      "1"
+                    ]
+                  ]
+                ]
+              ],
+              "disjoint": [
+                [
+                  "0",
+                  "1"
+                ],
+                [
+                  "3",
+                  "1"
+                ],
+                [
+                  "8",
+                  "1"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "limited_full": {
+      "schema_version": "truth-harness.three-route-spectrum-report.v0",
+      "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+      "proof_checker_backed": false,
+      "status": "limited",
+      "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+      "reason": "term_budget",
+      "work": {
+        "term_budget": 2,
+        "coefficient_updates": 29,
+        "pruned_by_cost": 0,
+        "reweight_arc_checks": 0,
+        "path_runs": 1,
+        "event_vertices": 0,
+        "peak_support": 3,
+        "peak_retained_states": 0,
+        "peak_retained_coefficients": 0
+      }
+    },
+    "bounded": {
+      "certificate_bytes": 270,
+      "frontier_work": {
+        "coefficient_updates": 38,
+        "pruned_by_cost": 25,
+        "peak_retained_states": 2,
+        "peak_retained_coefficients": 2,
+        "max_support": 1,
+        "reachability_arc_checks": 58
+      },
+      "replay": {
+        "schema_version": "truth-harness.three-route-spectrum-report.v0",
+        "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+        "cost_ceiling": {
+          "at_most": "-8",
+          "shift": "120",
+          "reduced_at_most": "112"
+        },
+        "certificate_sha256": "dc234df9069db19aca601b06f5c4dc4f4d4c7d21d4abcb032dc879a8b2de44f6",
+        "triple_count_at_or_below": "1",
+        "conclusion": "optimal",
+        "objective": "-8",
+        "optimal_count": "1",
+        "work": {
+          "term_budget": 2,
+          "coefficient_updates": 79,
+          "pruned_by_cost": 25,
+          "reweight_arc_checks": 110,
+          "path_runs": 5,
+          "event_vertices": 1,
+          "peak_support": 2,
+          "peak_retained_states": 48,
+          "peak_retained_coefficients": 50
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+          "query_sha256": "0a3becbc80f9b67d4ca45d0e39cdff7e28f6af1c2208c923d7306679929e1746",
+          "at_most": "-8",
+          "independent": [
+            [
+              "-15",
+              "1"
+            ],
+            [
+              "-8",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              3,
+              3,
+              [
+                [
+                  "-15",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-8",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    "relaxed": {
+      "certificate_bytes": 292,
+      "frontier_work": {
+        "coefficient_updates": 24,
+        "pruned_by_cost": 3,
+        "peak_retained_states": 3,
+        "peak_retained_coefficients": 3,
+        "max_support": 2,
+        "reachability_arc_checks": 30
+      },
+      "replay": {
+        "schema_version": "truth-harness.three-route-spectrum-report.v0",
+        "scope": "three-fixed-commodity-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "52f047ca9cfaa639f556465ac5a729da65a54184ac559800293a088de00f9b8a",
+        "cost_ceiling": {
+          "at_most": "-3",
+          "shift": "12",
+          "reduced_at_most": "9"
+        },
+        "certificate_sha256": "24cb82b5139ef1b0dc32ea9acd11529a5a3b76aaa57558325e93c9c10c401ab8",
+        "triple_count_at_or_below": "1",
+        "conclusion": "optimal",
+        "objective": "-3",
+        "optimal_count": "1",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 106,
+          "pruned_by_cost": 6,
+          "reweight_arc_checks": 18,
+          "path_runs": 7,
+          "event_vertices": 2,
+          "peak_support": 3,
+          "peak_retained_states": 39,
+          "peak_retained_coefficients": 47
+        },
+        "certificate": {
+          "schema_version": "truth-harness.three-route-spectrum-certificate.v0",
+          "query_sha256": "52f047ca9cfaa639f556465ac5a729da65a54184ac559800293a088de00f9b8a",
+          "at_most": "-3",
+          "independent": [
+            [
+              "-11",
+              "1"
+            ],
+            [
+              "-5",
+              "1"
+            ],
+            [
+              "-3",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              3,
+              3,
+              [
+                [
+                  "-11",
+                  "1"
+                ],
+                [
+                  "-5",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-3",
+              "1"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "rejections": {
+    "simultaneous_mislabeled_as_pair": {
+      "condition": "spectrum_mismatch",
+      "field": "first_collision"
+    },
+    "coefficient_above_cutoff": {
+      "condition": "spectrum_mismatch",
+      "field": "disjoint"
+    },
+    "wrong_cutoff": {
+      "condition": "cost_ceiling_mismatch"
+    },
+    "changed_mask_query": {
+      "condition": "query_digest_mismatch"
+    }
+  },
+  "independent_audit": {
+    "cases": 192,
+    "total_tuples": 3365,
+    "positive_cases": 97,
+    "capped_comparisons": 576
+  }
+}

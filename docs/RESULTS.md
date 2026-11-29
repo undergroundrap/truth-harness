@@ -95,6 +95,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Wide least-cost automata | A 31-row prefix-linked witness fits in **8,519 bytes**. The dense 373,476-byte certificate exceeds the limit. The minimum cost is **31**. [Bounds, work and controls](../evidence/weighted-automata-compact-cost/README.md) |
 | Weighted growth and shifted trace | A positive norm potential bounds the shift at **1/8** and closes the half-rate series at **7** states. A unit bound leaves **[6, 7]**. [Calibrated evidence](../evidence/weighted-automata-growth-trace/README.md) |
 | Three-route cost spectra | The two graphs have the same pair spectra and collision buckets. One admits **two** disjoint triples at signed cost **2** and the other admits none. [Frozen obstruction and replay](../evidence/three-pair-marginals/README.md) |
+| Signed cutoff for three routes | The first-event recurrence counts a simultaneous three-route collision once. A two-term cutoff replay certifies the negative-exit optimum **−8** in **270 bytes**. [Frozen controls and joint frontier comparison](../evidence/three-route-cutoff/README.md) |
 
 ## What agents demonstrated
 

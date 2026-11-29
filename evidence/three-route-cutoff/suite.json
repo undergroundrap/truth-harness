@@ -1,0 +1,56 @@
+{
+  "frozen_on": "2026-11-29",
+  "baseline": "b2e0fa05cb5fd8cd3961e3c18dd1c077d9d49a51",
+  "prior_art": "https://arxiv.org/html/2611.02154v1#S4",
+  "edge_format": ["from", "to", "signed_cost", "commodity_bitmask"],
+  "cases": [
+    {
+      "id": "simultaneous-collision",
+      "derivation": "Each label either visits vertex 3 or goes direct. The all-direct cost is 7 and choosing vertex 3 saves 3, 2, or 4 for labels 0, 1, or 2. Any subset of size at least two collides at vertex 3 exactly once, including the subset of size three.",
+      "vertex_count": 7,
+      "sources": [0, 1, 2],
+      "targets": [4, 5, 6],
+      "edges": [[0, 3, "-2", 1], [3, 4, "0", 1], [0, 4, "1", 1], [1, 3, "0", 2], [3, 5, "0", 2], [1, 5, "2", 2], [2, 3, "0", 4], [3, 6, "0", 4], [2, 6, "4", 4]],
+      "cutoffs": ["-3", "-2", "3", "7"],
+      "expected": {
+        "full_count": "4",
+        "disjoint": [["3", "1"], ["4", "1"], ["5", "1"], ["7", "1"]],
+        "first_collision": [[3, 3, [["2", "1"]]], [3, 5, [["0", "1"]]], [3, 6, [["1", "1"]]], [3, 7, [["-2", "1"]]]],
+        "cutoff_counts": ["0", "0", "1", "4"]
+      }
+    },
+    {
+      "id": "negative-exit-then-single-feasible-triple",
+      "derivation": "Label 0 pays 100 before a -110 exit via vertex 3. Label 1 costs -5 via that vertex or 2 on a direct edge. Label 2 costs zero. The other 25 label-0 routes avoid 3, so both label-1 routes are valid with each. The independent triple at -15 collides, while the one at -8 is feasible.",
+      "vertex_count": 32,
+      "sources": [0, 1, 2],
+      "targets": [29, 30, 31],
+      "edges": [[0, 3, "100", 1], [3, 29, "-110", 1], [0, 29, "4", 1], [1, 3, "-5", 2], [3, 30, "0", 2], [1, 30, "2", 2], [2, 31, "0", 4]],
+      "decoys": { "first_vertex": 5, "count": 24, "first_cost": 20, "source": 0, "target": 29, "mask": 1 },
+      "cutoffs": ["-16", "-15", "-9", "-8", "-1", "45"],
+      "expected": {
+        "full_count": "51",
+        "optimum": "-8",
+        "first_collision": [[3, 3, [["-15", "1"]]]],
+        "cutoff_counts": ["0", "0", "0", "1", "2", "51"]
+      }
+    },
+    {
+      "id": "wrong-mask-at-a-shared-junction",
+      "derivation": "The arc 3 to 4 is owned by label 0. Ignoring ownership lets label 1 take it on a route costing -6. Combined with the direct label-0 route at 2 and label-2 route at 1, that creates an invalid triple at -3. With the original masks, the optimum is 0 and the triple at -5 collides at 3.",
+      "vertex_count": 8,
+      "sources": [0, 1, 2],
+      "targets": [5, 6, 7],
+      "edges": [[0, 3, "0", 1], [3, 4, "-6", 1], [4, 5, "0", 1], [0, 5, "2", 1], [1, 3, "0", 2], [3, 6, "0", 2], [4, 6, "0", 2], [1, 6, "5", 2], [2, 7, "1", 4]],
+      "cutoffs": ["-5", "-3", "0", "8"],
+      "expected": {
+        "full_count": "3",
+        "disjoint": [["0", "1"], ["3", "1"], ["8", "1"]],
+        "first_collision": [[3, 3, [["-5", "1"]]]],
+        "cutoff_counts": ["0", "0", "1", "3"],
+        "relaxed_cutoff": "-3",
+        "relaxed_optimum": "-3"
+      }
+    }
+  ]
+}

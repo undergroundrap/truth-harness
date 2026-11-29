@@ -179,7 +179,15 @@
         "docs/DISJOINT_DAG_COST_SPECTRA.md",
         "evidence/three-pair-marginals/README.md"
       ],
-      "gap": "General deterministic signed cutoff summaries for three or more pairs need to retain route identities."
+      "gap": "Pair-only spectra lose three-way compatibility. Use the three-route recurrence to retain the required route identities."
+    },
+    {
+      "id": "cs.routing.three-route-signed-spectrum",
+      "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
+      "kinds": ["exact-replay", "kernel-replay"],
+      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks the feasible cost spectrum and the earliest collision by exact route subset. Both kernels check gluing and staged cutoff.",
+      "evidence": ["evidence/three-route-cutoff/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Realizing a counted optimum as an explicit triple, typed graph-to-checker correspondence, lower working support, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -995,6 +1003,38 @@
           "family": "cs.routing.three-pair-summary-compatibility",
           "outcome": "Pair summaries remain the same while an incompatible parity cycle leaves no disjoint triple",
           "continuation_of": "three-pair-marginals/consistent-three-pair-spectra"
+        }
+      }
+    },
+    {
+      "id": "three-route-cutoff",
+      "title": "Signed cutoff replay for three fixed routes",
+      "source": "evidence/three-route-cutoff/suite.json",
+      "entries": "cases",
+      "replay": "evidence/three-route-cutoff/scored.json",
+      "cases": {
+        "simultaneous-collision": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Four feasible triples with optimum three. The one simultaneous three-way collision has cost minus two and its exact mask rejects relabeling",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "simultaneous-collision",
+              "/cases/0/full/replay/triple_count": "4",
+              "/cases/0/capped/2/replay/objective": "3",
+              "/cases/0/full/replay/certificate/first_collision/3/1": 7,
+              "/rejections/simultaneous_mislabeled_as_pair/condition": "spectrum_mismatch"
+            }
+          }
+        },
+        "negative-exit-then-single-feasible-triple": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Extending the signed negative-exit construction to three routes preserves the optimum of minus eight under a two-term cap",
+          "continuation_of": "disjoint-dag-cost-cap/negative-exit-with-expensive-decoys"
+        },
+        "wrong-mask-at-a-shared-junction": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "The original graph excludes triples through minus three, and a certificate from the graph with unrestricted ownership rejects"
         }
       }
     },

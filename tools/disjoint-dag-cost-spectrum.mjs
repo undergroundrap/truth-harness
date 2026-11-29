@@ -72,7 +72,12 @@ function graphRows({ vertex_count, sources, targets, edges }) {
   return { forward, backward };
 }
 
-export { maxVertices as dagVertexLimit, index as dagVertexIndex, readPacket as readDagReplayPacket };
+export {
+  maxVertices as dagVertexLimit, index as dagVertexIndex, readPacket as readDagReplayPacket,
+  maxBytes as dagPacketByteLimit, maxTerms as dagSpectrumTermLimit,
+  maxCoefficientUpdates as dagCoefficientUpdateLimit,
+  costCeilingSchema as dagCostCeilingSchema, signedDecimal as dagSignedDecimal
+};
 
 export function inspectDisjointDagQuery(raw) {
   const query = readPacket(raw, querySchema);
@@ -80,7 +85,7 @@ export function inspectDisjointDagQuery(raw) {
   return { query, query_sha256: sha256(raw), graph: graphRows(query) };
 }
 
-function reweightAtMost(query, { forward }, threshold) {
+export function reweightDagAtMost(query, { forward }, threshold) {
   const potential = forward.map(() => 0n);
   for (const [from, arcs] of forward.entries()) {
     for (const [to, weight] of arcs) {
@@ -90,11 +95,11 @@ function reweightAtMost(query, { forward }, threshold) {
   }
 
   const backward = forward.map(() => []);
-  const reduced = forward.map((arcs, from) => arcs.map(([to, weight]) => {
+  const reduced = forward.map((arcs, from) => arcs.map(([to, weight, ...metadata]) => {
     const cost = weight + potential[from] - potential[to];
     if (cost < 0n) throw new Error("invalid_reduced_cost");
-    backward[to].push([from, cost]);
-    return [to, cost];
+    backward[to].push([from, cost, ...metadata]);
+    return [to, cost, ...metadata];
   }));
   const offset = query.sources.reduce((sum, source) => sum + potential[source], 0n) -
     query.targets.reduce((sum, target) => sum + potential[target], 0n);
@@ -217,7 +222,7 @@ export function replayDisjointDagSpectrum(queryRaw, certificateRaw, { termBudget
   try {
     if (threshold === undefined) computed = computeSpectra(query, graph, work);
     else {
-      const reduced = reweightAtMost(query, graph, threshold);
+      const reduced = reweightDagAtMost(query, graph, threshold);
       context.cost_ceiling = { at_most: threshold, shift: String(reduced.offset), reduced_at_most: String(reduced.maximum) };
       work.pruned_by_cost = 0;
       work.reweight_arc_checks = 2 * query.edges.length;
