@@ -42,6 +42,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Weighted deviations | Label-specific surcharges close **[8, 15]** at **15** and **[21, 27]** at **27** on two new cases. They also close the earlier usable cheap arc at **20**. [Replay comparison](../evidence/ring-weighted-surcharge/README.md) |
 | Whole-route deviation costs | Two-state individual route costs close **[2, 7]** at **7** and **[7, 11]** at **11**, with signed weights and zero joint-state enumeration. [Replay comparison](../evidence/ring-route-cost/README.md) |
 | Vertex price certificates | Combining price and order constraints closes **[1, 5]** at **5** on a new swap. A same-order shared vertex also closes at **5**. [Replay comparison](../evidence/ring-vertex-prices/README.md) |
+| Automatic vertex price discovery | Independent replay checks the discovered prices 4 and 6 and closes the two-bottleneck optimum at **10**. A cap of 3 leaves **[6, 10]**, and a relaxed family verifies why that cap cannot suffice. [Search and replay](../evidence/ring-price-discovery/README.md) |
 
 ## What agents demonstrated
 
