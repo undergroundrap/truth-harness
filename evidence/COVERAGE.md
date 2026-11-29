@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 42 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 41 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 35 |
+| Published synthetic experiment cases | 34 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -307,7 +307,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
-| `weighted-automata-nonnegative/four-phase-zero` | `cs.automata.nonnegative-rational-realization` | A rank-three series with zero outputs requires four nonnegative states | [Counted](../evidence/weighted-automata-nonnegative/scored.json) |
+| `weighted-automata-nonnegative/four-phase-zero` | `cs.automata.nonnegative-rational-realization` | Reproduces Benvenuti and Farina's Example 7 with three signed and four nonnegative states | — |
 | `weighted-automata-nonnegative/ten-phase-positive` | `cs.automata.nonnegative-rational-realization` | A full-support unary series requires ten nonnegative states and only six unrestricted states | [Counted](../evidence/weighted-automata-nonnegative/scored.json) |
 
 ### Flow continuation claims

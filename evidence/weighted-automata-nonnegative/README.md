@@ -7,6 +7,8 @@ A four-phase unary series needs **3** unrestricted rational states and **4** non
 | Four Phase Zero | 3 | 4 | 8 | 92 / 60 | 883 bytes |
 | Ten Phase Positive | 6 | 10 | 0 | 1369 / 192 | 2561 bytes |
 
+Four Phase Zero reproduces the published positive realization example with impulse response 0, 0, 1, 1 repeated. The ten-phase positive-output case is the new instance in this packet. [Benvenuti and Farina, Example 7](https://sites.math.rutgers.edu/~sussmann/papers/res-farina-tutorial-positive-realization.pdf#page=9)
+
 The 2026-11-29 freeze fixes the cycle construction, scores, selected prefix and suffix rule, and rejected controls. The oracle independently computes the scalar series from the period. It expands a smaller Hankel determinant for the unrestricted lower bound and checks the largest cross product in the nonnegative block. In the ten-phase case every diagonal is 1 and the largest cross product is **1/1000**, below **1/81**. The oracle checks these values without loading either machine. [Independent periodic oracle](oracle.py)
 
 At the boundary where the two crossed entries have product **1/9**, the strict four-state lower certificate rejects. A three-pair subset verifies **[3, 4]**. The packet preserves the interval, along with rejected negative weights, a zero diagonal, and a stale query binding.
