@@ -83,6 +83,29 @@ it("rejects query mismatch and colliding upper witnesses", () => {
   });
 });
 
+it("applies two surcharges through the CLI when every triple changes order", () => {
+  const checker = fileURLToPath(new URL("./cyclic-order-routing-bound.mjs", import.meta.url));
+  const query = JSON.stringify({ ...model, sources: [0, 1, 2, 3], targets: [0, 3, 2, 1],
+    transitions: [[...ordinaryArcs, [1, 3, "-1"], [3, 1, "-1"]]] });
+  const run = spawnSync(process.execPath, [checker, "--triple-projection", "-"], { input: query, encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(JSON.parse(run.stdout)).toMatchObject({
+    status: "accepted", conclusion: "lower-bound", cost_floor: "-8", change_surcharge: "1", lower_bound: "-6",
+    triple_projection: { required_distinct_deviating_labels: 2,
+      changed_triples: [[1, 2, 3], [0, 2, 3], [0, 1, 3], [0, 1, 2]] }
+  });
+});
+
+it("uses one surcharge when a projected triple preserves its order", () => {
+  const query = JSON.stringify({ ...model, sources: [0, 1, 2, 3], targets: [0, 2, 1, 3],
+    transitions: [[...ordinaryArcs, [2, 1, "-1"]]] });
+  const paths = [[0, 0], [1, 2], [2, 1], [3, 3]];
+  expect(replayCyclicOrderRouting(query, witness(query, paths), { tripleProjection: true })).toMatchObject({
+    status: "accepted", conclusion: "optimal", objective: "-7", lower_bound: "-7",
+    triple_projection: { required_distinct_deviating_labels: 1, changed_triples: [[1, 2, 3], [0, 1, 2]] }
+  });
+});
+
 it("compares both checkers, including the loose invariant control, and reproduces the public receipt", () => {
   const script = fileURLToPath(new URL("../evidence/cyclic-order-routing/replay.mjs", import.meta.url));
   const run = spawnSync(process.execPath, [script], { encoding: "utf8" });
@@ -93,5 +116,21 @@ it("compares both checkers, including the loose invariant control, and reproduce
     without_swap: { invariant: { conclusion: "infeasible" } },
     unreachable_deviation: { frontier: { objective: "42" },
       invariant: { conclusion: "bounded", lower_bound: "41", upper_bound: "42" } }
+  });
+});
+
+it("reproduces the frozen four-route result and its unreachable and colliding controls", () => {
+  const root = new URL("../evidence/ring-triple-projection/", import.meta.url);
+  const run = spawnSync(process.execPath, [fileURLToPath(new URL("replay.mjs", root))], { encoding: "utf8" });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout).toBe(readFileSync(new URL("scored.json", root), "utf8"));
+  expect(JSON.parse(run.stdout)).toMatchObject({
+    primary: {
+      frontier: { objective: "22" },
+      one_surcharge: { conclusion: "bounded", lower_bound: "19", upper_bound: "22" },
+      triple_projection: { conclusion: "optimal", objective: "22", joint_states_enumerated: 0 }
+    },
+    unreachable_deviation: { triple_projection: { conclusion: "bounded", lower_bound: "18", upper_bound: "22" } },
+    tampered_witness: { status: "rejected", failure: { condition: "witness_positions", layer: 2 } }
   });
 });

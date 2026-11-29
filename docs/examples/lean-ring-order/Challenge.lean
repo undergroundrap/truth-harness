@@ -104,3 +104,48 @@ theorem ring_graph_cost_lower_bound {width length count : Nat}
     (surchargeComputed : ringDeviationSurcharge graph floor = some surcharge) :
     ringCostFloor (count + 1) floor + surcharge ≤ ringPaidCost paths := by
   sorry
+
+def ringMoveDeviates {count : Nat} (width : Int) (positions : Nat → Fin count → Int)
+    (t : Nat) (i : Fin count) : Prop :=
+  positions (t + 1) i ≠ positions t i % width ∧
+    positions (t + 1) i ≠ (positions t i + 1) % width
+
+theorem changed_triples_force_two_deviators (width : Int) (length : Nat)
+    (positions : Nat → Fin 4 → Int)
+    (label : Fin 4 → Fin 3 → Fin 4)
+    (sourceOrder targetOrder : Fin 4 → Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : ∀ omitted, Function.Injective (label omitted))
+    (skips : ∀ omitted i, label omitted i ≠ omitted)
+    (sourceSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions 0 (label omitted i)) (sourceOrder omitted))
+    (targetSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions length (label omitted i)) (targetOrder omitted))
+    (changed : ∀ omitted, sourceOrder omitted ≠ targetOrder omitted) :
+    ∃ t, t < length ∧ ∃ s, s < length ∧ ∃ i j : Fin 4, i ≠ j ∧
+      ringMoveDeviates width positions t i ∧ ringMoveDeviates width positions s j := by
+  sorry
+
+theorem ring_triple_cost_lower_bound {length : Nat} (width : Int)
+    (positions : Nat → Fin 4 → Int) (cost : Fin length → Fin 4 → Int)
+    (label : Fin 4 → Fin 3 → Fin 4)
+    (sourceOrder targetOrder : Fin 4 → Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : ∀ omitted, Function.Injective (label omitted))
+    (skips : ∀ omitted i, label omitted i ≠ omitted)
+    (sourceSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions 0 (label omitted i)) (sourceOrder omitted))
+    (targetSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions length (label omitted i)) (targetOrder omitted))
+    (changed : ∀ omitted, sourceOrder omitted ≠ targetOrder omitted)
+    (floor : Fin length → Int) (surcharge : Int)
+    (coversFloor : ∀ t i, floor t ≤ cost t i)
+    (coversDeviation : ∀ t i, ringMoveDeviates width positions t.val i → floor t + surcharge ≤ cost t i) :
+    ringCostFloor 4 floor + 2 * surcharge ≤ ringScheduleCost cost := by
+  sorry

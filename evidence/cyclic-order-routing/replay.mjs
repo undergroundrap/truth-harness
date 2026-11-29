@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { replayCyclicOrderRouting } from "../../tools/cyclic-order-routing-bound.mjs";
 import { checkLayeredRoutingCertificate } from "../../tools/layered-routing-certificate.mjs";
+import { frontierPacket } from "./frontier-packet.mjs";
 
 const { cases: [problem] } = JSON.parse(readFileSync(new URL("suite.json", import.meta.url), "utf8"));
 const { width, steps, sources, targets, ordinary_cost, swap, unreachable_deviation, expected } = problem;
@@ -21,34 +22,6 @@ function addArc(query, { layer, arc }) {
   const extended = structuredClone(query);
   extended.transitions[layer].push(arc);
   return extended;
-}
-
-// Produce the baseline packet by testing every destination tuple against the
-// previous frontier. The existing verifier instead expands outgoing moves.
-let tuples = [[]];
-for (const _ of sources) {
-  tuples = tuples.flatMap(tuple => spots.filter(spot => !tuple.includes(spot)).map(spot => [...tuple, spot]));
-}
-function frontierPacket(query, query_sha256) {
-  const frontiers = [[[sources, "0"]]];
-  for (const arcs of query.transitions) {
-    const costs = spots.map(() => []);
-    for (const [from, to, cost] of arcs) costs[from][to] = BigInt(cost);
-    const previous = frontiers.at(-1);
-    const frontier = [];
-    for (const target of tuples) {
-      let best;
-      for (const [source, prefix] of previous) {
-        const weights = source.map((from, row) => costs[from][target[row]]);
-        if (weights.some(weight => weight === undefined)) continue;
-        const candidate = weights.reduce((cost, weight) => cost + weight, BigInt(prefix));
-        if (best === undefined || candidate < best) best = candidate;
-      }
-      if (best !== undefined) frontier.push([target, String(best)]);
-    }
-    frontiers.push(frontier);
-  }
-  return JSON.stringify({ schema_version: "truth-harness.layered-routing-certificate.v0", query_sha256, frontiers });
 }
 
 function compare(query, paths) {
