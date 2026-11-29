@@ -62,3 +62,9 @@ The preparer accepts a canonical graph, its checked witness, and a single-vertex
 Each pair's potential is zero at its source. Across every edge, its increase is at most the edge cost plus the arrival price. Summing along the paid paths bounds each route. At most one route pays the chosen vertex price, so the two target potentials minus that price give a lower bound. If it meets the checked upper bound, the preparer emits `challenge_source` and `solution_source`. A gap stays visible as a bounded result.
 
 The generated theorem states that typed graph and witness values serialize to the exact supplied JSON texts. It proves the reported witness cost and a matching lower bound on all disjoint path pairs in that graph. The independent Lean encoder checks both text equalities inside the theorem. The proof checks the charged edge inequalities and witness in the kernels. Admission uses the current resource limits of the offline proof lane. The method applies when one supplied price and checked potentials close the bound. [Concrete example and offline replay](../evidence/disjoint-dag-kernel-input/README.md)
+
+## Check where pairwise cost spectra stop composing
+
+The frozen three-pair comparison gives identical signed pair spectra and first-collision buckets for two commodity-restricted DAGs. One has two disjoint triples at cost two and the other has zero. The kernel-checked Boolean relation preserves the choice identities that aggregated pair counts omit. [Frozen comparison](../evidence/three-pair-marginals/README.md)
+
+Cao, Qi and Wang's full recurrence retains the endpoints of paths outside a first collision. The theorem supports commutative ring weights and commodity-restricted subgraphs. The experiment tests a boundary of summary reuse and leaves a deterministic signed cutoff and certificate implementation for the full recurrence open. [Enumerating polynomial and first-collision recurrence](https://arxiv.org/html/2611.02154v1#S4)

@@ -108,7 +108,7 @@ The AST operation `{"op":"star","body":...}` sums every finite concatenation of 
 
 [Offline examples, assumptions, and controls](../evidence/weighted-automata-star/README.md) · [Accepted operator theorem](../evidence/weighted-automata-star/kernel-star-receipt.json)
 
-To replay `rational_automata_proper_star` through both kernels, append the [proper-star proof fragments](../evidence/weighted-automata-star/) to the [Cauchy fragments](../evidence/weighted-automata-cauchy/) and the base [automata proof lane](examples/lean-weighted-automata-equivalence/) in base, Cauchy, star order. Use the assembled challenge and solution with the [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof). The regression script `tools/lean-export-proof.test.ps1` shows the exact assembly.
+To replay `rational_automata_proper_star` through both kernels, append the [proper-star proof fragments](../evidence/weighted-automata-star/) to the [Cauchy fragments](../evidence/weighted-automata-cauchy/) and the base [automata proof lane](examples/lean-weighted-automata-equivalence/) in base, Cauchy, star order. Use the assembled challenge and solution with the [proof runner](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof). The regression script `tools/lean-export-proof.test.ps1` shows the exact assembly.
 
 ## Bind expression proofs to canonical input
 
@@ -118,7 +118,7 @@ Prepare a checked equivalence span for a canonical, unpriced binary expression q
 docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges truth-harness:dev node tools/weighted-automata-kernel-input.mjs --expression evidence/weighted-automata-compiler/query.json evidence/weighted-automata-compiler/certificate.json
 ```
 
-Preparation supplies the generated source and its digest. Use the [offline proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) for kernel acceptance. The statement binds the canonical query bytes and proves equality for every word. The span is checked through typed rational equations. The receipt records the accepted source digest. The raw certificate bytes are covered by exact checker replay. [Frozen example, assumptions and commands](../evidence/weighted-automata-compiler/README.md)
+Preparation supplies the generated source and its digest. Use the [offline proof runner](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) for kernel acceptance. The statement binds the canonical query bytes and proves equality for every word. The span is checked through typed rational equations. The receipt records the accepted source digest. The raw certificate bytes are covered by exact checker replay. [Frozen example, assumptions and commands](../evidence/weighted-automata-compiler/README.md)
 
 ## Reconstruct wide spans from prefix links
 
@@ -128,7 +128,7 @@ When a dense certificate exceeds the packet limit, the producer can emit a `reac
 
 The optional `transition_trace.bounded: true` mode demands a full-rank signed input and checks the nonnegative upper model’s row sums. Uniform output boundedness limits the eigenvalues of a trimmed equivalent candidate’s shift matrix. A negative signed trace then supplies a lower bound of signed rank plus the ceiling of its absolute value. [Exact replay, proof argument, controls and scope](../evidence/weighted-automata-bounded-trace/README.md)
 
-The sandwich theorem `rational_nonnegative_matrix_entry_sandwich` replays by assembling the base [automata proof sources](examples/lean-weighted-automata-equivalence/) followed by the [minimization](../evidence/weighted-automata-minimization/), [nonnegative](../evidence/weighted-automata-nonnegative/), and [bounded trace](../evidence/weighted-automata-bounded-trace/) fragments. The [proof lane](LEAN_PROOF_LANE.md#replay-an-exported-proof) and the regression script give exact commands.
+The sandwich theorem `rational_nonnegative_matrix_entry_sandwich` replays by assembling the base [automata proof sources](examples/lean-weighted-automata-equivalence/) followed by the [minimization](../evidence/weighted-automata-minimization/), [nonnegative](../evidence/weighted-automata-nonnegative/), and [bounded trace](../evidence/weighted-automata-bounded-trace/) fragments. The [proof lane](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) and the regression script give exact commands.
 
 For the onto observation projection, assemble base, minimization, nonnegative, scaled trace, shifted trace, and the bounded-trace `ProjectionChallenge.lean.inc` and `ProjectionSolution.lean.inc` fragments. The accepted theorem is `rational_reachable_observation_projection`.
 
@@ -136,7 +136,7 @@ For the onto observation projection, assemble base, minimization, nonnegative, s
 
 The exact compiler accepts `{"op":"inverse","body":...}` if its operand’s empty coefficient is nonzero. It reduces the reciprocal to a proper star and reuses the compiled span checker. [Order-sensitive controls](../evidence/weighted-automata-inverse/README.md)
 
-To replay `rational_automata_right_inverse`, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) followed by the Cauchy, proper-star, compiler and [reciprocal](../evidence/weighted-automata-inverse/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and test script give the exact assembly.
+To replay `rational_automata_right_inverse`, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) followed by the Cauchy, proper-star, compiler and [reciprocal](../evidence/weighted-automata-inverse/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) and test script give the exact assembly.
 
 Append the `LeftChallenge.lean.inc` and `LeftSolution.lean.inc` fragments to replay `rational_automata_left_inverse` using the same source chain.
 
@@ -144,13 +144,13 @@ Append the `LeftChallenge.lean.inc` and `LeftSolution.lean.inc` fragments to rep
 
 For weighted automata of combined dimension `n`, disagreement implies a word of length below `n`. The same limit applies to the shortest cheapest word under nonnegative integer symbol prices, including zero. The [frozen 32-state example](../evidence/weighted-automata-horizon/README.md) first differs at length 31 and verifies minimal cost by a 31-row span.
 
-To replay `rational_shortest_nonzero_word_bound` or `rational_lex_cheapest_nonzero_word_bound`, assemble the base [automata files](examples/lean-weighted-automata-equivalence/) and the [minimization](../evidence/weighted-automata-minimization/) and [horizon](../evidence/weighted-automata-horizon/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and regression script give the exact steps.
+To replay `rational_shortest_nonzero_word_bound` or `rational_lex_cheapest_nonzero_word_bound`, assemble the base [automata files](examples/lean-weighted-automata-equivalence/) and the [minimization](../evidence/weighted-automata-minimization/) and [horizon](../evidence/weighted-automata-horizon/) fragments in that order. The [proof runner](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) and regression script give the exact steps.
 
 ## Reuse weighted automata on labeled graph paths
 
 Construct one adjacency matrix per label, summing parallel-edge weights at each ordered vertex pair. Initial and final unit vectors select the path endpoints. The automata span checker can compare the full path profiles and verify cheapest distinctions. Reversing both graphs exchanges prefix and suffix work and can reduce certificate size. [Frozen graph transfer and holdout](../evidence/weighted-automata-labeled-dag/README.md)
 
-For the typed arguments, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) with the [minimization](../evidence/weighted-automata-minimization/) fragments followed by the path or reversal fragments. The [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) and full regression script show the exact invocation.
+For the typed arguments, assemble the base [automata sources](examples/lean-weighted-automata-equivalence/) with the [minimization](../evidence/weighted-automata-minimization/) fragments followed by the path or reversal fragments. The [proof runner](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) and full regression script show the exact invocation.
 
 ## Reconstruct tagged spans for wide least-cost witnesses
 
@@ -160,4 +160,4 @@ The `reachable-cost-word` certificate carries the concrete witness, tags, closur
 
 Set `transition_trace.growth` to a positive rational `rate` and a strictly positive `potential` vector over the upper witness’s states. Each transition matrix must map the potential to a rowwise value at most the rate times the potential. This scales the per-state correction of a length-`k` shift to `rate^k`. Check one of the `bounded` and `growth` modes. [Frozen calibrated case and controls](../evidence/weighted-automata-growth-trace/README.md)
 
-For `rational_weighted_growth_output_bound`, append the growth fragments to the base automata, minimization, and nonnegative proof files. For `rational_growth_bounds_useful_transition`, use base, minimization, nonnegative, scaled trace, shifted trace, bounded trace, weighted growth, then the `Useful` fragments. The regression script gives the exact source assembly. [Proof lane commands](LEAN_PROOF_LANE.md#replay-an-exported-proof)
+For `rational_weighted_growth_output_bound`, append the growth fragments to the base automata, minimization, and nonnegative proof files. For `rational_growth_bounds_useful_transition`, use base, minimization, nonnegative, scaled trace, shifted trace, bounded trace, weighted growth, then the `Useful` fragments. The regression script gives the exact source assembly. [Proof lane commands](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof)
