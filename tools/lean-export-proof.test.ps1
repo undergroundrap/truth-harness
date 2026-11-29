@@ -92,3 +92,25 @@ $receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $packet 'receipt
 Require-Rejection 'malformed export with matching digest' 'Proof stage failed (compare,' {
   & $runner @common -Replay -Packet $packet
 }
+
+$ring = Join-Path $root 'docs/examples/lean-ring-order'
+$ringSolution = Join-Path $ring 'Solution.lean'
+$ringSource = [IO.File]::ReadAllText($ringSolution)
+if (-not $ringSource.StartsWith($solutionText.TrimEnd(), [StringComparison]::Ordinal)) {
+  throw 'The ring proof no longer carries the reviewed adjacent-lift source.'
+}
+$ringPacket = Join-Path $work 'ring-order'
+$ringArgs = @{ Docker = $Docker; Image = $Image; Challenge = (Join-Path $ring 'Challenge.lean')
+  Theorem = 'requires_ring_deviation'; Packet = $ringPacket }
+$ringChecked = & $runner @ringArgs -Solution $ringSolution
+$ringReplayed = & $runner @ringArgs -Replay
+if (($ringChecked | ConvertFrom-Json).trust -cne 'proved' -or $ringChecked -cne $ringReplayed) {
+  throw 'The ring-order theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS ring-order proof and identical offline replay'
+
+$cut = Fixture 'ring-proof-cut' ($ringSource.Replace("  unfold UnitStep at moveLeft moveRight`n  omega", '  sorry'))
+$ringArgs.Packet = Join-Path $work 'ring-proof-cut'
+Require-Rejection 'missing adjacent-lift dependency' 'Proof stage failed (compare,' {
+  & $runner @ringArgs -Solution $cut
+}
