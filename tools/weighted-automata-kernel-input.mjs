@@ -282,6 +282,7 @@ export function prepareWeightedExpressionKernelInput(queryRaw, certificateRaw) {
   const canonical = { schema_version: query.schema_version, alphabet: query.alphabet, left, right };
   if (queryRaw !== JSON.stringify(canonical) + "\n") return reject("canonical_query_bytes_required");
   const { automata_certificate: span } = JSON.parse(certificateRaw);
+  if (span.kind !== "span") return reject("dense_span_required_for_kernel_input");
   const compiled = compileWeightedWordExpressionQuery(queryRaw);
   const wireInputs = [
     "def wireExpressionAlphabet (a : Fin " + query.alphabet.length + ") : String := " +

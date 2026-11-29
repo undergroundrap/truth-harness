@@ -40,12 +40,20 @@ const certificateHeader = {
   schema_version: z.literal(certificateVersion),
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u)
 };
-const spanCertificateSchema = z.strictObject({
-  ...certificateHeader, kind: z.literal("span"), basis: matrix,
+const spanCoordinates = {
   initial_coordinates: vector, transition_coordinates: z.array(matrix).max(maxAlphabet)
+};
+const spanCertificateSchema = z.strictObject({
+  ...certificateHeader, kind: z.literal("span"), basis: matrix, ...spanCoordinates
 });
+const reachableSpanCertificateSchema = z.strictObject({
+  ...certificateHeader, kind: z.literal("reachable-span"),
+  row_sources: z.array(z.union([z.null(), z.tuple([z.number().int().min(0).max(maxDimension - 1), symbolSchema])])).max(maxDimension),
+  ...spanCoordinates
+});
+const equivalenceSpanSchema = z.discriminatedUnion("kind", [spanCertificateSchema, reachableSpanCertificateSchema]);
 const certificateSchema = z.discriminatedUnion("kind", [
-  spanCertificateSchema,
+  spanCertificateSchema, reachableSpanCertificateSchema,
   z.strictObject({ ...certificateHeader, kind: z.literal("word"), word: z.array(symbolSchema).max(64) }),
   z.strictObject({
     ...certificateHeader, kind: z.literal("cost-word"), word: z.array(symbolSchema).max(64),
@@ -61,7 +69,7 @@ const minimumQuerySchema = z.strictObject({
 const minorWords = z.array(z.array(symbolSchema).max(maxStates)).max(maxStates);
 const minimumCertificateFields = {
   query_sha256: certificateHeader.query_sha256, minimized: automaton,
-  prefixes: minorWords, suffixes: minorWords, equivalence: spanCertificateSchema
+  prefixes: minorWords, suffixes: minorWords, equivalence: equivalenceSpanSchema
 };
 const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(minimumCertificateVersion), inverse: matrix }),
@@ -202,11 +210,32 @@ function checkWord(problem, word, ops) {
   return { conclusion: "inequivalent", word, left_value, right_value };
 }
 
+function reachableRows(problem, sources, ops) {
+  const rows = [];
+  for (const [index, origin] of sources.entries()) {
+    if (origin === null) {
+      if (index !== 0) return { failure: { condition: "repeated_basis_root", row: index } };
+      rows.push(problem.initial);
+      continue;
+    }
+    const [parent, symbol] = origin;
+    if (parent >= index) return { failure: { condition: "forward_basis_link", row: index, parent } };
+    const position = problem.alphabet.indexOf(symbol);
+    if (position === -1) return { failure: { condition: "unknown_basis_symbol", row: index, symbol } };
+    rows.push(combinedStep(problem, rows[parent], position, ops));
+  }
+  return { rows };
+}
+
+function isEquivalenceCertificate(certificate) {
+  return certificate.kind === "span" || certificate.kind === "reachable-span";
+}
+
 function checkSpan(problem, certificate, ops, budget) {
-  const { basis, initial_coordinates, transition_coordinates } = certificate;
+  const { basis, row_sources, initial_coordinates, transition_coordinates } = certificate;
   const width = problem.initial.length;
-  const rank = basis.length;
-  if (rank > width || basis.some(row => row.length !== width) || initial_coordinates.length !== rank ||
+  const rank = (basis ?? row_sources).length;
+  if (rank > width || basis?.some(row => row.length !== width) || initial_coordinates.length !== rank ||
       transition_coordinates.length !== problem.alphabet.length || transition_coordinates.some(rows =>
         rows.length !== rank || rows.some(row => row !== null && row.length !== rank))) {
     return { failure: { condition: "span_dimensions" } };
@@ -217,7 +246,9 @@ function checkSpan(problem, certificate, ops, budget) {
   }
   if (budget === 0n) return { basis_rows: 0, closure_equalities: 0 };
 
-  const vectors = basis.map(decodeVector);
+  const reconstructed = row_sources ? reachableRows(problem, row_sources, ops) : { rows: basis.map(decodeVector) };
+  if (reconstructed.failure) return reconstructed;
+  const vectors = reconstructed.rows;
   const initialCoordinates = decodeVector(initial_coordinates);
   const fits = (coordinates, cost) =>
     coordinates.every((coefficient, index) => isZero(coefficient) || tags[index] <= cost);
@@ -253,9 +284,10 @@ function checkSpan(problem, certificate, ops, budget) {
 }
 
 function checkCertificate(problem, certificate, ops) {
-  if (certificate.kind === "span") {
+  if (isEquivalenceCertificate(certificate)) {
     const checked = checkSpan(problem, certificate, ops);
-    return checked.failure ? checked : { conclusion: "equivalent", ...checked };
+    return checked.failure ? checked : { conclusion: "equivalent", ...checked,
+      ...(certificate.kind === "reachable-span" && { basis_encoding: "reachable-prefix-links" }) };
   }
   const distinguishing = checkWord(problem, certificate.word, ops);
   if (distinguishing.failure || certificate.kind === "word") return distinguishing;
@@ -328,7 +360,8 @@ function rowSpace(ops) {
 function discoverCertificate(problem, ops) {
   const { rows: basis, coordinates, retain } = rowSpace(ops);
   const tags = [];
-  const queue = [{ row: problem.initial, word: [], cost: 0n }];
+  const row_sources = [];
+  const queue = [{ row: problem.initial, word: [], cost: 0n, source: null }];
 
   const header = { schema_version: certificateVersion, query_sha256: problem.query_sha256 };
   ops.work.words_examined = 0;
@@ -350,7 +383,7 @@ function discoverCertificate(problem, ops) {
       }
       if (least !== next) queue.splice(next, 0, queue.splice(least, 1)[0]);
     }
-    const { row, word, cost } = queue[next];
+    const { row, word, cost, source } = queue[next];
     ops.work.words_examined++;
     if (!isZero(dot(row, problem.final, ops))) {
       if (!problem.letterCosts) return { ...header, kind: "word", word };
@@ -361,13 +394,20 @@ function discoverCertificate(problem, ops) {
 
     if (!retain(row)) continue;
     tags.push(cost);
+    row_sources.push(source);
+    const parent = basis.length - 1;
     for (const [symbolIndex, symbol] of problem.alphabet.entries()) {
       queue.push({ row: combinedStep(problem, row, symbolIndex, ops), word: [...word, symbol],
-        cost: cost + (problem.letterCosts?.[symbolIndex] ?? 0n) });
+        cost: cost + (problem.letterCosts?.[symbolIndex] ?? 0n), source: [parent, symbol] });
     }
   }
 
-  return { ...header, kind: "span", ...span() };
+  const dense = { ...header, kind: "span", ...span() };
+  const bytes = Buffer.byteLength(JSON.stringify(dense), "utf8");
+  if (bytes <= maxPacketBytes) return dense;
+  ops.work.dense_certificate_bytes = bytes;
+  const { initial_coordinates, transition_coordinates } = dense;
+  return { ...header, kind: "reachable-span", row_sources, initial_coordinates, transition_coordinates };
 }
 
 export function findWeightedAutomataCertificate(queryRaw) {
@@ -671,7 +711,7 @@ export function findWeightedAutomataMinimum(queryRaw) {
       return report({ status: "limited", query_sha256, reason: "equivalence_query_byte_budget", work: ops.work });
     }
     const equivalence = findWeightedAutomataCertificate(pair);
-    if (equivalence.status !== "accepted" || equivalence.certificate.kind !== "span") {
+    if (equivalence.status !== "accepted" || !isEquivalenceCertificate(equivalence.certificate)) {
       return report({ status: equivalence.status === "limited" ? "limited" : "rejected",
         query_sha256, failure: { condition: "minimized_model_equivalence" }, equivalence, work: ops.work });
     }

@@ -94,6 +94,8 @@ Proper repetition computes the empty coefficient exactly and checks the compiled
 
 Canonical word expression preparation connects the exact serialized query to typed compiler semantics and an all-word kernel result. [Canonical inputs and replay](weighted-automata-compiler/README.md)
 
+Reachable prefix links retain the same all-word invariant while making wide rational basis certificates fit the offline packet cap. [Wide automata](weighted-automata-compact/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

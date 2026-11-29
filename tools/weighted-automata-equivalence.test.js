@@ -153,3 +153,15 @@ describe("shifted Hankel transition traces", () => {
       status: "rejected", failure: { condition: "shifted_trace_nonnegative", trace: "1" } });
   });
 });
+
+test("checks the same invariant through prior-row links and rejects a forward reference", () => {
+  const query = JSON.stringify(original);
+  const { basis, ...dense } = findWeightedAutomataCertificate(query).certificate;
+  expect(basis).toHaveLength(3);
+  const compact = { ...dense, kind: "reachable-span", row_sources: [null, [0, "a"], [0, "b"]] };
+  expect(replayWeightedAutomata(query, JSON.stringify(compact)))
+    .toMatchObject({ status: "accepted", conclusion: "equivalent", basis_rows: 3 });
+  compact.row_sources[1][0] = 2;
+  expect(replayWeightedAutomata(query, JSON.stringify(compact)))
+    .toMatchObject({ status: "rejected", failure: { condition: "forward_basis_link" } });
+});

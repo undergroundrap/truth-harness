@@ -29,11 +29,13 @@ export function prepareNonnegativeRealization(alphabet, { initial, transitions, 
   const pair = JSON.stringify({ schema_version: equivalenceVersion, alphabet, left: compact, right: upper });
   const span = unrestricted.certificate.equivalence;
   const split = upper.initial.length;
-  const basis = span.basis.map(row => [...row.slice(split), ...row.slice(0, split)].map(negated));
+  const rows = span.kind === "span" ?
+    { basis: span.basis.map(row => [...row.slice(split), ...row.slice(0, split)].map(negated)) } : {};
+
   return { query, unrestricted, certificate: {
     schema_version: nonnegativeVersion, query_sha256: sha256(query), minimized: upper,
     prefixes, suffixes,
-    equivalence: { ...span, query_sha256: sha256(pair), basis }
+    equivalence: { ...span, query_sha256: sha256(pair), ...rows }
   } };
 }
 
