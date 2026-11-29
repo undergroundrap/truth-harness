@@ -81,11 +81,11 @@ function render() {
 
   lines.push("", "## Public problem IDs", "",
     "The source collections own the problem statements, scope and provenance. Agent verdicts refer to the published runs.");
-  const counted = new Set();
+  const counted = new Map();
+  const openProbes = new Set();
   const continuations = [];
-  let catalogCount = 0;
   for (const group of problem_collections) {
-    const { id, title, source, entries, cases, replay, tally_catalog } = group;
+    const { id, title, source, entries, cases, replay, tally_catalog, external_benchmarks, open_problem_ids = [] } = group;
     if (!/^[a-z0-9-]+$/u.test(id) || collectionIds.has(id)) throw new Error(`Invalid or duplicate collection ID ${id}`);
     if (tally_catalog && (cases || entries !== "problems")) throw new Error(`Expected a benchmark catalog for ${id}`);
     collectionIds.add(id);
@@ -93,6 +93,10 @@ function render() {
     if (!Array.isArray(problems) || !problems.length) throw new Error(`Missing entries for ${id}`);
     const ids = new Set(problems.map(problem => problem.id));
     if (ids.size !== problems.length || ids.has(undefined)) throw new Error(`Missing or duplicate problem ID in ${id}`);
+    const openIds = new Set(open_problem_ids);
+    if (openIds.size !== open_problem_ids.length || [...openIds].some(key => !ids.has(key))) {
+      throw new Error(`Open problem IDs do not match the source collection ${id}`);
+    }
     if (cases && (Object.keys(cases).length !== ids.size || Object.keys(cases).some(key => !ids.has(key)))) {
       throw new Error(`Case map does not match the frozen entries for ${id}`);
     }
@@ -100,6 +104,8 @@ function render() {
       "| Problem key | Type | Recorded outcome | Tally |", "| --- | --- | --- | --- |");
     for (const problem of problems) {
       const key = `${id}/${problem.id}`;
+      const publiclyOpen = openIds.has(problem.id);
+      if (publiclyOpen) openProbes.add(key);
       const current = cases ? cases[problem.id] : { family: problem.domain, outcome: problem.status };
       if (!current.family || !current.outcome || (cases && !familyIds.has(current.family))) {
         throw new Error(`No type or outcome for ${key}`);
@@ -110,14 +116,13 @@ function render() {
         if (!problem.suiteTaskIds?.length || problem.suiteTaskIds.some(task => !tasks.some(entry => entry.id === task))) {
           throw new Error(`Missing replay tasks for ${key}`);
         }
-        counted.add(key);
-        catalogCount++;
+        counted.set(key, "public-math");
         tally = link(problem.suitePath, "Counted");
       }
       if (current.tally) {
         if (current.continuation_of) throw new Error(`A continuation cannot earn a second tally for ${key}`);
         const evidence = checkedTallySource(current.tally, replay, key);
-        counted.add(key);
+        counted.set(key, publiclyOpen ? "open-research" : external_benchmarks ? "external-benchmark" : "in-house");
         tally = link(evidence, "Counted");
       }
       if (current.continuation_of) {
@@ -130,14 +135,18 @@ function render() {
   for (const [key, target] of continuations) {
     if (!counted.has(target)) throw new Error(`Continuation ${key} must point to a counted problem`);
   }
+  const total = category => [...counted.values()].filter(value => value === category).length;
   const tally = [
     "## Solved-problem tally", "",
     `**Ocean Bennett / Truth Harness · ${counted.size} distinct published problem${counted.size === 1 ? "" : "s"} solved**`, "",
     "The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.",
     "Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.", "",
     "| Source | Count |", "| --- | ---: |",
-    `| Public math probes | ${catalogCount} |`,
-    `| Published synthetic experiment cases | ${counted.size - catalogCount} |`, "",
+    `| In-house synthetic experiment cases | ${total("in-house")} |`,
+    `| Known public math probes | ${total("public-math")} |`,
+    `| Externally published benchmark instances | ${total("external-benchmark")} |`,
+    `| Publicly open research problems with a checked resolution | ${total("open-research")} |`, "",
+    `The research watchlist tracks ${openProbes.size} problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.`, "",
     "The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.", "",
   ];
   return `${[...header,...tally,...lines].join("\n")}\n`;

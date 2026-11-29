@@ -1,0 +1,4 @@
+{
+  "wrong_witness": { "stage": "export", "exit": 1, "receipt_produced": false },
+  "no_cheaper_flow": { "z3": "unsat", "cvc5": "unsat" }
+}

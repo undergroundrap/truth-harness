@@ -55,8 +55,16 @@
       "problem_type": "Shared-capacity routing and capacity changes",
       "kinds": ["exact-replay", "agent-trial"],
       "scope": "Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes.",
-      "evidence": ["docs/CAPACITATED_ROUTING_CERTIFICATES.md", "evidence/capacitated-routing/lineage.json", "evidence/capacitated-routing/resume-scored.json"],
+      "evidence": ["docs/CAPACITATED_ROUTING_CERTIFICATES.md", "evidence/capacitated-routing/lineage.json", "evidence/capacitated-routing/resume-scored.json", "evidence/published-flow-transfer/README.md"],
       "gap": "Typed admission of an accepted routing receipt into the general claim ledger."
+    },
+    {
+      "id": "cs.flow.cyclic-min-cost",
+      "problem_type": "Integral minimum-cost flow on a cyclic graph",
+      "kinds": ["kernel-replay", "engine-replay", "gap"],
+      "scope": "Both kernels check an attaining flow and the universal integer lower bound on a published signed-cost cyclic network.",
+      "evidence": ["evidence/published-flow-transfer/README.md"],
+      "gap": "Reusable admission for cyclic min-cost flow certificates at broader instance sizes."
     },
     {
       "id": "cs.routing.fixed-pairs",
@@ -308,7 +316,55 @@
       "id": "millennium",
       "title": "Millennium stress cases",
       "source": "packages/benchmarks/catalog/millennium-stress-test-catalog.json",
-      "entries": "problems"
+      "entries": "problems",
+      "open_problem_ids": [
+        "millennium-riemann-hypothesis",
+        "millennium-p-vs-np",
+        "millennium-navier-stokes",
+        "millennium-birch-swinnerton-dyer",
+        "millennium-hodge-conjecture",
+        "millennium-yang-mills-mass-gap"
+      ]
+    },
+    {
+      "id": "published-flow-transfer",
+      "title": "Externally published min-cost flow examples",
+      "source": "evidence/published-flow-transfer/freeze.json",
+      "entries": "cases",
+      "replay": "evidence/published-flow-transfer/scored.json",
+      "external_benchmarks": true,
+      "cases": {
+        "aizu-grl-6-b-sample": {
+          "family": "cs.routing.capacitated-flow",
+          "outcome": "The unit-terminal DAG encoding and both kernels certify the published minimum cost of six. The feasible cost-seven flow fails both submission paths",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "aizu-grl-6-b-sample",
+              "/cases/0/dag_replay/objective": "6",
+              "/cases/0/dag_replay/lower_bound": "6",
+              "/cases/0/kernel/status": "accepted",
+              "/cases/0/suboptimal_flow/status": "rejected",
+              "/cases/0/wrong_witness/receipt_produced": false
+            }
+          }
+        },
+        "pdnet-test-min": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "The DAG checker refuses the published cyclic instance. Both kernels verify the signed optimum of minus thirty-two on the source graph",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/1/id": "pdnet-test-min",
+              "/cases/1/objective": "-32",
+              "/cases/1/kernel/status": "accepted",
+              "/cases/1/plan_error": "routing_graph_is_cyclic",
+              "/cases/1/no_cheaper_flow/z3": "unsat",
+              "/cases/1/no_cheaper_flow/cvc5": "unsat"
+            }
+          }
+        }
+      }
     },
     {
       "id": "assignment-transfer",

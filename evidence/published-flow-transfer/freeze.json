@@ -1,0 +1,23 @@
+{
+  "frozen_on": "2026-11-29",
+  "case_selection": "Two published integral minimum-cost flow examples. Preserve all original vertices, arcs, bounds, balances and costs. Apply only the explicitly declared transformations for existing tools.",
+  "score": ["source input preserved", "checker assumptions matched", "answer replayed offline", "incorrect candidate rejected"],
+  "cases": [
+    {
+      "id": "aizu-grl-6-b-sample",
+      "source": "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_6_B&lang=en",
+      "vertex_count": 4,
+      "balances": [2, 0, 0, -2],
+      "arcs": [[0, 1, 0, 2, 1], [0, 2, 0, 1, 2], [1, 2, 0, 1, 1], [1, 3, 0, 1, 3], [2, 3, 0, 2, 1]],
+      "expected": {"route": "unit-terminal DAG flow", "objective": "6", "suboptimal_flow": [2, 0, 1, 1, 1], "suboptimal_objective": "7", "suboptimal_replay": "rejected"}
+    },
+    {
+      "id": "pdnet-test-min",
+      "source": "https://mauricio.resende.info/doc/pdnetsubr.pdf#page=14",
+      "vertex_count": 4,
+      "balances": [2, -2, -4, 4],
+      "arcs": [[0, 1, 0, 10, 3], [1, 3, 0, 10, -7], [3, 2, 0, 10, 1], [2, 0, 0, 10, -4], [1, 2, 0, 10, 2]],
+      "expected": {"dag_route": "inapplicable", "dag_rejection": "routing_graph_is_cyclic", "fallback": "checked integral linear optimum", "objective": "not frozen", "strictly_better": "rejected"}
+    }
+  ]
+}
