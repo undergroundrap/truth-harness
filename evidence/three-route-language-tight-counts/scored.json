@@ -1,0 +1,229 @@
+{
+  "status": "replayed",
+  "suite_sha256": "f904e23d1fd7f15328befbcb75c319f8128a7f0f67d2ae881ee4605bff91d588",
+  "cases": [
+    {
+      "id": "five-block-carried-gate",
+      "vertices": 65,
+      "optimum": "-22",
+      "transition_histories": "64",
+      "independent_physical_route_count": "64",
+      "direct_certificate_sha256": "0667383804ca888b414b3b053333f0db02e26dc5ef3fbe2260ff908c8375824c",
+      "counted": {
+        "theorem": "three_wire_graph_transition_count",
+        "work": {
+          "path_nodes": 355,
+          "local_tuple_products": 369,
+          "distinct_profiles": 15,
+          "checked_successors": 1212
+        },
+        "state_counts": [
+          1,
+          6,
+          15,
+          9,
+          9,
+          1
+        ],
+        "count": "64",
+        "challenge_sha256": "595dfdd70c24976fe8e83f2ec2539864fc89aab4571877a843383aebeefce2f5",
+        "solution_sha256": "3b48a05adc1cad7da29b1a5c0307dfabb912226c949ccf252bde51523ad13741"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_graph_transition_count",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "595dfdd70c24976fe8e83f2ec2539864fc89aab4571877a843383aebeefce2f5",
+        "submitted_source_sha256": "3b48a05adc1cad7da29b1a5c0307dfabb912226c949ccf252bde51523ad13741",
+        "challenge_export_sha256": "615a4532910a08e6e4b14ac9f032b5bf492db2fadcb58455d68635a8002f697a",
+        "solution_export_sha256": "cf1d7632388a8668de319d28613e0a918910ac755315194a6ec92546c855804c",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "canonical_optimum_proof_sha256": "8cc27cecb1439a83d3c307a0056d5f75d37a4239dc053451c93503e8b39753d1",
+      "source_bytes": [
+        107773,
+        150637
+      ],
+      "export_bytes": 10055717
+    },
+    {
+      "id": "nine-block-carried-gate",
+      "vertices": 117,
+      "optimum": "-31",
+      "transition_histories": "512",
+      "independent_physical_route_count": "512",
+      "direct_certificate_sha256": "f12a053a509c4717721b6345de06e3c12b8ed8cbe62ef83bbb84d433b437a3e4",
+      "counted": {
+        "theorem": "three_wire_graph_transition_count",
+        "work": {
+          "path_nodes": 651,
+          "local_tuple_products": 693,
+          "distinct_profiles": 27,
+          "checked_successors": 2694
+        },
+        "state_counts": [
+          1,
+          6,
+          9,
+          9,
+          9,
+          15,
+          9,
+          9,
+          9,
+          1
+        ],
+        "count": "512",
+        "challenge_sha256": "9a28b995280ccbbc9a4c890c83260977e9ff4ada9efcb4a5fccff05b4cd36550",
+        "solution_sha256": "2a55523dc81118cb7f0f94869e08d8f3f5c068d5a0637538add77aa75ceacf0a"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_graph_transition_count",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "9a28b995280ccbbc9a4c890c83260977e9ff4ada9efcb4a5fccff05b4cd36550",
+        "submitted_source_sha256": "2a55523dc81118cb7f0f94869e08d8f3f5c068d5a0637538add77aa75ceacf0a",
+        "challenge_export_sha256": "e99ecbf8aa7c97d1c669ad810c94fd2da873ffa2e3a06498c0b4093270918b85",
+        "solution_export_sha256": "f75d511824a360f0599e9a777262101e4b46f6ad86b7e815a9d2d6b10c7b55f4",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "canonical_optimum_proof_sha256": "a27080e2ab85fef7842aa58045355f31dc74e609923b196c0cfab972485607dd",
+      "source_bytes": [
+        111755,
+        207308
+      ],
+      "export_bytes": 10357984
+    }
+  ],
+  "identities": [
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_threshold_split_unique",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "e59c9ad5d7636eae23fcc623781bc74a6f3eedb8b2145486f2eef4946455b950",
+      "submitted_source_sha256": "3b849daf6c6558d80a79d3aa5a6b43fe8ce4d24dc56649464475603288739623",
+      "challenge_export_sha256": "61b29154f20e3a9e85bcd7e646ae4725138872b4a837b3ab9e455869f8ab7fab",
+      "solution_export_sha256": "cd6a340b1b3c05312ed307e45d2ce7418caadc93e25aed598e723943e19ee83e",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_canonical_route_values_unique",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "ffd21c868bf113d29dff8425e9c4d040e431f7946e496adabaff6dc983ee6353",
+      "submitted_source_sha256": "3b849daf6c6558d80a79d3aa5a6b43fe8ce4d24dc56649464475603288739623",
+      "challenge_export_sha256": "ae11d34e9792ba0a81a5b9d8d64ae1f71a252fb3054a8921a098e763cc811434",
+      "solution_export_sha256": "2cf45f675ac7c7cf69b7fab6f362ed02da38af18605ca1587fb9636e5ee4475a",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_all_states_accept_equivalent",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "1ee3a9e0d25695061c6536755e2d880ff40c2a24002ab29b31755620e47b1b4a",
+      "submitted_source_sha256": "3b849daf6c6558d80a79d3aa5a6b43fe8ce4d24dc56649464475603288739623",
+      "challenge_export_sha256": "0510b8ae9b1538c7191f00e070c1cd3bad6162c500f4dd3c3f3637f1d7cfdeb2",
+      "solution_export_sha256": "980ce843819a40f19408ef6927c02f8069d07160968188207a2669a7b8831af3",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_concatenate_across_cut",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "64451698d679cc985b7ac2500f7a1e07c5428cdaa326619fbaf79354df5504df",
+      "submitted_source_sha256": "3b849daf6c6558d80a79d3aa5a6b43fe8ce4d24dc56649464475603288739623",
+      "challenge_export_sha256": "786ea8e728184e67e5974568f7e5bae4d729749049cb3d982674b5979fd24405",
+      "solution_export_sha256": "9371d7047a37f25c6154beb14d7f1d48bf6e5b154b70dc13b94a3e9c0c0e1df9",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  ],
+  "audit": {
+    "graphs": 160,
+    "spanningInputs": 160,
+    "comparisons": 480,
+    "empty_cutoffs": 431,
+    "nonempty": 49
+  },
+  "controls": {
+    "corrupted_count": {
+      "status": "rejected",
+      "stage": "export",
+      "exit": 1,
+      "receipt_produced": false,
+      "challenge_sha256": "595dfdd70c24976fe8e83f2ec2539864fc89aab4571877a843383aebeefce2f5",
+      "solution_sha256": "903ba2c0d772b43df949da9650f9e4cbc49451bfefd22eda2b5a9ff0e2e08304"
+    }
+  }
+}

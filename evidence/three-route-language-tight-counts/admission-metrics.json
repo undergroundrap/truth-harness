@@ -1,0 +1,12 @@
+{
+  "export_bytes": [
+    10055717,
+    10357984
+  ],
+  "corrupted_count": {
+    "status": "rejected",
+    "stage": "export",
+    "exit": 1,
+    "receipt_produced": false
+  }
+}
