@@ -1,0 +1,54 @@
+{
+  "frozenOn": "2026-11-29",
+  "prior": "evidence/sorting-network/ranked-suffixes/frozen.json",
+  "scopes": [
+    {
+      "key": "sorting-network/published-5-size-9-lower-bound",
+      "wires": 5,
+      "prefixComparators": 0,
+      "slots": 8,
+      "tests": "all"
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-44",
+      "wires": 14,
+      "prefixComparators": 44,
+      "slots": 6,
+      "tests": "short-2"
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-42",
+      "wires": 14,
+      "prefixComparators": 42,
+      "slots": 8,
+      "tests": "short-3"
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-40",
+      "wires": 14,
+      "prefixComparators": 40,
+      "slots": 10,
+      "tests": "suffix-4-cold"
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-38",
+      "wires": 14,
+      "prefixComparators": 38,
+      "slots": 12,
+      "tests": "suffix-5-cold"
+    }
+  ],
+  "compare": [
+    "ordered sample tuple",
+    "sorted unique set of output words"
+  ],
+  "policy": "Use the same comparator list order, input words, fixed prefixes and finite work budget. Keep shortest representatives for each state; stop on a sorted sample state, exhaustion, or cap. Do not classify a sample-sorting tail as a full network unless all inputs independently pass.",
+  "limits": {
+    "transitions": 5000000,
+    "statesPerRound": 200000,
+    "seconds": 120,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

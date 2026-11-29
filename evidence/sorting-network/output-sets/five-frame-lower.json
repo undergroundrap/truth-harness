@@ -1,0 +1,201 @@
+{
+  "key": "sorting-network/published-5-size-9-lower-bound",
+  "wires": 5,
+  "prefix": [],
+  "slots": 8,
+  "tests": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    10,
+    7,
+    11,
+    8,
+    13,
+    15,
+    17,
+    12,
+    14,
+    25,
+    4,
+    20,
+    19,
+    18,
+    9,
+    21,
+    29,
+    27,
+    23,
+    26,
+    22
+  ],
+  "rounds": [
+    {
+      "vars": 207,
+      "clauses": 360,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 207,
+      "clauses": 929,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 212,
+      "clauses": 1498,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 302,
+      "clauses": 2067,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 392,
+      "clauses": 2636,
+      "solverStatus": 10,
+      "counterexample": 6
+    },
+    {
+      "vars": 482,
+      "clauses": 3205,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 572,
+      "clauses": 3774,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 662,
+      "clauses": 4343,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 752,
+      "clauses": 4912,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 842,
+      "clauses": 5481,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 932,
+      "clauses": 6050,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 1022,
+      "clauses": 6619,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 1112,
+      "clauses": 7188,
+      "solverStatus": 10,
+      "counterexample": 12
+    },
+    {
+      "vars": 1202,
+      "clauses": 7757,
+      "solverStatus": 10,
+      "counterexample": 14
+    },
+    {
+      "vars": 1292,
+      "clauses": 8326,
+      "solverStatus": 10,
+      "counterexample": 25
+    },
+    {
+      "vars": 1382,
+      "clauses": 8895,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 1472,
+      "clauses": 9464,
+      "solverStatus": 10,
+      "counterexample": 20
+    },
+    {
+      "vars": 1562,
+      "clauses": 10033,
+      "solverStatus": 10,
+      "counterexample": 19
+    },
+    {
+      "vars": 1652,
+      "clauses": 10602,
+      "solverStatus": 10,
+      "counterexample": 18
+    },
+    {
+      "vars": 1742,
+      "clauses": 11171,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 1832,
+      "clauses": 11740,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 1922,
+      "clauses": 12309,
+      "solverStatus": 10,
+      "counterexample": 29
+    },
+    {
+      "vars": 2012,
+      "clauses": 12878,
+      "solverStatus": 10,
+      "counterexample": 27
+    },
+    {
+      "vars": 2102,
+      "clauses": 13447,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 2192,
+      "clauses": 14016,
+      "solverStatus": 10,
+      "counterexample": 26
+    },
+    {
+      "vars": 2282,
+      "clauses": 14585,
+      "solverStatus": 10,
+      "counterexample": 22
+    },
+    {
+      "vars": 2372,
+      "clauses": 15154,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 43559352,
+  "cgroupPeakBytes": 38871040,
+  "processMillis": 14750
+}

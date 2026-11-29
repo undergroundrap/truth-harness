@@ -1,0 +1,44 @@
+{
+  "fiveLower": {
+    "status": "accepted",
+    "sourceBytes": 122563,
+    "compilePeakBytes": 316051456,
+    "compileMillis": 20104,
+    "admissionMillis": 57245,
+    "exportBytes": 8060532,
+    "replayMillis": 34798
+  },
+  "fiveUpper": {
+    "status": "accepted",
+    "compilePeakBytes": 93458432,
+    "compileMillis": 1485,
+    "admissionMillis": 10794,
+    "exportBytes": 7431270,
+    "replayMillis": 7754
+  },
+  "raisedFive": {
+    "status": "rejected",
+    "failure": "kernel-reduction",
+    "packetProduced": false,
+    "check": "checkNodes sortModel index rootHHHHHH = true"
+  },
+  "prefix42": {
+    "status": "compile-timeout",
+    "seconds": 60,
+    "exit": 124,
+    "sourceBytes": 410669,
+    "compilePeakBytes": 514625536,
+    "processMillis": 60443
+  },
+  "rawLogParserLimitBytes": 4194304,
+  "rawArtifactSha256": {
+    "normalized": {
+      "dimacs": "07ae7b31e784d4693ea65df6b41ff696ff4aa3c902e781355c8105e722806f2f",
+      "lrat": "edd13ac962ee5404cc708acdcd1528fe2881f6b1ec5e41cae0be22a6ea1af255"
+    },
+    "frame": {
+      "dimacs": "e95f08adc71521e22a8a97a3d3054099acf4fe3ad2f0c8f015293e5cf26ad1fd",
+      "lrat": "0d0a5169a12e02f5e29e9b3c4721c1e59d6d4f3d23a5cac122a7aa4b2754dbc5"
+    }
+  }
+}

@@ -21,6 +21,8 @@ The [ranked suffix certificates](ranked-suffixes/README.md) rule out a 50-compar
 
 The [normalized SAT replay](normalized-sat/README.md) proves the pruning rules and checks a raw certificate for the full four-wire lower bound in batches. The previous proof of the same bound used reachable states.
 
+The [output-set certificate](output-sets/README.md) verifies the full five-wire optimum in both kernels. Treating the sampled outputs as a set reduced the five-wire search to 580 states.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

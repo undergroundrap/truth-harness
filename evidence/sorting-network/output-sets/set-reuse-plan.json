@@ -1,0 +1,16 @@
+{
+  "frozenOn": "2026-11-29",
+  "input": "The published 51-comparator construction with the prefix lengths 42, 40, and 38 from ranked-suffixes/frozen.json.",
+  "target": 50,
+  "method": "Use the same cold/reuse starts as before. Every proposal is independently evaluated on all binary words. Deduplicate the image of the sample by the set of output words. Continue adding the first failed word until sample refutation or the frozen 5 million transition budget.",
+  "expectation": "The wider prefixes may remain unresolved. A sampled sorting model is only a proposal.",
+  "limits": {
+    "rounds": 24,
+    "transitions": 5000000,
+    "statesPerRound": 200000,
+    "seconds": 120,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}
