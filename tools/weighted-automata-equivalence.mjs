@@ -66,7 +66,8 @@ const minimumCertificateFields = {
 const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(minimumCertificateVersion), inverse: matrix }),
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion),
-    trace_weights: vector.max(maxStates).optional() })
+    trace_weights: vector.max(maxStates).optional(),
+    transition_trace: z.strictObject({ word: z.array(symbolSchema).min(1).max(maxStates), inverse: matrix }).optional() })
 ]);
 
 const zero = Rational.integer(0);
@@ -419,8 +420,10 @@ function unitRow(width, position) {
   return Array.from({ length: width }, (_, index) => index === position ? one : zero);
 }
 
-function hankelRows(problem, { prefixes, suffixes }, ops) {
+function hankelRows(problem, { prefixes, suffixes }, ops, middle = []) {
   const { alphabet, model } = problem;
+  const shift = middle.map(symbol => alphabet.indexOf(symbol));
+  if (shift.includes(-1)) return { failure: { condition: "unknown_shift_symbol" } };
   const prefixIndices = prefixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
   const suffixIndices = suffixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
   if ([...prefixIndices, ...suffixIndices].some(word => word.includes(-1))) {
@@ -431,12 +434,26 @@ function hankelRows(problem, { prefixes, suffixes }, ops) {
   return {
     *rows() {
       for (const word of prefixIndices) {
-        const forward = word.reduce((row, symbol) =>
+        const forward = [...word, ...shift].reduce((row, symbol) =>
           rowProduct(row, model.transitions[symbol], model.size, ops), model.initial);
         yield backward.map(column => dot(forward, column, ops));
       }
     }
   };
+}
+
+function verifyHankelInverse(problem, certificate, inverse, ops) {
+  const block = hankelRows(problem, certificate, ops);
+  if (block.failure) return block;
+  const rank = inverse.length;
+  let index = 0;
+  for (const values of block.rows()) {
+    if (!equalRows(rowProduct(values, inverse, rank, ops), unitRow(rank, index))) {
+      return { failure: { condition: "hankel_inverse", row: index } };
+    }
+    index++;
+  }
+  return {};
 }
 
 function checkMinor(problem, certificate, ops) {
@@ -446,18 +463,34 @@ function checkMinor(problem, certificate, ops) {
       inverse.some(row => row.length !== rank) || minimized.initial.length !== Math.max(1, rank)) {
     return { failure: { condition: "minor_dimensions" } };
   }
-  const block = hankelRows(problem, certificate, ops);
-  if (block.failure) return block;
-  const decoding = inverse.map(decodeVector);
-  let index = 0;
-  for (const values of block.rows()) {
-    if (!equalRows(rowProduct(values, decoding, rank, ops), unitRow(rank, index))) {
-      return { failure: { condition: "hankel_inverse", row: index } };
-    }
-    index++;
-  }
+  const checked = verifyHankelInverse(problem, certificate, inverse.map(decodeVector), ops);
+  if (checked.failure) return checked;
   return { conclusion: "minimal_equivalent_model",
     minimum_states: minimized.initial.length, hankel_minor_order: rank };
+}
+
+function shiftedTraceBound(problem, certificate, upperBound, ops) {
+  const rank = certificate.prefixes.length;
+  const { word, inverse } = certificate.transition_trace;
+  if (rank >= upperBound || rank > problem.model.size || inverse.length !== rank ||
+      inverse.some(row => row.length !== rank)) return { failure: { condition: "obstruction_dimensions" } };
+
+  const decoding = inverse.map(decodeVector);
+  const checked = verifyHankelInverse(problem, certificate, decoding, ops);
+  if (checked.failure) return checked;
+  const shifted = hankelRows(problem, certificate, ops, word);
+  if (shifted.failure) return shifted;
+  let trace = zero;
+  let index = 0;
+  for (const row of shifted.rows()) {
+    trace = ops.add(trace, dot(row, decoding.map(inverseRow => inverseRow[index]), ops));
+    index++;
+  }
+  if (trace.numerator >= 0n) {
+    return { failure: { condition: "shifted_trace_nonnegative", trace: trace.toString() } };
+  }
+  return nonnegativeBounds({ lower_bound: rank + 1, upper_bound: upperBound,
+    bound_method: "shifted-transition-trace", signed_lower_bound: rank, transition_trace: trace.toString() });
 }
 
 function traceLowerBound(values, rawWeights, upperBound, ops) {
@@ -490,9 +523,10 @@ function nonnegativeBounds(bounds) {
 }
 
 function checkNonnegativeBound(problem, certificate, ops) {
-  const { prefixes, suffixes, minimized, trace_weights } = certificate;
+  const { prefixes, suffixes, minimized, trace_weights, transition_trace } = certificate;
   const count = prefixes.length;
   const upper_bound = minimized.initial.length;
+  if (trace_weights && transition_trace) return { failure: { condition: "conflicting_nonnegative_bounds" } };
   if (!count || suffixes.length !== count || (!trace_weights && count > upper_bound)) {
     return { failure: { condition: "nonnegative_bound_dimensions" } };
   }
@@ -501,6 +535,7 @@ function checkNonnegativeBound(problem, certificate, ops) {
   if ([...model.initial, ...model.transitions.flat(2), ...model.final].some(value => value.numerator < 0n)) {
     return { failure: { condition: "negative_realization" } };
   }
+  if (transition_trace) return shiftedTraceBound(problem, certificate, upper_bound, ops);
   const block = hankelRows(problem, certificate, ops);
   if (block.failure) return block;
   const values = [...block.rows()];
@@ -660,7 +695,7 @@ export function findWeightedAutomataMinimum(queryRaw) {
 
 export function findWeightedAutomataTraceWeights(queryRaw, certificateRaw) {
   const basis = readPacket(certificateRaw, minimumCertificateSchema);
-  if (basis?.schema_version !== nonnegativeCertificateVersion) {
+  if (basis?.schema_version !== nonnegativeCertificateVersion || basis.transition_trace) {
     return report({ status: "invalid", error: "expected_nonnegative_bound_certificate" });
   }
   const count = basis.prefixes.length;

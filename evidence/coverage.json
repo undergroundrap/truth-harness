@@ -130,9 +130,10 @@
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
         "evidence/weighted-automata-nonnegative/README.md",
         "evidence/weighted-automata-trace/README.md",
-        "evidence/weighted-automata-trace-discovery/README.md"
+        "evidence/weighted-automata-trace-discovery/README.md",
+        "evidence/weighted-automata-shift/README.md"
       ],
-      "gap": "Selection of observation words, cases where all checked lower bounds remain loose, and typed binding to serialized inputs."
+      "gap": "Selection of observation words, stronger trace bounds for realizations with extra states, and typed binding of serialized state-minimality claims."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -694,6 +695,37 @@
           "family": "cs.automata.rational-weighted-least-cost",
           "outcome": "A one-entry rational edit exposes a free distinguishing word and the original theorem fails comparison at the changed bytes",
           "continuation_of": "weighted-automata-wire/free-cancellation-canonical"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-shift",
+      "title": "Shifted traces for nonnegative automata",
+      "source": "evidence/weighted-automata-shift/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-shift/scored.json",
+      "cases": {
+        "four-phase-large-leakage": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A negative trace closes the previous four-phase leakage interval at four states"
+        },
+        "six-phase-large-leakage": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A negative trace strengthens the lower bound to five. The exact nonnegative minimum remains in [5, 6]"
+        },
+        "two-reflections-compose": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "Two single-symbol traces are positive. The product has trace −1 and forces a fourth nonnegative state",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/2/id": "two-reflections-compose",
+              "/cases/2/shifted/transition_trace": "-1",
+              "/cases/2/shifted/minimum_nonnegative_states": 4,
+              "/cases/2/oracle/trace": "-1",
+              "/cases/2/oracle/state_count": 3
+            }
+          }
         }
       }
     },

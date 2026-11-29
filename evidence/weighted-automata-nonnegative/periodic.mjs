@@ -20,7 +20,8 @@ function cycle(half, low) {
 const negated = value => value === "0" ? value : value.startsWith("-") ? value.slice(1) : "-" + value;
 const letters = (symbol, length) => Array(length).fill(symbol);
 
-export function prepareNonnegativeRealization(alphabet, upper, prefixes, suffixes) {
+export function prepareNonnegativeRealization(alphabet, { initial, transitions, final }, prefixes, suffixes) {
+  const upper = { initial, transitions, final };
   const unrestricted = findWeightedAutomataMinimum(JSON.stringify({ schema_version: minimumVersion, alphabet, model: upper }));
   assert.equal(unrestricted.status, "accepted");
   const compact = unrestricted.certificate.minimized;

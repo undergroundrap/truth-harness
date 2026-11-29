@@ -355,3 +355,18 @@ $wireArgs.Packet = Join-Path $work 'weighted-wire-transplant'
 Require-Rejection 'changed canonical automata bytes' 'Proof stage failed (compare,' {
   & $runner @wireArgs -Solution (Join-Path $wire 'Solution.lean')
 }
+
+$shift = Join-Path $root 'evidence/weighted-automata-shift'
+$shiftChallenge = Fixture 'weighted-shift-challenge' (
+  [IO.File]::ReadAllText($traceChallenge) + [IO.File]::ReadAllText((Join-Path $shift 'Challenge.lean.inc')))
+$shiftSolution = Fixture 'weighted-shift-solution' (
+  [IO.File]::ReadAllText($traceSolution) + [IO.File]::ReadAllText((Join-Path $shift 'Solution.lean.inc')))
+$weightedArgs.Challenge = $shiftChallenge
+$weightedArgs.Theorem = 'rational_automata_shifted_trace_nonnegative'
+$weightedArgs.Packet = Join-Path $work 'weighted-shifted-trace'
+$shiftChecked = & $runner @weightedArgs -Solution $shiftSolution
+$shiftReplayed = & $runner @weightedArgs -Replay
+if (($shiftChecked | ConvertFrom-Json).trust -cne 'proved' -or $shiftChecked -cne $shiftReplayed) {
+  throw 'The shifted trace theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS shifted transition trace and identical offline replay'

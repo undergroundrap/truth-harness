@@ -84,3 +84,9 @@ node tools/weighted-automata-kernel-input.mjs canonical-query.json canonical-cer
 ```
 
 A `prepared` result supplies `challenge_source` and `solution_source` plus their digests. Write those strings exactly, run the Lean proof admission command, and replay the resulting packet. The concrete route supports the canonical cost format and the pinned proof budgets. Other serialization formats and concrete all-word span and state-minimality bindings remain separate proof targets. [Sample bytes, proof sources, and replay](../evidence/weighted-automata-wire/README.md)
+
+### Shifted transition trace
+
+A nonnegative packet can instead carry `transition_trace` with a nonempty `word` and an `inverse` for the ordinary selected Hankel minor H. Replay verifies the inverse, evaluates the shifted matrix H(w), and computes the trace of H(w) times the inverse. A negative value rules out any nonnegative realization of that minor's order r. The ordinary rank lower bound rules out smaller models, giving lower bound r + 1.
+
+At dimension r the factorizations are H = P Q and H(w) = P A(w) Q. The square matrices form an invertible product. Cyclicity of trace then identifies the checked number with the trace of A(w). Each factor of A(w) is nonnegative in an admissible model, so its diagonal entries have nonnegative sum. Contexts with extra states can retain an interval. The periodic controls are related to published spectral obstructions for positive realizations. [Benvenuti and Farina, Section VI](https://sites.math.rutgers.edu/~sussmann/papers/res-farina-tutorial-positive-realization.pdf#page=9) · [Shifted trace experiments](../evidence/weighted-automata-shift/README.md)
