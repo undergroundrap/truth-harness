@@ -1,0 +1,9 @@
+{
+  "frozen_on": "2026-11-29",
+  "problem_sha256": "9e699da364373473870f17f663046091d34033a62fd72a28d301460873ad09c9",
+  "certificate_sha256": "e6505980e448ffdc21cd02c0bd07696c46f4b695b51f4847cfd0afac1523187b",
+  "expected_rows": [0, 1, 2],
+  "expected_neighbors": [0, 1],
+  "expected_flow_cut": [0, 1, 2, 5, 6],
+  "expected_deficiency": 1
+}

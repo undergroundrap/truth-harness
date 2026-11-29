@@ -1,0 +1,35 @@
+{
+  "frozen_on": "2026-11-29",
+  "measure": "Check infeasibility on the original signed input from one submitted subset. Use only the reused flow lower-bound theorem. Reject a nonviolating cut and an edited graph with an explicit feasible witness.",
+  "cases": [
+    {
+      "id": "example_01",
+      "source": "https://github.com/yosupo06/library-checker-problems/blob/f9cf383b473eb8c74836b89594ad9ea52d67b7de/graph/min_cost_b_flow/gen/example_01.in",
+      "sha256": "25251ccf38b633dc15cb278a47c2d95605cc01d34b3eb1f8ded524a28c3b6bc0",
+      "cut": [1],
+      "direction": "upper",
+      "expected_gap": "1"
+    },
+    {
+      "id": "example_02",
+      "source": "https://github.com/yosupo06/library-checker-problems/blob/f9cf383b473eb8c74836b89594ad9ea52d67b7de/graph/min_cost_b_flow/gen/example_02.in",
+      "sha256": "162c42d5ba424edab60a0b005fb06dd271028c5d8439ae3ab99d679b4128da4b",
+      "cut": [0, 1],
+      "direction": "upper",
+      "expected_gap": "1"
+    },
+    {
+      "id": "signed-lower-cut",
+      "source": "Truth Harness in-house signed cut control",
+      "sha256": "fc102c17f463ef4b807563c617e08254dba7dc1f3d97b83751c85966905b55de",
+      "cut": [0, 1],
+      "direction": "upper",
+      "expected_gap": "1",
+      "alternate_cut": [2, 3],
+      "alternate_direction": "lower",
+      "bad_cut": [0],
+      "feasible_edit": {"arc_index": 2, "upper": "3", "flow": ["2", "0", "3", "1", "2", "0"]},
+      "expected_singleton_violations": 0
+    }
+  ]
+}
