@@ -35,7 +35,7 @@ const report = fields => ({
   ...fields
 });
 
-function read(raw, schema) {
+export function readLayeredRoutingInput(raw, schema) {
   if (typeof raw !== "string" || Buffer.byteLength(raw, "utf8") > maxBytes) return;
   try {
     const parsed = schema.safeParse(parseUniqueJson(raw, { naturalNumbersOnly: true }));
@@ -70,15 +70,15 @@ function advance(frontier, outgoing) {
   return next;
 }
 
-export function checkLayeredRoutingCertificate(queryRaw, certificateRaw) {
-  const query = read(queryRaw, querySchema);
-  if (!query) return report({ status: "invalid", error: "invalid_query_shape" });
+export function parseLayeredRoutingQuery(queryRaw) {
+  const query = readLayeredRoutingInput(queryRaw, querySchema);
+  if (!query) return { error: "invalid_query_shape" };
   const { widths, sources, targets, transitions } = query;
   const validTerminals = (vertices, width) =>
     vertices.every(vertex => vertex < width) && new Set(vertices).size === vertices.length;
   if (sources.length !== targets.length || transitions.length !== widths.length - 1
     || !validTerminals(sources, widths[0]) || !validTerminals(targets, widths.at(-1))) {
-    return report({ status: "invalid", error: "invalid_layer_dimensions" });
+    return { error: "invalid_layer_dimensions" };
   }
 
   const outgoing = [];
@@ -88,7 +88,7 @@ export function checkLayeredRoutingCertificate(queryRaw, certificateRaw) {
     for (const [from, to, cost] of arcs) {
       const key = stateKey([from, to]);
       if (from >= widths[layer] || to >= widths[layer + 1] || seen.has(key)) {
-        return report({ status: "invalid", error: "invalid_transition", layer, from, to });
+        return { error: "invalid_transition", layer, from, to };
       }
       seen.add(key);
       rows[from].push([to, BigInt(cost)]);
@@ -96,9 +96,16 @@ export function checkLayeredRoutingCertificate(queryRaw, certificateRaw) {
     outgoing.push(rows);
   }
 
-  const certificate = read(certificateRaw, certificateSchema);
+  return { query, outgoing, query_sha256: digest(queryRaw) };
+}
+
+export function checkLayeredRoutingCertificate(queryRaw, certificateRaw) {
+  const parsed = parseLayeredRoutingQuery(queryRaw);
+  if (parsed.error) return report({ status: "invalid", ...parsed });
+  const { query: { widths, sources, targets }, outgoing, query_sha256 } = parsed;
+  const certificate = readLayeredRoutingInput(certificateRaw, certificateSchema);
   if (!certificate) return report({ status: "invalid", error: "invalid_certificate_shape" });
-  const context = { query_sha256: digest(queryRaw), certificate_sha256: digest(certificateRaw) };
+  const context = { query_sha256, certificate_sha256: digest(certificateRaw) };
   const reject = failure => report({ status: "rejected", ...context, failure });
   if (certificate.query_sha256 !== context.query_sha256) {
     return reject({ condition: "query_digest_mismatch" });

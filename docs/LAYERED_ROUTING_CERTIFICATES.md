@@ -19,3 +19,5 @@ For each supplied frontier, the checker validates every cost and checks that the
 Exit 0 means an accepted replay with `conclusion: "optimal"` or `"infeasible"`. Exit 1 means a rejected certificate. Exit 2 means malformed input or I/O failure. The optimal case reports the exact `objective` and `lower_bound`. The checker records runtime evidence with `proof_checker_backed: false`. It explores simultaneous moves between layer states. The number of states grows with the width and pair count.
 
 [Rotation Lock replay](../evidence/layered-routing-frontiers/README.md)
+
+For equal-width rings with different endpoint orders, [cyclic-order bounds](CYCLIC_ORDER_ROUTING_BOUNDS.md) can certify an optimum or infeasibility without enumerating joint states.
