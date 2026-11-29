@@ -152,6 +152,20 @@
       "gap": "The canonical bridge binds unpriced binary ASTs through proper star. Native reciprocal and priced syntax need typed admission. Both general inverse identities have kernel replay."
     },
     {
+      "id": "cs.graph.labeled-path-equivalence",
+      "problem_type": "Equality and least-price distinction of labeled graph path counts",
+      "kinds": [
+        "exact-replay",
+        "kernel-replay"
+      ],
+      "scope": "Forward DAG input, positive integer parallel multiplicities and additive letter prices. Typed adjacency aggregation and ordered-word reversal compose with the exact automata span.",
+      "evidence": [
+        "evidence/weighted-automata-labeled-dag/README.md",
+        "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md"
+      ],
+      "gap": "The finite edge-to-matrix input encoder and end-to-end graph serialization remain exact replay. Larger graphs share the core state limit."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -886,6 +900,29 @@
               "/cases/0/id": "dimension-tight-distinguishing-length",
               "/cases/0/replay/minimum_cost": "31",
               "/cases/0/oracle/shorter_words_covered": "2147483647"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-labeled-dag",
+      "title": "Labeled DAG profile transfer",
+      "source": "evidence/weighted-automata-labeled-dag/scored.json",
+      "entries": "cases",
+      "cases": {
+        "layered-network-path-profile": {
+          "family": "cs.graph.labeled-path-equivalence",
+          "outcome": "Different DAG layouts have equal path profiles, and reversing reduces the span from 14 to nine rows. Adding one edge yields a cheapest distinction at price ten",
+          "tally": {
+            "source": "evidence/weighted-automata-labeled-dag/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "layered-network-path-profile",
+              "/cases/0/result/replay/conclusion": "equivalent",
+              "/cases/0/reversed/equivalent/replay/basis_rows": 9,
+              "/cases/0/edited/replay/minimum_cost": "10",
+              "/holdout/reversed/equivalent/replay/basis_rows": 9
             }
           }
         }

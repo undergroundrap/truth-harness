@@ -1,0 +1,50 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "layered-network-path-profile",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "letter_costs": [
+    "1",
+    "3"
+  ],
+  "stages": 8,
+  "split_switch_stage": 2,
+  "weights": [
+    "1000000",
+    "1000010",
+    "1000020",
+    "1000030",
+    "1000040",
+    "1000050",
+    "1000060",
+    "1000070"
+  ],
+  "construction": "Each stage of the chain has parallel multiplicities m for a and m+1 for b. In the split network, two branches have the same outgoing aggregate at each stage. The start enters branch 0. At stage index 2, b is the only switch. The two branches join at the end. A routing-only control adds a switch on b at another stage without changing row sums. The negative control adds one parallel edge to the final a transition from branch 1.",
+  "expected": {
+    "chain_states": 9,
+    "split_states": 16,
+    "total_expanded_paths": "256072712496398886326638835521569243924404129249361",
+    "edited_word": [
+      "a",
+      "a",
+      "b",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "minimum_cost": "10",
+    "left_value": "1000281032461987069111352503595452920000000000000",
+    "right_value": "1000282032673004759860069204778873676000000000000",
+    "routing_only_stage": 5
+  },
+  "controls": {
+    "stale": "query_digest_mismatch",
+    "back_edge": "non_forward_edge",
+    "unknown_letter": "unknown_edge_label",
+    "false_word": "word_does_not_distinguish"
+  }
+}

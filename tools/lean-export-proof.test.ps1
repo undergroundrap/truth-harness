@@ -513,3 +513,23 @@ if (($horizonCheapChecked | ConvertFrom-Json).trust -cne 'proved' -or $horizonCh
   throw 'The cheapest witness horizon failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational lexicographic cheapest witness horizon and identical offline replay'
+
+$labeledGraph = Join-Path $root 'evidence/weighted-automata-labeled-dag'
+foreach ($graphProof in @(
+  @{Name = 'labeled-path'; Theorem = 'rational_labeled_path_automata'; Prefix = ''},
+  @{Name = 'reversed-word'; Theorem = 'rational_automata_reverse_words'; Prefix = 'Reverse'}
+)) {
+  $graphChallenge = Fixture "$($graphProof.Name)-challenge" (
+    [IO.File]::ReadAllText($hankelChallenge) + [IO.File]::ReadAllText((Join-Path $labeledGraph "$($graphProof.Prefix)Challenge.lean.inc")))
+  $graphSolution = Fixture "$($graphProof.Name)-solution" (
+    [IO.File]::ReadAllText($hankelSolution) + [IO.File]::ReadAllText((Join-Path $labeledGraph "$($graphProof.Prefix)Solution.lean.inc")))
+  $weightedArgs.Challenge = $graphChallenge
+  $weightedArgs.Theorem = $graphProof.Theorem
+  $weightedArgs.Packet = Join-Path $work $graphProof.Name
+  $graphChecked = & $runner @weightedArgs -Solution $graphSolution
+  $graphReplay = & $runner @weightedArgs -Replay
+  if (($graphChecked | ConvertFrom-Json).trust -cne 'proved' -or $graphChecked -cne $graphReplay) {
+    throw "The $($graphProof.Name) theorem failed acceptance or identical replay."
+  }
+  Write-Output "PASS $($graphProof.Name) and identical offline replay"
+}
