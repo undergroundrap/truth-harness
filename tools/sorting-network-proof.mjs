@@ -62,7 +62,7 @@ export function checkSortingNetwork(wires, network) {
   return { sorts: false, witness, output: runWord(witness, network) };
 }
 
-function allActions(wires) {
+export function allActions(wires) {
   const actions = [null];
   for (let i = 0; i < wires; i++) for (let j = i + 1; j < wires; j++) actions.push([i, j]);
   return actions;

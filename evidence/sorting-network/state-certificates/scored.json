@@ -1,0 +1,185 @@
+{
+  "status": "replayed",
+  "suiteSha256": "090ae6ad45c68417316c48a679d2b52840f2dc3ce81d3ae567f736a63bac1c43",
+  "proofs": {
+    "four-lower": {
+      "key": "sorting-network/published-4-size-lower-bound",
+      "wires": 4,
+      "prefixComparators": 0,
+      "maxComparators": 4,
+      "tests": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        9,
+        10
+      ],
+      "solver": {
+        "rounds": 10,
+        "clauses": 2515,
+        "lratBytes": 70222
+      },
+      "statesByLevel": [
+        1,
+        7,
+        34,
+        98,
+        162
+      ],
+      "transitions": 980,
+      "dimacsSha256": "4daca943c514ac1c8620d4d123da1ba033fc3f1579f036e79d9cb50eef6147b4",
+      "lratSha256": "ed2d5b727e124d8e889d2c13333d43e10713790d65cd166bfd1e9abe350ef30b",
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "compact_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "cdfe8d458832845cd0488ef898c342e781cacccb226a5d32deb48a115847f1e9",
+        "submitted_source_sha256": "4ad94a7e9550904b564fdd8ed7d13a253990ea39fc4e07a2511d23e2c179c305",
+        "challenge_export_sha256": "3600ca61d73df050217403cab91510eb49e5fc8e3245e684dc9109f2f19d2c2c",
+        "solution_export_sha256": "d725a2dd5a44c3456cd96255db45b0be01ea4ff1c509058b806d826b58a03303",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "nine-21": {
+      "key": "sorting-network/published-9-prefix-21-at-most-24",
+      "wires": 9,
+      "prefixComparators": 21,
+      "maxComparators": 24,
+      "tests": [
+        5,
+        11,
+        21,
+        55,
+        247
+      ],
+      "solver": {
+        "rounds": 6,
+        "clauses": 11158,
+        "lratBytes": 166377
+      },
+      "statesByLevel": [
+        1,
+        6,
+        17,
+        28
+      ],
+      "transitions": 888,
+      "dimacsSha256": "a9f2e6480e2d363b52220e54a5f2d092d2cdf27b27777442ff4770aab0a948f4",
+      "lratSha256": "030ec356af356ea6c3395cd0cb1de908ff51e85140c266320e1a82bf10d1fa1d",
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "compact_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "8af5e58eef6ebce0e46ab698e7aac1c664dd4cea233d2cc75a7d450daadefedc",
+        "submitted_source_sha256": "5d299fd7ad09a2dc3076c86aa4b7c088fc1940916d634710bf90b10f9bb2116a",
+        "challenge_export_sha256": "fd078aefb40bacd018d8065a14784668caf06242863b50920da784f0add32a53",
+        "solution_export_sha256": "d3133dedba791465f96d98e2d70ff66ac8ad586c8f0691b8b9163fe3fef62301",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "fourteen-47": {
+      "key": "sorting-network/open-14-size-50-prefix-47",
+      "wires": 14,
+      "prefixComparators": 47,
+      "maxComparators": 50,
+      "tests": [
+        23,
+        95,
+        223,
+        319
+      ],
+      "solver": {
+        "rounds": 5,
+        "clauses": 33207,
+        "lratBytes": 1562766
+      },
+      "statesByLevel": [
+        1,
+        6,
+        15,
+        22
+      ],
+      "transitions": 2024,
+      "dimacsSha256": "7f7a3b7aeda9810de4651b23aaada3af90886291c207384f9d159a5de6d5bbb5",
+      "lratSha256": "d5072f301a8bee90baaad605351e359878a12ba6d69197270acbb09587f8c1a9",
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "compact_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "95d8dc18c996b4f6a65df4f3a964cdbb6f3e34881991bfea8aee7763611a78ee",
+        "submitted_source_sha256": "f80c0a6f17d85d93cb3091c354d6a20c4bb9b9b8467868f0c50a639e935c872b",
+        "challenge_export_sha256": "c9183217c4fdd2041881b42669ef7dade6f428940e05fbdf1a3d0092b40c4264",
+        "solution_export_sha256": "64ab0dd6f5b0a9d361a2d3f5d253b04f6acc3e72cb83d60d0fca87ba3ecd0d36",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  },
+  "upper": {
+    "key": "sorting-network/published-4-size-5-control",
+    "network": [
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "sorts": true,
+    "comparators": 5,
+    "binaryInputs": 16
+  }
+}

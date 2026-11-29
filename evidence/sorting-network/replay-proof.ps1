@@ -1,7 +1,8 @@
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
-  [Parameter(Mandatory)][ValidateSet('units', 'nine', 'ten', 'fourteen', 'invalid', 'wrong-formula')][string]$Case,
+  [Parameter(Mandatory)][ValidateSet('units', 'nine', 'ten', 'fourteen', 'invalid', 'wrong-formula',
+    'state-four-lower', 'state-nine-21', 'state-fourteen-47', 'state-omit-state')][string]$Case,
   [Parameter(Mandatory)][string]$Directory,
   [switch]$Replay,
   [string]$Docker = 'docker',
@@ -16,13 +17,19 @@ $dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($
 $packet = Join-Path $dir 'packet'
 $challenge = Join-Path $dir 'Challenge.lean'
 $solution = Join-Path $dir 'Solution.lean'
-$negative = $Case -in 'invalid', 'wrong-formula'
+$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state'
 if ($Replay -and $negative) { throw 'Choose a positive packet to replay.' }
 if (-not $Replay -and (Test-Path -LiteralPath $dir)) { throw 'Choose a new working directory.' }
 $limits = @('--pull=never', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
   '--security-opt', 'no-new-privileges', '--memory', '1g', '--memory-swap', '1g', '--cpus', '2', '--pids-limit', '64')
 
-$raw = & $docker run @limits --entrypoint node $AppImage /workspace/evidence/sorting-network/replay.mjs --sources $Case
+$sourceScript = '/workspace/evidence/sorting-network/replay.mjs'
+$caseArgument = $Case
+if ($Case.StartsWith('state-')) {
+  $sourceScript = '/workspace/evidence/sorting-network/state-certificates/replay.mjs'
+  $caseArgument = $Case.Substring(6)
+}
+$raw = & $docker run @limits --entrypoint node $AppImage $sourceScript --sources $caseArgument
 if ($LASTEXITCODE -ne 0) { throw 'Offline source generation failed.' }
 $sources = $raw | ConvertFrom-Json
 

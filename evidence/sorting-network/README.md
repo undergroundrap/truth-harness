@@ -11,6 +11,8 @@ On November 29, 2026, Truth Harness froze comparator lists, expected outcomes, a
 | 10-wire transfer | With the first 27 comparators fixed, no tail of zero or one comparators sorts. Lean and NanoDa. |
 | 14-wire lower-bound subcase | With the first 49 comparators fixed, no tail of zero or one comparators sorts. Lean and NanoDa. |
 
+The [multi-comparator state certificates](state-certificates/README.md) extend the same SAT proof path to 4, 9, and 14 wires. They include the full four-wire lower bound and a 14-wire prefix with three free comparators.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

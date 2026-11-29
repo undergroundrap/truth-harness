@@ -15,8 +15,8 @@
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
-      "scope": "Check published networks over every binary input, replay the full 9-wire lower bound with an Isabelle-extracted checker, and use Lean and NanoDa for exact SAT encodings and RUP certificates on three fixed prefixes.",
-      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/full-nine/README.md"],
+      "scope": "Check published networks over every binary input, replay the full 9-wire lower bound with an Isabelle-extracted checker, and check the full 4-wire optimum and multi-comparator prefix bounds with Lean, NanoDa, and RUP certificates.",
+      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md"],
       "gap": "Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires."
     },
     {
@@ -331,6 +331,11 @@
       "external_benchmarks": true,
       "open_problem_ids": ["open-14-size-50"],
       "cases": {
+        "published-4-size-5": {
+          "family": "cs.sorting.network-size",
+          "outcome": "The 5-comparator construction sorts all 16 binary inputs. Lean and NanoDa rule out every network with at most four comparators",
+          "tally": { "source": "evidence/sorting-network/state-certificates/scored.json", "checks": { "/status": "replayed", "/upper/sorts": true, "/upper/comparators": 5, "/proofs/four-lower/receipt/status": "accepted", "/proofs/four-lower/prefixComparators": 0, "/proofs/four-lower/maxComparators": 4 } }
+        },
         "published-9-size-25": {
           "family": "cs.sorting.network-size",
           "outcome": "The frozen 25-comparator network sorts all 512 binary inputs by two executable checks",
@@ -357,7 +362,7 @@
         },
         "open-14-size-50": {
           "family": "cs.sorting.network-size",
-          "outcome": "Counterexamples exclude all 229551 scheduled deletion and single-replacement candidates. Both kernels rule out one specific 49-comparator prefix. Global existence remains open"
+          "outcome": "Counterexamples exclude all 229551 scheduled deletion and single-replacement candidates. Both kernels rule out the fixed 47-comparator prefix with three more slots. Global existence remains open"
         }
       }
     },
