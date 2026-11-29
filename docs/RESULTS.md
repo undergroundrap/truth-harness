@@ -2,6 +2,14 @@
 
 Truth Harness publishes formal proof artifacts, exact instance checks, and agent trials. Each result links to its scope and a way to inspect or replay the evidence.
 
+## When a result has several proofs
+
+A stable problem key identifies the original question, input, and assumptions. Each proof has its own statement, dependencies, and replay instructions. Several proofs of the same result share the problem key and earn one tally entry. They can show how two methods agree, reveal which method uses fewer resources, or give another problem a theorem it can reuse. [Coverage and tally](../evidence/COVERAGE.md#solved-problem-tally)
+
+The 1,000-arc flow control has two proofs of the same optimum, **−6,684,940**. The first checks all arcs with sparse balance updates and cached prices and exports **9,287,803 bytes**. The second reuses the 501-arc optimum and proves that the 499 added fixed self-loops preserve conservation and shift the objective by **−1**. It exports **7,809,461 bytes**. Both replay in Lean and NanoDa. The record includes the earlier export timeouts and a command for each proof. [Both proofs and their replay instructions](../evidence/min-cost-flow-sparse/README.md)
+
+Evidence can also cover different claims about one input. For the 117-vertex routing case, both kernels verify the optimum and an upper bound on the number of distinct optimal triples. Exact search gives the matching count, and the formal lower count remains open. [Routing proof scopes](../evidence/three-route-language-tight-counts/README.md)
+
 ## Formal statements
 
 The recorded least-cost deterministic-automata theorem passed both Lean and NanoDa on the bundled statements. The saved receipt names the exact theorems and records rejection of a different statement and an unfinished proof. [Accepted theorem receipt](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) · [Formal statement and replay](LEAST_COST_DISTINGUISHING_INPUT.md#replay)
