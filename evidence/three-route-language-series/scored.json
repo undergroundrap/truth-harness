@@ -1,0 +1,2021 @@
+{
+  "status": "replayed",
+  "suite_sha256": "a5b5d794f5142ead5f7b604493321311b82227fc62f24bc80c119187d2b5fe8d",
+  "holdout_sha256": "0a1ffae487ee239957e68be46a578380e127a7e8eb6e392c809d0ffaed33b538",
+  "cases": [
+    {
+      "id": "four-parity-blocks-with-mod-three-fallback-language",
+      "optimum": "5",
+      "operations": 696,
+      "composed": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "9ade592e52e0f08d0ea1380bd9ea4fcb540980d1be1a3ecbd9f72d71516df1a1",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 595,
+          "output_updates": 4,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 27,
+          "peak_residue_coefficients": 105
+        },
+        "certificate_sha256": "67f0f03fac9a923e93820bf827769dc702a0f4add5b7e2a8661b50c2fb33bfcf",
+        "unconditioned_floor": "-6",
+        "triple_count": "912",
+        "conclusion": "optimal",
+        "objective": "5",
+        "optimal_count": "192",
+        "certificate_bytes": 225
+      },
+      "frontier": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "9ade592e52e0f08d0ea1380bd9ea4fcb540980d1be1a3ecbd9f72d71516df1a1",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 1600,
+          "suffix_transition_checks": 279,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 1807,
+          "successor_bundles": 1484,
+          "expanded_states": 1140,
+          "peak_pending_states": 154,
+          "peak_pending_coefficients": 154,
+          "peak_row_support": 7,
+          "physical_collisions_pruned": 207
+        },
+        "certificate_sha256": "67f0f03fac9a923e93820bf827769dc702a0f4add5b7e2a8661b50c2fb33bfcf",
+        "mode": "disjoint",
+        "triple_count": "912",
+        "conclusion": "optimal",
+        "objective": "5",
+        "optimal_count": "192",
+        "certificate_bytes": 225
+      },
+      "cap": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "9ade592e52e0f08d0ea1380bd9ea4fcb540980d1be1a3ecbd9f72d71516df1a1",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 231,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 128,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 13,
+          "peak_residue_coefficients": 14
+        },
+        "certificate_sha256": "bc89113498de3a118d4fa23bcbd79dff622c9d37f8c25587a4bea0ebda06180b",
+        "unconditioned_floor": "-6",
+        "triple_count_at_or_below": "192",
+        "conclusion": "optimal",
+        "objective": "5",
+        "optimal_count": "192",
+        "certificate_bytes": 200
+      },
+      "below": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "9ade592e52e0f08d0ea1380bd9ea4fcb540980d1be1a3ecbd9f72d71516df1a1",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 203,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 118,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 11,
+          "peak_residue_coefficients": 12
+        },
+        "certificate_sha256": "0595afd63af9e12dc5f581b1f572e21aef3c4df55c7af74bbce47035a7f117e1",
+        "unconditioned_floor": "-6",
+        "triple_count_at_or_below": "0",
+        "conclusion": "no-triple-at-or-below",
+        "lower_bound": "5",
+        "certificate_bytes": 189
+      },
+      "witness": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "bounded",
+        "query_sha256": "9ade592e52e0f08d0ea1380bd9ea4fcb540980d1be1a3ecbd9f72d71516df1a1",
+        "witness_sha256": "27c806f72204d241716a22e2718d345ca47c7e0b23b7472e2916937c6ca226c3",
+        "prices_sha256": "40be1504660d0c3cae7b6800faeba85af03a8bdda4078004eced35102df59bde",
+        "lower_bound": "-10",
+        "upper_bound": "5",
+        "lane_floors": [
+          "-27021597764223423",
+          "27021597764223412",
+          "1"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ]
+      },
+      "independent_reference": {
+        "one_block_independent": 27,
+        "one_block_feasible": 13,
+        "independent": [
+          [
+            "-10",
+            "4096"
+          ],
+          [
+            "-7",
+            "2048"
+          ],
+          [
+            "2",
+            "2048"
+          ],
+          [
+            "5",
+            "1024"
+          ],
+          [
+            "11",
+            "2048"
+          ],
+          [
+            "14",
+            "1024"
+          ],
+          [
+            "23",
+            "1024"
+          ],
+          [
+            "26",
+            "512"
+          ]
+        ],
+        "disjoint": [
+          [
+            "5",
+            "192"
+          ],
+          [
+            "14",
+            "192"
+          ],
+          [
+            "23",
+            "192"
+          ],
+          [
+            "26",
+            "336"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "one-mandatory-bridge-changes-the-language-state",
+      "optimum": "4",
+      "operations": 695,
+      "composed": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "c943b69c4baf4c13a82b32e9e543d714b2c8ec6e73c24f257cb6fdac6d4a212f",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          1,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 595,
+          "output_updates": 3,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 27,
+          "peak_residue_coefficients": 105
+        },
+        "certificate_sha256": "ae2eb8ab8ea50fa3e52e729b69eca43552c5c15a213982345a72396ba29e156d",
+        "unconditioned_floor": "-6",
+        "triple_count": "1104",
+        "conclusion": "optimal",
+        "objective": "4",
+        "optimal_count": "192",
+        "certificate_bytes": 212
+      },
+      "frontier": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "c943b69c4baf4c13a82b32e9e543d714b2c8ec6e73c24f257cb6fdac6d4a212f",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 1461,
+          "suffix_transition_checks": 279,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 1639,
+          "successor_bundles": 1484,
+          "expanded_states": 1140,
+          "peak_pending_states": 152,
+          "peak_pending_coefficients": 152,
+          "peak_row_support": 3,
+          "physical_collisions_pruned": 178
+        },
+        "certificate_sha256": "ae2eb8ab8ea50fa3e52e729b69eca43552c5c15a213982345a72396ba29e156d",
+        "mode": "disjoint",
+        "triple_count": "1104",
+        "conclusion": "optimal",
+        "objective": "4",
+        "optimal_count": "192",
+        "certificate_bytes": 212
+      },
+      "cap": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "c943b69c4baf4c13a82b32e9e543d714b2c8ec6e73c24f257cb6fdac6d4a212f",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          1,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 203,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 118,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 11,
+          "peak_residue_coefficients": 12
+        },
+        "certificate_sha256": "d01879ff7020ffc0a130ca10f15a4aa0765d7c351903e71373e3128cb52a8f6d",
+        "unconditioned_floor": "-6",
+        "triple_count_at_or_below": "192",
+        "conclusion": "optimal",
+        "objective": "4",
+        "optimal_count": "192",
+        "certificate_bytes": 200
+      },
+      "below": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "c943b69c4baf4c13a82b32e9e543d714b2c8ec6e73c24f257cb6fdac6d4a212f",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "a"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-6",
+        "initial_after_bridges": [
+          1,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 4,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 175,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 114,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 9,
+          "peak_residue_coefficients": 10
+        },
+        "certificate_sha256": "93bf79f3a935f08c15c3b757d84213fce7e8b9693bfe1f35e6fa0f08b0563a28",
+        "unconditioned_floor": "-6",
+        "triple_count_at_or_below": "0",
+        "conclusion": "no-triple-at-or-below",
+        "lower_bound": "4",
+        "certificate_bytes": 189
+      },
+      "witness": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "bounded",
+        "query_sha256": "c943b69c4baf4c13a82b32e9e543d714b2c8ec6e73c24f257cb6fdac6d4a212f",
+        "witness_sha256": "5fbaabd5692b172d5f8e70cc8ee0ae3b9c63cb1568409a4923f9734cba9deaa0",
+        "prices_sha256": "3c6a705debebb00c83a28aa74492abaed891623b54a94cb3910b9bd2530cd42a",
+        "lower_bound": "-8",
+        "upper_bound": "4",
+        "lane_floors": [
+          "-27021597764223421",
+          "27021597764223412",
+          "1"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ]
+      },
+      "independent_reference": {
+        "one_block_independent": 27,
+        "one_block_feasible": 13,
+        "independent": [
+          [
+            "-8",
+            "6144"
+          ],
+          [
+            "4",
+            "3072"
+          ],
+          [
+            "13",
+            "3072"
+          ],
+          [
+            "25",
+            "1536"
+          ]
+        ],
+        "disjoint": [
+          [
+            "4",
+            "192"
+          ],
+          [
+            "13",
+            "192"
+          ],
+          [
+            "25",
+            "720"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "seven-parity-blocks-with-mod-three-fallback-language",
+      "optimum": "-1",
+      "operations": 4605,
+      "composed": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "97a7c23f2423df46548ae28c8f499d56dbd9b0e0a091e90dae4660aff38a3bee",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-12",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 7,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 4494,
+          "output_updates": 14,
+          "discarded_by_suffix_floor": 0,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 27,
+          "peak_residue_coefficients": 379
+        },
+        "certificate_sha256": "dcb62b2b2dcff2e145f92ab844571db9094f00e0959b73dac93cc50654436f0e",
+        "unconditioned_floor": "-12",
+        "triple_count": "2235912",
+        "conclusion": "optimal",
+        "objective": "-1",
+        "optimal_count": "13440",
+        "certificate_bytes": 384
+      },
+      "frontier": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "97a7c23f2423df46548ae28c8f499d56dbd9b0e0a091e90dae4660aff38a3bee",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 20090,
+          "suffix_transition_checks": 495,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 22590,
+          "successor_bundles": 7738,
+          "expanded_states": 5686,
+          "peak_pending_states": 567,
+          "peak_pending_coefficients": 2205,
+          "peak_row_support": 19,
+          "physical_collisions_pruned": 2500
+        },
+        "certificate_sha256": "dcb62b2b2dcff2e145f92ab844571db9094f00e0959b73dac93cc50654436f0e",
+        "mode": "disjoint",
+        "triple_count": "2235912",
+        "conclusion": "optimal",
+        "objective": "-1",
+        "optimal_count": "13440",
+        "certificate_bytes": 384
+      },
+      "cap": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "97a7c23f2423df46548ae28c8f499d56dbd9b0e0a091e90dae4660aff38a3bee",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-12",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 7,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 637,
+          "output_updates": 1,
+          "discarded_by_suffix_floor": 382,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 15,
+          "peak_residue_coefficients": 18
+        },
+        "certificate_sha256": "b598aeaba8a93a2eb8ef7e85ec4210f6dca6b920162b504549ba61ffaf23ea8b",
+        "unconditioned_floor": "-12",
+        "triple_count_at_or_below": "13440",
+        "conclusion": "optimal",
+        "objective": "-1",
+        "optimal_count": "13440",
+        "certificate_bytes": 203
+      },
+      "below": {
+        "schema_version": "truth-harness.three-route-language-series-report.v0",
+        "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "97a7c23f2423df46548ae28c8f499d56dbd9b0e0a091e90dae4660aff38a3bee",
+        "separators": [
+          {
+            "cut": 11,
+            "crossings": [
+              [
+                9,
+                12,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                10,
+                13,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                11,
+                14,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 23,
+            "crossings": [
+              [
+                21,
+                24,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                22,
+                25,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                23,
+                26,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 35,
+            "crossings": [
+              [
+                33,
+                36,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                34,
+                37,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                35,
+                38,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 47,
+            "crossings": [
+              [
+                45,
+                48,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                46,
+                49,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                47,
+                50,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 59,
+            "crossings": [
+              [
+                57,
+                60,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                58,
+                61,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                59,
+                62,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          },
+          {
+            "cut": 71,
+            "crossings": [
+              [
+                69,
+                72,
+                "-9007199254741137",
+                1,
+                "b"
+              ],
+              [
+                70,
+                73,
+                "9007199254741140",
+                2,
+                "b"
+              ],
+              [
+                71,
+                74,
+                "-5",
+                4,
+                "b"
+              ]
+            ]
+          }
+        ],
+        "bridge_cost": "-12",
+        "initial_after_bridges": [
+          0,
+          0,
+          0
+        ],
+        "block_summaries": [
+          {
+            "offset": 0,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 12,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 24,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 36,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 48,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 60,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          },
+          {
+            "offset": 72,
+            "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+            "residues": 7,
+            "unconditioned_floor": "0"
+          }
+        ],
+        "work": {
+          "term_budget": 1024,
+          "block_count": 7,
+          "block_runs": 1,
+          "block_coefficient_updates": 97,
+          "convolution_updates": 455,
+          "output_updates": 0,
+          "discarded_by_suffix_floor": 280,
+          "peak_block_pending_coefficients": 21,
+          "peak_residue_buckets": 11,
+          "peak_residue_coefficients": 12
+        },
+        "certificate_sha256": "6b8b84a1bc1b504c935f26182d0458b972fbb7a1c52eeedccbb2aaef8ef59bd1",
+        "unconditioned_floor": "-12",
+        "triple_count_at_or_below": "0",
+        "conclusion": "no-triple-at-or-below",
+        "lower_bound": "-1",
+        "certificate_bytes": 190
+      },
+      "witness": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "bounded",
+        "query_sha256": "97a7c23f2423df46548ae28c8f499d56dbd9b0e0a091e90dae4660aff38a3bee",
+        "witness_sha256": "b5600494bb7fe0898841835c63d742d716361070f93fd893bc2528722ada62d2",
+        "prices_sha256": "99163b0de758d34c98ba003ea25ea4ec3c31d2f6a00431210d822f26fc1b8e58",
+        "lower_bound": "-19",
+        "upper_bound": "-1",
+        "lane_floors": [
+          "-54043195528446843",
+          "54043195528446826",
+          "-2"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ]
+      },
+      "independent_reference": {
+        "one_block_independent": 27,
+        "one_block_feasible": 13,
+        "independent": [
+          [
+            "-19",
+            "2097152"
+          ],
+          [
+            "-16",
+            "9175040"
+          ],
+          [
+            "-13",
+            "229376"
+          ],
+          [
+            "-7",
+            "9175040"
+          ],
+          [
+            "-4",
+            "40140800"
+          ],
+          [
+            "-1",
+            "1003520"
+          ],
+          [
+            "2",
+            "9175040"
+          ],
+          [
+            "5",
+            "40370176"
+          ],
+          [
+            "8",
+            "2007040"
+          ],
+          [
+            "11",
+            "25088"
+          ],
+          [
+            "14",
+            "40140800"
+          ],
+          [
+            "17",
+            "175616000"
+          ],
+          [
+            "20",
+            "4390400"
+          ],
+          [
+            "23",
+            "229376"
+          ],
+          [
+            "26",
+            "2007040"
+          ],
+          [
+            "29",
+            "4415488"
+          ],
+          [
+            "32",
+            "109760"
+          ],
+          [
+            "35",
+            "1003520"
+          ],
+          [
+            "38",
+            "4390400"
+          ],
+          [
+            "41",
+            "109760"
+          ],
+          [
+            "47",
+            "25088"
+          ],
+          [
+            "50",
+            "109760"
+          ],
+          [
+            "53",
+            "2744"
+          ]
+        ],
+        "disjoint": [
+          [
+            "-1",
+            "13440"
+          ],
+          [
+            "8",
+            "26880"
+          ],
+          [
+            "11",
+            "5376"
+          ],
+          [
+            "17",
+            "685440"
+          ],
+          [
+            "20",
+            "433440"
+          ],
+          [
+            "26",
+            "26880"
+          ],
+          [
+            "29",
+            "438816"
+          ],
+          [
+            "32",
+            "50400"
+          ],
+          [
+            "35",
+            "13440"
+          ],
+          [
+            "38",
+            "433440"
+          ],
+          [
+            "41",
+            "50400"
+          ],
+          [
+            "47",
+            "5376"
+          ],
+          [
+            "50",
+            "50400"
+          ],
+          [
+            "53",
+            "2184"
+          ]
+        ]
+      }
+    }
+  ],
+  "kernels": [
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_split_at_mandatory_bridge",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "1b2e17960c89a122a34fc2d54ca7130316e821a5dfec34e832a9a7d96b037bbd",
+      "submitted_source_sha256": "1aad70a1ae137d7d8e70f990c534d10e0a93470cf416a01bbbf3921aa44d8f9c",
+      "challenge_export_sha256": "d7f5cb7f891472c4ca59f0aa69e2185ec628ae303d2233f7cb6b0e6ad27d0cfc",
+      "solution_export_sha256": "890c2b9a88c0dae434cae67cdd990ab87292c6d7ba792cd5b2b43ebc126b3dbe",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_cyclic_state_of_word",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "4d1cd8308544df884d460a96e4a480ef3efd88bbdb9b01bdf7d7e67d48b1ceb2",
+      "submitted_source_sha256": "1aad70a1ae137d7d8e70f990c534d10e0a93470cf416a01bbbf3921aa44d8f9c",
+      "challenge_export_sha256": "d7165174237a9ced4f64b6559f045033d616b3a023f9d27f522deca80c5b4449",
+      "solution_export_sha256": "da23f3636aa9136da9b317206b55ed7bc2ced470a31dea969221e4a013d1c02d",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "schema_version": "truth-harness.lean-export-proof.v0",
+      "status": "accepted",
+      "trust": "proved",
+      "proof_checker_backed": true,
+      "scope": "trusted-formal-statement-and-accepted-export",
+      "theorem": "rw_residue_floor_suite",
+      "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+      "challenge_sha256": "44ded98f1a9e2d39ed0b423a930d9cbcf2e609303c4259c79cfb5ae3518ea0a3",
+      "submitted_source_sha256": "1aad70a1ae137d7d8e70f990c534d10e0a93470cf416a01bbbf3921aa44d8f9c",
+      "challenge_export_sha256": "9191022329fd4ebf3ddc80e638ebc25a2adde40341d136c88adb96adebd035b5",
+      "solution_export_sha256": "a2a247fc9b2d28728b9b9175b428b9a32cd33fce288148ba2dcbbbae18dc97f5",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  ],
+  "controls": {
+    "false_composition": {
+      "condition": "path_word_rejected",
+      "lane": 0,
+      "state": 1
+    },
+    "nontranslation": {
+      "condition": "cyclic_state_translations_required",
+      "lane": 1
+    },
+    "bypass": {
+      "condition": "unique_owned_crossing_required",
+      "cut": 11
+    }
+  }
+}

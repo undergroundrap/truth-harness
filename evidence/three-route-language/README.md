@@ -23,6 +23,8 @@ The test suite checks the frozen small case with exhaustive paths and separately
 
 The gate price also guides a smaller disjoint-only replay on a case with different savings per route. [Price-guided cutoff](../three-route-language-priced-cutoff/README.md)
 
+Mandatory graph bridges also permit state-aware composition. The seven-block result uses one local spectrum and keeps the automata's state offsets through six signed separators. [Language series replay](../three-route-language-series/README.md)
+
 ## Replay
 
 ```powershell

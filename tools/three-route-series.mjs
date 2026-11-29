@@ -61,10 +61,10 @@ export function planThreeRouteSeries(query, cuts) {
     const limit = offsets[index + 1] ?? query.vertex_count;
     const sources = separators[index - 1]?.crossings.map(arc => arc[1]) ?? query.sources;
     const targets = separators[index]?.crossings.map(arc => arc[0]) ?? query.targets;
-    return { offset, query: { schema_version: query.schema_version, vertex_count: limit - offset,
+    return { offset, query: { ...query, vertex_count: limit - offset,
       sources: sources.map(vertex => vertex - offset), targets: targets.map(vertex => vertex - offset),
       edges: query.edges.filter(([from, to]) => from >= offset && to < limit)
-        .map(([from, to, cost, mask]) => [from - offset, to - offset, cost, mask]) } };
+        .map(([from, to, ...attributes]) => [from - offset, to - offset, ...attributes]) } };
   });
   const bridgeCost = separators.reduce((sum, leg) =>
     sum + leg.crossings.reduce((cost, arc) => cost + BigInt(arc[2]), 0n), 0n);

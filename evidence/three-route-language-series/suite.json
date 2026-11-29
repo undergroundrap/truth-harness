@@ -1,0 +1,23 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "four-parity-blocks-with-mod-three-fallback-language",
+  "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "provenance": "Use the four-block signed separator graph. Label each private fallback with a and all other arcs with b. Each commodity accepts when its total number of a symbols is divisible by three. Each block needs at least one fallback. Sending every block's locally cheapest triple violates the first lane's final residue.",
+  "base_case": {
+    "expected_vertices": 48,
+    "thresholds": [11, 23, 35],
+    "independent_accepted": "13824",
+    "disjoint_accepted": "912",
+    "disjoint_spectrum": [["5", "192"], ["14", "192"], ["23", "192"], ["26", "336"]],
+    "local_optima_sum_without_language": "-6",
+    "correct_optimum": "5"
+  },
+  "bridge_control": {
+    "id": "one-mandatory-bridge-changes-the-language-state",
+    "edit": [9, 12, "a"],
+    "independent_accepted": "13824",
+    "disjoint_accepted": "1104",
+    "disjoint_spectrum": [["4", "192"], ["13", "192"], ["25", "720"]],
+    "correct_optimum": "4"
+  }
+}

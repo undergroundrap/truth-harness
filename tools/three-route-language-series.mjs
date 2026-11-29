@@ -1,0 +1,158 @@
+import { createHash } from "node:crypto";
+import { realpath } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { boundedInput } from "./pit-witness.mjs";
+import { dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSpectrumTermLimit } from "./disjoint-dag-cost-spectrum.mjs";
+import { inspectThreeRouteLanguage, summarizeThreeRouteLanguageByFinalState } from "./three-route-language.mjs";
+import { planThreeRouteSeries } from "./three-route-series.mjs";
+
+const canonical = value => JSON.stringify(value) + "\n";
+const hash = raw => createHash("sha256").update(raw).digest("hex");
+const lanes = [0, 1, 2];
+const origin = [0, 0, 0];
+const report = fields => ({ schema_version: "truth-harness.three-route-language-series-report.v0",
+  scope: "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations", proof_checker_backed: false, ...fields });
+class TransferLimit extends Error {}
+
+export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBudget = dagSpectrumTermLimit } = {}) {
+  if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) {
+    return report({ status: "invalid", error: "invalid_term_budget" });
+  }
+  if (atMost !== undefined && !dagCostCeilingSchema.safeParse(atMost).success) {
+    return report({ status: "invalid", error: "invalid_cost_ceiling" });
+  }
+  const input = inspectThreeRouteLanguage(queryRaw);
+  if (input.error) return report({ status: "invalid", error: input.error });
+  const { query, query_sha256, graph } = input;
+  const reject = failure => report({ status: "rejected", query_sha256, failure });
+  if (graph.condition) return reject(graph);
+  const { automata, alphabet } = query;
+  const sizes = automata.map(({ transitions }) => transitions.length);
+  const steps = [];
+  for (const [lane, { transitions }] of automata.entries()) {
+    const first = transitions[0];
+    if (transitions.some((row, state) => row.some((target, symbol) => target !== (state + first[symbol]) % sizes[lane]))) {
+      return reject({ condition: "cyclic_state_translations_required", lane });
+    }
+    steps.push(first);
+  }
+  const plan = planThreeRouteSeries(query, cuts);
+  if (plan.failure) return reject(plan.failure);
+  const { separators, blocks, bridgeCost } = plan;
+  const fromHere = automata.map(({ initial }) => initial);
+  for (const { crossings } of separators) for (const lane of lanes) {
+    fromHere[lane] = (fromHere[lane] + steps[lane][alphabet.indexOf(crossings[lane][4])]) % sizes[lane];
+  }
+  const neutral = automata.map(({ transitions }, lane) => ({ initial: 0,
+    accepting: Array.from({ length: sizes[lane] }, (_, state) => state), transitions }));
+  const work = { term_budget: termBudget, block_count: blocks.length, block_runs: 0, block_coefficient_updates: 0,
+    convolution_updates: 0, output_updates: 0, discarded_by_suffix_floor: 0, peak_block_pending_coefficients: 0,
+    peak_residue_buckets: 0, peak_residue_coefficients: 0 };
+  const limit = reason => report({ status: "limited", query_sha256, reason, work });
+  const cache = new Map();
+  const transfers = [], block_summaries = [];
+  for (const block of blocks) {
+    const raw = canonical({ ...block.query, automata: neutral });
+    let result = cache.get(raw);
+    if (!result) {
+      const replay = summarizeThreeRouteLanguageByFinalState(raw, { termBudget });
+      if (replay.status === "limited") return limit(replay.reason);
+      if (replay.status !== "accepted") return reject({ condition: "block_replay_failed", offset: block.offset });
+      work.block_runs++;
+      work.block_coefficient_updates += replay.work.coefficient_updates;
+      if (work.block_coefficient_updates > dagCoefficientUpdateLimit) return limit("coefficient_update_budget");
+      work.peak_block_pending_coefficients = Math.max(work.peak_block_pending_coefficients, replay.work.peak_pending_coefficients);
+      const rows = replay.disjoint_by_final_state.map(([states, terms]) => ({ states, terms: terms.map(term => term.map(BigInt)) }));
+      const floor = rows.reduce((least, { terms }) => least === undefined || terms[0][0] < least ? terms[0][0] : least, undefined);
+      result = { rows, floor, query_sha256: replay.query_sha256 };
+      cache.set(raw, result);
+    }
+    transfers.push(result);
+    block_summaries.push({ offset: block.offset, query_sha256: result.query_sha256, residues: result.rows.length,
+      ...(result.floor === undefined ? {} : { unconditioned_floor: String(result.floor) }) });
+  }
+  const threshold = atMost === undefined ? undefined : BigInt(atMost);
+  const floorAfter = Array(transfers.length + 1);
+  floorAfter[transfers.length] = bridgeCost;
+  for (let index = transfers.length - 1; index >= 0; index--) {
+    const { floor } = transfers[index];
+    const tail = floorAfter[index + 1];
+    if (floor !== undefined && tail !== undefined) floorAfter[index] = floor + tail;
+  }
+  const final = new Map();
+  function add(row, cost, count) {
+    row.set(cost, (row.get(cost) ?? 0n) + count);
+    if (row.size > termBudget) throw new TransferLimit("term_budget");
+  }
+  try {
+    let prefix = floorAfter[0] === undefined ? [] : [{ states: origin, terms: [[0n, 1n]] }];
+    for (const [index, transfer] of transfers.entries()) {
+      const next = new Map();
+      for (const left of prefix) for (const right of transfer.rows) {
+        const states = lanes.map(lane => (left.states[lane] + right.states[lane]) % sizes[lane]);
+        const key = states.join(",");
+        for (const [costL, countL] of left.terms) for (const [costR, countR] of right.terms) {
+          if (++work.convolution_updates + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+            throw new TransferLimit("coefficient_update_budget");
+          }
+          const cost = costL + costR;
+          if (threshold !== undefined && cost + floorAfter[index + 1] > threshold) {
+            work.discarded_by_suffix_floor++;
+            continue;
+          }
+          if (!next.has(key)) next.set(key, { states, terms: new Map() });
+          add(next.get(key).terms, cost, countL * countR);
+        }
+      }
+      prefix = [...next.values()];
+      work.peak_residue_buckets = Math.max(work.peak_residue_buckets, prefix.length);
+      work.peak_residue_coefficients = Math.max(work.peak_residue_coefficients,
+        prefix.reduce((sum, { terms }) => sum + terms.size, 0));
+    }
+    for (const { states, terms } of prefix) {
+      if (!lanes.every(lane => automata[lane].accepting.includes((states[lane] + fromHere[lane]) % sizes[lane]))) continue;
+      for (const [cost, count] of terms) {
+        if (++work.output_updates + work.convolution_updates + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+          throw new TransferLimit("coefficient_update_budget");
+        }
+        add(final, cost + bridgeCost, count);
+      }
+    }
+  } catch (error) {
+    if (error instanceof TransferLimit) return limit(error.message);
+    throw error;
+  }
+  const disjoint = [...final].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(term => term.map(String));
+  const certificate = { schema_version: "truth-harness.three-route-language-disjoint-certificate.v0", query_sha256,
+    ...(atMost === undefined ? {} : { at_most: atMost }), disjoint };
+  const bytes = JSON.stringify(certificate);
+  if (Buffer.byteLength(bytes) > dagPacketByteLimit) return limit("certificate_byte_budget");
+  const optimum = disjoint[0];
+  const count = String(disjoint.reduce((sum, [, multiplicity]) => sum + BigInt(multiplicity), 0n));
+  return report({ status: "accepted", query_sha256, separators, bridge_cost: String(bridgeCost),
+    initial_after_bridges: fromHere, block_summaries, work, certificate, certificate_sha256: hash(bytes),
+    ...(floorAfter[0] === undefined ? {} : { unconditioned_floor: String(floorAfter[0]) }),
+    ...(atMost === undefined ? { triple_count: count } : { triple_count_at_or_below: count }),
+    ...(optimum ? { conclusion: "optimal", objective: optimum[0], optimal_count: optimum[1] } :
+      atMost === undefined ? { conclusion: "infeasible" } : { conclusion: "no-triple-at-or-below", lower_bound: String(threshold + 1n) }) });
+}
+
+const main = import.meta.main ?? (process.argv[1] &&
+  await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
+if (main) {
+  const args = process.argv.slice(2);
+  let atMost;
+  if (args[0] === "--at-most") {
+    args.shift();
+    atMost = args.shift() ?? "";
+  }
+  let result;
+  if (args.length !== 1 || !args[0] || args[0].startsWith("--")) {
+    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--at-most N] <query.json|->" });
+  } else {
+    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost }); }
+    catch { result = report({ status: "invalid", error: "input_read_failed" }); }
+  }
+  console.log(JSON.stringify(result, null, 2));
+  process.exitCode = { accepted: 0, rejected: 1, invalid: 2, limited: 3 }[result.status];
+}
