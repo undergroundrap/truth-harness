@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { realpath } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { replayCyclicOrderRouting } from "./cyclic-order-routing-bound.mjs";
@@ -7,10 +6,9 @@ import { boundedInput } from "./pit-witness.mjs";
 import { minimumCyclicDeletion } from "./ring-cyclic-deletion.mjs";
 import { routeCategoryCosts } from "./ring-route-cost.mjs";
 import { vertexPricePacket } from "./ring-vertex-prices.mjs";
+import { integerLiteral, largestPrice, runZ3PriceModel } from "./z3-price-model.mjs";
 
 const report = fields => ({ schema_version: "truth-harness.layered-routing-price-search.v0", ...fields });
-const integerLiteral = value => value < 0n ? `(- ${-value})` : value.toString();
-const largestPrice = 10n ** 128n - 1n;
 
 function askForPrices(count, cuts, target, cap) {
   const names = Array.from({ length: count }, (_, i) => `p${i}`);
@@ -26,20 +24,7 @@ function askForPrices(count, cuts, target, cap) {
     const affine = terms.length === 1 ? terms[0] : `(+ ${terms.join(" ")})`;
     lines.push(`(assert (<= ${integerLiteral(target)} ${affine}))`);
   }
-  lines.push("(check-sat)", `(get-value (${names.join(" ")}))`);
-  const result = spawnSync("z3", ["-in", "-smt2"], {
-    input: lines.join("\n"), encoding: "utf8", timeout: 5000, maxBuffer: 128 * 1024, windowsHide: true
-  });
-  if (result.error) return { status: "unavailable" };
-  const output = result.stdout.trim();
-  const status = output.split(/\r?\n/u, 1)[0];
-  if (status === "unsat") return { status };
-  if (status !== "sat" || result.status !== 0) return { status: "unavailable" };
-  const mapping = new Map([...output.matchAll(/\((p[0-9]+)\s+([0-9]+)\)/gu)]
-    .map(([, name, amount]) => [name, BigInt(amount)]));
-  const prices = names.map(name => mapping.get(name));
-  if (prices.some(amount => amount === undefined || amount > cap)) return { status: "unavailable" };
-  return { status: "sat", prices };
+  return runZ3PriceModel(lines, names, cap);
 }
 
 function relaxedCut(query, outgoing, orders, table, coordinates) {

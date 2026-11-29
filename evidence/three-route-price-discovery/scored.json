@@ -1,0 +1,268 @@
+{
+  "status": "replayed",
+  "suite_sha256": "b61be2a4626f1aa5f970a1702fc9f3fa10b0d6d8db30e4af921f8e3f4cee2d79",
+  "transfer": [
+    {
+      "id": "original",
+      "optimum": "-10",
+      "status": "prepared",
+      "search": {
+        "engine": "z3",
+        "status": "sat",
+        "arc_inequalities": 12,
+        "price_variables": 2,
+        "formula_sha256": "15b7751305e06812c226e6430e253f8f8d0a166b5f2716ca09aa055d22210c56"
+      },
+      "saved_proposal": {
+        "schema_version": "truth-harness.three-route-vertex-prices.v0",
+        "query_sha256": "4b14f010e7df00ff7b9781391eadd2269a38e2c3a32bdebf1944ae63bf832d63",
+        "prices": [
+          [
+            3,
+            "3"
+          ],
+          [
+            5,
+            "2"
+          ]
+        ]
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "527ff71b49126564f69673a52b2fcf46c9ffba7d5e7a98512cbb7bc45870db91",
+        "submitted_source_sha256": "f735aaafc341bfc0bdde312d44b96916a417092368193525f99c5a041c2842a4",
+        "challenge_export_sha256": "c747229f4aaa3acf75306385b7461bc54651f25d32d7b0a04d2563e0f5cd3876",
+        "solution_export_sha256": "4c842b91ae65c0247c0839fa5edb60c7c54d61ae2bab7269fa7ac88e966764fa",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    {
+      "id": "edited",
+      "optimum": "-11",
+      "status": "prepared",
+      "search": {
+        "engine": "z3",
+        "status": "sat",
+        "arc_inequalities": 12,
+        "price_variables": 2,
+        "formula_sha256": "c590919fbb473c76bc59cd894aabaae5be5dfc45ec354016297978fedf805f50"
+      },
+      "saved_proposal": {
+        "schema_version": "truth-harness.three-route-vertex-prices.v0",
+        "query_sha256": "16985826679ba24b666b03c6923a4f2a5fc8e51ee884772318990222bd040888",
+        "prices": [
+          [
+            3,
+            "3"
+          ],
+          [
+            5,
+            "7"
+          ]
+        ]
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "11791ec687f6961e8269354efeed5c59d5fce8c946594a3b915d682ac6e08a50",
+        "submitted_source_sha256": "eb903f588976853e8664b090e801e1582964a4d5140f60cd44cb5b584042cf8d",
+        "challenge_export_sha256": "5148561a49328473023e21c1cfc47044d82e59101df0ef3936b96ca643388ea0",
+        "solution_export_sha256": "1dd2ec2e6fd31a1003060c3be11d055c7eec0e69fc3888674acc7f40b8b9405a",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    {
+      "id": "holdout",
+      "optimum": "-8",
+      "status": "prepared",
+      "search": {
+        "engine": "z3",
+        "status": "sat",
+        "arc_inequalities": 90,
+        "price_variables": 3,
+        "formula_sha256": "39b28a73bd4d06c3603706bfc580e67774491eb2e9b776e5f2ba0eaa127748c3"
+      },
+      "saved_proposal": {
+        "schema_version": "truth-harness.three-route-vertex-prices.v0",
+        "query_sha256": "0dbf0b6e9b8744babaf7a6950a15e6af2049d83e38d9413b38a64fa638c9a081",
+        "prices": [
+          [
+            27,
+            "1"
+          ]
+        ]
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e2d027381a30c889f33279985b6e95e43d0907397db1d7790c158a505fe5371b",
+        "submitted_source_sha256": "7aa68231360c2d1635ce6dfd319b7393c09446f0e2fc1ee8d1116ddb35b37c0f",
+        "challenge_export_sha256": "6ecdaf9210ed26f5a61ae3bbd5774a96e57bbd6b6b5893e680ada92792424e5a",
+        "solution_export_sha256": "cf088fe715c2370d32b820dba07875931c704bce2397aecc2cafe3568fe38b37",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "parity-gates-with-signed-fallbacks",
+      "optimum": "0",
+      "optimum_count": "2",
+      "full_feasible_count": "13",
+      "search": {
+        "engine": "z3",
+        "status": "unsat",
+        "arc_inequalities": 21,
+        "price_variables": 6,
+        "formula_sha256": "e79caaa344d8e23155282160117fe9985e5fda208d002e062a4c2e68affcf7ab"
+      },
+      "price_interval": [
+        "-1",
+        "0"
+      ],
+      "ceiling": {
+        "schema_version": "truth-harness.three-route-price-mixture-report.v0",
+        "scope": "ceiling-on-nonnegative-arrival-price-lower-bounds",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "028a08c9ea4f2c0f919f4fccc15a80bf8a4a4e5a1cc90eabec2cf497c923b5af",
+        "mixture_sha256": "ee9f61e4aaea12ae0c3de154fba5fb5f5e266ed30d0dc0065baa9d5cef223fb9",
+        "ceiling": {
+          "numerator": "-2",
+          "denominator": "2"
+        },
+        "integer_price_ceiling": "-1",
+        "arrival_usage": [
+          [
+            3,
+            "2"
+          ],
+          [
+            4,
+            "2"
+          ],
+          [
+            5,
+            "2"
+          ],
+          [
+            6,
+            "2"
+          ],
+          [
+            7,
+            "2"
+          ],
+          [
+            8,
+            "2"
+          ],
+          [
+            9,
+            "2"
+          ],
+          [
+            10,
+            "2"
+          ],
+          [
+            11,
+            "2"
+          ]
+        ],
+        "families": [
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 9
+          },
+          {
+            "weight": "1",
+            "cost": "-1",
+            "arcs_checked": 9
+          }
+        ]
+      },
+      "arithmetic_kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "ring_price_mixture_ceiling",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "ef79313b70e1d7d2a3b550996e57934db61dc1c5dc31fcde551ff4021dd103a5",
+        "submitted_source_sha256": "8f4495605042622b6fa54521b4e461f9df7453efff25cc87fa2f2f302fe2074c",
+        "challenge_export_sha256": "0d55c0e8e13b71d7dfc0502a18866f37e5e51bb11fea6b4f2db6d76e03b23d7c",
+        "solution_export_sha256": "67dadea1d2aa4c0ec83c8a2f4c959681a886d3dc44ce89832408a34e065818e5",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  ],
+  "rejections": {
+    "duplicate_family": {
+      "condition": "average_arrival_capacity",
+      "vertex": 5,
+      "usage": "4",
+      "total_weight": "2"
+    },
+    "unowned_arc": {
+      "family": 0,
+      "condition": "witness_commodity_mask",
+      "label": 0,
+      "from": 3,
+      "to": 8
+    },
+    "wrong_graph_binding": {
+      "condition": "query_digest_mismatch"
+    }
+  }
+}

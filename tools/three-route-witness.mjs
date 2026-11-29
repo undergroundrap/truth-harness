@@ -10,11 +10,12 @@ const witnessVersion = "truth-harness.three-route-witness.v0";
 const labels = [0, 1, 2];
 const maxProbeLimit = 1024;
 const pathSchema = z.array(dagVertexIndex).min(1).max(dagVertexLimit);
+export const threeRoutePathsSchema = z.tuple([pathSchema, pathSchema, pathSchema]);
 const witnessSchema = z.strictObject({
   schema_version: z.literal(witnessVersion),
   query_sha256: z.string().regex(/^[0-9a-f]{64}$/u),
   cost: dagCostCeilingSchema,
-  paths: z.tuple([pathSchema, pathSchema, pathSchema])
+  paths: threeRoutePathsSchema
 });
 const describe = fields => ({
   schema_version: "truth-harness.three-route-witness-report.v0",
@@ -22,6 +23,32 @@ const describe = fields => ({
   proof_checker_backed: false,
   ...fields
 });
+
+export function evaluateThreeRoutePaths(query, graph, paths, { allowIntersections = false } = {}) {
+  const reject = failure => ({ failure });
+  const occupied = new Set();
+  let total = 0n, arcs_checked = 0;
+  for (const [label, path] of paths.entries()) {
+    if (path[0] !== query.sources[label] || path.at(-1) !== query.targets[label]) {
+      return reject({ condition: "witness_terminals", label });
+    }
+    for (const [step, vertex] of path.entries()) {
+      if (vertex >= query.vertex_count) return reject({ condition: "witness_vertex", label, step, vertex });
+      if (!allowIntersections) {
+        if (occupied.has(vertex)) return reject({ condition: "witness_vertex_collision", label, step, vertex });
+        occupied.add(vertex);
+      }
+      if (step === 0) continue;
+      const from = path[step - 1];
+      const arc = graph.forward[from].find(([to]) => to === vertex);
+      if (!arc) return reject({ condition: "witness_arc_missing", label, from, to: vertex });
+      if (!(arc[2] & (1 << label))) return reject({ condition: "witness_commodity_mask", label, from, to: vertex });
+      total += arc[1];
+      arcs_checked++;
+    }
+  }
+  return { cost: total, arcs_checked };
+}
 
 export function replayThreeRouteWitness(queryRaw, witnessRaw) {
   const input = inspectThreeRouteQuery(queryRaw);
@@ -34,28 +61,11 @@ export function replayThreeRouteWitness(queryRaw, witnessRaw) {
   if (!witness) return describe({ status: "invalid", ...context, error: "invalid_witness_shape" });
   context.witness_sha256 = createHash("sha256").update(witnessRaw).digest("hex");
   if (witness.query_sha256 !== query_sha256) return reject({ condition: "query_digest_mismatch" });
-  const occupied = new Set();
-  let total = 0n, arcs_checked = 0;
-  for (const [label, path] of witness.paths.entries()) {
-    if (path[0] !== query.sources[label] || path.at(-1) !== query.targets[label]) {
-      return reject({ condition: "witness_terminals", label });
-    }
-    for (const [step, vertex] of path.entries()) {
-      if (vertex >= query.vertex_count) return reject({ condition: "witness_vertex", label, step, vertex });
-      if (occupied.has(vertex)) return reject({ condition: "witness_vertex_collision", label, step, vertex });
-      occupied.add(vertex);
-      if (step === 0) continue;
-      const from = path[step - 1];
-      const arc = graph.forward[from].find(([to]) => to === vertex);
-      if (!arc) return reject({ condition: "witness_arc_missing", label, from, to: vertex });
-      if (!(arc[2] & (1 << label))) return reject({ condition: "witness_commodity_mask", label, from, to: vertex });
-      total += arc[1];
-      arcs_checked++;
-    }
-  }
-  if (total !== BigInt(witness.cost)) return reject({ condition: "witness_cost", actual_cost: String(total) });
+  const { failure, cost, arcs_checked } = evaluateThreeRoutePaths(query, graph, witness.paths);
+  if (failure) return reject(failure);
+  if (cost !== BigInt(witness.cost)) return reject({ condition: "witness_cost", actual_cost: String(cost) });
   return describe({ status: "accepted", ...context, conclusion: "feasible-upper-bound",
-    upper_bound: String(total), arcs_checked });
+    upper_bound: String(cost), arcs_checked });
 }
 
 function tracePaths(query, masks) {

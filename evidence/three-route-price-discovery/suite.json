@@ -1,0 +1,21 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "parity-gates-with-signed-fallbacks",
+  "continuation_of": "three-pair-marginals/inconsistent-three-pair-spectra",
+  "derivation": "Reuse the three forbidden-choice relations with inconsistent parity. Each label gets one private direct fallback. The cheapest possible fallback increases the total by one. Two equally weighted relaxed families select all-zero and all-one choices, visiting every vertex at most twice across the six paths.",
+  "pairs": [[0, 1], [0, 2], [1, 2]],
+  "opposite": [false, true, false],
+  "cheap_costs": ["-3", "-2", "4"],
+  "fallback_costs": ["-2", "2", "11"],
+  "mixture_choices": [[0, 0, 0], [1, 1, 1]],
+  "expected": {
+    "vertex_count": 12,
+    "independent_count": "27",
+    "feasible_count": "13",
+    "optimal_count": "2",
+    "optimum": "0",
+    "integer_price_solver": "unsat",
+    "unlimited_price_ceiling": "-1"
+  },
+  "controls": ["duplicate_relaxed_family_overfills_vertex", "unowned_arc_rejects", "wrong_query_binding_rejects"]
+}
