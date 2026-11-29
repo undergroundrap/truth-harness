@@ -1,0 +1,266 @@
+{
+  "frozen_on": "2026-11-29",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "cases": [
+    {
+      "id": "weighted-distributivity-with-empty-factor",
+      "left": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "add",
+            "terms": [
+              {
+                "op": "letter",
+                "symbol": "a",
+                "weight": "2/3"
+              },
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "-1/5"
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "terms": [
+              {
+                "op": "scalar",
+                "value": "1"
+              },
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "1/7"
+              }
+            ]
+          }
+        ]
+      },
+      "right": {
+        "op": "add",
+        "terms": [
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "2/3"
+          },
+          {
+            "op": "letter",
+            "symbol": "b",
+            "weight": "-1/5"
+          },
+          {
+            "op": "concat",
+            "factors": [
+              {
+                "op": "letter",
+                "symbol": "a",
+                "weight": "2/21"
+              },
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "1"
+              }
+            ]
+          },
+          {
+            "op": "concat",
+            "factors": [
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "-1/35"
+              },
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "conclusion": "equivalent",
+        "left_states": 7,
+        "right_states": 12
+      }
+    },
+    {
+      "id": "reversed-weighted-word",
+      "edit": {
+        "right_term": 2,
+        "replacement": {
+          "op": "concat",
+          "factors": [
+            {
+              "op": "letter",
+              "symbol": "b",
+              "weight": "2/21"
+            },
+            {
+              "op": "letter",
+              "symbol": "a",
+              "weight": "1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "conclusion": "inequivalent",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "2/21",
+        "right_value": "0",
+        "commutative_projection_equal": true
+      }
+    }
+  ],
+  "controls": {
+    "zero_product": {
+      "left": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "scalar",
+            "value": "0"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          }
+        ]
+      },
+      "right": {
+        "op": "scalar",
+        "value": "0"
+      },
+      "conclusion": "equivalent"
+    },
+    "empty_word": {
+      "left": {
+        "op": "scalar",
+        "value": "2/7"
+      },
+      "right": {
+        "op": "scalar",
+        "value": "3/7"
+      },
+      "word": [],
+      "left_value": "2/7",
+      "right_value": "3/7"
+    },
+    "width_limit": {
+      "left": {
+        "op": "concat",
+        "factors": [
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          },
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1"
+          }
+        ]
+      },
+      "right": {
+        "op": "scalar",
+        "value": "0"
+      },
+      "status": "limited"
+    },
+    "unknown_symbol": "unknown_expression_symbol",
+    "stale": "query_digest_mismatch",
+    "cheapest_word": {
+      "left": {
+        "op": "add",
+        "terms": [
+          {
+            "op": "letter",
+            "symbol": "a",
+            "weight": "1/2"
+          },
+          {
+            "op": "concat",
+            "factors": [
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "1/3"
+              },
+              {
+                "op": "letter",
+                "symbol": "b",
+                "weight": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "right": {
+        "op": "scalar",
+        "value": "0"
+      },
+      "letter_costs": [
+        "9",
+        "2"
+      ],
+      "expected": {
+        "word": [
+          "b",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "minimum_cost": "4"
+      }
+    }
+  }
+}

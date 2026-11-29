@@ -90,3 +90,14 @@ A `prepared` result supplies `challenge_source` and `solution_source` plus their
 A nonnegative packet can instead carry `transition_trace` with a nonempty `word` and an `inverse` for the ordinary selected Hankel minor H. Replay verifies the inverse, evaluates the shifted matrix H(w), and computes the trace of H(w) times the inverse. A negative value rules out any nonnegative realization of that minor's order r. The ordinary rank lower bound rules out smaller models, giving lower bound r + 1.
 
 At dimension r the factorizations are H = P Q and H(w) = P A(w) Q. The square matrices form an invertible product. Cyclicity of trace then identifies the checked number with the trace of A(w). Each factor of A(w) is nonnegative in an admissible model, so its diagonal entries have nonnegative sum. Contexts with extra states can retain an interval. The periodic controls are related to published spectral obstructions for positive realizations. [Benvenuti and Farina, Section VI](https://sites.math.rutgers.edu/~sussmann/papers/res-farina-tutorial-positive-realization.pdf#page=9) · [Shifted trace experiments](../evidence/weighted-automata-shift/README.md)
+
+## Verify weighted word expressions
+
+```text
+node tools/weighted-word-expression.mjs find expression-query.json
+node tools/weighted-word-expression.mjs check expression-query.json certificate.json
+```
+
+A `truth-harness.weighted-word-expression.v0` query supplies `alphabet`, `left`, and `right`. Expression nodes use `op`. A `scalar` with `value` gives a coefficient on the empty word. A `letter` with `symbol` and `weight` gives a coefficient on one letter. An `add` supplies `terms`, and a `concat` supplies ordered `factors`. Weights are signed rational strings, and optional `letter_costs` use the matrix query's nonnegative integer format.
+
+The concatenation coefficient at w sums the product of the two factor coefficients over every ordered split w = uv. Compiling the two factors creates a cross block that feeds the left output into the right initial row whenever a prefix ends. The initial cross contribution includes the empty split. The executable checker binds the expression input bytes, recompiles the matrices, then replays the underlying exact equivalence, counterexample, or minimum-cost certificate. Lean and NanoDa verify the sum and Cauchy product operations on typed matrices. [Schützenberger's automata construction](https://doi.org/10.1016/S0019-9958(61)80020-X) · [Frozen expression replays](../evidence/weighted-automata-cauchy/README.md)

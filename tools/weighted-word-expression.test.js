@@ -1,0 +1,27 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { findWeightedWordExpressionCertificate, replayWeightedWordExpression } from "./weighted-word-expression.mjs";
+
+const suite = JSON.parse(readFileSync(new URL("../evidence/weighted-automata-cauchy/suite.json", import.meta.url)));
+const [base, edited] = suite.cases;
+const source = right => JSON.stringify({ schema_version: "truth-harness.weighted-word-expression.v0",
+  alphabet: suite.alphabet, left: base.left, right });
+
+describe("weighted word expressions", () => {
+  test("certifies factorized and expanded expressions with a nonzero empty factor", () => {
+    const raw = source(base.right);
+    const found = findWeightedWordExpressionCertificate(raw);
+    expect(found).toMatchObject({ status: "accepted", left_states: 7, right_states: 12,
+      verification: { verification: { conclusion: "equivalent" } } });
+    expect(replayWeightedWordExpression(raw, JSON.stringify(found.certificate))).toEqual(found.verification);
+  });
+
+  test("refutes a reversed concatenation despite equal commutative coefficients", () => {
+    const right = structuredClone(base.right);
+    right.terms[edited.edit.right_term] = edited.edit.replacement;
+    expect(findWeightedWordExpressionCertificate(source(right))).toMatchObject({
+      status: "accepted", verification: { verification: { conclusion: "inequivalent",
+        word: ["a", "b"], left_value: "2/21", right_value: "0" } }
+    });
+  });
+});
