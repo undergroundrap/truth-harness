@@ -24,6 +24,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Fixed source-to-destination pairs | A bound join establishes an exact optimum of **6** on one new instance and an interval **[6, 7]** on another. The earlier scope control found an optimum of **8** and a relaxed optimum of **3**. [Bound composition](../evidence/fixed-routing-composition/README.md) · [Earlier scope control](../evidence/capacitated-routing/scored.json) |
 | Fixed routing with a unit bottleneck | A source-specific branch bound and the original fixed witness meet at **7** on the previously open bound join. [Bottleneck replay](../evidence/bottleneck-routing/README.md) |
 | Interacting routing bottlenecks | Either arc alone leaves **[19, 22]**. Conditioning on both certifies the fixed optimum **22**. One of two fresh submissions replayed end to end. [Double Gate experiment](../evidence/interacting-bottlenecks/README.md) |
+| Layered vertex-disjoint routing | Crossed Layers is a constructed instance with an independent lower bound of **12**. Two conditioned Hall witnesses and a disjoint route family certify the optimum **13**. [Crossed Layers replay](../evidence/layered-shortest-paths/README.md) |
 
 ## What agents demonstrated
 
@@ -37,6 +38,14 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 The [coverage key](../evidence/COVERAGE.md) lists stable problem-family IDs, evidence kinds, checked assumptions, and open gaps. It also lists IDs and outcomes from the [public math catalog](../packages/benchmarks/catalog/public-math-problem-catalog.json), [Millennium stress catalog](../packages/benchmarks/catalog/millennium-stress-test-catalog.json), and public trial packets. The [machine-readable index](../evidence/coverage.json) links to these sources for agents and other tools.
 
 The [Ocean Bennett / Truth Harness tally](../evidence/COVERAGE.md#solved-problem-tally) counts distinct published problems with checked answers or refutations. Each counted problem links to its evidence. Follow-up replays share the canonical problem key.
+
+## From a research question to a publication
+
+For a computer science research candidate, state the exact problem and proposed advance before investing in a proof. Search current papers, preprints, and references for equivalent formulations and the closest result. Record the search date, sources, assumptions, and best known bound. Use an existing solution as a reproduction exercise when it can strengthen the harness. Label an original benchmark as a constructed instance.
+
+For a candidate new result, keep a dated contribution record with the claim, proof, counterexample checks, limitations, and replay artifacts. Say exactly what would advance the closest prior work and seek independent technical review. Record Ocean Bennett’s contributions and credit other contributors and cited authors for their specific roles. Describe material AI assistance in the manuscript.
+
+When the result is ready for public review, publish the claim, proof, and reproducible evidence in the repository. Use the same packet to prepare a manuscript for a venue that reaches researchers in the relevant area.
 
 ## Where evidence lives
 

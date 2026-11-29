@@ -1,0 +1,198 @@
+{
+  "case": "crossed-layers",
+  "status": "replayed",
+  "proof_checker_backed": false,
+  "conclusion": "optimal",
+  "independent_lower_bound": "12",
+  "lower_bound": "13",
+  "objective": "13",
+  "pairwise_shortest": [
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "costs": [
+        "4",
+        "4"
+      ]
+    },
+    {
+      "rows": [
+        0,
+        2
+      ],
+      "costs": [
+        "4",
+        "4"
+      ]
+    },
+    {
+      "rows": [
+        1,
+        2
+      ],
+      "costs": [
+        "4",
+        "4"
+      ]
+    }
+  ],
+  "shortest_transitions": [
+    [
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    [
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    [
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        8
+      ]
+    ]
+  ],
+  "distance_receipts": [
+    {
+      "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+      "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "request_sha256": "2c8a26c86cff7a785c0c14d45f8a04c6dd36a074a0cb5756d6e57b86c2a816b3",
+      "vertex_count": 12,
+      "edge_count": 17,
+      "source": 0,
+      "labeled_count": 9,
+      "unlabeled_count": 3
+    },
+    {
+      "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+      "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "request_sha256": "2d54017f363ceb8d6d9bbcc1361f8a7f325393f6154b2ee0b28e71e472a01ec6",
+      "vertex_count": 12,
+      "edge_count": 17,
+      "source": 1,
+      "labeled_count": 9,
+      "unlabeled_count": 3
+    },
+    {
+      "schema_version": "truth-harness.weighted-path-certificate-report.v0",
+      "scope": "nonnegative-integer-weight-distance-certificate-conditions",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "request_sha256": "425caa9677f22f24dbc50b0208fdd7e8768418f79160d6152f56c9ea79cd6473",
+      "vertex_count": 12,
+      "edge_count": 17,
+      "source": 2,
+      "labeled_count": 7,
+      "unlabeled_count": 5
+    }
+  ],
+  "independent_layer_receipts": [
+    {
+      "schema_version": "truth-harness.assignment-certificate-report.v0",
+      "scope": "supplied-square-assignment-with-signed-integer-costs",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "problem_sha256": "f0da344eaf11286e4e6df691d5d41c12fcb827478680179474396050be7bbe01",
+      "certificate_sha256": "512ca8eda303198033161897433e7a5e7e1094a3ad8a03785be1d83b3792ab5f",
+      "size": 3,
+      "edge_count": 5,
+      "objective": "0",
+      "lower_bound": "0"
+    },
+    {
+      "schema_version": "truth-harness.assignment-certificate-report.v0",
+      "scope": "supplied-square-assignment-with-signed-integer-costs",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "problem_sha256": "a7596992c5b8299e578d3f8dbe7c59723a1ecfc4fb81a5aec6c8b5aa2d7031dd",
+      "certificate_sha256": "512ca8eda303198033161897433e7a5e7e1094a3ad8a03785be1d83b3792ab5f",
+      "size": 3,
+      "edge_count": 6,
+      "objective": "0",
+      "lower_bound": "0"
+    }
+  ],
+  "conditioned_hall_receipts": [
+    {
+      "schema_version": "truth-harness.assignment-certificate-report.v0",
+      "scope": "supplied-square-assignment-with-signed-integer-costs",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "problem_sha256": "81acf4afc20e043302673f04213d3efdd2be89745d75316e1d426bc24ba0e02c",
+      "certificate_sha256": "288ef21ed0470e21237ffd260976af8ecdffa37cea26dd5447f7c05aac51d08d",
+      "size": 3,
+      "edge_count": 4,
+      "conclusion": "infeasible",
+      "witness": {
+        "rows": [
+          0,
+          1,
+          2
+        ],
+        "neighbor_columns": [
+          0,
+          2
+        ],
+        "deficiency": 1
+      }
+    },
+    {
+      "schema_version": "truth-harness.assignment-certificate-report.v0",
+      "scope": "supplied-square-assignment-with-signed-integer-costs",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "problem_sha256": "b853a3d10965781b8139402e52593439707ab671415f05e8755376b1d242d86c",
+      "certificate_sha256": "fe69980b784ad538549768fb9d57393ee13a2d0e11ff1923d705b1561cd21839",
+      "size": 3,
+      "edge_count": 4,
+      "conclusion": "infeasible",
+      "witness": {
+        "rows": [
+          0,
+          1
+        ],
+        "neighbor_columns": [
+          1
+        ],
+        "deficiency": 1
+      }
+    }
+  ],
+  "unconditioned_hall_control": {
+    "schema_version": "truth-harness.assignment-certificate-report.v0",
+    "scope": "supplied-square-assignment-with-signed-integer-costs",
+    "proof_checker_backed": false,
+    "status": "rejected",
+    "problem_sha256": "a7596992c5b8299e578d3f8dbe7c59723a1ecfc4fb81a5aec6c8b5aa2d7031dd",
+    "certificate_sha256": "288ef21ed0470e21237ffd260976af8ecdffa37cea26dd5447f7c05aac51d08d",
+    "size": 3,
+    "edge_count": 6,
+    "failure": {
+      "condition": "hall_not_deficient",
+      "row_count": 3,
+      "neighbor_count": 3
+    }
+  }
+}

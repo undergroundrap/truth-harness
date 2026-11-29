@@ -67,6 +67,14 @@
       "gap": "Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility."
     },
     {
+      "id": "cs.routing.layered-shortest-paths",
+      "problem_type": "Vertex-disjoint shortest paths on layered DAGs",
+      "kinds": ["exact-replay"],
+      "scope": "A three-pair positive-integer DAG where per-pair distances and independent layer matchings pass. Conditioned Hall witnesses rule out jointly shortest routes.",
+      "evidence": ["evidence/layered-shortest-paths/README.md"],
+      "gap": "A kernel-checked graph-to-assignment binding and compact evidence across many layer assignments."
+    },
+    {
       "id": "cs.automata.least-cost-distinction",
       "problem_type": "Least-cost distinction of deterministic automata",
       "kinds": ["kernel-replay", "exact-replay"],
@@ -240,6 +248,17 @@
       "cases": {
         "double-gate": { "family": "cs.routing.fixed-pairs", "outcome": "Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end",
           "tally": { "checks": {"/trials/agent-2/score/closed":true,"/trials/agent-2/combined/conclusion":"optimal","/trials/agent-2/combined/objective":"22"} } }
+      }
+    },
+    {
+      "id": "layered-shortest-paths",
+      "title": "In-house layered shortest paths",
+      "source": "evidence/layered-shortest-paths/suite.json",
+      "entries": "cases",
+      "replay": "evidence/layered-shortest-paths/scored.json",
+      "cases": {
+        "crossed-layers": { "family": "cs.routing.layered-shortest-paths", "outcome": "Pairwise routes and independent layer matchings pass. Two conditioned Hall witnesses and a disjoint family close the optimum at 13",
+          "tally": { "checks": {"/case":"crossed-layers","/status":"replayed","/conclusion":"optimal","/objective":"13","/lower_bound":"13"} } }
       }
     },
     {
