@@ -221,3 +221,16 @@ $packet = '.truth-harness/proofs/ring-forced-separator'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_forced_separator_lower_bound -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_forced_separator_lower_bound -Packet $packet
 ```
+
+## Compose bounds at ambiguous separators
+
+The `--vertex-splits` input accepts `truth-harness.layered-routing-separator-table.v0` with `query_sha256`, increasing interior `cuts`, and one array in `matrices` per segment. Replay builds each interface from the distinct labeled tuples allowed by endpoint reachability. Its tuples are in lexicographic order. The source and target ends each have one tuple. Supply one segment-local split tree per source and destination tuple pair in row-major order. A single `null` leaf computes the whole-route bound for that pair. The packet shares a 127-node budget across all trees.
+
+Every feasible family follows a chain of represented interface tuples. Its slice costs are at least the corresponding matrix entries. The verifier takes the minimum of the signed entry sums over compatible chains. If no chain remains, it certifies infeasibility. Price and witness handling use the same rules as forced separators. The receipt counts the tuples enumerated only at interior cuts, the table entries checked, the reachability scans, and the leaf arc relaxations. [Frozen incompatible minima and signed controls](../evidence/ring-separator-tables/README.md)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-interface-table'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_interface_table_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_interface_table_lower_bound -Packet $packet
+```

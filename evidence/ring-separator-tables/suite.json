@@ -1,0 +1,38 @@
+{
+  "frozen_on": "2026-11-29",
+  "base_source": "../ring-segments/suite.json",
+  "base_sha256": "5ca46adf276316a9e02cb0b8644c206503fd5ca52b423dbf8fddf6ef1e459b94",
+  "cases": [
+    {
+      "id": "cycle-can-change-cut",
+      "kind": "continuation",
+      "expected": { "optimum": "25", "interface_sizes": [1, 1, 1, 1, 1] }
+    },
+    {
+      "id": "two-ambiguous-routing-interfaces",
+      "kind": "holdout",
+      "blocks": [{ "labels": [0, 1], "toll": "3" }],
+      "cuts": [6, 7],
+      "flip_costs": [["2", "3"], ["4", "4"]],
+      "cheap_flip_tracks": [[4, 0, 0, 2, 1, 2, 2], [5, 3, 3, 0, 0, 0, 0]],
+      "expected": {
+        "separate_minima_sum": "0",
+        "optimum": "3",
+        "interface_sizes": [1, 2, 2, 1],
+        "segment_tables": [["3", "0"], ["0", "5", "5", "0"], ["0", "8"]]
+      }
+    },
+    {
+      "id": "signed-flip-control",
+      "kind": "signed-control",
+      "flip_costs": [["2", "-6"], ["4", "4"]],
+      "expected": {
+        "optimum": "-4",
+        "interface_sizes": [1, 2, 2, 1],
+        "segment_tables": [["3", "0"], ["0", "-4", "-4", "0"], ["0", "8"]]
+      }
+    }
+  ],
+  "score": ["interface coverage", "chained bound", "complete frontier", "local relaxations", "certificate bytes"],
+  "rejections": ["missing_interface_pair", "extra_interface_pair", "wrong_digest", "invalid_tree", "invalid_cut", "colliding_witness"]
+}

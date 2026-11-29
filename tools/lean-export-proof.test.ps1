@@ -225,3 +225,12 @@ if (($separatorChecked | ConvertFrom-Json).trust -cne 'proved' -or $separatorChe
   throw 'The forced separator theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS forced separator bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_interface_table_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-interface-table'
+$tableChecked = & $runner @ringArgs -Solution $ringSolution
+$tableReplayed = & $runner @ringArgs -Replay
+if (($tableChecked | ConvertFrom-Json).trust -cne 'proved' -or $tableChecked -cne $tableReplayed) {
+  throw 'The interface table theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS interface table bound and identical offline replay'
