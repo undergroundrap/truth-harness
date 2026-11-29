@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 73 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 74 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -16,7 +16,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | --- | ---: |
 | In-house synthetic experiment cases | 55 |
 | Known public math probes | 7 |
-| Externally published benchmark instances | 11 |
+| Externally published benchmark instances | 12 |
 | Publicly open research problems with a checked resolution | 0 |
 
 The research watchlist tracks 7 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
@@ -38,7 +38,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 
 | Stable ID | Problem type | Evidence | Checked scope | Gap |
 | --- | --- | --- | --- | --- |
-| `cs.sorting.network-size` | Sorting-network verification and size lower bounds | `exact-replay`, `kernel-replay`, `extracted-checker-replay`, `gap` · [Sorting-network certificates and the 14-wire search](../evidence/sorting-network/README.md), [Full published 9-wire lower-bound replay](../evidence/sorting-network/full-nine/README.md), [Multi-comparator bounds from reachable states](../evidence/sorting-network/state-certificates/README.md), [Two-replacement search around the 14-wire construction](../evidence/sorting-network/neighborhood/README.md) | Check published networks over every binary input, replay the full 9-wire lower bound with an Isabelle-extracted checker, and check the full 4-wire optimum and multi-comparator prefix bounds with Lean, NanoDa, and RUP certificates. | Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires. |
+| `cs.sorting.network-size` | Sorting-network verification and size lower bounds | `exact-replay`, `kernel-replay`, `extracted-checker-replay`, `gap` · [Sorting-network certificates and the 14-wire search](../evidence/sorting-network/README.md), [Kernel verification of published sorting constructions](../evidence/sorting-network/packed-constructions/README.md), [Full published 9-wire lower-bound replay](../evidence/sorting-network/full-nine/README.md), [Multi-comparator bounds from reachable states](../evidence/sorting-network/state-certificates/README.md), [Two-replacement search around the 14-wire construction](../evidence/sorting-network/neighborhood/README.md) | Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, and verify the 4-wire optimum and scoped prefix bounds with RUP certificates. | Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires. |
 | `cs.graph.unit-distance` | Unweighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [BFS Distance Certificate](../docs/BFS_CERTIFICATE.md) | A directed unit-edge graph and one source. Verify finite distance labels and unreachable vertices. | A proof that the executable checker implements the formal model. |
 | `cs.graph.weighted-distance` | Weighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [Weighted Shortest-Path Certificate](../docs/WEIGHTED_PATH_CERTIFICATE.md) | One source and nonnegative integer edge weights. Ranked tight predecessors handle zero-weight cycles. | Signed-weight shortest paths and negative-cycle certificates. |
 | `cs.assignment.optimality` | Minimum-cost assignment | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | Square one-to-one assignment with signed integer costs and optional forbidden pairs. Check a matching and dual potentials. | Formal binding from a supplied routing or scheduling problem into the assignment model. |
@@ -87,7 +87,8 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `sorting-network/published-9-size-lower-bound` | `cs.sorting.network-size` | The Isabelle-extracted checker establishes 25 as a lower bound for all 9-wire networks. The published construction attains it. The separate dual-kernel SAT proof covers one prefix | [Counted](../evidence/sorting-network/scored.json) |
 | `sorting-network/broken-3` | `cs.sorting.network-size` | The input [1,1,0] gives the unsorted output [1,0,1] | — |
 | `sorting-network/published-10-size-29` | `cs.sorting.network-size` | The 29-comparator construction sorts all 1024 binary inputs. Both kernels check the separate fixed 27-comparator prefix bound | [Counted](../evidence/sorting-network/scored.json) |
-| `sorting-network/published-14-size-51` | `cs.sorting.network-size` | The 51-comparator construction sorts all 16384 binary inputs | [Counted](../evidence/sorting-network/scored.json) |
+| `sorting-network/published-14-size-51` | `cs.sorting.network-size` | The construction sorts all 16384 binary inputs. Both kernels verify that it sorts every natural-number input | [Counted](../evidence/sorting-network/scored.json) |
+| `sorting-network/published-16-size-60` | `cs.sorting.network-size` | The frozen 60-comparator construction sorts all 65536 binary inputs and both kernels check the natural-number sorting theorem | [Counted](../evidence/sorting-network/packed-constructions/scored.json) |
 | `sorting-network/open-14-size-50` | `cs.sorting.network-size` | Cached and direct screens exclude all 506047500 scheduled two-replacement candidates after a deletion. Both kernels rule out the fixed 47-comparator prefix with three more slots. Global existence remains open | — |
 
 ### Public math probes

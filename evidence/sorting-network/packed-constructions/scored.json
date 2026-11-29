@@ -1,0 +1,137 @@
+{
+  "status": "replayed",
+  "holdoutSha256": "244d22f5f7f18c2a1e37b6b6d5ec215710eb6aeec2c9fb299b529958ae3fd85b",
+  "cases": {
+    "nine": {
+      "key": "sorting-network/published-9-size-25",
+      "wires": 9,
+      "sorts": true,
+      "comparators": 25,
+      "binaryInputs": 512,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_network_sorts",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "8b9e564ff451e3c45802cf0449ef150835b40e707d1bfdee2ec71be3f299774f",
+        "submitted_source_sha256": "768406f6e57a965670aabdd0a3cc4b8ed0c474648e4c7743f1e9d99be47521a5",
+        "challenge_export_sha256": "e93fbf18e3f0f4c5a5641544fa5aef4702390bc683f138c03323e4d7138fedd8",
+        "solution_export_sha256": "fa9f2ada195f51dbbb69f95cdd183b4a29296ab2e6b74c2c49b742b55ab53879",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "ten": {
+      "key": "sorting-network/published-10-size-29",
+      "wires": 10,
+      "sorts": true,
+      "comparators": 29,
+      "binaryInputs": 1024,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_network_sorts",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "950ae9f0346d73dc3aba0412300a9c382eca3afd432421209861026e9f92d1aa",
+        "submitted_source_sha256": "478b41c945a660aca3d44283395d8139bcf89013a0331221655e171d195c993a",
+        "challenge_export_sha256": "4df91157d02eea886ed1dc3f4d7ceb64feb52520e52f975d1fe2b7a68d606bd1",
+        "solution_export_sha256": "de524dac3f23466c2450bf6359f414602289904532d487d9d58fa247a091fb96",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "fourteen": {
+      "key": "sorting-network/published-14-size-51",
+      "wires": 14,
+      "sorts": true,
+      "comparators": 51,
+      "binaryInputs": 16384,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_network_sorts",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "e94ff7bcb9e3db5d91af4c1936c0d279f68e0d624d755ed282eb33b2b44e3379",
+        "submitted_source_sha256": "bbc2b23ce69d338a1d903b0984f58bcc20317be657e2366e0743982704862632",
+        "challenge_export_sha256": "7db3a8aa603e7ee5038729d631d4df5db9e3c168f88bf9327579968579bea0d3",
+        "solution_export_sha256": "1aa913a83dce2b9aa915162d882c7ee0cb6ee7b2f4623992d07d63abed38803b",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "sixteen": {
+      "key": "sorting-network/published-16-size-60",
+      "wires": 16,
+      "sorts": true,
+      "comparators": 60,
+      "binaryInputs": 65536,
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "published_network_sorts",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "106f1263a0514274a9584d2a1457d2b68527899ae7b492ee608d27bfe9171880",
+        "submitted_source_sha256": "d94305cec0f3369266f795b615572bced3dafc2566b3265263d7176157a4c15c",
+        "challenge_export_sha256": "2ff8e0223c814801c5594c49d986d9dd7e19a3f982ea4632d90fec47131352d1",
+        "solution_export_sha256": "4a44cbd3b3df6b1f5c85e551bd178b4258ef7da0462787f65dd0179673d29788",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "broken": {
+      "key": "sorting-network/broken-3",
+      "sorts": false,
+      "witness": [
+        1,
+        1,
+        0
+      ],
+      "output": [
+        1,
+        0,
+        1
+      ],
+      "submittedSourceSha256": "ef902ee4aaa27b5bf47aa8a0548717957da744388fc5f5d79177aec6da0aee65"
+    }
+  }
+}

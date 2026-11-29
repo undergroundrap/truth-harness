@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory)][ValidateSet('units', 'nine', 'ten', 'fourteen', 'invalid', 'wrong-formula',
-    'state-four-lower', 'state-nine-21', 'state-fourteen-47', 'state-omit-state')][string]$Case,
+    'state-four-lower', 'state-nine-21', 'state-fourteen-47', 'state-omit-state',
+    'packed-nine', 'packed-ten', 'packed-fourteen', 'packed-sixteen', 'packed-broken')][string]$Case,
   [Parameter(Mandatory)][string]$Directory,
   [switch]$Replay,
   [string]$Docker = 'docker',
@@ -17,7 +18,7 @@ $dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($
 $packet = Join-Path $dir 'packet'
 $challenge = Join-Path $dir 'Challenge.lean'
 $solution = Join-Path $dir 'Solution.lean'
-$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state'
+$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state', 'packed-broken'
 if ($Replay -and $negative) { throw 'Choose a positive packet to replay.' }
 if (-not $Replay -and (Test-Path -LiteralPath $dir)) { throw 'Choose a new working directory.' }
 $limits = @('--pull=never', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
@@ -28,6 +29,9 @@ $caseArgument = $Case
 if ($Case.StartsWith('state-')) {
   $sourceScript = '/workspace/evidence/sorting-network/state-certificates/replay.mjs'
   $caseArgument = $Case.Substring(6)
+} elseif ($Case.StartsWith('packed-')) {
+  $sourceScript = '/workspace/evidence/sorting-network/packed-constructions/replay.mjs'
+  $caseArgument = $Case.Substring(7)
 }
 $raw = & $docker run @limits --entrypoint node $AppImage $sourceScript --sources $caseArgument
 if ($LASTEXITCODE -ne 0) { throw 'Offline source generation failed.' }
