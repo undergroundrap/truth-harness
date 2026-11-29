@@ -90,6 +90,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Formal rational reciprocals | An exact all-word span certifies reversal of factor order and rejects a zero constant. The wrong order produces a checked `ab` distinction. [Exact cases, oracle and receipts](../evidence/weighted-automata-inverse/README.md) |
 | Tight finite witness horizon | The length-31 certificate covers more than **2.1 billion** shorter words with a 31-row span. [Frozen full-width case and controls](../evidence/weighted-automata-horizon/README.md) |
 | Labeled DAG path profiles | The exact automata checker compares two different graph layouts. Reversing the first pair cuts equality certificate size from **4,286** to **2,606** bytes. An edited edge first distinguishes at cost **10**. [Graph transfer and holdout](../evidence/weighted-automata-labeled-dag/README.md) |
+| Wide least-cost automata | A 31-row prefix-linked witness fits in **8,519 bytes**. The dense 373,476-byte certificate exceeds the limit. The minimum cost is **31**. [Bounds, work and controls](../evidence/weighted-automata-compact-cost/README.md) |
 
 ## What agents demonstrated
 

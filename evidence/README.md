@@ -104,6 +104,8 @@ A tight finite witness horizon combines the rank argument with exact tagged span
 
 Labeled DAG path profiles transfer graph multiplicities to the automata checker. A reversed-space span is smaller on the original problem and a frozen holdout. [Graph transfer](weighted-automata-labeled-dag/README.md)
 
+Tagged prefix links reuse the least-cost invariant when dense rational coefficients exceed the byte limit. [Wide least-cost comparison](weighted-automata-compact-cost/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
