@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-29",
+  "provenance": "Continuation of the public Switchyard gap case. The original fixed query and accepted upper witness are reopened from the previous frozen experiment.",
+  "cases": [{"id":"switchyard-bottleneck","previous_case_id":"switchyard-gap"}],
+  "trials": ["agent-1", "agent-2"]
+}

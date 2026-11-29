@@ -1,0 +1,4 @@
+{
+  "agent-1": "{\"arc_index\":2,\"pair_costs\":[[\"5\",\"-1\"],[\"7\",\"-1\"],[\"3\",null]],\"branch_bounds\":[\"15\",\"9\",\"7\",null],\"lower_bound\":\"7\",\"method\":\"Use topological shortest paths with the arc removed for avoid costs. For through costs, add the shortest prefix and suffix to the arc cost. Sum pair costs in each branch and take the minimum finite sum.\"}",
+  "agent-2": "{\"arc_index\":2,\"pair_costs\":[[\"5\",\"-1\"],[\"7\",\"-1\"],[\"3\",null]],\"branch_bounds\":[\"15\",\"9\",\"7\",null],\"lower_bound\":\"7\",\"method\":\"Compute DAG shortest paths for each fixed pair, tracking whether arc 2 was used. Sum the required pair costs in each branch and take the smallest possible branch bound.\"}"
+}

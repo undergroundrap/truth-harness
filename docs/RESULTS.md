@@ -22,6 +22,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Shortest paths into assignment | The weighted checkpoint replays at **7**. On held-out cases, the optimum is **11**, a claimed **12** is refuted by a feasible **6**, and shared capacity separates the relaxed **8** from the constrained **11**. [Checkpoint](../evidence/assignment-transfer/checkpoint-docker-receipt.json) · [Held-out replays](../evidence/assignment-transfer/scored-replay.json) |
 | Shared-capacity routing | The signed-cost checker verifies integral flow, objective, lower bound, and recovered routes. On the public capacity-change case, exact optima are **9**, **2**, and **2** at successive capacities. [Verifier](CAPACITATED_ROUTING_CERTIFICATES.md) · [Linked replays](../evidence/capacitated-routing/lineage.json) |
 | Fixed source-to-destination pairs | A bound join establishes an exact optimum of **6** on one new instance and an interval **[6, 7]** on another. The earlier scope control found an optimum of **8** and a relaxed optimum of **3**. [Bound composition](../evidence/fixed-routing-composition/README.md) · [Earlier scope control](../evidence/capacitated-routing/scored.json) |
+| Fixed routing with a unit bottleneck | A source-specific branch bound and the original fixed witness meet at **7** on the previously open bound join. [Bottleneck replay](../evidence/bottleneck-routing/README.md) |
 
 ## What agents demonstrated
 

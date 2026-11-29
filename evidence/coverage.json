@@ -62,9 +62,9 @@
       "id": "cs.routing.fixed-pairs",
       "problem_type": "Shared-capacity routing with fixed pairs",
       "kinds": ["exact-replay", "agent-trial", "gap"],
-      "scope": "For a DAG, check fixed-route upper bounds and lower bounds from the derived interchangeable relaxation. Equal bounds close the original optimum.",
-      "evidence": ["docs/FIXED_ROUTING_BOUNDS.md", "evidence/fixed-routing-composition/scored.json", "evidence/capacitated-routing/scored.json"],
-      "gap": "Stronger source-specific lower bounds when the relaxation stays loose, and general fixed-pair infeasibility certificates."
+      "scope": "For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or a source-specific capacity-one arc partition. Equal bounds close the original optimum.",
+      "evidence": ["docs/FIXED_ROUTING_BOUNDS.md", "docs/BOTTLENECK_ROUTING_BOUNDS.md", "evidence/bottleneck-routing/scored.json"],
+      "gap": "Certificates for interactions among multiple bottlenecks, and general fixed-pair infeasibility."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -208,6 +208,16 @@
       "cases": {
         "switchyard-tight": { "family": "cs.routing.fixed-pairs", "outcome": "Independent bounds meet at 6, establishing the fixed optimum" },
         "switchyard-gap": { "family": "cs.routing.fixed-pairs", "outcome": "Joint receipt preserves [6, 7]. Separate enumeration finds optimum 7" }
+      }
+    },
+    {
+      "id": "bottleneck-routing",
+      "title": "Source-specific bottleneck routing",
+      "source": "evidence/bottleneck-routing/suite.json",
+      "entries": "cases",
+      "replay": "evidence/bottleneck-routing/scored.json",
+      "cases": {
+        "switchyard-bottleneck": { "family": "cs.routing.fixed-pairs", "outcome": "Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound" }
       }
     },
     {
