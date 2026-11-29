@@ -14,18 +14,24 @@ The checker scans arcs and checks one optional route witness. A deviation may be
 
 The formal theorem covers any finite number of labeled positions, any positive integer ring width, and any finite number of transitions. The initial positions must admit strictly increasing integer lifts within one turn of the ring. Destinations must stay distinct at each transition. If the final positions admit no lifts in the initial label order, some transition took a route to a position other than its current position or its successor modulo the width. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean)
 
-The proof carries over the checked adjacent-lift lemma. It applies the lemma to each pair in the lift, then to the same pair across the wraparound boundary. Induction extends the result to the whole schedule. The acceptance test replaces only the adjacent-lift proof with a placeholder and checks that the composed submission is rejected. A formal binding to the executable ring query and the surcharge calculation remain open.
+The proof carries over the checked adjacent-lift lemma. It applies the lemma to each pair in the lift, then to the same pair across the wraparound boundary. Induction extends the result to the whole schedule.
+
+## Kernel replay of the cost bound
+
+The cost theorem uses the deviation forced by the change in order. It assumes every move pays at least its transition floor and every deviation pays at least that floor plus the surcharge. It proves that the sum of all actual move costs is at least the sum of the floors for every pair plus one surcharge. The argument allows signed integer costs. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/cyclic-order-routing/kernel-cost-receipt.json)
+
+The executable checker obtains the floors and the surcharge from the input arcs. A formal binding still needs to show that its parsed paths, arc costs, and computed endpoint orders satisfy the theorem's assumptions.
 
 Build the [pinned Lean image](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof), then run the following commands from the repository root in PowerShell.
 
 ```powershell
 $ring = 'docs/examples/lean-ring-order'
-$packet = '.truth-harness/proofs/ring-order-example'
-./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem requires_ring_deviation -Packet $packet
-./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem requires_ring_deviation -Packet $packet
+$packet = '.truth-harness/proofs/ring-cost-example'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_schedule_cost_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_schedule_cost_lower_bound -Packet $packet
 ```
 
-Both commands run offline and require acceptance from Lean and NanoDa. Run `./tools/lean-export-proof.test.ps1` for the dependency control.
+Both commands run offline and require acceptance from Lean and NanoDa. The acceptance suite, `./tools/lean-export-proof.test.ps1`, replays both statements. It checks that replacing the adjacent-lift proof causes the order theorem to fail and replacing the deviation proof causes the cost theorem to fail.
 
 ## Replay
 
