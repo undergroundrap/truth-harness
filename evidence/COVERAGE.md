@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 40 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 41 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 33 |
+| Published synthetic experiment cases | 34 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -44,7 +44,8 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.routing.disjoint-dag-cost-spectrum` | Signed cost counts for two fixed vertex-disjoint DAG routes | `exact-replay`, `kernel-replay` · [Exact cost counts for two disjoint DAG routes](../docs/DISJOINT_DAG_COST_SPECTRA.md), [First-collision replay on signed DAGs](../evidence/disjoint-dag-cost-spectrum/README.md), [Low-cost replay for a signed DAG](../evidence/disjoint-dag-cost-cap/README.md), [Recover a path pair from an exact cost count](../evidence/disjoint-dag-witness/README.md), [A concrete signed DAG optimum in Lean and NanoDa](../evidence/disjoint-dag-kernel-input/README.md) | Topologically numbered DAGs with signed costs. Exact replay checks first-collision spectra, cutoffs, and path witnesses. Both kernels also replay concrete canonical inputs when a single price closes the signed optimum. | Concrete optimum proofs when a single price leaves a gap, broader serialized graph encodings, and reducing searches on dense tied optima. |
 | `cs.automata.rational-weighted-equivalence` | Equivalence and refutation of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Rational automata equivalence and a two-letter refutation](../evidence/weighted-automata-equivalence/README.md) | Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem. | Concrete serialized input-to-kernel binding and unrestricted matrix sizes. |
 | `cs.automata.rational-weighted-least-cost` | Least-cost distinction of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Least-cost distinguishing words for rational automata](../evidence/weighted-automata-minimum-cost/README.md) | Finite rational matrix models with nonnegative external letter costs. Tagged coordinates certify agreement below a verified witness, including zero-cost cycles and cancellation. | Concrete serialized input-to-kernel binding and costs that depend on runs or model states. |
-| `cs.automata.rational-weighted-minimization` | Minimum-state realization of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Minimal rational automata from finite Hankel witnesses](../evidence/weighted-automata-minimization/README.md) | A recomputed finite Hankel minor certifies a dimension lower bound. An all-word rational span independently verifies the upper model. Both kernels verify the general lower bound. | Nonnegative weight constraints and concrete serialized models inside the formal checker. |
+| `cs.automata.rational-weighted-minimization` | Minimum-state realization of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Minimal rational automata from finite Hankel witnesses](../evidence/weighted-automata-minimization/README.md) | A recomputed finite Hankel minor certifies a dimension lower bound. An all-word rational span independently verifies the upper model. Both kernels verify the general lower bound. | Concrete serialized models inside the formal checker. |
+| `cs.automata.nonnegative-rational-realization` | Minimum-state nonnegative realization of rational automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Nonnegative automata need more states than signed automata](../evidence/weighted-automata-nonnegative/README.md) | A checked nonnegative equivalent model gives an upper bound. Positive Hankel diagonals and small crossed products give a state lower bound even on blocks with no zeros. | Weaker pair separation, synthesis of smaller nonnegative models, and typed binding to serialized inputs. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
 | `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
@@ -299,6 +300,15 @@ The source collections own the problem statements, scope and provenance. Agent v
 | --- | --- | --- | --- |
 | `weighted-automata-minimization/hidden-cancelling-modes` | `cs.automata.rational-weighted-minimization` | A two-state realization of a five-state model matches an invertible order-two Hankel minor | [Counted](../evidence/weighted-automata-minimization/scored.json) |
 | `weighted-automata-minimization/tiny-visible-mode` | `cs.automata.rational-weighted-minimization` | A rational change of 1/10^24 leaves a mode visible and raises the exact minimum to three | Continuation of `weighted-automata-minimization/hidden-cancelling-modes` |
+
+### In-house nonnegative state constraints
+
+[Source collection](../evidence/weighted-automata-nonnegative/suite.json) · [Replay results](../evidence/weighted-automata-nonnegative/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `weighted-automata-nonnegative/four-phase-zero` | `cs.automata.nonnegative-rational-realization` | Reproduces Benvenuti and Farina's Example 7 with three signed and four nonnegative states | — |
+| `weighted-automata-nonnegative/ten-phase-positive` | `cs.automata.nonnegative-rational-realization` | A full-support unary series requires ten nonnegative states and only six unrestricted states | [Counted](../evidence/weighted-automata-nonnegative/scored.json) |
 
 ### Flow continuation claims
 

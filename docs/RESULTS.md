@@ -33,6 +33,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Equivalence of rational weighted automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md) | Both kernels verify the signed block reduction and the matrix conditions that imply equality on every word. |
 | [Minimum-cost distinction of rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-cost-distinction) | Both kernels verify the tagged span proof that a distinguishing word has minimum external letter cost. |
 | [Hankel lower bound for rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-state-realizations) | Both kernels verify that a finite invertible Hankel minor forces any equivalent matrix model to have at least that many states. |
+| [Nonnegative state lower bound](WEIGHTED_AUTOMATA_EQUIVALENCE.md#nonnegative-state-bounds) | Both kernels verify a crossed-product criterion that forces distinct contributing states in any equivalent nonnegative model. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -65,6 +66,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Rational automata equivalence | A three-row invariant proves all-word equality for two rational models. One changed transition yields **1/6** and **1/4** on `ab`. [Certificates, independent oracle and reuse](../evidence/weighted-automata-equivalence/README.md) |
 | Least-cost rational automata distinction | Two-row certificates prove costs **4**, **2**, and **3**, including free prefixes and cancellation of cheaper weighted paths. [Independent oracles and controls](../evidence/weighted-automata-minimum-cost/README.md) |
 | Minimal rational automata | A five-state model minimizes to **2** states. An initial weight edit of `1/10^24` exposes a third state, which the exact minor certifies. [Models, minors and replay](../evidence/weighted-automata-minimization/README.md) |
+| Nonnegative automata state counts | Two periodic models need **3** and **6** signed states, and **4** and **10** nonnegative states. Every entry of the second lower block is positive. [State certificates and independent oracle](../evidence/weighted-automata-nonnegative/README.md) |
 
 ## What agents demonstrated
 

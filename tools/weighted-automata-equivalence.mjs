@@ -10,6 +10,7 @@ const queryVersion = "truth-harness.weighted-automata-equivalence.v0";
 const certificateVersion = "truth-harness.weighted-automata-equivalence-certificate.v0";
 const minimumQueryVersion = "truth-harness.weighted-automata-minimization.v0";
 const minimumCertificateVersion = "truth-harness.weighted-automata-minimization-certificate.v0";
+const nonnegativeCertificateVersion = "truth-harness.weighted-automata-nonnegative-bound-certificate.v0";
 const maxPacketBytes = 65536;
 const maxStates = 16;
 const maxDimension = 2 * maxStates;
@@ -58,11 +59,14 @@ const minimumQuerySchema = z.strictObject({
   schema_version: z.literal(minimumQueryVersion), alphabet: alphabetSchema, model: automaton
 });
 const minorWords = z.array(z.array(symbolSchema).max(maxStates)).max(maxStates);
-const minimumCertificateSchema = z.strictObject({
-  schema_version: z.literal(minimumCertificateVersion), query_sha256: certificateHeader.query_sha256,
-  minimized: automaton, prefixes: minorWords, suffixes: minorWords, inverse: matrix,
-  equivalence: spanCertificateSchema
-});
+const minimumCertificateFields = {
+  query_sha256: certificateHeader.query_sha256, minimized: automaton,
+  prefixes: minorWords, suffixes: minorWords, equivalence: spanCertificateSchema
+};
+const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
+  z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(minimumCertificateVersion), inverse: matrix }),
+  z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion) })
+]);
 
 const zero = Rational.integer(0);
 const one = Rational.integer(1);
@@ -414,30 +418,82 @@ function unitRow(width, position) {
   return Array.from({ length: width }, (_, index) => index === position ? one : zero);
 }
 
-function checkMinor(problem, certificate, ops) {
+function hankelRows(problem, { prefixes, suffixes }, ops) {
   const { alphabet, model } = problem;
-  const { prefixes, suffixes, inverse, minimized } = certificate;
-  const rank = prefixes.length;
-  if (rank > model.size || suffixes.length !== rank || inverse.length !== rank ||
-      inverse.some(row => row.length !== rank) || minimized.initial.length !== Math.max(1, rank)) {
-    return { condition: "minor_dimensions" };
-  }
   const prefixIndices = prefixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
   const suffixIndices = suffixes.map(word => word.map(symbol => alphabet.indexOf(symbol)));
   if ([...prefixIndices, ...suffixIndices].some(word => word.includes(-1))) {
-    return { condition: "unknown_minor_symbol" };
+    return { failure: { condition: "unknown_minor_symbol" } };
   }
   const backward = suffixIndices.map(word => word.reduceRight((column, symbol) =>
     columnStep(model, column, symbol, ops), model.final));
+  return {
+    *rows() {
+      for (const word of prefixIndices) {
+        const forward = word.reduce((row, symbol) =>
+          rowProduct(row, model.transitions[symbol], model.size, ops), model.initial);
+        yield backward.map(column => dot(forward, column, ops));
+      }
+    }
+  };
+}
+
+function checkMinor(problem, certificate, ops) {
+  const { prefixes, suffixes, inverse, minimized } = certificate;
+  const rank = prefixes.length;
+  if (rank > problem.model.size || suffixes.length !== rank || inverse.length !== rank ||
+      inverse.some(row => row.length !== rank) || minimized.initial.length !== Math.max(1, rank)) {
+    return { failure: { condition: "minor_dimensions" } };
+  }
+  const block = hankelRows(problem, certificate, ops);
+  if (block.failure) return block;
   const decoding = inverse.map(decodeVector);
-  for (const [index, word] of prefixIndices.entries()) {
-    const forward = word.reduce((row, symbol) =>
-      rowProduct(row, model.transitions[symbol], model.size, ops), model.initial);
-    const values = backward.map(column => dot(forward, column, ops));
+  let index = 0;
+  for (const values of block.rows()) {
     if (!equalRows(rowProduct(values, decoding, rank, ops), unitRow(rank, index))) {
-      return { condition: "hankel_inverse", row: index };
+      return { failure: { condition: "hankel_inverse", row: index } };
+    }
+    index++;
+  }
+  return { conclusion: "minimal_equivalent_model",
+    minimum_states: minimized.initial.length, hankel_minor_order: rank };
+}
+
+function checkNonnegativeBound(problem, certificate, ops) {
+  const { prefixes, suffixes, minimized } = certificate;
+  const count = prefixes.length;
+  const upper_bound = minimized.initial.length;
+  if (!count || suffixes.length !== count || count > upper_bound) {
+    return { failure: { condition: "nonnegative_bound_dimensions" } };
+  }
+  const model = inspectModel(minimized, problem.alphabet);
+  if (model.failure) return { failure: { ...model.failure, side: "minimized" } };
+  if ([...model.initial, ...model.transitions.flat(2), ...model.final].some(value => value.numerator < 0n)) {
+    return { failure: { condition: "negative_realization" } };
+  }
+  const block = hankelRows(problem, certificate, ops);
+  if (block.failure) return block;
+  const values = [...block.rows()];
+  const factor = Rational.integer((count - 1) ** 2);
+  for (const [row, entries] of values.entries()) {
+    if (entries[row].numerator <= 0n) return { failure: { condition: "nonpositive_hankel_diagonal", row } };
+    if (entries.some(value => value.numerator < 0n)) return { failure: { condition: "negative_hankel_entry", row } };
+  }
+  let largest = zero;
+  for (const [row, entries] of values.entries()) {
+    for (let column = row + 1; column < count; column++) {
+      const cross = ops.multiply(entries[column], values[column][row]);
+      const diagonal = ops.multiply(entries[row], values[column][column]);
+      if (!ops.multiply(factor, cross).lessThan(diagonal)) {
+        return { failure: { condition: "cross_product_bound", row, column } };
+      }
+      if (largest.lessThan(cross)) largest = cross;
     }
   }
+  const bounds = { lower_bound: count, upper_bound,
+    support_zeros: values.flat().filter(isZero).length, largest_cross_product: largest.toString() };
+  if (count < upper_bound) return { conclusion: "bounded_nonnegative_model", ...bounds };
+  return { conclusion: "minimal_nonnegative_model", ...bounds, minimum_nonnegative_states: count };
 }
 
 export function replayWeightedAutomataMinimum(queryRaw, certificateRaw) {
@@ -454,17 +510,18 @@ export function replayWeightedAutomataMinimum(queryRaw, certificateRaw) {
   }
   const ops = arithmetic();
   try {
-    const failure = checkMinor(problem, certificate, ops);
-    if (failure) return report({ status: "rejected", ...context, failure, work: ops.work });
+    const checked = certificate.schema_version === minimumCertificateVersion ?
+      checkMinor(problem, certificate, ops) : checkNonnegativeBound(problem, certificate, ops);
+    if (checked.failure) return report({ status: "rejected", ...context, failure: checked.failure, work: ops.work });
     const equivalence = replayWeightedAutomata(equivalenceInput(problem, certificate.minimized),
       JSON.stringify(certificate.equivalence));
     if (equivalence.status !== "accepted") {
       return report({ status: equivalence.status === "limited" ? "limited" : "rejected",
         ...context, failure: { condition: "minimized_model_equivalence" }, equivalence, work: ops.work });
     }
-    return report({ status: "accepted", ...context, conclusion: "minimal_equivalent_model",
-      original_states: problem.model.size, minimum_states: certificate.minimized.initial.length,
-      hankel_minor_order: certificate.prefixes.length, equivalence, work: ops.work });
+    const { conclusion, ...bounds } = checked;
+    return report({ status: "accepted", ...context, conclusion,
+      original_states: problem.model.size, ...bounds, equivalence, work: ops.work });
   } catch (error) {
     if (!(error instanceof ArithmeticLimit)) throw error;
     return report({ status: "limited", ...context, reason: error.message, work: ops.work });

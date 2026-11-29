@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { preparePeriodicRealization } from "../evidence/weighted-automata-nonnegative/periodic.mjs";
 import { findWeightedAutomataCertificate, findWeightedAutomataMinimum, replayWeightedAutomata, replayWeightedAutomataMinimum } from "./weighted-automata-equivalence.mjs";
 
 const version = "truth-harness.weighted-automata-equivalence.v0";
@@ -88,5 +89,24 @@ describe("Hankel lower and invariant upper state bounds", () => {
     changed.model.initial[initial_index] = new_value;
     expect(findWeightedAutomataMinimum(JSON.stringify(changed))).toMatchObject({
       status: "accepted", verification: { minimum_states: 3, hankel_minor_order: 3 } });
+  });
+});
+
+describe("nonnegative realization bounds", () => {
+  test("replays a nonnegative lower bound larger than the signed input model", () => {
+    const { query, certificate } = preparePeriodicRealization(["a"], 2, "0");
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(certificate))).toMatchObject({
+      status: "accepted", original_states: 3, minimum_nonnegative_states: 4 });
+  });
+
+  test("replays only an interval when a strict crossed-entry comparison fails", () => {
+    const { query, certificate } = preparePeriodicRealization(["a"], 2, "1/9");
+    expect(replayWeightedAutomataMinimum(query, JSON.stringify(certificate))).toMatchObject({
+      status: "rejected", failure: { condition: "cross_product_bound" } });
+    certificate.prefixes.pop();
+    certificate.suffixes.pop();
+    const receipt = replayWeightedAutomataMinimum(query, JSON.stringify(certificate));
+    expect(receipt).toMatchObject({ status: "accepted", lower_bound: 3, upper_bound: 4 });
+    expect(receipt.minimum_nonnegative_states).toBeUndefined();
   });
 });

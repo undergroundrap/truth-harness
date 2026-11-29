@@ -310,3 +310,18 @@ if (($hankelChecked | ConvertFrom-Json).trust -cne 'proved' -or $hankelChecked -
   throw 'The Hankel dimension theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS rational automata Hankel rank bound and identical offline replay'
+
+$nonnegative = Join-Path $root 'evidence/weighted-automata-nonnegative'
+$nonnegativeChallenge = Fixture 'weighted-nonnegative-challenge' (
+  [IO.File]::ReadAllText($hankelChallenge) + [IO.File]::ReadAllText((Join-Path $nonnegative 'Challenge.lean.inc')))
+$nonnegativeSolution = Fixture 'weighted-nonnegative-solution' (
+  [IO.File]::ReadAllText($hankelSolution) + [IO.File]::ReadAllText((Join-Path $nonnegative 'Solution.lean.inc')))
+$weightedArgs.Challenge = $nonnegativeChallenge
+$weightedArgs.Theorem = 'rational_automata_nonnegative_state_bound'
+$weightedArgs.Packet = Join-Path $work 'weighted-nonnegative-lower'
+$nonnegativeChecked = & $runner @weightedArgs -Solution $nonnegativeSolution
+$nonnegativeReplayed = & $runner @weightedArgs -Replay
+if (($nonnegativeChecked | ConvertFrom-Json).trust -cne 'proved' -or $nonnegativeChecked -cne $nonnegativeReplayed) {
+  throw 'The nonnegative realization theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational nonnegative state bound and identical offline replay'
