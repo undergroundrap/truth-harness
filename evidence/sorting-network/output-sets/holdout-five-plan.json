@@ -1,0 +1,29 @@
+{
+  "frozenOn": "2026-11-29",
+  "provenance": "https://bertdobbelaere.github.io/sorting_networks.html#N5L9D5",
+  "cases": [
+    {
+      "key": "sorting-network/published-5-size-9-lower-bound",
+      "wires": 5,
+      "prefix": [],
+      "slots": 8,
+      "expected": "unsat-log"
+    },
+    {
+      "key": "sorting-network/published-5-size-9-upper-bound",
+      "wires": 5,
+      "prefix": [],
+      "slots": 9,
+      "expected": "candidate"
+    }
+  ],
+  "limits": {
+    "rounds": 32,
+    "solverSecondsPerRound": 30,
+    "totalSeconds": 360,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "objective": "Exercise the same exact formula and certificate path on a fresh published size optimum. If the full log exceeds a gate, preserve it, measure the limiting stage, and test clause grouping separately."
+}

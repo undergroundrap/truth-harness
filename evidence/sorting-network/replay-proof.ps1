@@ -5,7 +5,8 @@ param(
     'state-four-lower', 'state-nine-21', 'state-fourteen-47', 'state-omit-state',
     'packed-nine', 'packed-ten', 'packed-fourteen', 'packed-sixteen', 'packed-broken',
     'sat-three', 'sat-wrong-formula', 'ranked-46', 'ranked-44', 'ranked-raised',
-    'normal-three-final', 'normal-four-batch', 'normal-self-hint')][string]$Case,
+    'normal-three-final', 'normal-four-batch', 'normal-self-hint',
+    'sets-five-lower', 'sets-five-upper', 'sets-five-raised')][string]$Case,
   [Parameter(Mandatory)][string]$Directory,
   [switch]$Replay,
   [string]$Docker = 'docker',
@@ -20,7 +21,7 @@ $dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($
 $packet = Join-Path $dir 'packet'
 $challenge = Join-Path $dir 'Challenge.lean'
 $solution = Join-Path $dir 'Solution.lean'
-$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state', 'packed-broken', 'sat-wrong-formula', 'ranked-raised', 'normal-self-hint'
+$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state', 'packed-broken', 'sat-wrong-formula', 'ranked-raised', 'normal-self-hint', 'sets-five-raised'
 if ($Replay -and $negative) { throw 'Choose a positive packet to replay.' }
 if (-not $Replay -and (Test-Path -LiteralPath $dir)) { throw 'Choose a new working directory.' }
 $limits = @('--pull=never', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
@@ -43,6 +44,9 @@ if ($Case.StartsWith('state-')) {
 } elseif ($Case.StartsWith('normal-')) {
   $sourceScript = '/workspace/evidence/sorting-network/normalized-sat/replay.mjs'
   $caseArgument = $Case.Substring(7)
+} elseif ($Case.StartsWith('sets-')) {
+  $sourceScript = '/workspace/evidence/sorting-network/output-sets/replay.mjs'
+  $caseArgument = $Case.Substring(5)
 }
 $raw = & $docker run @limits --entrypoint node $AppImage $sourceScript --sources $caseArgument
 if ($LASTEXITCODE -ne 0) { throw 'Offline source generation failed.' }
