@@ -238,7 +238,8 @@ Write-Output 'PASS interface table bound and identical offline replay'
 $dag = Join-Path $root 'docs/examples/lean-disjoint-dag-spectrum'
 $dagArgs = @{ Docker = $Docker; Image = $Image; Challenge = (Join-Path $dag 'Challenge.lean') }
 $dagSolution = Join-Path $dag 'Solution.lean'
-foreach ($theorem in @('dag_first_collision_classification', 'dag_collision_coefficient_partition', 'dag_first_collision_glue', 'dag_cost_count_convolution')) {
+foreach ($theorem in @('dag_first_collision_classification', 'dag_collision_coefficient_partition', 'dag_first_collision_glue', 'dag_cost_count_convolution',
+    'dag_potential_telescopes', 'dag_cost_cap_convolution')) {
   $dagArgs.Theorem = $theorem
   $dagArgs.Packet = Join-Path $work $theorem
   $dagChecked = & $runner @dagArgs -Solution $dagSolution

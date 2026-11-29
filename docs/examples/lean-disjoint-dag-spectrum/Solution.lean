@@ -116,3 +116,64 @@ theorem dag_cost_count_convolution (first second : List Int) (cost : Int) :
   | nil => simp
   | cons value rest ih =>
     simp [List.count_append, dag_shift_count, ih]
+
+inductive DagCostWalk : Nat → Nat → Type where
+  | stop (vertex : Nat) : DagCostWalk vertex vertex
+  | hop (source next : Nat) (edgeCost : Int) {target : Nat}
+      (tail : DagCostWalk next target) : DagCostWalk source target
+
+def dagOriginalCost {source target : Nat} : DagCostWalk source target → Int
+  | .stop _ => 0
+  | .hop _ _ edgeCost tail => edgeCost + dagOriginalCost tail
+
+def dagReducedCost (potential : Nat → Int) {source target : Nat} : DagCostWalk source target → Int
+  | .stop _ => 0
+  | .hop source next edgeCost tail =>
+    edgeCost + potential source - potential next + dagReducedCost potential tail
+
+theorem dag_potential_telescopes (potential : Nat → Int) {source target : Nat} (walk : DagCostWalk source target) :
+    dagReducedCost potential walk = dagOriginalCost walk + potential source - potential target := by
+  induction walk with
+  | stop vertex => simp [dagReducedCost, dagOriginalCost]
+  | hop source next edgeCost tail previous =>
+    simp only [dagReducedCost, dagOriginalCost, previous]
+    omega
+
+private theorem dag_kept_count (values : List Int) (cap target : Int) (kept : target ≤ cap) :
+    (values.filter fun cost => decide (cost ≤ cap)).count target = values.count target := by
+  induction values with
+  | nil => simp
+  | cons value rest previous =>
+    by_cases okay : value ≤ cap
+    · simp [okay, List.count_cons, previous]
+    · have differs : value ≠ target := by omega
+      simp [okay, differs, previous]
+
+private theorem dag_negative_count_zero (values : List Int) (target : Int)
+    (nonnegative : ∀ value, value ∈ values → 0 ≤ value) (negative : target < 0) :
+    values.count target = 0 := by
+  induction values with
+  | nil => simp
+  | cons value rest previous =>
+    have head := nonnegative value List.mem_cons_self
+    have differs : value ≠ target := by omega
+    have tail := previous (fun item member => nonnegative item (List.mem_cons_of_mem _ member))
+    simp [differs, tail]
+
+theorem dag_cost_cap_convolution (first second : List Int) (cap target : Int)
+    (firstNonnegative : ∀ value, value ∈ first → 0 ≤ value)
+    (secondNonnegative : ∀ value, value ∈ second → 0 ≤ value) (kept : target ≤ cap) :
+    ((first.filter fun value => decide (value ≤ cap)).flatMap fun x =>
+      (second.filter fun value => decide (value ≤ cap)).map (x + ·)).count target =
+      (first.flatMap fun x => second.map (x + ·)).count target := by
+  simp only [dag_cost_count_convolution]
+  induction first with
+  | nil => simp
+  | cons value rest previous =>
+    have head := firstNonnegative value List.mem_cons_self
+    have tail := previous (fun item member => firstNonnegative item (List.mem_cons_of_mem _ member))
+    by_cases okay : value ≤ cap
+    · have secondKept : target - value ≤ cap := by omega
+      simp [okay, tail, dag_kept_count second cap (target - value) secondKept]
+    · have missing : target - value < 0 := by omega
+      simp [okay, tail, dag_negative_count_zero second (target - value) secondNonnegative missing]

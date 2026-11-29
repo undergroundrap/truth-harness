@@ -1,0 +1,662 @@
+{
+  "status": "replayed",
+  "suite_sha256": "665c8e7bcfeb8fd0d2b4894aa445107b16f020f88808f52eb10669d624d121a5",
+  "cases": [
+    {
+      "id": "negative-exit-with-expensive-decoys",
+      "oracle_pairs": 52,
+      "full": {
+        "objective": "-10",
+        "pair_count": "51",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 40,
+          "coefficient_updates": 172,
+          "path_runs": 5,
+          "common_vertices": 1
+        },
+        "certificate_bytes": 1239
+      },
+      "limited_full": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "limited",
+        "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+        "reason": "term_budget",
+        "work": {
+          "term_budget": 2,
+          "peak_support": 3,
+          "coefficient_updates": 30,
+          "path_runs": 1,
+          "common_vertices": 0
+        }
+      },
+      "capped": {
+        "certificate_bytes": 277,
+        "replay": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+          "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+          "certificate_sha256": "f5766979098e5bedaece9c57001676023a7c2cd42377b2eb1a6fa8be260f2010",
+          "cost_ceiling": {
+            "at_most": "-10",
+            "shift": "130",
+            "reduced_at_most": "120"
+          },
+          "pair_count_at_or_below": "1",
+          "work": {
+            "term_budget": 2,
+            "peak_support": 2,
+            "coefficient_updates": 100,
+            "path_runs": 5,
+            "common_vertices": 1,
+            "pruned_by_cost": 50,
+            "reweight_arc_checks": 110
+          },
+          "conclusion": "optimal",
+          "objective": "-10",
+          "optimal_count": "1",
+          "certificate": {
+            "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+            "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+            "at_most": "-10",
+            "independent": [
+              [
+                "-20",
+                "1"
+              ],
+              [
+                "-10",
+                "1"
+              ]
+            ],
+            "first_collision": [
+              [
+                2,
+                [
+                  [
+                    "-20",
+                    "1"
+                  ]
+                ]
+              ]
+            ],
+            "disjoint": [
+              [
+                "-10",
+                "1"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "too_low": {
+      "certificate_bytes": 254,
+      "replay": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+        "certificate_sha256": "4c205c9b63ede55d6626a840b66e2afb5d3af00d4ad368872d31b956564be605",
+        "cost_ceiling": {
+          "at_most": "-11",
+          "shift": "130",
+          "reduced_at_most": "119"
+        },
+        "pair_count_at_or_below": "0",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 2,
+          "coefficient_updates": 100,
+          "path_runs": 5,
+          "common_vertices": 1,
+          "pruned_by_cost": 51,
+          "reweight_arc_checks": 110
+        },
+        "conclusion": "no-pair-at-or-below",
+        "lower_bound": "-10",
+        "certificate": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+          "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+          "at_most": "-11",
+          "independent": [
+            [
+              "-20",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              2,
+              [
+                [
+                  "-20",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": []
+        }
+      }
+    },
+    "negative_adjusted_cap": {
+      "certificate_bytes": 227,
+      "replay": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+        "certificate_sha256": "7e0cf48e7b6d5753c8ccd63c88bf43cd29dce11e2e96010c7999e09445848777",
+        "cost_ceiling": {
+          "at_most": "-200",
+          "shift": "130",
+          "reduced_at_most": "-70"
+        },
+        "pair_count_at_or_below": "0",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 0,
+          "coefficient_updates": 0,
+          "path_runs": 0,
+          "common_vertices": 0,
+          "pruned_by_cost": 0,
+          "reweight_arc_checks": 110
+        },
+        "conclusion": "no-pair-at-or-below",
+        "lower_bound": "-199",
+        "certificate": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+          "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+          "at_most": "-200",
+          "independent": [],
+          "first_collision": [],
+          "disjoint": []
+        }
+      }
+    },
+    "includes_second": {
+      "certificate_bytes": 298,
+      "replay": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+        "certificate_sha256": "a09ac0a76221bc7d0f9f9981f9aca9a6ff903bc73f6c8b35ffd57a3b060f8de6",
+        "cost_ceiling": {
+          "at_most": "-8",
+          "shift": "130",
+          "reduced_at_most": "122"
+        },
+        "pair_count_at_or_below": "2",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 3,
+          "coefficient_updates": 100,
+          "path_runs": 5,
+          "common_vertices": 1,
+          "pruned_by_cost": 49,
+          "reweight_arc_checks": 110
+        },
+        "conclusion": "optimal",
+        "objective": "-10",
+        "optimal_count": "1",
+        "certificate": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+          "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+          "at_most": "-8",
+          "independent": [
+            [
+              "-20",
+              "1"
+            ],
+            [
+              "-10",
+              "1"
+            ],
+            [
+              "-8",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              2,
+              [
+                [
+                  "-20",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-10",
+              "1"
+            ],
+            [
+              "-8",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    "full_covering_cap": {
+      "certificate_bytes": 1256,
+      "replay": {
+        "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+        "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+        "certificate_sha256": "8d716b3d538e9dc244f7a3bf2ce0947ab1cede7d91407b39c773088d94b3122c",
+        "cost_ceiling": {
+          "at_most": "2000",
+          "shift": "130",
+          "reduced_at_most": "2130"
+        },
+        "pair_count_at_or_below": "51",
+        "work": {
+          "term_budget": 1024,
+          "peak_support": 40,
+          "coefficient_updates": 172,
+          "path_runs": 5,
+          "common_vertices": 1,
+          "pruned_by_cost": 0,
+          "reweight_arc_checks": 110
+        },
+        "conclusion": "optimal",
+        "objective": "-10",
+        "optimal_count": "1",
+        "certificate": {
+          "schema_version": "truth-harness.disjoint-dag-cost-spectrum-certificate.v0",
+          "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+          "at_most": "2000",
+          "independent": [
+            [
+              "-20",
+              "1"
+            ],
+            [
+              "-10",
+              "1"
+            ],
+            [
+              "-8",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "1000",
+              "1"
+            ],
+            [
+              "1001",
+              "1"
+            ],
+            [
+              "1002",
+              "1"
+            ],
+            [
+              "1003",
+              "1"
+            ],
+            [
+              "1004",
+              "1"
+            ],
+            [
+              "1005",
+              "1"
+            ],
+            [
+              "1006",
+              "1"
+            ],
+            [
+              "1007",
+              "1"
+            ],
+            [
+              "1008",
+              "1"
+            ],
+            [
+              "1009",
+              "1"
+            ],
+            [
+              "1010",
+              "1"
+            ],
+            [
+              "1011",
+              "1"
+            ],
+            [
+              "1012",
+              "2"
+            ],
+            [
+              "1013",
+              "2"
+            ],
+            [
+              "1014",
+              "2"
+            ],
+            [
+              "1015",
+              "2"
+            ],
+            [
+              "1016",
+              "2"
+            ],
+            [
+              "1017",
+              "2"
+            ],
+            [
+              "1018",
+              "2"
+            ],
+            [
+              "1019",
+              "2"
+            ],
+            [
+              "1020",
+              "2"
+            ],
+            [
+              "1021",
+              "2"
+            ],
+            [
+              "1022",
+              "2"
+            ],
+            [
+              "1023",
+              "2"
+            ],
+            [
+              "1024",
+              "1"
+            ],
+            [
+              "1025",
+              "1"
+            ],
+            [
+              "1026",
+              "1"
+            ],
+            [
+              "1027",
+              "1"
+            ],
+            [
+              "1028",
+              "1"
+            ],
+            [
+              "1029",
+              "1"
+            ],
+            [
+              "1030",
+              "1"
+            ],
+            [
+              "1031",
+              "1"
+            ],
+            [
+              "1032",
+              "1"
+            ],
+            [
+              "1033",
+              "1"
+            ],
+            [
+              "1034",
+              "1"
+            ],
+            [
+              "1035",
+              "1"
+            ]
+          ],
+          "first_collision": [
+            [
+              2,
+              [
+                [
+                  "-20",
+                  "1"
+                ]
+              ]
+            ]
+          ],
+          "disjoint": [
+            [
+              "-10",
+              "1"
+            ],
+            [
+              "-8",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "1000",
+              "1"
+            ],
+            [
+              "1001",
+              "1"
+            ],
+            [
+              "1002",
+              "1"
+            ],
+            [
+              "1003",
+              "1"
+            ],
+            [
+              "1004",
+              "1"
+            ],
+            [
+              "1005",
+              "1"
+            ],
+            [
+              "1006",
+              "1"
+            ],
+            [
+              "1007",
+              "1"
+            ],
+            [
+              "1008",
+              "1"
+            ],
+            [
+              "1009",
+              "1"
+            ],
+            [
+              "1010",
+              "1"
+            ],
+            [
+              "1011",
+              "1"
+            ],
+            [
+              "1012",
+              "2"
+            ],
+            [
+              "1013",
+              "2"
+            ],
+            [
+              "1014",
+              "2"
+            ],
+            [
+              "1015",
+              "2"
+            ],
+            [
+              "1016",
+              "2"
+            ],
+            [
+              "1017",
+              "2"
+            ],
+            [
+              "1018",
+              "2"
+            ],
+            [
+              "1019",
+              "2"
+            ],
+            [
+              "1020",
+              "2"
+            ],
+            [
+              "1021",
+              "2"
+            ],
+            [
+              "1022",
+              "2"
+            ],
+            [
+              "1023",
+              "2"
+            ],
+            [
+              "1024",
+              "1"
+            ],
+            [
+              "1025",
+              "1"
+            ],
+            [
+              "1026",
+              "1"
+            ],
+            [
+              "1027",
+              "1"
+            ],
+            [
+              "1028",
+              "1"
+            ],
+            [
+              "1029",
+              "1"
+            ],
+            [
+              "1030",
+              "1"
+            ],
+            [
+              "1031",
+              "1"
+            ],
+            [
+              "1032",
+              "1"
+            ],
+            [
+              "1033",
+              "1"
+            ],
+            [
+              "1034",
+              "1"
+            ],
+            [
+              "1035",
+              "1"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "rejections": {
+    "wrong_cap": {
+      "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+      "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+      "certificate_sha256": "f5766979098e5bedaece9c57001676023a7c2cd42377b2eb1a6fa8be260f2010",
+      "failure": {
+        "condition": "cost_ceiling_mismatch"
+      }
+    },
+    "coefficient_above_cap": {
+      "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+      "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+      "certificate_sha256": "1c4f069781880da0686f7298bb357013e916947231164ddabca861f183976cf7",
+      "cost_ceiling": {
+        "at_most": "-10",
+        "shift": "130",
+        "reduced_at_most": "120"
+      },
+      "failure": {
+        "condition": "spectrum_mismatch",
+        "field": "disjoint"
+      }
+    },
+    "altered_query_digest": {
+      "schema_version": "truth-harness.disjoint-dag-cost-spectrum-report.v0",
+      "scope": "two-fixed-pairs-on-a-topologically-numbered-signed-DAG",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "8130e080ea06573f0c54ef05d39e137f38af376e11f83cde2b5540bf766042b5",
+      "certificate_sha256": "8e2c29cf0eca96a57907e9c1613132dabb734562dda67caa9f5e4797cd430746",
+      "failure": {
+        "condition": "query_digest_mismatch"
+      }
+    }
+  }
+}

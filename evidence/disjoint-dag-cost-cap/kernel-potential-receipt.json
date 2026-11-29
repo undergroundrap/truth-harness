@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "dag_potential_telescopes",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "11e2124972fb910ece3d62f64dae175a84f8bde71413bb036b9822fba33bd244",
+  "submitted_source_sha256": "1e1264c9cb15547b83ce173fb5316cc6a881bb42d99f0643cc6a37509378fcc9",
+  "challenge_export_sha256": "ea1ce227b2c92a619a7b14d7c2137b607ba151a6d0729b99089e4c9bc7905374",
+  "solution_export_sha256": "09f6e9920965d6e5d4b1efe892c1e33de9297e013e3e140ff36fc2f1e1210339",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

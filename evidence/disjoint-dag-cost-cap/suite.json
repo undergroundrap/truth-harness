@@ -1,0 +1,32 @@
+{
+  "frozen_on": "2026-11-29",
+  "cases": [
+    {
+      "id": "negative-exit-with-expensive-decoys",
+      "vertex_count": 30,
+      "sources": [0, 1],
+      "targets": [28, 29],
+      "edges": [[0, 2, "-20"], [1, 2, "0"], [2, 28, "0"], [2, 29, "0"],
+        [0, 3, "100"], [3, 28, "-110"], [1, 29, "12"]],
+      "decoys": { "start": 4, "count": 24, "base_cost": "1000" },
+      "expected": {
+        "optimum": "-10",
+        "full_pair_count": "51",
+        "independent_at_most": [["-20", "1"], ["-10", "1"]],
+        "first_collision_at_most": [[2, [["-20", "1"]]]],
+        "disjoint_at_most": [["-10", "1"]],
+        "certificate_cap": "-10",
+        "term_budget": 2,
+        "shift": "130"
+      }
+    }
+  ],
+  "controls": {
+    "too_low": "-11",
+    "negative_adjusted_cap": "-200",
+    "includes_second": "-8",
+    "full_covering_cap": "2000",
+    "naive_prefix_cost": "100",
+    "rejections": ["wrong_cap", "coefficient_above_cap", "altered_query_digest"]
+  }
+}

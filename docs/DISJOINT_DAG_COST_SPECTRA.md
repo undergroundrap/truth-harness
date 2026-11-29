@@ -3,7 +3,7 @@
 Use the checker to count vertex-disjoint path pairs by total cost when each route has a fixed source and target. The input is a directed acyclic graph with signed integer edge costs. A returned cost histogram gives the count at every total cost, the minimum, and how many pairs attain it.
 
 ```text
-node tools/disjoint-dag-cost-spectrum.mjs [--term-budget integer] query.json [certificate.json]
+node tools/disjoint-dag-cost-spectrum.mjs [--term-budget integer] [--at-most integer] query.json [certificate.json]
 ```
 
 A `truth-harness.disjoint-dag-cost-spectrum.v0` query has `vertex_count`, `sources`, `targets`, and `edges`. Number the vertices from 0 in a topological order and supply two entries in each terminal array, in pair order. An edge is `[from, to, "cost"]` with `from < to`. The graph can skip positions in that order. Edges with repeated ordered endpoints are rejected. A route whose terminals agree has length zero and occupies its terminal. The checker includes common endpoints in the collision rule.
@@ -31,3 +31,11 @@ The sums can omit vertices outside either route's forward and backward support. 
 The first-collision idea follows existing algebraic path-counting work. This implementation evaluates the two-pair identity over signed-cost polynomials and retains exact multiplicities for the prescribed pairing. [Cao, Qi, and Wang, Section 4 and two-path discussion](https://arxiv.org/html/2611.02154v1#S4)
 
 Lean and NanoDa check the first-common-vertex classification, preservation under gluing, coefficient partition, and signed-cost convolution. Executable replay evaluates the recurrence and compares all coefficient arrays. The bound and counts are exact runtime evidence for the serialized graph. Formal verification of the executable recurrence and JSON conversion remains open. [Frozen comparisons and replay](../evidence/disjoint-dag-cost-spectrum/README.md)
+
+## Check a cost ceiling
+
+Use `--at-most C` to check coefficients through the supplied signed integer cutoff. The checker computes vertex potentials in topological order from an implicit zero-cost start at every vertex. It verifies that each reduced edge cost `w(u,v) + p(u) - p(v)` is nonnegative. Telescoping shifts both routes' total cost by the sum of their endpoint potential differences. The checker adds this shift to `C` and prunes polynomial terms above the shifted cutoff. Nonnegative costs ensure a pruned exponent can never contribute to a retained exponent through a later product. [Johnson's reduced-cost transformation](https://dl.acm.org/doi/10.1145/321992.321993)
+
+A capped certificate carries its cutoff in `at_most`. Replay reads that value automatically and checks any explicit cutoff against it. All displayed costs are converted back to the original units. A nonempty disjoint spectrum gives an exact global optimum and its multiplicity, along with `pair_count_at_or_below`. An empty capped spectrum yields `no-pair-at-or-below` and the integer lower bound `C + 1`. Uncapped replay still reports `pair_count` and gives global infeasibility when the complete spectrum is empty. [Signed negative-exit case and capped controls](../evidence/disjoint-dag-cost-cap/README.md)
+
+Lean and NanoDa check telescoping for typed walks and that filtering nonnegative factors preserves every convolution coefficient through the cutoff. Exact replay validates the reduced edges, integer arithmetic, and the cutoff in the serialized certificate. [Telescoping receipt](../evidence/disjoint-dag-cost-cap/kernel-potential-receipt.json) · [Truncation receipt](../evidence/disjoint-dag-cost-cap/kernel-cap-convolution-receipt.json)
