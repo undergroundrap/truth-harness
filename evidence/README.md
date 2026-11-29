@@ -2,7 +2,7 @@
 
 [All results](../docs/RESULTS.md) · [Problem coverage and gaps](COVERAGE.md)
 
-These packets preserve synthetic experiments on whether fresh Codex agents can connect reusable verification results on previously unseen instances. Each packet contains the original cases, frozen protocol, raw agent responses, scoring code, and offline replay output. Each run records the conclusions supported by its evidence.
+These packets include held-out agent experiments and deterministic verifier comparisons. The agent trials preserve the original cases, protocol, responses, and scoring code. Each run records the conclusions supported by its offline replay.
 
 Publication was authorized after collection. The original protocols preserve which material was kept outside the solvers' context during each trial.
 
@@ -39,6 +39,10 @@ Two fresh agents chose the same capacity-one arc and supplied source-specific sh
 ## Condition on two interacting bottlenecks
 
 On Double Gate, either marked arc alone leaves **[19, 22]**, while treating both owners jointly establishes **22**. Both fresh agents found the same result and feasible witness. One lower certificate failed the strict input format and remains visible. [Double Gate trial and offline replay](interacting-bottlenecks/README.md)
+
+## Reuse cyclic order across triples
+
+Four-Label Reversal composes the cyclic-order theorem across overlapping triples. The one-surcharge bound leaves **[19, 22]**. Two surcharges close the optimum at **22** with zero joint states. A cheaper unreachable deviation leaves **[18, 22]**, and the colliding witness is rejected. [Frozen comparison and offline replay](ring-triple-projection/README.md)
 
 ## Independent replay
 

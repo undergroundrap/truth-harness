@@ -23,6 +23,25 @@ function cyclicOrder(positions, width) {
   return Array.from(positions.keys()).sort((left, right) => offsets[left] - offsets[right]);
 }
 
+function ordersDiffer(first, second) {
+  return first.some((label, index) => label !== second[index]);
+}
+
+function compareTriples(sources, targets, width) {
+  const labels = Array.from(sources.keys());
+  const changed_triples = [];
+  for (const omitted of labels) {
+    const included = labels.filter(label => label !== omitted);
+    const sourceOrder = cyclicOrder(included.map(label => sources[label]), width);
+    const targetOrder = cyclicOrder(included.map(label => targets[label]), width);
+    if (ordersDiffer(sourceOrder, targetOrder)) changed_triples.push(included);
+  }
+  return {
+    changed_triples,
+    required_distinct_deviating_labels: changed_triples.length === labels.length ? 2 : 1
+  };
+}
+
 function checkWitness(query, outgoing, paths) {
   const { widths, sources, targets } = query;
   if (paths.length !== sources.length || paths.some((path, pair) =>
@@ -46,7 +65,7 @@ function checkWitness(query, outgoing, paths) {
   return { cost };
 }
 
-export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
+export function replayCyclicOrderRouting(queryRaw, witnessRaw, { tripleProjection = false } = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
   const { query, outgoing, query_sha256 } = parsed;
@@ -58,7 +77,7 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
   }
   const source_order = cyclicOrder(sources, width);
   const target_order = cyclicOrder(targets, width);
-  if (source_order.every((pair, index) => pair === target_order[index])) {
+  if (!ordersDiffer(source_order, target_order)) {
     return report({ status: "inapplicable", ...context, reason: "same_cyclic_order", source_order, target_order });
   }
   let upper;
@@ -74,6 +93,9 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
   }
 
   const bounds = { ...context, source_order, target_order, joint_states_enumerated: 0 };
+  if (tripleProjection && sources.length === 4) {
+    bounds.triple_projection = compareTriples(sources, targets, width);
+  }
   let floorTotal = 0n;
   let surcharge;
   let arcsChecked = 0;
@@ -99,7 +121,8 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
     arcs_checked: arcsChecked
   });
 
-  const lower = floorTotal + surcharge;
+  const deviations = bounds.triple_projection?.required_distinct_deviating_labels ?? 1;
+  const lower = floorTotal + BigInt(deviations) * surcharge;
   const numeric = { cost_floor: String(floorTotal), change_surcharge: String(surcharge), lower_bound: String(lower) };
   if (upper === undefined) return report({
     status: "accepted", ...bounds, ...numeric, conclusion: "lower-bound", arcs_checked: arcsChecked
@@ -117,12 +140,17 @@ const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const args = process.argv.slice(2);
+  const tripleProjection = args[0] === "--triple-projection";
+  if (tripleProjection) args.shift();
   let result;
   if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
-    result = report({ status: "invalid", error: "Usage: cyclic-order-routing-bound.mjs <query.json|-> [witness.json|-]" });
+    result = report({
+      status: "invalid", error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] <query.json|-> [witness.json|-]"
+    });
   } else {
     try {
-      result = replayCyclicOrderRouting(await boundedInput(args[0]), args.length === 2 ? await boundedInput(args[1]) : undefined);
+      result = replayCyclicOrderRouting(await boundedInput(args[0]),
+        args.length === 2 ? await boundedInput(args[1]) : undefined, { tripleProjection });
     } catch {
       result = report({ status: "invalid", error: "input_read_failed" });
     }

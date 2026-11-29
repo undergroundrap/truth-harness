@@ -66,7 +66,7 @@ $packet = '.truth-harness/proofs/ring-graph-example'
 ## Replay
 
 ```text
-node tools/cyclic-order-routing-bound.mjs <query.json> [witness.json]
+node tools/cyclic-order-routing-bound.mjs [--triple-projection] <query.json> [witness.json]
 ```
 
 The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256` for the exact UTF-8 query bytes and `paths`, one array of layer positions per pair in source order. Replay checks the endpoints, arc existence, per-layer disjointness, and exact total cost. Each input is limited to 64 KiB. One input may be `-` for stdin.
@@ -74,3 +74,20 @@ The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256
 Equal checked bounds certify an optimum. A strict interval reports `bounded` with both bounds. Without a witness, the result is `lower-bound` or `infeasible`. Exit 0 means accepted evidence, 1 means rejected evidence or an inapplicable query, and 2 means invalid input or an I/O error. The receipt has `proof_checker_backed: false` and records the number of arcs considered for the lower bound and zero enumerated joint states.
 
 [Ring with Vacancies replay and comparison](../evidence/cyclic-order-routing/README.md)
+
+## Four-route triple projection
+
+Project the schedule onto each of the four triples of labels. Projection keeps the paths and their disjointness. Every triple with different endpoint orders must contain a deviating route. If all four triples change order, remove any one deviating label and apply the same argument to the remaining triple. The second deviation belongs to a distinct label, so the cost bound includes two surcharges even if the deviations occur in the same transition.
+
+The optional flag recomputes the four order comparisons and lists the changed triples in the receipt. It charges two surcharges when all four change and uses the one-surcharge bound for other applicable inputs. It scans all deviation arcs, including unreachable ones. An optional feasible witness supplies the upper bound. [Frozen case, controls, and comparison](../evidence/ring-triple-projection/README.md)
+
+Lean and NanoDa replay the four-triple argument and the signed sum bound given a floor and deviation surcharge for each paid move. The formal statement accepts injective projections that omit their designated labels and offset-sorted endpoints for each projected triple. The executable receipts use the JavaScript decoder, comparisons, and cost scan. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/ring-triple-projection/kernel-triple-receipt.json)
+
+Using the pinned Lean image, check and replay from the repository root.
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-triple-example'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_triple_cost_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_triple_cost_lower_bound -Packet $packet
+```

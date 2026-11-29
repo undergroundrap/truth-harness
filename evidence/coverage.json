@@ -70,9 +70,9 @@
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check that typed arc membership, collision-free routes, different sorted endpoint orders, and computed cost minima yield the signed cyclic-order lower bound.",
-      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "docs/LEAN_PROOF_LANE.md"],
-      "gap": "Verification of the JSON parser and conversion into the typed graph, and small certificates for arbitrary DAGs."
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check the signed cyclic-order lower bound for typed ring graphs and the two-surcharge theorem for four routes whose triple orders all change.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "evidence/ring-triple-projection/README.md", "docs/LEAN_PROOF_LANE.md"],
+      "gap": "Verification of the JSON-to-Lean conversion, tighter reachability-aware surcharges, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -281,6 +281,17 @@
       "cases": {
         "ring-with-vacancies": { "family": "cs.routing.layered-shortest-paths", "outcome": "Both checkers certify 42. The invariant enumerates zero joint states and the complete frontier certifies 963 entries. A cheaper unreachable deviation leaves the invariant at [41, 42]",
           "tally": { "checks": {"/case":"ring-with-vacancies","/status":"replayed","/primary/frontier/status":"accepted","/primary/frontier/objective":"42","/primary/invariant/status":"accepted","/primary/invariant/conclusion":"optimal","/primary/invariant/objective":"42","/primary/invariant/lower_bound":"42"} } }
+      }
+    },
+    {
+      "id": "ring-triple-projection",
+      "title": "In-house four-route ring reversal",
+      "source": "evidence/ring-triple-projection/suite.json",
+      "entries": "cases",
+      "replay": "evidence/ring-triple-projection/scored.json",
+      "cases": {
+        "four-label-reversal": { "family": "cs.routing.layered-shortest-paths", "outcome": "Triple projection closes [19, 22] at 22 with zero joint states. The complete frontier verifies 1,679 state entries. An unreachable cheap deviation leaves [18, 22], and the colliding witness is rejected",
+          "tally": { "checks": {"/case":"four-label-reversal","/status":"replayed","/primary/frontier/status":"accepted","/primary/frontier/objective":"22","/primary/triple_projection/status":"accepted","/primary/triple_projection/conclusion":"optimal","/primary/triple_projection/objective":"22","/primary/triple_projection/lower_bound":"22"} } }
       }
     },
     {

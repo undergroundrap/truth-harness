@@ -17,6 +17,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Ring routing cost lower bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-cost-bound) | For an order-changing schedule, signed move costs that meet the transition floors and deviation surcharge sum to at least the floors for all pairs plus one surcharge. |
 | [Ring endpoint order test](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-endpoint-test) | Different label arrays sorted by forward offset give valid lifts at the sources and rule out lifts in that label order at the targets. |
 | [Typed layered ring bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-typed-graph) | Arc membership, collision-free paths, different endpoint orders, and the two computed minima imply the signed routing lower bound. |
+| [Four-route triple projection](CYCLIC_ORDER_ROUTING_BOUNDS.md#four-route-triple-projection) | If the endpoint order changes on every triple, two distinct labels must deviate and the signed bound counts two surcharges. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -32,6 +33,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Layered vertex-disjoint routing | Crossed Layers is a constructed instance with an independent lower bound of **12**. Two conditioned Hall witnesses and a disjoint route family certify the optimum **13**. [Crossed Layers replay](../evidence/layered-shortest-paths/README.md) |
 | Layer-by-layer routing certificates | In Rotation Lock, all three-step windows fit individually shortest routes. Checking the complete layer states certifies the global optimum **19** and shows infeasibility when the swap edge is removed. [Rotation Lock replay](../evidence/layered-routing-frontiers/README.md) |
 | Cyclic-order routing invariant | Ring with Vacancies reaches **42** in both checkers. The invariant scans the arcs and checks a route family with zero joint-state enumeration. The complete checker verifies 963 reachable state entries. [Replay comparison](../evidence/cyclic-order-routing/README.md) |
+| Four-label ring reversal | Triple projection closes **[19, 22]** at **22** using zero joint states and a 241-byte upper witness. The complete checker verifies 1,679 state entries. [Replay comparison](../evidence/ring-triple-projection/README.md) |
 
 ## What agents demonstrated
 

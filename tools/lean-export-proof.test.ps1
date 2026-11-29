@@ -151,3 +151,12 @@ if (($graphChecked | ConvertFrom-Json).trust -cne 'proved' -or $graphChecked -cn
   throw 'The typed ring graph theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS typed ring graph cost bound and identical offline replay'
+
+$ringArgs.Theorem = 'ring_triple_cost_lower_bound'
+$ringArgs.Packet = Join-Path $work 'ring-triple-cost'
+$tripleChecked = & $runner @ringArgs -Solution $ringSolution
+$tripleReplayed = & $runner @ringArgs -Replay
+if (($tripleChecked | ConvertFrom-Json).trust -cne 'proved' -or $tripleChecked -cne $tripleReplayed) {
+  throw 'The ring triple cost theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS four-route triple bound and identical offline replay'

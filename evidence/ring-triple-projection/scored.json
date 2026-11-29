@@ -1,0 +1,236 @@
+{
+  "case": "four-label-reversal",
+  "status": "replayed",
+  "suite_sha256": "f99b2b222cd981b63d60feb11acc854ae41d955fb04bcce08421e7905380a14e",
+  "primary": {
+    "frontier_state_entries": 1679,
+    "peak_layer_states": 360,
+    "frontier_certificate_bytes": 28546,
+    "upper_witness_bytes": 241,
+    "projection_lower_certificate_bytes": 0,
+    "frontier": {
+      "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+      "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "30afb44c662e080bbdd9c91bc580eb97d00eea5a9e88b235e04599be0ce5049c",
+      "certificate_sha256": "2a987b0efbcde408922ec6c2492386c2981071a9760a80c0b9955a5ba561bda1",
+      "frontier_sizes": [
+        1,
+        5,
+        22,
+        52,
+        92,
+        173,
+        276,
+        339,
+        359,
+        360
+      ],
+      "conclusion": "optimal",
+      "objective": "22",
+      "lower_bound": "22"
+    },
+    "one_surcharge": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "30afb44c662e080bbdd9c91bc580eb97d00eea5a9e88b235e04599be0ce5049c",
+      "witness_sha256": "387eb53f5b74a54925200518369f9d35b5378efcf41ddc5724fb7f42e6feb603",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "cost_floor": "16",
+      "change_surcharge": "3",
+      "lower_bound": "19",
+      "upper_bound": "22",
+      "arcs_checked": 110,
+      "conclusion": "bounded"
+    },
+    "triple_projection": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "30afb44c662e080bbdd9c91bc580eb97d00eea5a9e88b235e04599be0ce5049c",
+      "witness_sha256": "387eb53f5b74a54925200518369f9d35b5378efcf41ddc5724fb7f42e6feb603",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "triple_projection": {
+        "changed_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "required_distinct_deviating_labels": 2
+      },
+      "cost_floor": "16",
+      "change_surcharge": "3",
+      "lower_bound": "22",
+      "upper_bound": "22",
+      "arcs_checked": 110,
+      "conclusion": "optimal",
+      "objective": "22"
+    }
+  },
+  "unreachable_deviation": {
+    "frontier_state_entries": 1679,
+    "peak_layer_states": 360,
+    "frontier_certificate_bytes": 28546,
+    "upper_witness_bytes": 241,
+    "projection_lower_certificate_bytes": 0,
+    "frontier": {
+      "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+      "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "0e896096d46235aacd69ec18124904ccbe2798f08c588ffe9eef28367918c46f",
+      "certificate_sha256": "5e9302b27f80280f1734fc0928dce34d5c11a7a3ae99f1992711bd2780d8b949",
+      "frontier_sizes": [
+        1,
+        5,
+        22,
+        52,
+        92,
+        173,
+        276,
+        339,
+        359,
+        360
+      ],
+      "conclusion": "optimal",
+      "objective": "22",
+      "lower_bound": "22"
+    },
+    "one_surcharge": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "0e896096d46235aacd69ec18124904ccbe2798f08c588ffe9eef28367918c46f",
+      "witness_sha256": "e3d2734845782c198d1e0e75bc493b92ddb2ec4d91f9efe07e429f351a2d0d90",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "cost_floor": "16",
+      "change_surcharge": "1",
+      "lower_bound": "17",
+      "upper_bound": "22",
+      "arcs_checked": 111,
+      "conclusion": "bounded"
+    },
+    "triple_projection": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "0e896096d46235aacd69ec18124904ccbe2798f08c588ffe9eef28367918c46f",
+      "witness_sha256": "e3d2734845782c198d1e0e75bc493b92ddb2ec4d91f9efe07e429f351a2d0d90",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "triple_projection": {
+        "changed_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "required_distinct_deviating_labels": 2
+      },
+      "cost_floor": "16",
+      "change_surcharge": "1",
+      "lower_bound": "18",
+      "upper_bound": "22",
+      "arcs_checked": 111,
+      "conclusion": "bounded"
+    }
+  },
+  "tampered_witness": {
+    "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+    "scope": "fixed-pair-layered-routing-cyclic-order-change",
+    "proof_checker_backed": false,
+    "status": "rejected",
+    "query_sha256": "30afb44c662e080bbdd9c91bc580eb97d00eea5a9e88b235e04599be0ce5049c",
+    "witness_sha256": "cd3376c1b12f7f48f4d92bf1eaecac4fc10aa346ef3fa24be6a66c34a48c0b12",
+    "failure": {
+      "condition": "witness_positions",
+      "layer": 2
+    }
+  }
+}

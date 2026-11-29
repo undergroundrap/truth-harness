@@ -401,3 +401,128 @@ theorem ring_graph_cost_lower_bound {width length count : Nat}
     unfold ringPaidCost ringScheduleCost
     rw [rows]
   exact sameCosts ▸ bound
+
+def ringMoveDeviates {count : Nat} (width : Int) (positions : Nat → Fin count → Int)
+    (t : Nat) (i : Fin count) : Prop :=
+  positions (t + 1) i ≠ positions t i % width ∧
+    positions (t + 1) i ≠ (positions t i + 1) % width
+
+theorem changed_triples_force_two_deviators (width : Int) (length : Nat)
+    (positions : Nat → Fin 4 → Int)
+    (label : Fin 4 → Fin 3 → Fin 4)
+    (sourceOrder targetOrder : Fin 4 → Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : ∀ omitted, Function.Injective (label omitted))
+    (skips : ∀ omitted i, label omitted i ≠ omitted)
+    (sourceSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions 0 (label omitted i)) (sourceOrder omitted))
+    (targetSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions length (label omitted i)) (targetOrder omitted))
+    (changed : ∀ omitted, sourceOrder omitted ≠ targetOrder omitted) :
+    ∃ t, t < length ∧ ∃ s, s < length ∧ ∃ i j : Fin 4, i ≠ j ∧
+      ringMoveDeviates width positions t i ∧ ringMoveDeviates width positions s j := by
+  have forced (omitted : Fin 4) :
+      ∃ t, t < length ∧ ∃ i, i ≠ omitted ∧ ringMoveDeviates width positions t i := by
+    let project (t : Nat) (i : Fin 3) := positions t (label omitted (sourceOrder omitted i))
+    obtain ⟨initial, final⟩ := relabeled_ring_endpoint_change width
+      (fun i => positions 0 (label omitted i)) (fun i => positions length (label omitted i))
+      (sourceOrder omitted) (targetOrder omitted) positive
+      (fun i => sourceRange (label omitted i)) (fun i => targetRange (label omitted i))
+      (sourceSorted omitted) (targetSorted omitted) (changed omitted)
+    have sorted := sorted_ring_labels_injective (sourceSorted omitted)
+    have disjoint (t) (within : t < length) (i j) (different : i ≠ j) :
+        project (t + 1) i ≠ project (t + 1) j :=
+      distinct t within _ _ (fun eq => different (sorted (embeds omitted eq)))
+    obtain ⟨t, within, i, notStay, notAdvance⟩ :=
+      requires_ring_deviation width length project initial disjoint final
+    exact ⟨t, within, label omitted (sourceOrder omitted i), skips omitted _, notStay, notAdvance⟩
+  obtain ⟨t, withinT, i, _, deviatesI⟩ := forced 0
+  obtain ⟨s, withinS, j, different, deviatesJ⟩ := forced i
+  exact ⟨t, withinT, s, withinS, i, j, Ne.symm different, deviatesI, deviatesJ⟩
+
+private theorem sum_ofFn_add {n : Nat} (a b : Fin n → Int) :
+    (List.ofFn fun i => a i + b i).sum = (List.ofFn a).sum + (List.ofFn b).sum := by
+  induction n with
+  | zero => simp
+  | succ n previous =>
+    simp only [List.ofFn_succ, List.sum_cons]
+    rw [previous (fun i => a i.succ) (fun i => b i.succ)]
+    omega
+
+private theorem sum_at_one_rank {n : Nat} (rank : Fin n) (charge : Int) :
+    (List.ofFn fun i => if i = rank then charge else 0).sum = charge := by
+  induction n with
+  | zero => exact Fin.elim0 rank
+  | succ n previous =>
+    refine Fin.cases ?_ (fun i => ?_) rank
+    · have tail : (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then charge else 0) =
+          (fun _ => (0 : Int)) := by
+        funext i
+        simp [Fin.succ_ne_zero]
+      rw [List.ofFn_succ, List.sum_cons, tail, sum_constant]
+      simp
+    · simp [List.ofFn_succ, previous, Ne.symm (Fin.succ_ne_zero i)]
+
+theorem ring_triple_cost_lower_bound {length : Nat} (width : Int)
+    (positions : Nat → Fin 4 → Int) (cost : Fin length → Fin 4 → Int)
+    (label : Fin 4 → Fin 3 → Fin 4)
+    (sourceOrder targetOrder : Fin 4 → Fin 3 → Fin 3)
+    (positive : 0 < width)
+    (sourceRange : ∀ i, 0 ≤ positions 0 i ∧ positions 0 i < width)
+    (targetRange : ∀ i, 0 ≤ positions length i ∧ positions length i < width)
+    (distinct : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j)
+    (embeds : ∀ omitted, Function.Injective (label omitted))
+    (skips : ∀ omitted i, label omitted i ≠ omitted)
+    (sourceSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions 0 (label omitted i)) (sourceOrder omitted))
+    (targetSorted : ∀ omitted,
+      SortedRingLabels width (fun i => positions length (label omitted i)) (targetOrder omitted))
+    (changed : ∀ omitted, sourceOrder omitted ≠ targetOrder omitted)
+    (floor : Fin length → Int) (surcharge : Int)
+    (coversFloor : ∀ t i, floor t ≤ cost t i)
+    (coversDeviation : ∀ t i, ringMoveDeviates width positions t.val i → floor t + surcharge ≤ cost t i) :
+    ringCostFloor 4 floor + 2 * surcharge ≤ ringScheduleCost cost := by
+  obtain ⟨t, withinT, s, withinS, i, j, different, provesI, provesJ⟩ :=
+    changed_triples_force_two_deviators width length positions label sourceOrder targetOrder positive
+      sourceRange targetRange distinct embeds skips sourceSorted targetSorted changed
+  let firstTime : Fin length := ⟨t, withinT⟩
+  let secondTime : Fin length := ⟨s, withinS⟩
+  let first (time : Fin length) (k : Fin 4) :=
+    if time = firstTime ∧ k = i then surcharge else 0
+  let second (time : Fin length) (k : Fin 4) :=
+    if time = secondTime ∧ k = j then surcharge else 0
+  let adjusted (time : Fin length) (k : Fin 4) := floor time + first time k + second time k
+  have covered (time : Fin length) (k : Fin 4) : adjusted time k ≤ cost time k := by
+    by_cases atFirst : time = firstTime ∧ k = i
+    · rw [atFirst.1, atFirst.2]
+      simpa [adjusted, first, second, different] using coversDeviation firstTime i provesI
+    · by_cases atSecond : time = secondTime ∧ k = j
+      · rw [atSecond.1, atSecond.2]
+        simpa [adjusted, first, second, Ne.symm different] using coversDeviation secondTime j provesJ
+      · simpa only [adjusted, first, second, atFirst, atSecond, ite_false, Int.add_zero]
+          using coversFloor time k
+  have rows (time : Fin length) : (List.ofFn (adjusted time)).sum ≤ (List.ofFn (cost time)).sum :=
+    (summed_floor (cost time) (adjusted time) (covered time)).1
+  have total : ringScheduleCost adjusted ≤ ringScheduleCost cost :=
+    (summed_floor (fun time => (List.ofFn (cost time)).sum)
+      (fun time => (List.ofFn (adjusted time)).sum) rows).1
+  have chargePerRow (time chosen : Fin length) (k : Fin 4) :
+      (List.ofFn fun l : Fin 4 => if time = chosen ∧ l = k then surcharge else 0).sum =
+        (if time = chosen then surcharge else 0) := by
+    by_cases atChosen : time = chosen
+    · simpa [atChosen] using sum_at_one_rank k surcharge
+    · simp [atChosen]
+  have computedRow : (fun time => (List.ofFn (adjusted time)).sum) = fun time =>
+      ((4 : Nat) : Int) * floor time + (if time = firstTime then surcharge else 0) +
+        (if time = secondTime then surcharge else 0) := by
+    funext time
+    simp only [adjusted, first, second, sum_ofFn_add, sum_constant, chargePerRow]
+  calc
+    ringCostFloor 4 floor + 2 * surcharge = ringScheduleCost adjusted := by
+      unfold ringCostFloor ringScheduleCost
+      rw [computedRow, sum_ofFn_add, sum_ofFn_add, sum_at_one_rank, sum_at_one_rank]
+      omega
+    _ ≤ ringScheduleCost cost := total
