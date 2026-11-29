@@ -195,9 +195,9 @@
       "id": "cs.routing.regular-language-physical-capacity",
       "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks physical collisions, priced cutoffs, ordered transfers, and exact reuse when one block fee varies. Both kernels bind canonical optima to three-state graphs with one mandatory bridge per lane at each cut.",
-      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md"],
-      "gap": "Ordered replay beyond 16 word transformations per lane, formal replay for wider state products and multiple crossings per lane, several independently changing fees, automatic price discovery, formal multiplicities, and implementation equivalence."
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact replay checks priced cutoffs, ordered transfers, one changing fee, and multiple crossing choices with physical endpoint capacity. Both kernels check canonical three-state optima with mandatory single bridges and the general crossing decomposition.",
+      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md", "evidence/three-route-language-series/README.md", "evidence/three-route-language-residue-bound/README.md", "evidence/three-route-language-graph-proof/README.md", "evidence/three-route-language-ordered/README.md", "evidence/three-route-language-price-profile/README.md", "evidence/three-route-language-multiple-crossings/README.md"],
+      "gap": "Complete kernel admission with multiple crossing choices, formal replay for wider state products, several independently changing fees, automatic price discovery, formal multiplicities, and implementation equivalence."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1394,6 +1394,35 @@
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "A last-bridge reset changes the optimum to minus ninety-four. The shared profile cuts local coefficient updates from 970 to 97 with identical certificates",
           "continuation_of": "three-route-language-price-profile/ten-block-marked-fare-base"
+        }
+      }
+    },
+    {
+      "id": "three-route-language-multiple-crossings",
+      "title": "Distinct physical endpoints across several crossing choices",
+      "source": "evidence/three-route-language-multiple-crossings/scored.json",
+      "entries": "cases",
+      "cases": {
+        "four-block-shared-alternative-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "Three feasible crossing tuples per cut give optimum minus five and 48 optima. A minus-seven claim double-books a physical gate",
+          "tally": {
+            "source": "evidence/three-route-language-multiple-crossings/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "four-block-shared-alternative-gate",
+              "/cases/0/optimum": "-5",
+              "/cases/0/optimal_count": "48",
+              "/cases/0/multi/status": "accepted",
+              "/kernels/0/status": "accepted",
+              "/controls/capacity/condition": "physical_vertex_reused"
+            }
+          }
+        },
+        "nine-block-shared-alternative-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "Four cached blocks and a sparse boundary state table match the 117-vertex direct certificate with 14,336 optima at minus fourteen",
+          "continuation_of": "three-route-language-multiple-crossings/four-block-shared-alternative-gate"
         }
       }
     },
