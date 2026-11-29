@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { realpath } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { boundedInput } from "./pit-witness.mjs";
-import { dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSpectrumTermLimit } from "./disjoint-dag-cost-spectrum.mjs";
+import { dagCoefficientUpdateLimit, dagCostCeilingSchema, dagPacketByteLimit, dagSignedDecimal, dagSpectrumTermLimit } from "./disjoint-dag-cost-spectrum.mjs";
 import { dagLanguageStateLimit, inspectThreeRouteLanguage, summarizeThreeRouteLanguageByFinalState } from "./three-route-language.mjs";
 import { planThreeRouteSeries } from "./three-route-series.mjs";
 
@@ -13,6 +13,7 @@ const origin = [0, 0, 0];
 const report = fields => ({ schema_version: "truth-harness.three-route-language-series-report.v0",
   scope: "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations", proof_checker_backed: false, ...fields });
 class TransferLimit extends Error {}
+const markerFeeSchema = dagSignedDecimal(128);
 
 function residueIndex([a, b, c], sizes) {
   return (a * sizes[1] + b) * sizes[2] + c;
@@ -38,6 +39,56 @@ function liftTransformations(transitions) {
   return { maps, dfa: { initial: 0, accepting: next.map((_, state) => state), transitions: next } };
 }
 
+function markedFeePlans(blocks) {
+  const groups = new Map();
+  for (const [index, { query }] of blocks.entries()) {
+    const key = JSON.stringify([query.vertex_count, query.sources, query.targets,
+      query.edges.map(([from, to, , mask, letter]) => [from, to, mask, letter])]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(index);
+  }
+  const plans = Array(blocks.length);
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const base = blocks[group[0]].query;
+    const differing = base.edges.flatMap((edge, index) =>
+      group.some(block => blocks[block].query.edges[index][2] !== edge[2]) ? [index] : []);
+    if (differing.length !== 1) continue;
+    const marker = differing[0];
+    // A vertex-disjoint triple uses any physical arc at most once.
+    const span = base.edges.reduce((total, edge, index) => {
+      if (index === marker) return total;
+      const value = BigInt(edge[2]);
+      return total + (value < 0n ? -value : value);
+    }, 0n);
+    const tag = 2n * span + 1n;
+    if (!markerFeeSchema.safeParse(String(tag)).success) continue;
+    const edges = base.edges.map((edge, index) =>
+      index === marker ? [edge[0], edge[1], String(tag), edge[3], edge[4]] : edge);
+    const [u, v] = base.edges[marker];
+    for (const block of group) plans[block] = { query: { ...base, edges }, span, tag, marker: [u, v],
+      fee: BigInt(blocks[block].query.edges[marker][2]) };
+  }
+  return plans;
+}
+
+function repriceTerms(rows, { span, tag, fee }, work) {
+  return rows.map(({ states, terms }) => {
+    const updated = new Map();
+    for (const [encoded, count] of terms) {
+      if (++work.price_profile_terms + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+        throw new TransferLimit("coefficient_update_budget");
+      }
+      const used = encoded > span;
+      const base = used ? encoded - tag : encoded;
+      if (base < -span || base > span) throw new TransferLimit("marked_cost_outside_signed_interval");
+      const actual = used ? base + fee : base;
+      updated.set(actual, (updated.get(actual) ?? 0n) + count);
+    }
+    return { states, terms: [...updated].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0) };
+  });
+}
+
 function orderedSuffixBounds(transfers, sizes, start, accepts, bridgeCost, advance, work) {
   const layers = Array.from({ length: transfers.length + 1 }, () => new Map());
   function visit(index, state) {
@@ -48,7 +99,7 @@ function orderedSuffixBounds(transfers, sizes, start, accepts, bridgeCost, advan
       if (accepts(state)) minimum = bridgeCost;
     } else {
       for (const { states, terms } of transfers[index].rows) {
-        if (++work.ordered_bound_trials + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+        if (++work.ordered_bound_trials + work.block_coefficient_updates + (work.price_profile_terms ?? 0) > dagCoefficientUpdateLimit) {
           throw new TransferLimit("coefficient_update_budget");
         }
         const suffix = visit(index + 1, advance(index, state, states));
@@ -93,7 +144,10 @@ function residueSuffixBounds(transfers, sizes, accepts, bridgeCost, work) {
 }
 
 export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBudget = dagSpectrumTermLimit,
-  residueBound = false, includeResidueTable = false, ordered = false } = {}) {
+  residueBound = false, includeResidueTable = false, ordered = false, priceProfiles = false } = {}) {
+  if (typeof priceProfiles !== "boolean" || (priceProfiles && !ordered)) {
+    return report({ status: "invalid", error: "price_profiles_require_ordered_transfers" });
+  }
   if (typeof ordered !== "boolean" || (ordered && (residueBound || includeResidueTable))) {
     return report({ status: "invalid", error: "invalid_ordered_transfer_options" });
   }
@@ -160,29 +214,48 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
     convolution_updates: 0, output_updates: 0, discarded_by_suffix_floor: 0, peak_block_pending_coefficients: 0,
     [peakStates]: 0, [peakCoefficients]: 0,
     ...(residueBound ? { residue_bound_trials: 0, residue_bound_cells: 0 } : {}),
-    ...(ordered ? { ordered_bound_trials: 0, ordered_bound_cells: 0 } : {}) };
+    ...(ordered ? { ordered_bound_trials: 0, ordered_bound_cells: 0 } : {}),
+    ...(priceProfiles ? { price_profile_replays: 0, price_profile_blocks: 0, price_profile_terms: 0 } : {}) };
   const limit = reason => report({ status: "limited", query_sha256, reason, work });
   const cache = new Map();
+  const marks = priceProfiles ? markedFeePlans(blocks) : [];
   const transfers = [], block_summaries = [];
-  for (const block of blocks) {
-    const raw = canonical({ ...block.query, automata: neutral });
+  for (const [index, block] of blocks.entries()) {
+    const mark = marks[index];
+    const raw = canonical({ ...(mark?.query ?? block.query), automata: neutral });
     let result = cache.get(raw);
     if (!result) {
       const replay = summarizeThreeRouteLanguageByFinalState(raw, { termBudget });
       if (replay.status === "limited") return limit(replay.reason);
       if (replay.status !== "accepted") return reject({ condition: "block_replay_failed", offset: block.offset });
       work.block_runs++;
+      if (mark) work.price_profile_replays++;
       work.block_coefficient_updates += replay.work.coefficient_updates;
-      if (work.block_coefficient_updates > dagCoefficientUpdateLimit) return limit("coefficient_update_budget");
+      if (work.block_coefficient_updates + (work.price_profile_terms ?? 0) > dagCoefficientUpdateLimit) {
+        return limit("coefficient_update_budget");
+      }
       work.peak_block_pending_coefficients = Math.max(work.peak_block_pending_coefficients, replay.work.peak_pending_coefficients);
       const rows = replay.disjoint_by_final_state.map(([states, terms]) => ({ states, terms: terms.map(term => term.map(BigInt)) }));
       const floor = rows.reduce((least, { terms }) => least === undefined || terms[0][0] < least ? terms[0][0] : least, undefined);
       result = { rows, floor, query_sha256: replay.query_sha256 };
       cache.set(raw, result);
     }
+    if (mark) {
+      work.price_profile_blocks++;
+      try {
+        const rows = repriceTerms(result.rows, mark, work);
+        const floor = rows.reduce((least, { terms }) => least === undefined || terms[0][0] < least ? terms[0][0] : least, undefined);
+        result = { ...result, rows, floor };
+      } catch (error) {
+        if (error instanceof TransferLimit) return limit(error.message);
+        throw error;
+      }
+    }
     transfers.push(result);
     block_summaries.push({ offset: block.offset, query_sha256: result.query_sha256,
       ...(ordered ? { signatures: result.rows.length } : { residues: result.rows.length }),
+      ...(mark ? { price_profile: { arc: mark.marker, signed_span: String(mark.span),
+        tagged_cost: String(mark.tag), actual_cost: String(mark.fee) } } : {}),
       ...(result.floor === undefined ? {} : { unconditioned_floor: String(result.floor) }) });
   }
   const threshold = atMost === undefined ? undefined : BigInt(atMost);
@@ -213,7 +286,8 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
       ((index, states) => exact ? exact[index][residueIndex(states, sizes)] : floorAfter[index]);
     rootFloor = remaining(0, start);
     const viable = rootFloor !== undefined && ((!ordered && !residueBound) || threshold === undefined || rootFloor <= threshold);
-    const before = work.block_coefficient_updates + (work.residue_bound_trials ?? work.ordered_bound_trials ?? 0);
+    const before = work.block_coefficient_updates + (work.residue_bound_trials ?? work.ordered_bound_trials ?? 0) +
+      (work.price_profile_terms ?? 0);
     let prefix = viable ? [{ states: start, terms: [[0n, 1n]] }] : [];
     for (const [index, transfer] of transfers.entries()) {
       const next = new Map();
@@ -282,6 +356,8 @@ if (main) {
   const residueBound = args[0] === "--residue-bound";
   const ordered = args[0] === "--ordered";
   if (residueBound || ordered) args.shift();
+  const priceProfiles = ordered && args[0] === "--price-profiles";
+  if (priceProfiles) args.shift();
   let atMost;
   if (args[0] === "--at-most") {
     args.shift();
@@ -289,9 +365,9 @@ if (main) {
   }
   let result;
   if (args.length !== 1 || !args[0] || args[0].startsWith("--")) {
-    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--residue-bound|--ordered] [--at-most N] <query.json|->" });
+    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--residue-bound|--ordered [--price-profiles]] [--at-most N] <query.json|->" });
   } else {
-    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost, residueBound, ordered }); }
+    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost, residueBound, ordered, priceProfiles }); }
     catch { result = report({ status: "invalid", error: "input_read_failed" }); }
   }
   console.log(JSON.stringify(result, null, 2));

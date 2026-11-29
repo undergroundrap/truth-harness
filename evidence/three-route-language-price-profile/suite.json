@@ -1,0 +1,80 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "single-marked-fare-reuse-across-ten-signed-routing-blocks",
+  "provenance": "Use ten copies of the signed parity block with the reset automata and two bridge label orders. Each block changes only the cost of lane one's direct fallback. Very wide signed costs use exact integer replay.",
+  "seed": "evidence/three-route-price-discovery/query.json",
+  "bridge_fees": "evidence/three-route-series/suite.json",
+  "blocks": 10,
+  "surcharges": [
+    "-19",
+    "0",
+    "-29",
+    "16",
+    "32",
+    "-43",
+    "256",
+    "65536",
+    "9007199254740993",
+    "18014398509481986"
+  ],
+  "reset_bridge_positions": [
+    [
+      93,
+      96
+    ],
+    [
+      105,
+      108
+    ]
+  ],
+  "reasoning": "Three negative lane-one mark costs force the cheapest feasible patterns in blocks zero, two and five. The other blocks choose lane zero's fallback at cost zero. The nine fixed bridges contribute minus eighteen, so the graph without a final reset has overall optimum minus one hundred. A reset on the last bridge forbids lane zero's final fallback and forces lane two's fallback at cost six. Two physically disjoint triples realize each cheapest block pattern.",
+  "cases": [
+    {
+      "id": "ten-block-marked-fare-base",
+      "labels": [
+        "r",
+        "a"
+      ],
+      "optimum": "-100",
+      "optimal_count": "1024",
+      "patterns": [
+        "01",
+        "10",
+        "01",
+        "10",
+        "10",
+        "01",
+        "10",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "ten-block-marked-fare-after-reset",
+      "labels": [
+        "a",
+        "r"
+      ],
+      "optimum": "-94",
+      "optimal_count": "1024",
+      "patterns": [
+        "01",
+        "10",
+        "01",
+        "10",
+        "10",
+        "01",
+        "10",
+        "10",
+        "10",
+        "001"
+      ]
+    }
+  ],
+  "controls": {
+    "one_additional_fee_edit": "multiple varying edges skip price-profile reuse",
+    "maximum_shift_scope": "one edge per block",
+    "below_optimum": "empty"
+  }
+}
