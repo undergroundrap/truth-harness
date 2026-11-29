@@ -1,7 +1,7 @@
 {
   "schema_version": "truth-harness.public-problem-coverage.v0",
   "evidence_kinds": {
-    "kernel-replay": "A fixed, separately specified theorem has a Lean and NanoDa replay route. The claim is limited to the formal statement.",
+    "kernel-replay": "A separately specified theorem has a Lean and NanoDa replay route. The claim is limited to the formal statement.",
     "exact-replay": "An executable check establishes a certificate, computation, or counterexample under explicit instance assumptions.",
     "engine-replay": "A recorded CAS or SMT job can be rerun on the same input. Evidence is limited to the encoded problem and the reported backend result.",
     "bounded-replay": "The checker recomputes a conservative enclosure under explicit input bounds.",
@@ -69,10 +69,10 @@
     {
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
-      "kinds": ["exact-replay"],
-      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. A cyclic-order invariant for equal-width rings with different terminal orders gives lower bounds without joint states.",
-      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md"],
-      "gap": "Kernel-checked bindings, reachability-aware surcharges, and small certificates for arbitrary DAGs."
+      "kinds": ["exact-replay", "kernel-replay"],
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. A cyclic-order invariant for equal-width rings gives lower bounds without joint states. Both kernels check the adjacent integer lift inequality.",
+      "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "docs/LEAN_PROOF_LANE.md"],
+      "gap": "A kernel-checked binding for the full routing argument, reachability-aware surcharges, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -165,10 +165,10 @@
     {
       "id": "math.frontier.theorem-admission",
       "problem_type": "Frontier and general formal claims",
-      "kinds": ["compile-only", "gap"],
-      "scope": "The Millennium stress catalog tracks review and verifier boundaries. Generic Lean compilation remains diagnostic.",
+      "kinds": ["kernel-replay", "compile-only", "gap"],
+      "scope": "A standalone Lean and NanoDa check accepts one named theorem against a trusted statement in the pinned image. The workspace compiler remains diagnostic. The Millennium catalog tracks boundary cases.",
       "evidence": ["docs/LEAN_PROOF_LANE.md", "packages/benchmarks/catalog/millennium-stress-test-catalog.json"],
-      "gap": "Independent proof admission for arbitrary exact statements and expert review of the problem formalization."
+      "gap": "Admission into workspace proof gates, support for external project environments, and expert review of the intended formalization."
     }
   ],
   "problem_collections": [

@@ -15,6 +15,12 @@ RUN curl --fail --silent --show-error --location --retry 3 \
  && /opt/lean/bin/lean --version \
  && test -x /opt/lean/bin/nanoda_bin
 
+FROM toolchain AS export-admission
+COPY tools/lean-export-compare.lean tools/lean-export-admission.sh /opt/truth-harness/
+ENV PATH="/opt/lean/bin:${PATH}" LEAN_NUM_THREADS=2
+USER node
+ENTRYPOINT ["/bin/sh", "/opt/truth-harness/lean-export-admission.sh"]
+
 FROM toolchain AS pilot
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git \

@@ -12,6 +12,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [BFS certificate soundness](BFS_CERTIFICATE.md#lean-soundness-theorem) | Unit-edge distance labels identify exact distances and unreachable vertices under the certificate conditions. |
 | [Weighted path certificate soundness](WEIGHTED_PATH_CERTIFICATE.md#offline-lean-replay) | Ranked predecessors and edge bounds certify nonnegative weighted distances, including zero-weight cycles. |
 | [Assignment and Hall witness soundness](EXACT_ASSIGNMENT_CERTIFICATES.md#replay-the-general-theorem) | Tight feasible assignments meet their dual lower bound. A deficient row set certifies infeasibility. |
+| [Adjacent lift inequality](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) | Two distinct integer positions that start in order stay ordered after steps of zero or one, provided their destinations differ. The separate-container checker replays the formal lemma with Lean and NanoDa. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 

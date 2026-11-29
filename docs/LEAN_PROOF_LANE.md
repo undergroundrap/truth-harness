@@ -1,9 +1,52 @@
 # Lean Proof Lane
 
-Truth Harness currently uses Lean for local compilation diagnostics. The
-`proved` label requires independent kernel and axiom checks and a binding
-to the exact formal claim. The current adapter keeps successful compilation
-at `unverified` and preserves old proof records for audit.
+Truth Harness has a standalone export-based checker for submitted proofs.
+The existing `truth-harness proof check` command continues to provide
+compilation diagnostics and records them as `unverified`.
+
+## Check and replay a submitted proof
+
+Use a local Linux-container Docker engine and PowerShell 7.4 or later. The
+first build provisions the pinned Lean 4.36.0 image. The proof commands run
+offline. This example checks the adjacent-position inequality used in
+[Ring with Vacancies](../evidence/cyclic-order-routing/README.md).
+
+```powershell
+docker build --platform linux/amd64 --target export-admission -f tools/lean-prefix-check.Dockerfile -t truth-harness:lean-export-admission .
+$example = 'docs/examples/lean-export-proof'
+$packet = '.truth-harness/proofs/adjacent-lift'
+./tools/lean-export-proof.ps1 -Challenge "$example/Challenge.lean" -Solution "$example/Solution.lean" -Theorem preserves_adjacent_lift -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$example/Challenge.lean" -Theorem preserves_adjacent_lift -Packet $packet
+```
+
+Choose a new packet directory on the first run. Supply a trusted challenge
+file with a named theorem and a proof placeholder. The challenge statement
+and its imported definitions determine the meaning of an accepted verdict.
+The solution supplies the named theorem and its proof. Each input is one
+Lean source file and can import modules bundled with the pinned Lean image.
+
+Challenge and solution compilation each run in a disposable non-root
+container. Each sees only its own read-only source and private scratch space.
+A third container receives both NDJSON exports and uses Lean's
+[upstream statement comparison and axiom audit](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Check.lean#L437-L497).
+The Lean and NanoDa kernels each check the solution export in a separate
+container. All stages disable networking, use read-only image filesystems,
+drop capabilities, and enforce time, memory, process, and output limits.
+The runner trusts the local daemon and the image you built from the pinned
+Dockerfile. Use the optional `-Docker` parameter if the executable is outside
+your PATH.
+
+An accepted packet contains the solution export and a receipt that binds
+the image, theorem, trusted challenge, and export digests. Replay takes the
+trusted challenge again and checks both kernels afresh against the same
+export. Proof trust attaches to that export and formal statement. The
+submitted source digest records build provenance. The standalone packet
+uses `truth-harness.lean-export-proof.v0`.
+
+Run the acceptance suite with `./tools/lean-export-proof.test.ps1` after
+building the image. It checks the CS lemma, offline replay, statement and
+helper changes, an unfinished dependency, a generated native axiom,
+filesystem and network canaries, and corrupted exports.
 
 ## Independent Checker Pilot
 
@@ -78,7 +121,8 @@ configuration read-only. With `--challenge-from-export` and
 launches. Bubblewrap reported `No permissions to create new namespace`
 for both, and Comparator exited 1. Both kernels returned 0 when invoked
 individually on the reviewed solution export in separate hardened containers.
-General proof admission remains `unverified`.
+The standalone export checker above uses a separate container for each
+verification step and runs with the same Docker restrictions.
 
 To check the namespace prerequisite on Docker Desktop before provisioning
 the proof toolchain, run this from PowerShell:

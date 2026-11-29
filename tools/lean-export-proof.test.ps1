@@ -1,0 +1,94 @@
+#Requires -Version 7.4
+param([string]$Docker = 'docker', [string]$Image = 'truth-harness:lean-export-admission')
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$fixtures = Join-Path $root 'docs/examples/lean-export-proof'
+$runner = Join-Path $PSScriptRoot 'lean-export-proof.ps1'
+$testParent = Join-Path $root '.truth-harness'
+$work = Join-Path $testParent ('lean-export-test-' + [guid]::NewGuid().ToString('n'))
+New-Item -ItemType Directory -Path $work | Out-Null
+$challenge = Join-Path $fixtures 'Challenge.lean'
+$solution = Join-Path $fixtures 'Solution.lean'
+$solutionText = [IO.File]::ReadAllText($solution)
+$theorem = 'preserves_adjacent_lift'
+$common = @{ Docker = $Docker; Image = $Image; Challenge = $challenge; Theorem = $theorem }
+
+function Fixture([string]$Name, [string]$Text) {
+  $file = Join-Path $work "$Name.lean"
+  [IO.File]::WriteAllText($file, $Text)
+  return $file
+}
+
+function Require-Rejection([string]$Name, [string]$Message, [scriptblock]$Run) {
+  try {
+    $null = & $Run
+  } catch {
+    if (-not $_.Exception.Message.StartsWith($Message)) { throw }
+    Write-Output "PASS $Name"
+    return
+  }
+  throw "Proof control unexpectedly accepted ($Name)."
+}
+
+$packet = Join-Path $work 'accepted'
+$accepted = & $runner @common -Solution $solution -Packet $packet
+$replayed = & $runner @common -Replay -Packet $packet
+$receipt = $accepted | ConvertFrom-Json
+if ($receipt.trust -cne 'proved' -or ($receipt.kernels -join ',') -cne 'lean,nanoda' -or $replayed -cne $accepted) {
+  throw 'The two checked verdicts differ or fail the requested proof policy.'
+}
+Write-Output 'PASS cyclic step and identical offline replay'
+
+$wrong = Fixture 'wrong' ($solutionText.Replace(': left + dl < right + dr :=', ': left + dl ≤ right + dr :='))
+Require-Rejection 'changed statement' 'Proof stage failed (compare,' {
+  & $runner @common -Solution $wrong -Packet (Join-Path $work 'wrong')
+}
+$shadow = Fixture 'shadow' ($solutionText.Replace('0 ≤ step ∧ step ≤ 1', 'False').Replace('  omega', '  exact False.elim moveLeft'))
+Require-Rejection 'changed helper' 'Proof stage failed (compare,' {
+  & $runner @common -Solution $shadow -Packet (Join-Path $work 'shadow')
+}
+$unfinished = Fixture 'unfinished' ($solutionText.Replace('theorem preserves_adjacent_lift',
+    "private theorem gap : False := by sorry`n`ntheorem preserves_adjacent_lift").Replace(
+    "  unfold UnitStep at moveLeft moveRight`n  omega", '  exact gap.elim'))
+Require-Rejection 'unfinished dependency' 'Proof stage failed (compare,' {
+  & $runner @common -Solution $unfinished -Packet (Join-Path $work 'unfinished')
+}
+
+$nativeChallenge = Fixture 'native-challenge' 'theorem native_control : (2 : Nat) + 2 = 4 := by sorry'
+$native = Fixture 'native' 'theorem native_control : (2 : Nat) + 2 = 4 := by native_decide'
+Require-Rejection 'generated native axiom' 'Proof stage failed (compare,' {
+  & $runner -Docker $Docker -Image $Image -Challenge $nativeChallenge -Theorem native_control -Solution $native -Packet (Join-Path $work 'native')
+}
+
+$canary = Fixture 'isolation' ($solutionText + @'
+
+#eval (do
+  if ← System.FilePath.pathExists "/inputs/challenge.ndjson" then
+    throw <| IO.userError "unexpected challenge export mount"
+  let blocked ← try
+    IO.FS.writeFile "/opt/truth-harness/write-canary" "synthetic"
+    pure false
+  catch _ => pure true
+  unless blocked do throw <| IO.userError "image was writable"
+  let interfaces ← ("/sys/class/net" : System.FilePath).readDir
+  unless interfaces.map (·.fileName) == #["lo"] do
+    throw <| IO.userError "unexpected network interface"
+  let network ← IO.Process.output { cmd := "curl", args := #["--noproxy", "*", "--max-time", "2", "http://192.0.2.1/"] }
+  if network.exitCode == 0 then throw <| IO.userError "unexpected network connection"
+  : IO Unit)
+'@)
+$isolated = & $runner @common -Solution $canary -Packet (Join-Path $work 'isolation')
+if (($isolated | ConvertFrom-Json).status -cne 'accepted') { throw 'Isolation canaries failed.' }
+Write-Output 'PASS synthetic filesystem and network canaries'
+
+$export = Join-Path $packet 'solution.ndjson'
+[IO.File]::AppendAllText($export, "corrupted export`n")
+Require-Rejection 'changed artifact' 'The checked export bytes differ' {
+  & $runner @common -Replay -Packet $packet
+}
+$receipt.solution_export_sha256 = (Get-FileHash -LiteralPath $export).Hash.ToLowerInvariant()
+$receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $packet 'receipt.json') -Encoding utf8NoBOM
+Require-Rejection 'malformed export with matching digest' 'Proof stage failed (compare,' {
+  & $runner @common -Replay -Packet $packet
+}
