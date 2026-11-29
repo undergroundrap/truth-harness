@@ -125,12 +125,13 @@
         "exact-replay",
         "kernel-replay"
       ],
-      "scope": "A checked nonnegative equivalent model gives an upper bound. Positive Hankel diagonals and small crossed products give a state lower bound even on blocks with no zeros.",
+      "scope": "A checked nonnegative equivalent model gives an upper bound. Crossed products and a scaled Hankel trace give exact lower bounds even on blocks with no zeros.",
       "evidence": [
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
-        "evidence/weighted-automata-nonnegative/README.md"
+        "evidence/weighted-automata-nonnegative/README.md",
+        "evidence/weighted-automata-trace/README.md"
       ],
-      "gap": "Weaker pair separation, synthesis of smaller nonnegative models, and typed binding to serialized inputs."
+      "gap": "Trace weight discovery, cases where both lower bounds remain loose, and typed binding to serialized inputs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -618,6 +619,24 @@
               "/cases/1/oracle/positive_lower_bound": 10
             }
           }
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-trace",
+      "title": "Nonnegative realization with trace-scaled Hankel blocks",
+      "source": "evidence/weighted-automata-trace/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-trace/scored.json",
+      "cases": {
+        "four-phase-weaker-separation": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A higher-leakage variant of the published four-phase model certifies four states at quotient 49/16"
+        },
+        "eight-phase-weaker-separation": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "An eight-phase continuation closes at eight with quotient 2025/287 despite weaker crossed products",
+          "continuation_of": "weighted-automata-nonnegative/ten-phase-positive"
         }
       }
     },

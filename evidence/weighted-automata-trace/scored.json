@@ -1,0 +1,1448 @@
+{
+  "status": "replayed",
+  "suite_sha256": "41b50d03af8d5841343289341b5a96c4d121f85e22281dc80c9aa60e82e68b3c",
+  "cases": [
+    {
+      "id": "four-phase-weaker-separation",
+      "pair": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "certificate_sha256": "c1b8db68512369f0558db9ef7395761552c42141a5071afd384734c18abf1ae3",
+        "failure": {
+          "condition": "cross_product_bound",
+          "row": 0,
+          "column": 1
+        },
+        "work": {
+          "scalar_operations": 127,
+          "largest_scalar_digits": 3
+        }
+      },
+      "trace": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "certificate_sha256": "fe62adce57de2c5ee568fa18626bce0ae2c965f035ef33c8d0e2a1af49c1dd58",
+        "conclusion": "minimal_nonnegative_model",
+        "original_states": 3,
+        "lower_bound": 4,
+        "upper_bound": 4,
+        "bound_method": "trace",
+        "trace_diagonal_sum": "4",
+        "trace_square": "256/49",
+        "trace_quotient": "49/16",
+        "minimum_nonnegative_states": 4,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "798e5c54c2695be3e85790ea0c81135a705884e5bbee1c63d59b05ab512a10f4",
+          "certificate_sha256": "57e214a772ea4f88f10b11d3a1325b4de1a52dcf07b9a21b360f1339b4b955f1",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 72,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 172,
+          "largest_scalar_digits": 5
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/7",
+            "1/7",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "798e5c54c2695be3e85790ea0c81135a705884e5bbee1c63d59b05ab512a10f4",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "trace_weights": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "certificate_bytes": 921,
+      "oracle": {
+        "trace_diagonal_sum": "4",
+        "trace_square": "256/49",
+        "trace_quotient": "49/16",
+        "lower_bound": 4,
+        "upper_bound": 4
+      }
+    },
+    {
+      "id": "eight-phase-weaker-separation",
+      "pair": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "a27198b16498abc9275c68756d127852082589599753818e971a7f0662701eae",
+        "certificate_sha256": "39939c16760e4cef8d3f4af51eb21935ddb3aac72d9a1915246742d880efc06f",
+        "failure": {
+          "condition": "cross_product_bound",
+          "row": 0,
+          "column": 1
+        },
+        "work": {
+          "scalar_operations": 711,
+          "largest_scalar_digits": 5
+        }
+      },
+      "trace": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "a27198b16498abc9275c68756d127852082589599753818e971a7f0662701eae",
+        "certificate_sha256": "3d432e7e975e9f0a15d78311122d21d5eef7b9e8c0773a677a3839c5ce848ca4",
+        "conclusion": "minimal_nonnegative_model",
+        "original_states": 5,
+        "lower_bound": 8,
+        "upper_bound": 8,
+        "bound_method": "trace",
+        "trace_diagonal_sum": "8",
+        "trace_square": "18368/2025",
+        "trace_quotient": "2025/287",
+        "minimum_nonnegative_states": 8,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "a3a61cb4b104cb93297110a0928953a31d8ded66ae44349430b9ed9173d9ee83",
+          "certificate_sha256": "d50106fec6a06c56d09582c713c1722ecf982e5cb6a658503c553cb11ec31572",
+          "conclusion": "equivalent",
+          "basis_rows": 8,
+          "closure_equalities": 8,
+          "work": {
+            "scalar_operations": 152,
+            "largest_scalar_digits": 4
+          }
+        },
+        "work": {
+          "scalar_operations": 882,
+          "largest_scalar_digits": 9
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "a27198b16498abc9275c68756d127852082589599753818e971a7f0662701eae",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/45",
+            "1/45",
+            "1/45",
+            "1/45",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "a3a61cb4b104cb93297110a0928953a31d8ded66ae44349430b9ed9173d9ee83",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "-1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "trace_weights": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "certificate_bytes": 1903,
+      "oracle": {
+        "trace_diagonal_sum": "8",
+        "trace_square": "18368/2025",
+        "trace_quotient": "2025/287",
+        "lower_bound": 8,
+        "upper_bound": 8
+      }
+    }
+  ],
+  "controls": {
+    "earlier_boundary": {
+      "pair": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "20c3641ca381bdf4a7bcc62c289c3d883f647dc37b60292306f9c425e272e5da",
+        "certificate_sha256": "f8d24a102716786ec0d221546011dd57f0c68900561ac8b65c587ba6cc11f5b6",
+        "failure": {
+          "condition": "cross_product_bound",
+          "row": 0,
+          "column": 1
+        },
+        "work": {
+          "scalar_operations": 127,
+          "largest_scalar_digits": 3
+        }
+      },
+      "trace": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "20c3641ca381bdf4a7bcc62c289c3d883f647dc37b60292306f9c425e272e5da",
+        "certificate_sha256": "1163bec19271a41ceb6d4d7e3defe02723aaa329d2aaf473e59550ab7ed8d214",
+        "conclusion": "minimal_nonnegative_model",
+        "original_states": 3,
+        "lower_bound": 4,
+        "upper_bound": 4,
+        "bound_method": "trace",
+        "trace_diagonal_sum": "4",
+        "trace_square": "400/81",
+        "trace_quotient": "81/25",
+        "minimum_nonnegative_states": 4,
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "4675629d8956e95dd3bc5f0df783c6e65cb9a990ce3a1a117affbc852f514d24",
+          "certificate_sha256": "b4b69ce9a3b80c4da5049882fd6f062f6a54ba05f0d3c63b91c4697b40a7f6f4",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 72,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 172,
+          "largest_scalar_digits": 5
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "20c3641ca381bdf4a7bcc62c289c3d883f647dc37b60292306f9c425e272e5da",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/9",
+            "1/9",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "4675629d8956e95dd3bc5f0df783c6e65cb9a990ce3a1a117affbc852f514d24",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "trace_weights": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "certificate_bytes": 921,
+      "oracle": {
+        "trace_diagonal_sum": "4",
+        "trace_square": "400/81",
+        "trace_quotient": "81/25",
+        "lower_bound": 4,
+        "upper_bound": 4
+      }
+    },
+    "remaining_gap": {
+      "pair": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "1eaab82b0e8a1f1975652aab3b1b0024fa61e1cf9a896769415d51828e7ccbfa",
+        "certificate_sha256": "e95eb2eb681c3fa6632e92382412237e1b11f612cfbf5ae9f780738c990a0e78",
+        "failure": {
+          "condition": "cross_product_bound",
+          "row": 0,
+          "column": 1
+        },
+        "work": {
+          "scalar_operations": 127,
+          "largest_scalar_digits": 3
+        }
+      },
+      "trace": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "1eaab82b0e8a1f1975652aab3b1b0024fa61e1cf9a896769415d51828e7ccbfa",
+        "certificate_sha256": "46bd47bed963d6f5794614f3b88e4bde80d73d976aae4185feae2e97c07f0ecb",
+        "conclusion": "bounded_nonnegative_model",
+        "original_states": 3,
+        "lower_bound": 3,
+        "upper_bound": 4,
+        "bound_method": "trace",
+        "trace_diagonal_sum": "4",
+        "trace_square": "25/4",
+        "trace_quotient": "64/25",
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "90d855c631c23b6bd03b4d6c418b6e4548f29d85bcbcdf3348d881cfa5cd0061",
+          "certificate_sha256": "cc15b9a5f0bf1849c57b749a2d3e77dddccf309d65077616a8846e1b2a30b45c",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 72,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 172,
+          "largest_scalar_digits": 4
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "1eaab82b0e8a1f1975652aab3b1b0024fa61e1cf9a896769415d51828e7ccbfa",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/4",
+            "1/4",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "90d855c631c23b6bd03b4d6c418b6e4548f29d85bcbcdf3348d881cfa5cd0061",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "trace_weights": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "certificate_bytes": 921,
+      "oracle": {
+        "trace_diagonal_sum": "4",
+        "trace_square": "25/4",
+        "trace_quotient": "64/25",
+        "lower_bound": 3,
+        "upper_bound": 4
+      }
+    },
+    "nonuniform_weights": {
+      "pair": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "certificate_sha256": "c1b8db68512369f0558db9ef7395761552c42141a5071afd384734c18abf1ae3",
+        "failure": {
+          "condition": "cross_product_bound",
+          "row": 0,
+          "column": 1
+        },
+        "work": {
+          "scalar_operations": 127,
+          "largest_scalar_digits": 3
+        }
+      },
+      "trace": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "certificate_sha256": "d9389ee5bc855c29866303354bcae00eb4069a937e6948336ce1e7ff334e5dea",
+        "conclusion": "bounded_nonnegative_model",
+        "original_states": 3,
+        "lower_bound": 3,
+        "upper_bound": 4,
+        "bound_method": "trace",
+        "trace_diagonal_sum": "6",
+        "trace_square": "612/49",
+        "trace_quotient": "49/17",
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "798e5c54c2695be3e85790ea0c81135a705884e5bbee1c63d59b05ab512a10f4",
+          "certificate_sha256": "57e214a772ea4f88f10b11d3a1325b4de1a52dcf07b9a21b360f1339b4b955f1",
+          "conclusion": "equivalent",
+          "basis_rows": 4,
+          "closure_equalities": 4,
+          "work": {
+            "scalar_operations": 72,
+            "largest_scalar_digits": 3
+          }
+        },
+        "work": {
+          "scalar_operations": 172,
+          "largest_scalar_digits": 5
+        }
+      },
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-nonnegative-bound-certificate.v0",
+        "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+        "minimized": {
+          "initial": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transitions": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "final": [
+            "1/7",
+            "1/7",
+            "1",
+            "1"
+          ]
+        },
+        "prefixes": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "suffixes": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          [
+            "a",
+            "a",
+            "a"
+          ]
+        ],
+        "equivalence": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+          "query_sha256": "798e5c54c2695be3e85790ea0c81135a705884e5bbee1c63d59b05ab512a10f4",
+          "kind": "span",
+          "basis": [
+            [
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "initial_coordinates": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "transition_coordinates": [
+            [
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "trace_weights": [
+          "1",
+          "2",
+          "1",
+          "2"
+        ]
+      },
+      "certificate_bytes": 921,
+      "oracle": {
+        "trace_diagonal_sum": "6",
+        "trace_square": "612/49",
+        "trace_quotient": "49/17",
+        "lower_bound": 3,
+        "upper_bound": 4
+      }
+    }
+  },
+  "rejections": {
+    "negative_weights": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+      "certificate_sha256": "58a429e5901c1e76bb8571224cdd745629af29695b80ce0235775a020372e643",
+      "failure": {
+        "condition": "negative_trace_weight"
+      },
+      "work": {
+        "scalar_operations": 124,
+        "largest_scalar_digits": 3
+      }
+    },
+    "zero_weights": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+      "certificate_sha256": "594fde7f7ede46568ee324c59576852480bde957c5ed4fe6919530f31eced36a",
+      "failure": {
+        "condition": "zero_trace_weight"
+      },
+      "work": {
+        "scalar_operations": 128,
+        "largest_scalar_digits": 3
+      }
+    },
+    "wrong_weight_dimension": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "e6d7ad1cd736cf91b3c42136d69158d94ad5c0d0c4cbe3ce11fcc3748c8152db",
+      "certificate_sha256": "ff17b2cd5f0467971599d28c9c5b626b0cefee2478281730cca44af903e4acdf",
+      "failure": {
+        "condition": "trace_weight_dimension"
+      },
+      "work": {
+        "scalar_operations": 124,
+        "largest_scalar_digits": 3
+      }
+    },
+    "stale_binding": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "a27198b16498abc9275c68756d127852082589599753818e971a7f0662701eae",
+      "certificate_sha256": "fe62adce57de2c5ee568fa18626bce0ae2c965f035ef33c8d0e2a1af49c1dd58",
+      "failure": {
+        "condition": "query_digest_mismatch"
+      }
+    }
+  }
+}
