@@ -185,9 +185,9 @@
       "id": "cs.routing.three-route-signed-spectrum",
       "problem_type": "Signed cost spectra and cutoffs for three fixed routes",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks feasible spectra, exact first-collision subsets, and explicit optimal triples. Both kernels check gluing, staged cutoff, and monotone-cut partitions.",
-      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
-      "gap": "Typed graph-to-checker correspondence, reducing retained rows and witness probes, and more than three pairs."
+      "scope": "Three commodity-restricted pairs on a topologically numbered signed DAG. Exact replay checks spectra, collision subsets, and explicit optimal triples. Both kernels check canonical graph and witness bytes when a vertex-price bound meets the witness.",
+      "evidence": ["evidence/three-route-cutoff/README.md", "evidence/three-route-suffix-potentials/README.md", "evidence/three-route-cut-witness/README.md", "evidence/three-route-kernel-bound/README.md", "docs/DISJOINT_DAG_COST_SPECTRA.md"],
+      "gap": "Typed optimality when vertex prices leave a gap, executable checker equivalence, reducing retained rows and witness probes, and more than three pairs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -1083,6 +1083,31 @@
               "/cases/0/extraction/cut/found/verification/upper_bound": "-8",
               "/controls/joint": "0",
               "/controls/rejected/ownership/condition": "witness_commodity_mask"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "three-route-kernel-bound",
+      "title": "Concrete masked DAG and multiple vertex prices",
+      "source": "evidence/three-route-kernel-bound/scored.json",
+      "entries": "cases",
+      "cases": {
+        "two-priced-signed-gates": {
+          "family": "cs.routing.three-route-signed-spectrum",
+          "outcome": "Two gate prices close the optimum at minus ten in both kernels. A changed arc moves the optimum to minus eleven and rejects the original proof",
+          "tally": {
+            "source": "evidence/three-route-kernel-bound/scored.json",
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "two-priced-signed-gates",
+              "/cases/0/proof/lower_bound": "-10",
+              "/cases/0/proof/upper_bound": "-10",
+              "/cases/0/kernel/status": "accepted",
+              "/cases/0/edited/proof/lower_bound": "-11",
+              "/controls/transplant/status": "rejected",
+              "/holdout/kernel/status": "accepted"
             }
           }
         }

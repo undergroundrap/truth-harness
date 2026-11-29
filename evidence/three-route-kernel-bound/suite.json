@@ -1,0 +1,22 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "two-priced-signed-gates",
+  "derivation": "Commodities 0 and 1 can independently use vertex 3, saving 4 and 3. Commodities 1 and 2 can independently use vertex 5, saving 6 and 2. Each feasible stage offers no crossing or one of two exclusive crossings. Both prices together certify the sum of the two best feasible savings.",
+  "vertex_count": 9,
+  "sources": [0, 1, 2],
+  "targets": [6, 7, 8],
+  "edges": [[0, 3, "-4", 1], [3, 6, "0", 1], [0, 6, "0", 1], [1, 3, "-3", 2], [3, 4, "0", 2], [1, 4, "0", 2], [4, 5, "-6", 2], [5, 7, "0", 2], [4, 7, "0", 2], [2, 5, "-2", 4], [5, 8, "0", 4], [2, 8, "0", 4]],
+  "prices": [[3, "3"], [5, "2"]],
+  "expected": {
+    "independent_count": "16",
+    "feasible_count": "9",
+    "independent_minimum": "-15",
+    "only_first_price_lower_bound": "-12",
+    "only_second_price_lower_bound": "-13",
+    "optimum": "-10",
+    "witness": [[0, 3, 6], [1, 4, 5, 7], [2, 8]]
+  },
+  "changed_edge": { "edge": 9, "cost": "-7", "optimum": "-11",
+    "prices": [[3, "3"], [5, "6"]], "witness": [[0, 3, 6], [1, 4, 7], [2, 5, 8]] },
+  "controls": ["stale_query_binding", "wrong_witness_cost", "one_price_leaves_gap", "rejected_proof_transplant", "noncanonical_query"]
+}

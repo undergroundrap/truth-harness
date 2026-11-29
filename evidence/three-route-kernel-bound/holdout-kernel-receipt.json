@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "three_wire_optimum",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "e2d027381a30c889f33279985b6e95e43d0907397db1d7790c158a505fe5371b",
+  "submitted_source_sha256": "7aa68231360c2d1635ce6dfd319b7393c09446f0e2fc1ee8d1116ddb35b37c0f",
+  "challenge_export_sha256": "6ecdaf9210ed26f5a61ae3bbd5774a96e57bbd6b6b5893e680ada92792424e5a",
+  "solution_export_sha256": "cf088fe715c2370d32b820dba07875931c704bce2397aecc2cafe3568fe38b37",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
