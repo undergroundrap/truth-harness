@@ -19,6 +19,6 @@ docker build --target dev -t truth-harness:dev .
 docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges truth-harness:dev node evidence/three-pair-marginals/replay.mjs
 ```
 
-Lean and NanoDa verify the Boolean compatibility theorem linking the three pair constraints. The concrete graph-to-Boolean reduction and signed spectra are exact replay. Submit the two local Lean sources to the export proof runner. [Proof lane commands](../../docs/LEAN_PROOF_LANE.md#replay-an-exported-proof) · [Kernel receipt](kernel-parity-receipt.json)
+Lean and NanoDa verify the Boolean compatibility theorem linking the three pair constraints. The concrete graph-to-Boolean reduction and signed spectra are exact replay. Submit the two local Lean sources to the export proof runner. [Proof lane commands](../../docs/LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) · [Kernel receipt](kernel-parity-receipt.json)
 
 The full first-collision algorithm keeps track of paths outside the colliding set. The frozen pair illustrates why an aggregate pair-only shortcut loses information. The next research step is to replay the published three-route recurrence over signed, cutoff-aware coefficient arithmetic and measure certificate size and intermediate support. [Cao, Qi and Wang, Theorem 4.1 and Lemma 4.2](https://arxiv.org/html/2611.02154v1#S4)
