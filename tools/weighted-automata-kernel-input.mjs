@@ -131,6 +131,7 @@ export function prepareWeightedAutomataKernelInput(queryRaw, certificateRaw) {
   const packet = JSON.parse(certificateRaw);
   const context = { query_sha256: checked.query_sha256, certificate_sha256: checked.certificate_sha256 };
   const reject = condition => report({ status: "rejected", ...context, failure: { condition } });
+  if (packet.kind !== "cost-word") return reject("dense_cost_required_for_kernel_input");
   const canonicalQuery = { schema_version: query.schema_version, alphabet: query.alphabet,
     left: canonicalModel(query.left), right: canonicalModel(query.right), letter_costs: query.letter_costs };
   const canonicalPacket = { schema_version: packet.schema_version, query_sha256: packet.query_sha256,

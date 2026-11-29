@@ -179,3 +179,16 @@ test("uses bounded outputs to rule out an extra state and refuses the amplifying
     status: "rejected", failure: { condition: "upper_transition_not_substochastic" }
   });
 });
+
+test("reconstructs a tagged cost span from links and checks its required transitions", () => {
+  const { alphabet, left, right, letter_costs } = pricedSuite.cases[0];
+  const query = JSON.stringify({ schema_version: version, alphabet, left, right, letter_costs });
+  const { basis, ...original } = findWeightedAutomataCertificate(query).certificate;
+  expect(basis).toHaveLength(2);
+  const compact = { ...original, kind: "reachable-cost-word", row_sources: [null, [0, "b"]] };
+  expect(replayWeightedAutomata(query, JSON.stringify(compact)))
+    .toMatchObject({ status: "accepted", minimum_cost: "4", basis_encoding: "reachable-prefix-links" });
+  compact.transition_coordinates[1][0] = null;
+  expect(replayWeightedAutomata(query, JSON.stringify(compact)))
+    .toMatchObject({ status: "rejected", failure: { condition: "missing_cost_transition" } });
+});

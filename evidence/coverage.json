@@ -100,9 +100,10 @@
       "scope": "Finite rational matrix models with nonnegative external letter costs. Tagged coordinates certify agreement below a verified witness, including zero-cost cycles and cancellation.",
       "evidence": [
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
-        "evidence/weighted-automata-minimum-cost/README.md"
+        "evidence/weighted-automata-minimum-cost/README.md",
+        "evidence/weighted-automata-compact-cost/README.md"
       ],
-      "gap": "Other serialized formats, costs that depend on runs or model states, and broader kernel proof budgets."
+      "gap": "Prefix links reduce wide tagged certificates below the byte cap. Costs that depend on runs or states and typed admission of compact input remain open."
     },
     {
       "id": "cs.automata.rational-weighted-minimization",
@@ -925,6 +926,19 @@
               "/holdout/reversed/equivalent/replay/basis_rows": 9
             }
           }
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-compact-cost",
+      "title": "Wide tagged least-cost automata certificates",
+      "source": "evidence/weighted-automata-compact-cost/scored.json",
+      "entries": "cases",
+      "cases": {
+        "wide-conjugate-cost-horizon": {
+          "family": "cs.automata.rational-weighted-least-cost",
+          "outcome": "The prefix-linked certificate fits the packet limit and confirms least cost 31 for the signed conjugate model",
+          "continuation_of": "weighted-automata-horizon/dimension-tight-distinguishing-length"
         }
       }
     },

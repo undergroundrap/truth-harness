@@ -43,3 +43,14 @@ test("rejects native reciprocal syntax at the canonical bridge", () => {
   expect(prepareWeightedExpressionKernelInput(query, JSON.stringify(scored.cases[0].found.certificate)))
     .toMatchObject({ status: "rejected", failure: { condition: "binary_expression_required" } });
 });
+
+test("returns a scoped rejection for a replayable compact cost certificate", () => {
+  const directory = new URL("../evidence/weighted-automata-wire/", import.meta.url);
+  const query = readFileSync(new URL("query.json", directory), "utf8");
+  const original = JSON.parse(readFileSync(new URL("certificate.json", directory), "utf8"));
+  const { basis, ...fields } = original;
+  expect(basis.length).toBe(2);
+  const compact = { ...fields, kind: "reachable-cost-word", row_sources: [null, [0, "x"]] };
+  expect(prepareWeightedAutomataKernelInput(query, JSON.stringify(compact)))
+    .toMatchObject({ status: "rejected", failure: { condition: "dense_cost_required_for_kernel_input" } });
+});

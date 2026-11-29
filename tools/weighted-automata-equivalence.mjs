@@ -46,21 +46,27 @@ const spanCoordinates = {
 const spanCertificateSchema = z.strictObject({
   ...certificateHeader, kind: z.literal("span"), basis: matrix, ...spanCoordinates
 });
+const reachableRowsSchema = z.array(z.union([
+  z.null(), z.tuple([z.number().int().min(0).max(maxDimension - 1), symbolSchema])
+])).max(maxDimension);
 const reachableSpanCertificateSchema = z.strictObject({
-  ...certificateHeader, kind: z.literal("reachable-span"),
-  row_sources: z.array(z.union([z.null(), z.tuple([z.number().int().min(0).max(maxDimension - 1), symbolSchema])])).max(maxDimension),
-  ...spanCoordinates
+  ...certificateHeader, kind: z.literal("reachable-span"), row_sources: reachableRowsSchema, ...spanCoordinates
 });
+const costWordFields = {
+  ...certificateHeader, word: z.array(symbolSchema).max(64), cost: summedCost,
+  tags: z.array(summedCost).max(maxDimension)
+};
+const costCoordinates = {
+  initial_coordinates: vector,
+  transition_coordinates: z.array(z.array(vector.nullable()).max(maxDimension)).max(maxAlphabet)
+};
 const equivalenceSpanSchema = z.discriminatedUnion("kind", [spanCertificateSchema, reachableSpanCertificateSchema]);
 const certificateSchema = z.discriminatedUnion("kind", [
   spanCertificateSchema, reachableSpanCertificateSchema,
   z.strictObject({ ...certificateHeader, kind: z.literal("word"), word: z.array(symbolSchema).max(64) }),
-  z.strictObject({
-    ...certificateHeader, kind: z.literal("cost-word"), word: z.array(symbolSchema).max(64),
-    cost: summedCost, basis: matrix, tags: z.array(summedCost).max(maxDimension),
-    initial_coordinates: vector,
-    transition_coordinates: z.array(z.array(vector.nullable()).max(maxDimension)).max(maxAlphabet)
-  })
+  z.strictObject({ ...costWordFields, kind: z.literal("cost-word"), basis: matrix, ...costCoordinates }),
+  z.strictObject({ ...costWordFields, kind: z.literal("reachable-cost-word"), row_sources: reachableRowsSchema,
+    ...costCoordinates })
 ]);
 
 const minimumQuerySchema = z.strictObject({
@@ -299,7 +305,8 @@ function checkCertificate(problem, certificate, ops) {
   if (cost.toString() !== certificate.cost) return { failure: { condition: "word_cost" } };
   const checked = checkSpan(problem, certificate, ops, cost);
   if (checked.failure) return checked;
-  return { ...distinguishing, ...checked, minimum_cost: certificate.cost };
+  return { ...distinguishing, ...checked, minimum_cost: certificate.cost,
+    ...(certificate.kind === "reachable-cost-word" && { basis_encoding: "reachable-prefix-links" }) };
 }
 
 export function replayWeightedAutomata(queryRaw, certificateRaw) {
@@ -376,6 +383,15 @@ function discoverCertificate(problem, ops) {
     return { basis: rows.map(row => row.map(String)), initial_coordinates, transition_coordinates };
   }
 
+  function compactIfNeeded(dense, kind) {
+    const bytes = Buffer.byteLength(JSON.stringify(dense), "utf8");
+    if (bytes <= maxPacketBytes) return dense;
+    ops.work.dense_certificate_bytes = bytes;
+    const { basis: serialized, initial_coordinates, transition_coordinates, ...fields } = dense;
+    return { ...fields, kind, row_sources: row_sources.slice(0, serialized.length),
+      initial_coordinates, transition_coordinates };
+  }
+
   for (let next = 0; next < queue.length; next++) {
     if (problem.letterCosts) {
       let least = next;
@@ -389,8 +405,8 @@ function discoverCertificate(problem, ops) {
     if (!isZero(dot(row, problem.final, ops))) {
       if (!problem.letterCosts) return { ...header, kind: "word", word };
       const cheaperTags = tags.filter(tag => tag < cost);
-      return { ...header, kind: "cost-word", word, cost: cost.toString(),
-        tags: cheaperTags.map(String), ...span(cheaperTags.length, cost) };
+      return compactIfNeeded({ ...header, kind: "cost-word", word, cost: cost.toString(),
+        tags: cheaperTags.map(String), ...span(cheaperTags.length, cost) }, "reachable-cost-word");
     }
 
     if (!retain(row)) continue;
@@ -403,12 +419,7 @@ function discoverCertificate(problem, ops) {
     }
   }
 
-  const dense = { ...header, kind: "span", ...span() };
-  const bytes = Buffer.byteLength(JSON.stringify(dense), "utf8");
-  if (bytes <= maxPacketBytes) return dense;
-  ops.work.dense_certificate_bytes = bytes;
-  const { initial_coordinates, transition_coordinates } = dense;
-  return { ...header, kind: "reachable-span", row_sources, initial_coordinates, transition_coordinates };
+  return compactIfNeeded({ ...header, kind: "span", ...span() }, "reachable-span");
 }
 
 export function findWeightedAutomataCertificate(queryRaw) {
