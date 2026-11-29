@@ -69,6 +69,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Minimal rational automata | A five-state model minimizes to **2** states. An initial weight edit of `1/10^24` exposes a third state, which the exact minor certifies. [Models, minors and replay](../evidence/weighted-automata-minimization/README.md) |
 | Nonnegative automata state counts | Two periodic models need **3** and **6** signed states, and **4** and **10** nonnegative states. Every entry of the second lower block is positive. [State certificates and independent oracle](../evidence/weighted-automata-nonnegative/README.md) |
 | Trace bounds for nonnegative automata | Selected Hankel blocks close **4** and **8** states after the crossed-entry rule rejects them. A more weakly separated control retains **[3, 4]**. [Frozen comparisons and oracle](../evidence/weighted-automata-trace/README.md) |
+| Exact trace weight discovery | On a two-stage series the best uniform trace bound gives **5**. Discovered scaling and exact replay certify **6**, including a variant with a margin below floating-point precision. [Discovery and independent comparison](../evidence/weighted-automata-trace-discovery/README.md) |
 
 ## What agents demonstrated
 

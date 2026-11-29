@@ -129,9 +129,10 @@
       "evidence": [
         "docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md",
         "evidence/weighted-automata-nonnegative/README.md",
-        "evidence/weighted-automata-trace/README.md"
+        "evidence/weighted-automata-trace/README.md",
+        "evidence/weighted-automata-trace-discovery/README.md"
       ],
-      "gap": "Trace weight discovery, cases where both lower bounds remain loose, and typed binding to serialized inputs."
+      "gap": "Selection of observation words, cases where all checked lower bounds remain loose, and typed binding to serialized inputs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -637,6 +638,34 @@
           "family": "cs.automata.nonnegative-rational-realization",
           "outcome": "An eight-phase continuation closes at eight with quotient 2025/287 despite weaker crossed products",
           "continuation_of": "weighted-automata-nonnegative/ten-phase-positive"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-trace-discovery",
+      "title": "In-house discovery of nonuniform trace weights",
+      "source": "evidence/weighted-automata-trace-discovery/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-trace-discovery/scored.json",
+      "cases": {
+        "misweighted-observables": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "Exact row scaling certifies six nonnegative states after the best uniform bound among the full matchings gives five",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/0/id": "misweighted-observables",
+              "/cases/0/selection": "stationary",
+              "/cases/0/baseline/lower_bound": 5,
+              "/cases/0/verification/minimum_nonnegative_states": 6,
+              "/cases/0/oracle/nonnegative_minimum": 6
+            }
+          }
+        },
+        "tiny-trace-margin": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The same scaling closes a 10^24 offset variant with a rational margin above five",
+          "continuation_of": "weighted-automata-trace-discovery/misweighted-observables"
         }
       }
     },

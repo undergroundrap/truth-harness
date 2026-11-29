@@ -82,6 +82,8 @@ Two periodic models distinguish signed and nonnegative state counts at **3 vs 4*
 
 Trace lower bounds on the same selected blocks certify **4** and **8** states where pairwise separation fails. The earlier boundary closes, and the higher-leakage control retains **[3, 4]**. [Trace evidence and controls](weighted-automata-trace/README.md)
 
+A new two-stage series closes **[5, 6]** at **6** using automatically discovered nonuniform trace weights. Its wide-input variant also closes with an exact small margin. [Weight discovery and all uniform matchings](weighted-automata-trace-discovery/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

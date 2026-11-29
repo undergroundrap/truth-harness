@@ -658,20 +658,60 @@ export function findWeightedAutomataMinimum(queryRaw) {
   }
 }
 
+export function findWeightedAutomataTraceWeights(queryRaw, certificateRaw) {
+  const basis = readPacket(certificateRaw, minimumCertificateSchema);
+  if (basis?.schema_version !== nonnegativeCertificateVersion) {
+    return report({ status: "invalid", error: "expected_nonnegative_bound_certificate" });
+  }
+  const count = basis.prefixes.length;
+  const uniform = { ...basis, trace_weights: Array(count).fill("1") };
+  const baseline = replayWeightedAutomataMinimum(queryRaw, JSON.stringify(uniform));
+  if (baseline.status !== "accepted") return baseline;
+
+  const problem = inspectMinimumQuery(queryRaw);
+  const ops = arithmetic();
+  const keepUniform = reason => report({ status: "accepted", query_sha256: problem.query_sha256,
+    selection: "uniform", reason, certificate: uniform, verification: baseline, baseline, work: ops.work });
+  try {
+    const rows = [...hankelRows(problem, uniform, ops).rows()];
+    const scaled = rows.map((row, i) => row.map(value => ops.divide(value, row[i])));
+    const cross = scaled.map((row, i) => row.map((value, j) => ops.multiply(value, scaled[j][i])));
+    const { retain, coordinates } = rowSpace(ops);
+    for (const row of cross) {
+      if (!retain(row)) return keepUniform("singular_trace_matrix");
+    }
+    const { coefficients } = coordinates(Array(count).fill(one));
+    if (coefficients.some(value => value.numerator < 0n)) return keepUniform("negative_stationary_weight");
+
+    const candidate = { ...basis, trace_weights: coefficients.map(String) };
+    const checked = replayWeightedAutomataMinimum(queryRaw, JSON.stringify(candidate));
+    if (checked.status !== "accepted") return keepUniform("candidate_replay_failed");
+    const [oldScore, newScore] = decodeVector([baseline.trace_quotient, checked.trace_quotient]);
+    if (!oldScore.lessThan(newScore)) return keepUniform("uniform_at_least_as_strong");
+    return report({ status: "accepted", query_sha256: problem.query_sha256,
+      selection: "stationary", certificate: candidate, verification: checked, baseline, work: ops.work });
+  } catch (error) {
+    if (!(error instanceof ArithmeticLimit)) throw error;
+    return keepUniform(error.message);
+  }
+}
+
 const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const [mode, ...paths] = process.argv.slice(2);
   const commands = new Map([
-    ["find", [findWeightedAutomataCertificate, 1]], ["check", [replayWeightedAutomata, 2]],
-    ["minimize", [findWeightedAutomataMinimum, 1]], ["check-minimum", [replayWeightedAutomataMinimum, 2]]
+    ["find", [findWeightedAutomataCertificate, [1]]], ["check", [replayWeightedAutomata, [2]]],
+    ["minimize", [(query, packet) => packet === undefined ? findWeightedAutomataMinimum(query) :
+      findWeightedAutomataTraceWeights(query, packet), [1, 2]]],
+    ["check-minimum", [replayWeightedAutomataMinimum, [2]]]
   ]);
-  const [run, count] = commands.get(mode) ?? [];
+  const [run, counts] = commands.get(mode) ?? [undefined, []];
   let result;
-  if (paths.length !== count || paths.some(path => !path || path.startsWith("--")) ||
+  if (!counts.includes(paths.length) || paths.some(path => !path || path.startsWith("--")) ||
       paths.filter(path => path === "-").length > 1) {
     result = report({ status: "invalid", error:
-      "Usage: weighted-automata-equivalence.mjs find|minimize <query> | check|check-minimum <query> <certificate>" });
+      "Usage: weighted-automata-equivalence.mjs find <query> | minimize <query> [nonnegative-certificate] | check|check-minimum <query> <certificate>" });
   } else {
     try {
       const [query, certificate] = await Promise.all(paths.map(path => boundedInput(path)));

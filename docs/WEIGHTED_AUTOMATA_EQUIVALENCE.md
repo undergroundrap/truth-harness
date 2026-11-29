@@ -63,3 +63,12 @@ A nonnegative certificate may supply `trace_weights`, one nonnegative rational p
 A nonnegative model with n states factors M as U V, where U includes the row scaling. The reversed factor product V U has size n and nonnegative entries. It has the same trace and trace of the square as M. The trace of its square includes all squared diagonal entries, whose sum is at least T squared divided by n. The resulting inequality also holds when some supplied weights are zero. The upper proof still checks equivalence and every weight of the proposed nonnegative realization.
 
 The matrix inequality is the trace bound of Gillis and Glineur applied to a scaled Hankel block. Independent replay records the chosen weights, exact quotient, and bounds. It certifies an exact minimum only when those bounds meet. [Gillis and Glineur](https://doi.org/10.1016/j.laa.2012.06.038) · [Frozen trace comparisons](../evidence/weighted-automata-trace/README.md)
+
+### Propose trace weights
+
+```text
+node tools/weighted-automata-equivalence.mjs minimize model.json nonnegative-certificate.json
+node tools/weighted-automata-equivalence.mjs check-minimum model.json improved-certificate.json
+```
+
+With a nonnegative certificate as its second argument, `minimize` first replays uniform trace weights on the chosen words. For the normalized crossed-product matrix Q, it uses exact elimination to solve Qw = 1. A nonnegative solution proposes weights for the same block. The command returns the candidate only when standalone replay verifies a stronger quotient than uniform. Singular systems, negative solutions, and exhausted arithmetic retain the checked uniform result. The output identifies which weights it selected and why. Save the returned `certificate` to replay independently. [Two-stage example and controls](../evidence/weighted-automata-trace-discovery/README.md)
