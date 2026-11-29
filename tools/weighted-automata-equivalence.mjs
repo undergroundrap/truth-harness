@@ -75,7 +75,8 @@ const minimumCertificateSchema = z.discriminatedUnion("schema_version", [
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(minimumCertificateVersion), inverse: matrix }),
   z.strictObject({ ...minimumCertificateFields, schema_version: z.literal(nonnegativeCertificateVersion),
     trace_weights: vector.max(maxStates).optional(),
-    transition_trace: z.strictObject({ word: z.array(symbolSchema).min(1).max(maxStates), inverse: matrix }).optional() })
+    transition_trace: z.strictObject({ word: z.array(symbolSchema).min(1).max(maxStates), inverse: matrix,
+      bounded: z.literal(true).optional() }).optional() })
 ]);
 
 const zero = Rational.integer(0);
@@ -509,9 +510,10 @@ function checkMinor(problem, certificate, ops) {
     minimum_states: minimized.initial.length, hankel_minor_order: rank };
 }
 
-function shiftedTraceBound(problem, certificate, upperBound, ops) {
+function shiftedTraceBound(problem, certificate, model, ops) {
+  const upperBound = model.size;
   const rank = certificate.prefixes.length;
-  const { word, inverse } = certificate.transition_trace;
+  const { word, inverse, bounded } = certificate.transition_trace;
   if (rank >= upperBound || rank > problem.model.size || inverse.length !== rank ||
       inverse.some(row => row.length !== rank)) return { failure: { condition: "obstruction_dimensions" } };
 
@@ -528,6 +530,21 @@ function shiftedTraceBound(problem, certificate, upperBound, ops) {
   }
   if (trace.numerator >= 0n) {
     return { failure: { condition: "shifted_trace_nonnegative", trace: trace.toString() } };
+  }
+  if (bounded) {
+    if (rank !== problem.model.size) return { failure: { condition: "full_signed_rank_required" } };
+    for (const [symbol, transition] of model.transitions.entries()) {
+      for (const [row, entries] of transition.entries()) {
+        if (one.lessThan(entries.reduce(ops.add, zero))) {
+          return { failure: { condition: "upper_transition_not_substochastic", symbol, row } };
+        }
+      }
+    }
+    const correction = (-trace.numerator + trace.denominator - 1n) / trace.denominator;
+    if (correction > BigInt(upperBound - rank)) return { failure: { condition: "trace_exceeds_upper_dimension" } };
+    return nonnegativeBounds({ lower_bound: rank + Number(correction), upper_bound: upperBound,
+      bound_method: "bounded-shifted-transition-trace", signed_lower_bound: rank,
+      transition_trace: trace.toString(), trace_correction: Number(correction) });
   }
   return nonnegativeBounds({ lower_bound: rank + 1, upper_bound: upperBound,
     bound_method: "shifted-transition-trace", signed_lower_bound: rank, transition_trace: trace.toString() });
@@ -575,7 +592,7 @@ function checkNonnegativeBound(problem, certificate, ops) {
   if ([...model.initial, ...model.transitions.flat(2), ...model.final].some(value => value.numerator < 0n)) {
     return { failure: { condition: "negative_realization" } };
   }
-  if (transition_trace) return shiftedTraceBound(problem, certificate, upper_bound, ops);
+  if (transition_trace) return shiftedTraceBound(problem, certificate, model, ops);
   const block = hankelRows(problem, certificate, ops);
   if (block.failure) return block;
   const values = [...block.rows()];

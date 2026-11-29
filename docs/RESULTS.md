@@ -40,6 +40,8 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Weighted expression operations](WEIGHTED_AUTOMATA_EQUIVALENCE.md#verify-weighted-word-expressions) | Both kernels verify direct sums and the Cauchy product that preserves letter order and allows empty factors. |
 | [Proper weighted repetition](WEIGHTED_AUTOMATA_EQUIVALENCE.md#repeat-proper-word-expressions) | Both kernels verify the feedback construction against segmentation into nonempty words. |
 | [Typed word expression compiler](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bind-expression-proofs-to-canonical-input) | Lean and NanoDa verify compositional compiler semantics and a canonical query’s all-word equality. |
+| [Nonnegative matrix entry sandwich](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bound-the-extra-states-from-bounded-output) | Both kernels verify that one nonnegative transition contribution is bounded by the entire weighted output. |
+| [Reachable observation projection](WEIGHTED_AUTOMATA_EQUIVALENCE.md#bound-the-extra-states-from-bounded-output) | An invertible Hankel minor yields an onto rational projection that commutes with all shifts on reachable linear combinations. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -81,6 +83,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Proper weighted repetition | Exact cancellation makes the operand proper. A two-row span verifies the resulting expression on every word. [Frozen cases and controls](../evidence/weighted-automata-star/README.md) |
 | Canonical word expression proof | The exact frozen input produces a kernel-checked unfolding identity. Editing the leading coefficient yields an accepted distinction and rejects the old kernel proof. [Inputs and controls](../evidence/weighted-automata-compiler/README.md) |
 | Wide rational automata | A 16-row span fits in **3,408 bytes** through prefix links. The 240,614-byte dense serialization exceeds the packet cap. [Size, work, oracle and controls](../evidence/weighted-automata-compact/README.md) |
+| Bounded-output shift trace | Output boundedness closes the six-phase gap at **6** and the decaying unary and multiletter holdouts at **7**. The amplifying control rejects the stronger rule. [Proof argument and exact replay](../evidence/weighted-automata-bounded-trace/README.md) |
 
 ## What agents demonstrated
 

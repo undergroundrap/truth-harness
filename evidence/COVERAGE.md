@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 47 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 48 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -15,7 +15,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | Source | Count |
 | --- | ---: |
 | Public math probes | 7 |
-| Published synthetic experiment cases | 40 |
+| Published synthetic experiment cases | 41 |
 
 The problem tables below link each counted key to its replay evidence or benchmark suite. To add a new experiment solve, attach exact replay checks to its existing case key in `coverage.json`.
 
@@ -45,7 +45,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 | `cs.automata.rational-weighted-equivalence` | Equivalence and refutation of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Rational automata equivalence and a two-letter refutation](../evidence/weighted-automata-equivalence/README.md), [Replay a wide rational span within the byte budget](../evidence/weighted-automata-compact/README.md) | Finite rational linear models on the same alphabet. Exact replay checks invariant coordinates or a concrete counterexample word. Both kernels check the signed difference model and all-word closure theorem. | Prefix-linked invariant replay handles dense-certificate overflow. The parser and link reconstruction remain exact replay, and matrix sizes are capped. |
 | `cs.automata.rational-weighted-least-cost` | Least-cost distinction of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Least-cost distinguishing words for rational automata](../evidence/weighted-automata-minimum-cost/README.md) | Finite rational matrix models with nonnegative external letter costs. Tagged coordinates certify agreement below a verified witness, including zero-cost cycles and cancellation. | Other serialized formats, costs that depend on runs or model states, and broader kernel proof budgets. |
 | `cs.automata.rational-weighted-minimization` | Minimum-state realization of rational weighted automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Minimal rational automata from finite Hankel witnesses](../evidence/weighted-automata-minimization/README.md) | A recomputed finite Hankel minor certifies a dimension lower bound. An all-word rational span independently verifies the upper model. Both kernels verify the general lower bound. | Concrete serialized models inside the formal checker. |
-| `cs.automata.nonnegative-rational-realization` | Minimum-state nonnegative realization of rational automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Nonnegative automata need more states than signed automata](../evidence/weighted-automata-nonnegative/README.md), [Trace bounds close nonnegative state counts under weaker separation](../evidence/weighted-automata-trace/README.md), [Discovering trace weights on a two-stage series](../evidence/weighted-automata-trace-discovery/README.md), [Negative transition traces rule out a minimal nonnegative model](../evidence/weighted-automata-shift/README.md) | A checked nonnegative equivalent model gives an upper bound. Crossed products and a scaled Hankel trace give exact lower bounds even on blocks with no zeros. | Selection of observation words, stronger trace bounds for realizations with extra states, and typed binding of serialized state-minimality claims. |
+| `cs.automata.nonnegative-rational-realization` | Minimum-state nonnegative realization of rational automata | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Nonnegative automata need more states than signed automata](../evidence/weighted-automata-nonnegative/README.md), [Trace bounds close nonnegative state counts under weaker separation](../evidence/weighted-automata-trace/README.md), [Discovering trace weights on a two-stage series](../evidence/weighted-automata-trace-discovery/README.md), [Negative transition traces rule out a minimal nonnegative model](../evidence/weighted-automata-shift/README.md), [Certify stronger trace bounds for bounded rational series](../evidence/weighted-automata-bounded-trace/README.md) | A checked nonnegative equivalent model gives an upper bound. Crossed products and a scaled Hankel trace give exact lower bounds even on blocks with no zeros. | Shifted traces can rule out extra states for uniformly bounded outputs. The observable projection replays in both kernels. The block trace and spectral modulus arguments need typed admission. |
 | `cs.automata.weighted-word-expressions` | Exact equality of signed rational word expressions | `exact-replay`, `kernel-replay` · [Exact equivalence of rational weighted automata](../docs/WEIGHTED_AUTOMATA_EQUIVALENCE.md), [Check weighted expressions without forgetting letter order](../evidence/weighted-automata-cauchy/README.md), [Check the typed semantics of canonical word expressions](../evidence/weighted-automata-compiler/README.md) | Scalar and letter coefficients, addition, ordered Cauchy product, and optional external letter costs. Dual-kernel operator proofs and exact serialized replay. | The canonical bridge binds unpriced binary ASTs. Larger compiled models and native typed support for priced expressions remain open. |
 | `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
 | `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
@@ -345,7 +345,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
 | `weighted-automata-shift/four-phase-large-leakage` | `cs.automata.nonnegative-rational-realization` | A negative trace closes the previous four-phase leakage interval at four states | — |
-| `weighted-automata-shift/six-phase-large-leakage` | `cs.automata.nonnegative-rational-realization` | A negative trace strengthens the lower bound to five. The exact nonnegative minimum remains in [5, 6] | — |
+| `weighted-automata-shift/six-phase-large-leakage` | `cs.automata.nonnegative-rational-realization` | The original shifted trace gives [5, 6]. The bounded trace continuation later closes the gap at six. | — |
 | `weighted-automata-shift/two-reflections-compose` | `cs.automata.nonnegative-rational-realization` | Two single-symbol traces are positive. The product has trace −1 and forces a fourth nonnegative state | [Counted](../evidence/weighted-automata-shift/scored.json) |
 
 ### In-house noncommutative word expressions
@@ -374,6 +374,16 @@ The source collections own the problem statements, scope and provenance. Agent v
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
 | `weighted-automata-compact/wide-conjugate-cycle` | `cs.automata.rational-weighted-equivalence` | Two 16-state models share the same series with a compact 16-row invariant; the dense certificate exceeds the byte cap | [Counted](../evidence/weighted-automata-compact/scored.json) |
+
+### Bounded transition trace obstructions
+
+[Source collection](../evidence/weighted-automata-bounded-trace/suite.json) · [Replay results](../evidence/weighted-automata-bounded-trace/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `weighted-automata-bounded-trace/six-phase-bounded` | `cs.automata.nonnegative-rational-realization` | The bounded trace closes the existing six-phase interval [5, 6] at 6 | — |
+| `weighted-automata-bounded-trace/decaying-six-phase-plus-tail` | `cs.automata.nonnegative-rational-realization` | A bounded nonperiodic series has signed rank five and requires seven nonnegative states | [Counted](../evidence/weighted-automata-bounded-trace/scored.json) |
+| `weighted-automata-bounded-trace/amplifying-six-phase` | `cs.automata.nonnegative-rational-realization` | The stronger obstruction rejects as a transition row exceeds the verified unit bound | — |
 
 ### Flow continuation claims
 

@@ -1,0 +1,77 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "two-reflections-decaying-tail",
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "axes": [
+    0,
+    1
+  ],
+  "low": "1/4",
+  "phase_count": 6,
+  "tail": {
+    "transitions": [
+      "1/2",
+      "1/2"
+    ],
+    "initial": "1",
+    "final": "1/8"
+  },
+  "shift": [
+    "a",
+    "b",
+    "a",
+    "b",
+    "a",
+    "b"
+  ],
+  "expected": {
+    "rank": 5,
+    "trace": "-127/64",
+    "prior": [
+      6,
+      7
+    ],
+    "bounded": [
+      7,
+      7
+    ],
+    "repeat_checks": [
+      {
+        "word": [
+          "a"
+        ],
+        "trace": "5/2"
+      },
+      {
+        "word": [
+          "b"
+        ],
+        "trace": "1/2"
+      },
+      {
+        "word": [
+          "a",
+          "a"
+        ],
+        "trace": "17/4"
+      },
+      {
+        "word": [
+          "b",
+          "b"
+        ],
+        "trace": "17/4"
+      },
+      {
+        "word": [
+          "a",
+          "b"
+        ],
+        "trace": "5/4"
+      }
+    ]
+  }
+}

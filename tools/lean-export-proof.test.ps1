@@ -431,3 +431,32 @@ try {
   if ($_.Exception.Message -notmatch 'stage failed \(compare, exit 1\)') { throw }
 }
 Write-Output 'PASS typed expression compiler, canonical equivalence, and edited-input rejection'
+
+$boundedTrace = Join-Path $root 'evidence/weighted-automata-bounded-trace'
+$boundedTraceChallenge = Fixture 'weighted-bounded-trace-challenge' (
+  [IO.File]::ReadAllText($nonnegativeChallenge) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'Challenge.lean.inc')))
+$boundedTraceSolution = Fixture 'weighted-bounded-trace-solution' (
+  [IO.File]::ReadAllText($nonnegativeSolution) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'Solution.lean.inc')))
+$weightedArgs.Challenge = $boundedTraceChallenge
+$weightedArgs.Theorem = 'rational_nonnegative_matrix_entry_sandwich'
+$weightedArgs.Packet = Join-Path $work 'weighted-bounded-trace'
+$boundedTraceChecked = & $runner @weightedArgs -Solution $boundedTraceSolution
+$boundedTraceReplay = & $runner @weightedArgs -Replay
+if (($boundedTraceChecked | ConvertFrom-Json).trust -cne 'proved' -or $boundedTraceChecked -cne $boundedTraceReplay) {
+  throw 'The nonnegative entry sandwich failed acceptance or identical replay.'
+}
+Write-Output 'PASS bounded shift matrix entry sandwich and identical offline replay'
+
+$projectionChallenge = Fixture 'weighted-observation-projection-challenge' (
+  [IO.File]::ReadAllText($shiftChallenge) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'ProjectionChallenge.lean.inc')))
+$projectionSolution = Fixture 'weighted-observation-projection-solution' (
+  [IO.File]::ReadAllText($shiftSolution) + [IO.File]::ReadAllText((Join-Path $boundedTrace 'ProjectionSolution.lean.inc')))
+$weightedArgs.Challenge = $projectionChallenge
+$weightedArgs.Theorem = 'rational_reachable_observation_projection'
+$weightedArgs.Packet = Join-Path $work 'weighted-observation-projection'
+$projectionChecked = & $runner @weightedArgs -Solution $projectionSolution
+$projectionReplay = & $runner @weightedArgs -Replay
+if (($projectionChecked | ConvertFrom-Json).trust -cne 'proved' -or $projectionChecked -cne $projectionReplay) {
+  throw 'The observation projection failed acceptance or identical replay.'
+}
+Write-Output 'PASS reachable observation projection and identical offline replay'

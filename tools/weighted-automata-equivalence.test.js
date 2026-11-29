@@ -165,3 +165,17 @@ test("checks the same invariant through prior-row links and rejects a forward re
   expect(replayWeightedAutomata(query, JSON.stringify(compact)))
     .toMatchObject({ status: "rejected", failure: { condition: "forward_basis_link" } });
 });
+
+test("uses bounded outputs to rule out an extra state and refuses the amplifying control", () => {
+  const input = preparePeriodicRealization(["a"], 3, "1/4");
+  const { prefixes, suffixes, inverse } = input.unrestricted.certificate;
+  const evidence = { ...input.certificate, prefixes, suffixes,
+    transition_trace: { word: ["a", "a", "a"], inverse, bounded: true } };
+  expect(replayWeightedAutomataMinimum(input.query, JSON.stringify(evidence))).toMatchObject({
+    status: "accepted", minimum_nonnegative_states: 6, signed_lower_bound: 4, trace_correction: 2
+  });
+  evidence.minimized.transitions[0][0][1] = "2";
+  expect(replayWeightedAutomataMinimum(input.query, JSON.stringify(evidence))).toMatchObject({
+    status: "rejected", failure: { condition: "upper_transition_not_substochastic" }
+  });
+});
