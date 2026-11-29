@@ -16,6 +16,9 @@ const maxScalarOperations = 1000000;
 const maxScalarDigits = 2048;
 const symbolSchema = z.string().max(16).regex(/^[A-Za-z0-9_-]+$/u);
 const entry = z.string().max(maxScalarDigits).regex(/^-?(?:0|[1-9][0-9]*)(?:\/[1-9][0-9]*)?$/u);
+const naturalCostPattern = /^(?:0|[1-9][0-9]*)$/u;
+const naturalCost = z.string().max(maxScalarDigits).regex(naturalCostPattern);
+const summedCost = z.string().max(maxScalarDigits + 2).regex(naturalCostPattern);
 const vector = z.array(entry).max(maxDimension);
 const matrix = z.array(vector).max(maxDimension);
 const automaton = z.strictObject({
@@ -26,7 +29,8 @@ const automaton = z.strictObject({
 const querySchema = z.strictObject({
   schema_version: z.literal(queryVersion),
   alphabet: z.array(symbolSchema).min(1).max(maxAlphabet),
-  left: automaton, right: automaton
+  left: automaton, right: automaton,
+  letter_costs: z.array(naturalCost).min(1).max(maxAlphabet).optional()
 });
 const certificateHeader = {
   schema_version: z.literal(certificateVersion),
@@ -37,7 +41,13 @@ const certificateSchema = z.discriminatedUnion("kind", [
     ...certificateHeader, kind: z.literal("span"), basis: matrix,
     initial_coordinates: vector, transition_coordinates: z.array(matrix).max(maxAlphabet)
   }),
-  z.strictObject({ ...certificateHeader, kind: z.literal("word"), word: z.array(symbolSchema).max(64) })
+  z.strictObject({ ...certificateHeader, kind: z.literal("word"), word: z.array(symbolSchema).max(64) }),
+  z.strictObject({
+    ...certificateHeader, kind: z.literal("cost-word"), word: z.array(symbolSchema).max(64),
+    cost: summedCost, basis: matrix, tags: z.array(summedCost).max(maxDimension),
+    initial_coordinates: vector,
+    transition_coordinates: z.array(z.array(vector.nullable()).max(maxDimension)).max(maxAlphabet)
+  })
 ]);
 
 const zero = Rational.integer(0);
@@ -86,9 +96,12 @@ function inspectQuery(raw) {
       transitions: model.transitions.map(rows => rows.map(decodeVector))
     });
   }
+  if (query.letter_costs && query.letter_costs.length !== alphabet.length) {
+    return { query_sha256, failure: { condition: "letter_cost_dimension" } };
+  }
   const [leftModel, rightModel] = models;
   return {
-    query_sha256, alphabet, models,
+    query_sha256, alphabet, models, letterCosts: query.letter_costs?.map(BigInt),
     initial: [...leftModel.initial, ...rightModel.initial.map(value => value.negate())],
     final: [...leftModel.final, ...rightModel.final]
   };
@@ -163,32 +176,71 @@ function checkWord(problem, word, ops) {
   return { conclusion: "inequivalent", word, left_value, right_value };
 }
 
-function checkSpan(problem, certificate, ops) {
+function checkSpan(problem, certificate, ops, budget) {
   const { basis, initial_coordinates, transition_coordinates } = certificate;
   const width = problem.initial.length;
   const rank = basis.length;
   if (rank > width || basis.some(row => row.length !== width) || initial_coordinates.length !== rank ||
       transition_coordinates.length !== problem.alphabet.length || transition_coordinates.some(rows =>
-        rows.length !== rank || rows.some(row => row.length !== rank))) {
+        rows.length !== rank || rows.some(row => row !== null && row.length !== rank))) {
     return { failure: { condition: "span_dimensions" } };
   }
+  const tags = certificate.tags?.map(BigInt);
+  if (tags && (tags.length !== rank || tags.some(cost => cost >= budget))) {
+    return { failure: { condition: "invalid_basis_tags" } };
+  }
+  if (budget === 0n) return { basis_rows: 0, closure_equalities: 0 };
+
   const vectors = basis.map(decodeVector);
-  const initial = rowProduct(decodeVector(initial_coordinates), vectors, width, ops);
+  const initialCoordinates = decodeVector(initial_coordinates);
+  const fits = (coordinates, cost) =>
+    coordinates.every((coefficient, index) => isZero(coefficient) || tags[index] <= cost);
+  if (tags && !fits(initialCoordinates, 0n)) return { failure: { condition: "initial_cost_support" } };
+  const initial = rowProduct(initialCoordinates, vectors, width, ops);
   if (!equalRows(initial, problem.initial)) return { failure: { condition: "initial_span" } };
 
   for (const [row, vector] of vectors.entries()) {
     if (!isZero(dot(vector, problem.final, ops))) return { failure: { condition: "output_annihilation", row } };
   }
+  let closure_equalities = 0;
   for (const [symbol, rows] of transition_coordinates.entries()) {
     for (const [row, coordinates] of rows.entries()) {
-      const expected = combinedStep(problem, vectors[row], symbol, ops);
-      const supplied = rowProduct(decodeVector(coordinates), vectors, width, ops);
-      if (!equalRows(expected, supplied)) {
-        return { failure: { condition: "transition_closure", symbol: problem.alphabet[symbol], row } };
+      const location = { symbol: problem.alphabet[symbol], row };
+      if (tags && tags[row] + problem.letterCosts[symbol] >= budget) {
+        if (coordinates !== null) return { failure: { condition: "unexpected_cost_transition", ...location } };
+        continue;
       }
+      if (coordinates === null) return { failure: { condition: "missing_cost_transition", ...location } };
+      const decoded = decodeVector(coordinates);
+      if (tags && !fits(decoded, tags[row] + problem.letterCosts[symbol])) {
+        return { failure: { condition: "transition_cost_support", ...location } };
+      }
+      const expected = combinedStep(problem, vectors[row], symbol, ops);
+      const supplied = rowProduct(decoded, vectors, width, ops);
+      if (!equalRows(expected, supplied)) {
+        return { failure: { condition: "transition_closure", ...location } };
+      }
+      closure_equalities++;
     }
   }
-  return { conclusion: "equivalent", basis_rows: rank, closure_equalities: rank * problem.alphabet.length };
+  return { basis_rows: rank, closure_equalities };
+}
+
+function checkCertificate(problem, certificate, ops) {
+  if (certificate.kind === "span") {
+    const checked = checkSpan(problem, certificate, ops);
+    return checked.failure ? checked : { conclusion: "equivalent", ...checked };
+  }
+  const distinguishing = checkWord(problem, certificate.word, ops);
+  if (distinguishing.failure || certificate.kind === "word") return distinguishing;
+  if (!problem.letterCosts) return { failure: { condition: "missing_letter_costs" } };
+
+  const cost = certificate.word.reduce(
+    (total, symbol) => total + problem.letterCosts[problem.alphabet.indexOf(symbol)], 0n);
+  if (cost.toString() !== certificate.cost) return { failure: { condition: "word_cost" } };
+  const checked = checkSpan(problem, certificate, ops, cost);
+  if (checked.failure) return checked;
+  return { ...distinguishing, ...checked, minimum_cost: certificate.cost };
 }
 
 export function replayWeightedAutomata(queryRaw, certificateRaw) {
@@ -206,8 +258,7 @@ export function replayWeightedAutomata(queryRaw, certificateRaw) {
 
   const ops = arithmetic();
   try {
-    const checked = certificate.kind === "word" ? checkWord(problem, certificate.word, ops) :
-      checkSpan(problem, certificate, ops);
+    const checked = checkCertificate(problem, certificate, ops);
     return report({ status: checked.failure ? "rejected" : "accepted", ...context, ...checked, work: ops.work });
   } catch (error) {
     if (!(error instanceof ArithmeticLimit)) throw error;
@@ -218,11 +269,12 @@ export function replayWeightedAutomata(queryRaw, certificateRaw) {
 function discoverCertificate(problem, ops) {
   const basis = [];
   const pivots = [];
-  const queue = [{ row: problem.initial, word: [] }];
-  function coordinates(input) {
+  const tags = [];
+  const queue = [{ row: problem.initial, word: [], cost: 0n }];
+  function coordinates(input, rank = basis.length) {
     let residual = input.slice();
-    const coefficients = basis.map(() => zero);
-    for (const pivot of pivots) {
+    const coefficients = Array(rank).fill(zero);
+    for (const pivot of pivots.slice(0, rank)) {
       const value = residual[pivot.index];
       if (isZero(value)) continue;
       residual = residual.map((entry, index) => ops.subtract(entry, ops.multiply(value, pivot.vector[index])));
@@ -235,9 +287,32 @@ function discoverCertificate(problem, ops) {
 
   const header = { schema_version: certificateVersion, query_sha256: problem.query_sha256 };
   ops.work.words_examined = 0;
-  for (const { row, word } of queue) {
+  function span(rank = basis.length, limit) {
+    const rows = basis.slice(0, rank);
+    const initial_coordinates = coordinates(problem.initial, rank).coefficients.map(String);
+    const transition_coordinates = problem.alphabet.map((_, symbol) => rows.map((row, index) => {
+      if (limit !== undefined && tags[index] + problem.letterCosts[symbol] >= limit) return null;
+      return coordinates(combinedStep(problem, row, symbol, ops), rank).coefficients.map(String);
+    }));
+    return { basis: rows.map(row => row.map(String)), initial_coordinates, transition_coordinates };
+  }
+
+  for (let next = 0; next < queue.length; next++) {
+    if (problem.letterCosts) {
+      let least = next;
+      for (let candidate = next + 1; candidate < queue.length; candidate++) {
+        if (queue[candidate].cost < queue[least].cost) least = candidate;
+      }
+      if (least !== next) queue.splice(next, 0, queue.splice(least, 1)[0]);
+    }
+    const { row, word, cost } = queue[next];
     ops.work.words_examined++;
-    if (!isZero(dot(row, problem.final, ops))) return { ...header, kind: "word", word };
+    if (!isZero(dot(row, problem.final, ops))) {
+      if (!problem.letterCosts) return { ...header, kind: "word", word };
+      const cheaperTags = tags.filter(tag => tag < cost);
+      return { ...header, kind: "cost-word", word, cost: cost.toString(),
+        tags: cheaperTags.map(String), ...span(cheaperTags.length, cost) };
+    }
 
     const { residual, coefficients } = coordinates(row);
     const index = residual.findIndex(value => !isZero(value));
@@ -248,15 +323,14 @@ function discoverCertificate(problem, ops) {
       coordinates: [...coefficients.map(value => ops.divide(value.negate(), leading)), ops.divide(one, leading)]
     });
     basis.push(row);
+    tags.push(cost);
     for (const [symbolIndex, symbol] of problem.alphabet.entries()) {
-      queue.push({ row: combinedStep(problem, row, symbolIndex, ops), word: [...word, symbol] });
+      queue.push({ row: combinedStep(problem, row, symbolIndex, ops), word: [...word, symbol],
+        cost: cost + (problem.letterCosts?.[symbolIndex] ?? 0n) });
     }
   }
 
-  const initial_coordinates = coordinates(problem.initial).coefficients.map(String);
-  const transition_coordinates = problem.alphabet.map((_, symbol) => basis.map(row =>
-    coordinates(combinedStep(problem, row, symbol, ops)).coefficients.map(String)));
-  return { ...header, kind: "span", basis: basis.map(row => row.map(String)), initial_coordinates, transition_coordinates };
+  return { ...header, kind: "span", ...span() };
 }
 
 export function findWeightedAutomataCertificate(queryRaw) {

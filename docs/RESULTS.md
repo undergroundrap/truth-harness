@@ -31,6 +31,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Optimal route witness recovery](DISJOINT_DAG_COST_SPECTRA.md#recover-and-check-an-optimal-path-pair) | A rejected single-edge deletion stays rejected as the candidate graph shrinks. The remaining paths replay independently. |
 | [Optimum for concrete graph and witness bytes](DISJOINT_DAG_COST_SPECTRA.md#bind-an-optimum-proof-to-concrete-input) | Both kernels check exact canonical serialization, a paid path witness, and the matching lower bound derived from vertex potentials. |
 | [Equivalence of rational weighted automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md) | Both kernels verify the signed block reduction and the matrix conditions that imply equality on every word. |
+| [Minimum-cost distinction of rational automata](WEIGHTED_AUTOMATA_EQUIVALENCE.md#minimum-cost-distinction) | Both kernels verify the tagged span proof that a distinguishing word has minimum external letter cost. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -61,6 +62,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Witness recovery from a signed cost count | Both recovery strategies find a disjoint pair at the checked optimum **−5**. Grouped removal takes 17 probes and individual removal takes 58. [Recovered paths, oracle, and controls](../evidence/disjoint-dag-witness/README.md) |
 | Concrete signed DAG proof | The exact canonical graph and witness prove optimum **3** in Lean and NanoDa. After a one-unit graph edit the exact optimum is **4**, and the old proof fails against the changed claim. [Concrete proof and controls](../evidence/disjoint-dag-kernel-input/README.md) |
 | Rational automata equivalence | A three-row invariant proves all-word equality for two rational models. One changed transition yields **1/6** and **1/4** on `ab`. [Certificates, independent oracle and reuse](../evidence/weighted-automata-equivalence/README.md) |
+| Least-cost rational automata distinction | Two-row certificates prove costs **4**, **2**, and **3**, including free prefixes and cancellation of cheaper weighted paths. [Independent oracles and controls](../evidence/weighted-automata-minimum-cost/README.md) |
 
 ## What agents demonstrated
 

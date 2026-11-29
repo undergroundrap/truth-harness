@@ -280,3 +280,18 @@ if (($weightedChecked | ConvertFrom-Json).trust -cne 'proved' -or $weightedCheck
   throw 'The weighted automata equivalence theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS weighted automata equivalence and identical offline replay'
+
+$cost = Join-Path $root 'evidence/weighted-automata-minimum-cost'
+$costChallenge = Fixture 'weighted-cost-challenge' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Challenge.lean')) + [IO.File]::ReadAllText((Join-Path $cost 'Challenge.lean.inc')))
+$costSolution = Fixture 'weighted-cost-solution' (
+  [IO.File]::ReadAllText((Join-Path $weighted 'Solution.lean')) + [IO.File]::ReadAllText((Join-Path $cost 'Solution.lean.inc')))
+$weightedArgs.Challenge = $costChallenge
+$weightedArgs.Theorem = 'rational_weighted_automata_minimum_cost'
+$weightedArgs.Packet = Join-Path $work 'weighted-cost-minimum'
+$costChecked = & $runner @weightedArgs -Solution $costSolution
+$costReplayed = & $runner @weightedArgs -Replay
+if (($costChecked | ConvertFrom-Json).trust -cne 'proved' -or $costChecked -cne $costReplayed) {
+  throw 'The cost-tagged minimality theorem failed acceptance or identical replay.'
+}
+Write-Output 'PASS rational weighted automata minimum cost and identical offline replay'

@@ -1,0 +1,506 @@
+{
+  "status": "replayed",
+  "suite_sha256": "b711881614838d87902fdc01429fe63872ae2abe67febb63e1fcae017db11454",
+  "cancellation_sha256": "1dfe8cc9f859daa8c17cdfcd6ba4da90fbd47e25d8cd0241f637a82918c8ea3c",
+  "cases": [
+    {
+      "id": "shortest-is-not-cheapest",
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+        "query_sha256": "0767ac09631dbe59dea1bddd7f67f740626ae5c04ec401d4fe8bc9e097a11a93",
+        "kind": "cost-word",
+        "word": [
+          "b",
+          "b"
+        ],
+        "cost": "4",
+        "tags": [
+          "0",
+          "2"
+        ],
+        "basis": [
+          [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "-1"
+          ]
+        ],
+        "initial_coordinates": [
+          "1",
+          "0"
+        ],
+        "transition_coordinates": [
+          [
+            null,
+            null
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            null
+          ]
+        ]
+      },
+      "certificate_bytes": 361,
+      "discovery_work": {
+        "scalar_operations": 53,
+        "largest_scalar_digits": 3,
+        "words_examined": 3
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "0767ac09631dbe59dea1bddd7f67f740626ae5c04ec401d4fe8bc9e097a11a93",
+        "certificate_sha256": "3ab6b5ac95be4c08873a045749fe89c53ba0bfbd26a5a43a06676456c15e0b8e",
+        "conclusion": "inequivalent",
+        "word": [
+          "b",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "basis_rows": 2,
+        "closure_equalities": 1,
+        "minimum_cost": "4",
+        "work": {
+          "scalar_operations": 22,
+          "largest_scalar_digits": 3
+        }
+      },
+      "oracle": {
+        "oracle": "support-dijkstra",
+        "minimum_cost": "4",
+        "word": [
+          "b",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "states_settled": 3,
+        "shortest_word": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "free-letter-loop",
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+        "query_sha256": "92bc808520f4af6075b5343fa8e109b6fee34f9fcd96b82b2f8efa8dbb674807",
+        "kind": "cost-word",
+        "word": [
+          "z",
+          "b"
+        ],
+        "cost": "2",
+        "tags": [
+          "0",
+          "0"
+        ],
+        "basis": [
+          [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "-1"
+          ]
+        ],
+        "initial_coordinates": [
+          "1",
+          "0"
+        ],
+        "transition_coordinates": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ]
+      },
+      "certificate_bytes": 378,
+      "discovery_work": {
+        "scalar_operations": 100,
+        "largest_scalar_digits": 3,
+        "words_examined": 5
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "92bc808520f4af6075b5343fa8e109b6fee34f9fcd96b82b2f8efa8dbb674807",
+        "certificate_sha256": "d38fd6efc9ca4058cc770931dd889264119deda63dd015b48b3b969b14becaa3",
+        "conclusion": "inequivalent",
+        "word": [
+          "z",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "basis_rows": 2,
+        "closure_equalities": 2,
+        "minimum_cost": "2",
+        "work": {
+          "scalar_operations": 30,
+          "largest_scalar_digits": 3
+        }
+      },
+      "oracle": {
+        "oracle": "support-dijkstra",
+        "minimum_cost": "2",
+        "word": [
+          "z",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "states_settled": 3,
+        "shortest_word": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "cancelling-cheap-words",
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+        "query_sha256": "743ab84a45ac4dbb98ffbf2ba9121cbe7da16ba4affd14b67c8f3861fe269399",
+        "kind": "cost-word",
+        "word": [
+          "a",
+          "b"
+        ],
+        "cost": "3",
+        "tags": [
+          "0",
+          "1"
+        ],
+        "basis": [
+          [
+            "1",
+            "1",
+            "0",
+            "-1"
+          ],
+          [
+            "1",
+            "1",
+            "2",
+            "-1"
+          ]
+        ],
+        "initial_coordinates": [
+          "1",
+          "0"
+        ],
+        "transition_coordinates": [
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "-1",
+              "2"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            null
+          ]
+        ]
+      },
+      "certificate_bytes": 372,
+      "discovery_work": {
+        "scalar_operations": 213,
+        "largest_scalar_digits": 3,
+        "words_examined": 5
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "743ab84a45ac4dbb98ffbf2ba9121cbe7da16ba4affd14b67c8f3861fe269399",
+        "certificate_sha256": "99d5ada0a5e4ea4d349852e13f6bd1c24fb84fb4b87bebcc26f75d3ad226df3a",
+        "conclusion": "inequivalent",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "2/3",
+        "right_value": "0",
+        "basis_rows": 2,
+        "closure_equalities": 3,
+        "minimum_cost": "3",
+        "work": {
+          "scalar_operations": 100,
+          "largest_scalar_digits": 3
+        }
+      },
+      "oracle": {
+        "oracle": "exhaustive-walks",
+        "minimum_cost": "3",
+        "word": [
+          "a",
+          "b"
+        ],
+        "left_value": "2/3",
+        "right_value": "0",
+        "cheaper_words": 4,
+        "nonzero_contributions_cancel": true
+      }
+    }
+  ],
+  "controls": {
+    "zero_minimum": {
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+        "query_sha256": "580cae6d4681ba25c4bee9e7aad8b92ed5132d520e61e67f65ebe6907faa2395",
+        "kind": "cost-word",
+        "word": [
+          "z"
+        ],
+        "cost": "0",
+        "tags": [],
+        "basis": [],
+        "initial_coordinates": [],
+        "transition_coordinates": [
+          [],
+          [],
+          []
+        ]
+      },
+      "certificate_bytes": 286,
+      "discovery_work": {
+        "scalar_operations": 17,
+        "largest_scalar_digits": 3,
+        "words_examined": 2
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "580cae6d4681ba25c4bee9e7aad8b92ed5132d520e61e67f65ebe6907faa2395",
+        "certificate_sha256": "6e48f98b5ad27d9b56199680b3f4fc2c7812c66e68118910275ded568b9599c7",
+        "conclusion": "inequivalent",
+        "word": [
+          "z"
+        ],
+        "left_value": "1",
+        "right_value": "0",
+        "basis_rows": 0,
+        "closure_equalities": 0,
+        "minimum_cost": "0",
+        "work": {
+          "scalar_operations": 6,
+          "largest_scalar_digits": 2
+        }
+      },
+      "oracle": {
+        "oracle": "support-dijkstra",
+        "minimum_cost": "0",
+        "word": [
+          "z"
+        ],
+        "left_value": "1",
+        "right_value": "0",
+        "states_settled": 2,
+        "shortest_word": [
+          "a"
+        ]
+      }
+    },
+    "large_letter": {
+      "certificate": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-certificate.v0",
+        "query_sha256": "909a84bb560338171131e7a0fb80c05bf737854eea987e12a79bad51769249f0",
+        "kind": "cost-word",
+        "word": [
+          "b",
+          "b"
+        ],
+        "cost": "4",
+        "tags": [
+          "0",
+          "2"
+        ],
+        "basis": [
+          [
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "-1"
+          ]
+        ],
+        "initial_coordinates": [
+          "1",
+          "0"
+        ],
+        "transition_coordinates": [
+          [
+            null,
+            null
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            null
+          ]
+        ]
+      },
+      "certificate_bytes": 361,
+      "discovery_work": {
+        "scalar_operations": 53,
+        "largest_scalar_digits": 3,
+        "words_examined": 3
+      },
+      "replay": {
+        "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+        "scope": "finite-linear-representations-over-exact-rationals",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "909a84bb560338171131e7a0fb80c05bf737854eea987e12a79bad51769249f0",
+        "certificate_sha256": "8785946f5262b8aa725690393a647a58e44eedc9794f0505b801b42d5aad6856",
+        "conclusion": "inequivalent",
+        "word": [
+          "b",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "basis_rows": 2,
+        "closure_equalities": 1,
+        "minimum_cost": "4",
+        "work": {
+          "scalar_operations": 22,
+          "largest_scalar_digits": 3
+        }
+      },
+      "oracle": {
+        "oracle": "support-dijkstra",
+        "minimum_cost": "4",
+        "word": [
+          "b",
+          "b"
+        ],
+        "left_value": "1/3",
+        "right_value": "0",
+        "states_settled": 3,
+        "shortest_word": [
+          "a"
+        ]
+      }
+    }
+  },
+  "rejections": {
+    "wrong_cost": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "0767ac09631dbe59dea1bddd7f67f740626ae5c04ec401d4fe8bc9e097a11a93",
+      "certificate_sha256": "96ae1fdcdd323e0ec0cd3b8394ecec14180a36b74547f37c46bed2c5fdef4583",
+      "failure": {
+        "condition": "word_cost"
+      },
+      "work": {
+        "scalar_operations": 10,
+        "largest_scalar_digits": 2
+      }
+    },
+    "missing_low_transition": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "0767ac09631dbe59dea1bddd7f67f740626ae5c04ec401d4fe8bc9e097a11a93",
+      "certificate_sha256": "f928cd5c24ccc50049a20eab27a8917d6b5fe81433547a2cadc97021cc6eb792",
+      "failure": {
+        "condition": "missing_cost_transition",
+        "symbol": "b",
+        "row": 0
+      },
+      "work": {
+        "scalar_operations": 14,
+        "largest_scalar_digits": 3
+      }
+    },
+    "excessive_coordinate_cost": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "rejected",
+      "query_sha256": "0767ac09631dbe59dea1bddd7f67f740626ae5c04ec401d4fe8bc9e097a11a93",
+      "certificate_sha256": "e3f83c4433a5dc7986372d14531851a5ce375f175f2382fae0786e32ee8b5ff2",
+      "failure": {
+        "condition": "transition_cost_support",
+        "symbol": "b",
+        "row": 0
+      },
+      "work": {
+        "scalar_operations": 14,
+        "largest_scalar_digits": 3
+      }
+    },
+    "negative_letter_cost": {
+      "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+      "scope": "finite-linear-representations-over-exact-rationals",
+      "proof_checker_backed": false,
+      "status": "invalid",
+      "error": "invalid_query_shape"
+    }
+  },
+  "length_only": {
+    "word": [
+      "a"
+    ],
+    "discovery_work": {
+      "scalar_operations": 15,
+      "largest_scalar_digits": 3,
+      "words_examined": 2
+    }
+  }
+}
