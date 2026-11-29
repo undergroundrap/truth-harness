@@ -17,10 +17,10 @@ const report = fields => ({
   ...fields
 });
 
-function cyclicOrder(positions) {
-  const order = Array.from(positions.keys()).sort((left, right) => positions[left] - positions[right]);
-  const first = order.indexOf(0);
-  return order.slice(first).concat(order.slice(0, first));
+function cyclicOrder(positions, width) {
+  const anchor = positions[0];
+  const offsets = positions.map(position => (position - anchor + width) % width);
+  return Array.from(positions.keys()).sort((left, right) => offsets[left] - offsets[right]);
 }
 
 function checkWitness(query, outgoing, paths) {
@@ -56,8 +56,8 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw) {
   if (widths.some(layerWidth => layerWidth !== width)) {
     return report({ status: "inapplicable", ...context, reason: "variable_layer_width" });
   }
-  const source_order = cyclicOrder(sources);
-  const target_order = cyclicOrder(targets);
+  const source_order = cyclicOrder(sources, width);
+  const target_order = cyclicOrder(targets, width);
   if (source_order.every((pair, index) => pair === target_order[index])) {
     return report({ status: "inapplicable", ...context, reason: "same_cyclic_order", source_order, target_order });
   }

@@ -15,6 +15,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Adjacent lift inequality](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof) | Two distinct integer positions that start in order stay ordered after steps of zero or one, provided their destinations differ. The separate-container checker replays the formal lemma with Lean and NanoDa. |
 | [Cyclic-order preservation](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-cyclic-order) | A finite collision-free ring schedule that changes the label order requires a transition other than staying or advancing one position. The theorem reuses the adjacent-lift lemma and covers wraparound. |
 | [Ring routing cost lower bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-cost-bound) | For an order-changing schedule, signed move costs that meet the transition floors and deviation surcharge sum to at least the floors for all pairs plus one surcharge. |
+| [Ring endpoint order test](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-endpoint-test) | Different label arrays sorted by forward offset give valid lifts at the sources and rule out lifts in that label order at the targets. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 

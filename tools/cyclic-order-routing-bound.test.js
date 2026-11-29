@@ -50,6 +50,27 @@ it("declines cyclic rotations of the same labeled order and variable-width queri
   expect(replayCyclicOrderRouting(variable)).toMatchObject({ status: "inapplicable", reason: "variable_layer_width" });
 });
 
+it("preserves sort-and-rotate order for every supported endpoint tuple", () => {
+  for (let width = 1; width <= 6; width++) {
+    const vertices = Array.from({ length: width }, (_, position) => position);
+    let tuples = [[]];
+    for (let count = 1; count <= Math.min(4, width); count++) {
+      tuples = tuples.flatMap(tuple => vertices.filter(vertex => !tuple.includes(vertex))
+        .map(vertex => [...tuple, vertex]));
+      for (const positions of tuples) {
+        const sorted = Array.from(positions.keys()).sort((left, right) => positions[left] - positions[right]);
+        const anchor = sorted.indexOf(0);
+        const expected = sorted.slice(anchor).concat(sorted.slice(0, anchor));
+        const query = JSON.stringify({ ...model, widths: [width, width], sources: positions,
+          targets: positions, transitions: [[]] });
+        expect(replayCyclicOrderRouting(query), `width ${width}, positions ${positions}`).toMatchObject({
+          status: "inapplicable", reason: "same_cyclic_order", source_order: expected, target_order: expected
+        });
+      }
+    }
+  }
+});
+
 it("rejects query mismatch and colliding upper witnesses", () => {
   const possible = JSON.stringify({ ...model, widths: [4, 4, 4],
     transitions: [model.transitions[0], ordinaryArcs] });
