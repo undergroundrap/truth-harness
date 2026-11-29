@@ -6,6 +6,8 @@ Every slot allows all increasing-index comparator pairs and an identity step. A 
 
 The changed-formula control flips one initial-state unit and keeps the solver proof unchanged. Kernel reduction rejects the exact-formula equality before any lower-bound receipt can be produced. [Control definition](controls.json)
 
+The receipt was regenerated after the frame satisfiability theorem exposed its comparator choices for [verified normalization](../normalized-sat/README.md). The DIMACS and LRAT bytes are identical to the original release. [Original and refreshed measurements](metrics.json)
+
 ## Unrestricted search measurements
 
 A monolithic JavaScript encoder failed at the heap limit on the 14-wire query. The streamed version emits the same DIMACS bytes in batches. It reached round 16 before the solver hit its per-round timeout. The frame encoding completed the 24-round budget and lowered peak memory from 460 MB to 219 MB. These measurements include the solver and the encoding process. Neither version decided the unrestricted 14-wire target. The nine-wire experiments likewise left their SAT searches unresolved, and the separate Isabelle-extracted replay establishes the published optimum. [Frozen unrestricted budget](global-plan.json) · [Frozen comparison](sparse-plan.json) · [Results](scored.json) · [Earlier replay](../full-nine/README.md)

@@ -1,0 +1,19 @@
+{
+  "frozenOn": "2026-11-29",
+  "cases": [
+    "raw-three",
+    "normalized-three",
+    "normalized-four"
+  ],
+  "intervention": "Use the identical parsed CNF and RUP steps. Index clauses by their exact sequential row, checking the identifier at the leaf. Keep the unit propagation semantics unchanged.",
+  "compare": [
+    "legacy-list",
+    "indexed"
+  ],
+  "limits": {
+    "memoryBytes": 1073741824,
+    "seconds": 60,
+    "cpus": 2,
+    "pids": 64
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "frozenOn": "2026-11-29",
+  "prior": "endgame-plan.json",
+  "policy": "Use the previous endgame search budgets and model-selection policy. Add the normalized variant, bound by a shortest low-disorder completion theorem, and a known global four-wire lower-bound certificate attempt.",
+  "canonicalRules": [
+    "Only padding actions may follow padding",
+    "The final real comparator is adjacent",
+    "Consecutive duplicate comparators are excluded",
+    "Consecutive disjoint comparators are in increasing oriented-pair order"
+  ],
+  "extraKnown": {
+    "key": "sorting-network/published-4-size-lower-bound",
+    "wires": 4,
+    "prefix": [],
+    "slots": 4,
+    "expected": "unsat-log"
+  },
+  "profile": {
+    "runs": [
+      "formula-equality-only",
+      "rup-only",
+      "equality-and-rup"
+    ],
+    "bases": [
+      "raw-three",
+      "normalized-three",
+      "normalized-four"
+    ],
+    "solving": "Reuse the exact frozen output formula and LRAT. All checks use the same Lean image, axiom policy and container limits.",
+    "timeoutSeconds": 60,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

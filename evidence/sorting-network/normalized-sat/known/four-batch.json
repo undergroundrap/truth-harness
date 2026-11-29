@@ -1,0 +1,75 @@
+{
+  "key": "sorting-network/published-4-size-lower-bound",
+  "wires": 4,
+  "prefix": [],
+  "slots": 4,
+  "tests": [
+    1,
+    3,
+    9,
+    5,
+    6,
+    10,
+    4,
+    2
+  ],
+  "rounds": [
+    {
+      "vars": 67,
+      "clauses": 145,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 67,
+      "clauses": 328,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 92,
+      "clauses": 511,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 132,
+      "clauses": 694,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 172,
+      "clauses": 877,
+      "solverStatus": 10,
+      "counterexample": 6
+    },
+    {
+      "vars": 212,
+      "clauses": 1060,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 252,
+      "clauses": 1243,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 292,
+      "clauses": 1426,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 332,
+      "clauses": 1609,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 46468,
+  "cgroupPeakBytes": 15282176,
+  "processMillis": 303
+}

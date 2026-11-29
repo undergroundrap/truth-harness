@@ -1,0 +1,47 @@
+{
+  "key": "sorting-network/published-3-size-3",
+  "wires": 3,
+  "prefix": [],
+  "slots": 2,
+  "tests": [
+    1,
+    5,
+    3,
+    2
+  ],
+  "rounds": [
+    {
+      "vars": 19,
+      "clauses": 26,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 22,
+      "clauses": 79,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 40,
+      "clauses": 132,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 58,
+      "clauses": 185,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 76,
+      "clauses": 238,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 2566,
+  "cgroupPeakBytes": 13901824,
+  "processMillis": 161
+}

@@ -1,0 +1,122 @@
+{
+  "key": "sorting-network/published-4-size-5",
+  "wires": 4,
+  "prefix": [],
+  "slots": 5,
+  "tests": [
+    1,
+    3,
+    9,
+    5,
+    11,
+    7,
+    13,
+    6,
+    10,
+    2,
+    4
+  ],
+  "rounds": [
+    {
+      "vars": 84,
+      "clauses": 185,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 84,
+      "clauses": 412,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 111,
+      "clauses": 639,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 159,
+      "clauses": 866,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 207,
+      "clauses": 1093,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 255,
+      "clauses": 1320,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 303,
+      "clauses": 1547,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 351,
+      "clauses": 1774,
+      "solverStatus": 10,
+      "counterexample": 6
+    },
+    {
+      "vars": 399,
+      "clauses": 2001,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 447,
+      "clauses": 2228,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 495,
+      "clauses": 2455,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 543,
+      "clauses": 2682,
+      "solverStatus": 10
+    }
+  ],
+  "status": "candidate",
+  "tail": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "checked": {
+    "sorts": true,
+    "comparators": 5,
+    "binaryInputs": 16
+  },
+  "cgroupPeakBytes": 18759680,
+  "processMillis": 541
+}

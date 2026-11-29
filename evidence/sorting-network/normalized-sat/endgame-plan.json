@@ -1,0 +1,66 @@
+{
+  "frozenOn": "2026-11-29",
+  "rule": "The last scheduled free slot may select identity or an adjacent oriented comparator. Earlier slots are unchanged. No fixed prefix is restricted.",
+  "provenance": "Codish, Cruz-Filipe and Schneider-Kamp, Sorting Networks: the End Game, arXiv:1411.6408, Lemma 3.",
+  "selection": "Use independent runs with the same selected sample policy, one plain frame encoding and one including the final-slot unit clauses. Examine all binary words for every proposed network before extending the sample set.",
+  "limits": {
+    "rounds": 48,
+    "solverSecondsPerRound": 120,
+    "totalSeconds": 1200,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "cases": [
+    {
+      "key": "sorting-network/published-9-size-lower-bound",
+      "wires": 9,
+      "prefix": [],
+      "slots": 24,
+      "expected": "unsat"
+    },
+    {
+      "key": "sorting-network/open-14-size-50",
+      "wires": 14,
+      "prefix": [],
+      "slots": 50,
+      "expected": "unresolved"
+    }
+  ],
+  "knownLimits": {
+    "rounds": 24,
+    "solverSecondsPerRound": 10,
+    "totalSeconds": 90,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "knownCases": [
+    {
+      "key": "sorting-network/published-3-size-3",
+      "wires": 3,
+      "prefix": [],
+      "slots": 2,
+      "expected": "unsat-log"
+    },
+    {
+      "key": "sorting-network/published-3-size-3",
+      "wires": 3,
+      "prefix": [],
+      "slots": 3,
+      "expected": "candidate"
+    },
+    {
+      "key": "sorting-network/published-4-size-5",
+      "wires": 4,
+      "prefix": [],
+      "slots": 5,
+      "expected": "candidate"
+    }
+  ],
+  "control": {
+    "key": "sorting-network/endgame-all-adjacent-control",
+    "scope": "Four wires, five scheduled actions, adjacency required in every slot.",
+    "expected": "The unrestricted known five-comparator sorter exists, but adjacent-only five cannot sort reverse [4,3,2,1]. Each adjacent comparator removes at most one inversion and the reverse input has six."
+  }
+}

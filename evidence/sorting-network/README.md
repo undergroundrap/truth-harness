@@ -19,6 +19,8 @@ The [raw SAT replay](raw-sat/README.md) verifies the full three-wire lower bound
 
 The [ranked suffix certificates](ranked-suffixes/README.md) rule out a 50-comparator network with a fixed 44-comparator prefix. The paired search shows where earlier binary counterexamples reduce rounds and where the search budget is still exhausted.
 
+The [normalized SAT replay](normalized-sat/README.md) proves the pruning rules and checks a raw certificate for the full four-wire lower bound in batches. The previous proof of the same bound used reachable states.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

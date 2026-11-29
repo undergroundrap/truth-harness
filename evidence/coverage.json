@@ -15,8 +15,8 @@
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
-      "scope": "Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, and verify the 3- and 4-wire optima and scoped prefix bounds with RUP and ranked-state certificates.",
-      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/packed-constructions/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md", "evidence/sorting-network/raw-sat/README.md", "evidence/sorting-network/ranked-suffixes/README.md"],
+      "scope": "Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, and verify the 3- and 4-wire optima through exact raw SAT proofs and scoped prefix bounds through ranked-state certificates.",
+      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/packed-constructions/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md", "evidence/sorting-network/raw-sat/README.md", "evidence/sorting-network/ranked-suffixes/README.md", "evidence/sorting-network/normalized-sat/README.md"],
       "gap": "Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires."
     },
     {
