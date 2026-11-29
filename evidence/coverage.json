@@ -62,9 +62,9 @@
       "id": "cs.routing.fixed-pairs",
       "problem_type": "Shared-capacity routing with fixed pairs",
       "kinds": ["exact-replay", "agent-trial", "gap"],
-      "scope": "For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or a source-specific capacity-one arc partition. Equal bounds close the original optimum.",
-      "evidence": ["docs/FIXED_ROUTING_BOUNDS.md", "docs/BOTTLENECK_ROUTING_BOUNDS.md", "evidence/bottleneck-routing/scored.json"],
-      "gap": "Certificates for interactions among multiple bottlenecks, and general fixed-pair infeasibility."
+      "scope": "For fixed pairs on a DAG, verify fixed-route upper bounds and lower bounds from the interchangeable relaxation or one or two capacity-one arcs. Equal bounds close the original optimum.",
+      "evidence": ["docs/FIXED_ROUTING_BOUNDS.md", "docs/BOTTLENECK_ROUTING_BOUNDS.md", "docs/TWO_BOTTLENECK_ROUTING_BOUNDS.md", "evidence/interacting-bottlenecks/scored.json"],
+      "gap": "Partitions across more than two arcs or higher capacities, and general fixed-pair infeasibility."
     },
     {
       "id": "cs.automata.least-cost-distinction",
@@ -218,6 +218,16 @@
       "replay": "evidence/bottleneck-routing/scored.json",
       "cases": {
         "switchyard-bottleneck": { "family": "cs.routing.fixed-pairs", "outcome": "Two agents replayed a source-specific lower bound of 7. The existing fixed witness certifies the same upper bound" }
+      }
+    },
+    {
+      "id": "interacting-bottlenecks",
+      "title": "Interacting routing bottlenecks",
+      "source": "evidence/interacting-bottlenecks/suite.json",
+      "entries": "cases",
+      "replay": "evidence/interacting-bottlenecks/scored.json",
+      "cases": {
+        "double-gate": { "family": "cs.routing.fixed-pairs", "outcome": "Either single arc leaves [19, 22]. A joint branch certificate and fixed witness certify 22. One of two agent submissions replayed end to end" }
       }
     },
     {
