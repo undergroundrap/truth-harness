@@ -66,7 +66,7 @@ $packet = '.truth-harness/proofs/ring-graph-example'
 ## Replay
 
 ```text
-node tools/cyclic-order-routing-bound.mjs [--triple-projection] <query.json> [witness.json]
+node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] <query.json> [witness.json]
 ```
 
 The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256` for the exact UTF-8 query bytes and `paths`, one array of layer positions per pair in source order. Replay checks the endpoints, arc existence, per-layer disjointness, and exact total cost. Each input is limited to 64 KiB. One input may be `-` for stdin.
@@ -90,4 +90,19 @@ $ring = 'docs/examples/lean-ring-order'
 $packet = '.truth-harness/proofs/ring-triple-example'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_triple_cost_lower_bound -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_triple_cost_lower_bound -Packet $packet
+```
+
+## Reachable deviation surcharges
+
+Use `--reachable-surcharge` to scan deviations that can lie on at least one path between a prescribed source and its own target. For each label, a forward pass starts at its source and a backward pass starts at its target. An arc is eligible for the label exactly when its origin passes the prefix test and its destination passes the suffix test for that same label. The passes follow the original graph arcs. They relax collisions between routes.
+
+A move in a feasible path family passes both tests because that path supplies its own prefix and suffix. Consequently the minimum eligible surplus still bounds the surcharge for every paid deviation. The transition floors still use all arcs, and signed costs remain supported. A change of order with zero eligible deviations yields `no_reachable_deviation`. The receipt records each label's minimum eligible surplus, or `null` when the label has no eligible deviation. The numerical bound uses the minimum over all labels, multiplied by the inferred number of deviations. [Frozen comparison and controls](../evidence/ring-reachable-surcharge/README.md)
+
+Lean and NanoDa check that every legal paid arc passes the two typed reachability recurrences. The executable independently computes the sets from parsed graph data. Equivalence of the parser and JavaScript loops to the Lean definitions remains open. [Typed graph model](#kernel-replay-of-the-typed-graph) · [Acceptance receipt](../evidence/ring-reachable-surcharge/kernel-reachability-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-reachable-example'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_paid_arc_passes_reachability -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_paid_arc_passes_reachability -Packet $packet
 ```

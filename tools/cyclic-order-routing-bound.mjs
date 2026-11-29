@@ -42,6 +42,32 @@ function compareTriples(sources, targets, width) {
   };
 }
 
+function endpointReachability(transitions, source, target) {
+  const forward = [new Set([source])];
+  for (const [layer, arcs] of transitions.entries()) {
+    const next = new Set();
+    for (const [from, to] of arcs) {
+      if (forward[layer].has(from)) next.add(to);
+    }
+    forward.push(next);
+  }
+
+  const backward = Array(transitions.length + 1);
+  backward[transitions.length] = new Set([target]);
+  for (let layer = transitions.length - 1; layer >= 0; layer--) {
+    const previous = new Set();
+    for (const [from, to] of transitions[layer]) {
+      if (backward[layer + 1].has(to)) previous.add(from);
+    }
+    backward[layer] = previous;
+  }
+  return { forward, backward };
+}
+
+function minimum(current, candidate) {
+  return current === undefined || candidate < current ? candidate : current;
+}
+
 function checkWitness(query, outgoing, paths) {
   const { widths, sources, targets } = query;
   if (paths.length !== sources.length || paths.some((path, pair) =>
@@ -65,7 +91,9 @@ function checkWitness(query, outgoing, paths) {
   return { cost };
 }
 
-export function replayCyclicOrderRouting(queryRaw, witnessRaw, { tripleProjection = false } = {}) {
+export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
+  tripleProjection = false, reachableSurcharge = false
+} = {}) {
   const parsed = parseLayeredRoutingQuery(queryRaw);
   if (parsed.error) return report({ status: "invalid", ...parsed });
   const { query, outgoing, query_sha256 } = parsed;
@@ -96,6 +124,11 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, { tripleProjectio
   if (tripleProjection && sources.length === 4) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
+  const reachability = reachableSurcharge
+    ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))
+    : undefined;
+  const labelMinima = sources.map(() => undefined);
+  let excluded = 0;
   let floorTotal = 0n;
   let surcharge;
   let arcsChecked = 0;
@@ -112,12 +145,32 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, { tripleProjectio
     for (const [from, to, rawCost] of arcs) {
       if (to === from || to === (from + 1) % width) continue;
       const difference = BigInt(rawCost) - floor;
-      if (surcharge === undefined || difference < surcharge) surcharge = difference;
+      if (reachability) {
+        let eligible = false;
+        for (const [pair, { forward, backward }] of reachability.entries()) {
+          if (!forward[layer].has(from) || !backward[layer + 1].has(to)) continue;
+          eligible = true;
+          labelMinima[pair] = minimum(labelMinima[pair], difference);
+        }
+        if (!eligible) {
+          excluded++;
+          continue;
+        }
+      }
+      surcharge = minimum(surcharge, difference);
     }
     arcsChecked += arcs.length;
   }
+  if (reachability) {
+    bounds.reachable_surcharge = {
+      label_minima: labelMinima.map(cost => cost?.toString() ?? null),
+      excluded_deviation_arcs: excluded,
+      reachability_arc_checks: 2 * sources.length * arcsChecked
+    };
+  }
   if (surcharge === undefined) return report({
-    status: "accepted", ...bounds, conclusion: "infeasible", reason: "cyclic_order_preserved",
+    status: "accepted", ...bounds, conclusion: "infeasible",
+    reason: reachability ? "no_reachable_deviation" : "cyclic_order_preserved",
     arcs_checked: arcsChecked
   });
 
@@ -140,17 +193,24 @@ const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const args = process.argv.slice(2);
-  const tripleProjection = args[0] === "--triple-projection";
-  if (tripleProjection) args.shift();
+  const flags = new Map([
+    ["--triple-projection", "tripleProjection"],
+    ["--reachable-surcharge", "reachableSurcharge"]
+  ]);
+  const options = {};
+  while (flags.has(args[0]) && !options[flags.get(args[0])]) {
+    options[flags.get(args.shift())] = true;
+  }
   let result;
   if (args.length < 1 || args.length > 2 || args.some(arg => arg.startsWith("--")) || args.filter(arg => arg === "-").length > 1) {
     result = report({
-      status: "invalid", error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] <query.json|-> [witness.json|-]"
+      status: "invalid",
+      error: "Usage: cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] <query.json|-> [witness.json|-]"
     });
   } else {
     try {
       result = replayCyclicOrderRouting(await boundedInput(args[0]),
-        args.length === 2 ? await boundedInput(args[1]) : undefined, { tripleProjection });
+        args.length === 2 ? await boundedInput(args[1]) : undefined, options);
     } catch {
       result = report({ status: "invalid", error: "input_read_failed" });
     }

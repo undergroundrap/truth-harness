@@ -4,26 +4,15 @@ import { readFileSync } from "node:fs";
 import { replayCyclicOrderRouting } from "../../tools/cyclic-order-routing-bound.mjs";
 import { checkLayeredRoutingCertificate } from "../../tools/layered-routing-certificate.mjs";
 import { frontierPacket } from "../cyclic-order-routing/frontier-packet.mjs";
+import { ringQuery, witnessPacket } from "./fixtures.mjs";
 
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const frozen = readFileSync(new URL("suite.json", import.meta.url));
 const suite_sha256 = sha256(frozen);
 assert.equal(suite_sha256, "f99b2b222cd981b63d60feb11acc854ae41d955fb04bcce08421e7905380a14e");
 const { cases: [problem] } = JSON.parse(frozen);
-const { width, sources, targets, ordinary_costs, deviations, unreachable_deviation, expected } = problem;
-const spots = Array.from({ length: width }, (_, position) => position);
-const query = {
-  schema_version: "truth-harness.layered-routing-query.v0",
-  widths: Array(ordinary_costs.length + 1).fill(width),
-  sources,
-  targets,
-  transitions: ordinary_costs.map(cost => spots.flatMap(from => [[from, from, cost], [from, (from + 1) % width, cost]]))
-};
-for (const { layer, arc } of deviations) query.transitions[layer].push(arc);
-
-function witnessPacket(query_sha256, paths) {
-  return JSON.stringify({ schema_version: "truth-harness.layered-routing-witness.v0", query_sha256, paths });
-}
+const { sources, unreachable_deviation, expected } = problem;
+const query = ringQuery(problem);
 
 function compare(graph) {
   const raw = JSON.stringify(graph);
