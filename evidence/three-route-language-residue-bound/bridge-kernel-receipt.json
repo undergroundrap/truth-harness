@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "rw_concrete_residue_table_optimum",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "9f518287d9628bf03eb1585b02a7c8e4d5bdbe9ce228b7994b4717abeffa486f",
+  "submitted_source_sha256": "2bad4ca4f357df61dbaa0aa20dc8ec6d8fecaa88f9c5c9cb86a0863e17fe136a",
+  "challenge_export_sha256": "c26af51a5166d7f6b62b8f364809accda441328b8a1e523777499a2b9949c65e",
+  "solution_export_sha256": "baae692964537159b595ad9aeb32e66832fc709b0d57344f0176dac26daeffaa",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

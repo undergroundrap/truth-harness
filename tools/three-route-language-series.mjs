@@ -14,7 +14,43 @@ const report = fields => ({ schema_version: "truth-harness.three-route-language-
   scope: "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations", proof_checker_backed: false, ...fields });
 class TransferLimit extends Error {}
 
-export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBudget = dagSpectrumTermLimit } = {}) {
+function residueIndex([a, b, c], sizes) {
+  return (a * sizes[1] + b) * sizes[2] + c;
+}
+
+function residueSuffixBounds(transfers, sizes, accepts, bridgeCost, work) {
+  const domain = Array.from({ length: sizes[0] * sizes[1] * sizes[2] }, (_, key) => [
+    Math.floor(key / (sizes[1] * sizes[2])), Math.floor(key / sizes[2]) % sizes[1], key % sizes[2]
+  ]);
+  const bounds = Array(transfers.length + 1);
+  bounds[transfers.length] = domain.map(state => accepts(state) ? bridgeCost : undefined);
+  for (let index = transfers.length - 1; index >= 0; index--) {
+    const prior = Array(domain.length);
+    for (const [key, suffix] of bounds[index + 1].entries()) {
+      if (suffix === undefined) continue;
+      const next = domain[key];
+      for (const { states, terms } of transfers[index].rows) {
+        if (++work.residue_bound_trials + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+          throw new TransferLimit("coefficient_update_budget");
+        }
+        const state = lanes.map(lane => (next[lane] + sizes[lane] - states[lane]) % sizes[lane]);
+        const before = residueIndex(state, sizes);
+        const candidate = terms[0][0] + suffix;
+        if (prior[before] === undefined) work.residue_bound_cells++;
+        if (prior[before] === undefined || candidate < prior[before]) prior[before] = candidate;
+      }
+    }
+    bounds[index] = prior;
+  }
+  return bounds;
+}
+
+export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBudget = dagSpectrumTermLimit,
+  residueBound = false, includeResidueTable = false } = {}) {
+  if (typeof residueBound !== "boolean") return report({ status: "invalid", error: "invalid_residue_bound" });
+  if (typeof includeResidueTable !== "boolean" || (includeResidueTable && !residueBound)) {
+    return report({ status: "invalid", error: "residue_table_requires_residue_bound" });
+  }
   if (!Number.isInteger(termBudget) || termBudget < 1 || termBudget > dagSpectrumTermLimit) {
     return report({ status: "invalid", error: "invalid_term_budget" });
   }
@@ -45,9 +81,11 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
   }
   const neutral = automata.map(({ transitions }, lane) => ({ initial: 0,
     accepting: Array.from({ length: sizes[lane] }, (_, state) => state), transitions }));
+  const accepts = states => lanes.every(lane => automata[lane].accepting.includes((states[lane] + fromHere[lane]) % sizes[lane]));
   const work = { term_budget: termBudget, block_count: blocks.length, block_runs: 0, block_coefficient_updates: 0,
     convolution_updates: 0, output_updates: 0, discarded_by_suffix_floor: 0, peak_block_pending_coefficients: 0,
-    peak_residue_buckets: 0, peak_residue_coefficients: 0 };
+    peak_residue_buckets: 0, peak_residue_coefficients: 0,
+    ...(residueBound ? { residue_bound_trials: 0, residue_bound_cells: 0 } : {}) };
   const limit = reason => report({ status: "limited", query_sha256, reason, work });
   const cache = new Map();
   const transfers = [], block_summaries = [];
@@ -84,19 +122,33 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
     row.set(cost, (row.get(cost) ?? 0n) + count);
     if (row.size > termBudget) throw new TransferLimit("term_budget");
   }
+  let rootFloor, residue_table;
   try {
-    let prefix = floorAfter[0] === undefined ? [] : [{ states: origin, terms: [[0n, 1n]] }];
+    const exact = residueBound ? residueSuffixBounds(transfers, sizes, accepts, bridgeCost, work) : undefined;
+    if (includeResidueTable) {
+      residue_table = { state_counts: sizes, terminal_offset: fromHere, bridge_cost: String(bridgeCost),
+        accepting: automata.map(dfa => dfa.accepting), moves: transfers.map(block =>
+          block.rows.map(({ states, terms }) => [states, String(terms[0][0])])),
+        layers: exact.map(row => Array.from(row, cost => cost === undefined ? null : String(cost))) };
+      if (Buffer.byteLength(JSON.stringify(residue_table)) > dagPacketByteLimit) return limit("residue_table_byte_budget");
+    }
+    const remaining = (index, states) => exact ? exact[index][residueIndex(states, sizes)] : floorAfter[index];
+    rootFloor = remaining(0, origin);
+    const viable = rootFloor !== undefined && (!residueBound || threshold === undefined || rootFloor <= threshold);
+    const before = work.block_coefficient_updates + (work.residue_bound_trials ?? 0);
+    let prefix = viable ? [{ states: origin, terms: [[0n, 1n]] }] : [];
     for (const [index, transfer] of transfers.entries()) {
       const next = new Map();
       for (const left of prefix) for (const right of transfer.rows) {
         const states = lanes.map(lane => (left.states[lane] + right.states[lane]) % sizes[lane]);
         const key = states.join(",");
+        const lower = remaining(index + 1, states);
         for (const [costL, countL] of left.terms) for (const [costR, countR] of right.terms) {
-          if (++work.convolution_updates + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+          if (++work.convolution_updates + before > dagCoefficientUpdateLimit) {
             throw new TransferLimit("coefficient_update_budget");
           }
           const cost = costL + costR;
-          if (threshold !== undefined && cost + floorAfter[index + 1] > threshold) {
+          if (lower === undefined || (threshold !== undefined && cost + lower > threshold)) {
             work.discarded_by_suffix_floor++;
             continue;
           }
@@ -110,9 +162,9 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
         prefix.reduce((sum, { terms }) => sum + terms.size, 0));
     }
     for (const { states, terms } of prefix) {
-      if (!lanes.every(lane => automata[lane].accepting.includes((states[lane] + fromHere[lane]) % sizes[lane]))) continue;
+      if (!accepts(states)) continue;
       for (const [cost, count] of terms) {
-        if (++work.output_updates + work.convolution_updates + work.block_coefficient_updates > dagCoefficientUpdateLimit) {
+        if (++work.output_updates + work.convolution_updates + before > dagCoefficientUpdateLimit) {
           throw new TransferLimit("coefficient_update_budget");
         }
         add(final, cost + bridgeCost, count);
@@ -132,6 +184,9 @@ export function replayThreeRouteLanguageSeries(queryRaw, { cuts, atMost, termBud
   return report({ status: "accepted", query_sha256, separators, bridge_cost: String(bridgeCost),
     initial_after_bridges: fromHere, block_summaries, work, certificate, certificate_sha256: hash(bytes),
     ...(floorAfter[0] === undefined ? {} : { unconditioned_floor: String(floorAfter[0]) }),
+    ...(residueBound ? { residue_bound: rootFloor === undefined ? { status: "infeasible" } :
+      { status: "finite", lower_bound: String(rootFloor) } } : {}),
+    ...(residue_table ? { residue_table } : {}),
     ...(atMost === undefined ? { triple_count: count } : { triple_count_at_or_below: count }),
     ...(optimum ? { conclusion: "optimal", objective: optimum[0], optimal_count: optimum[1] } :
       atMost === undefined ? { conclusion: "infeasible" } : { conclusion: "no-triple-at-or-below", lower_bound: String(threshold + 1n) }) });
@@ -141,6 +196,8 @@ const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const args = process.argv.slice(2);
+  const residueBound = args[0] === "--residue-bound";
+  if (residueBound) args.shift();
   let atMost;
   if (args[0] === "--at-most") {
     args.shift();
@@ -148,9 +205,9 @@ if (main) {
   }
   let result;
   if (args.length !== 1 || !args[0] || args[0].startsWith("--")) {
-    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--at-most N] <query.json|->" });
+    result = report({ status: "invalid", error: "Usage: three-route-language-series.mjs [--residue-bound] [--at-most N] <query.json|->" });
   } else {
-    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost }); }
+    try { result = replayThreeRouteLanguageSeries(await boundedInput(args[0]), { atMost, residueBound }); }
     catch { result = report({ status: "invalid", error: "input_read_failed" }); }
   }
   console.log(JSON.stringify(result, null, 2));

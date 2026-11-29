@@ -1,0 +1,2565 @@
+{
+  "status": "replayed",
+  "suite_sha256": "5bcc4e336535dd986cd69e146b977d363786c2dcfa2498fcf3147c3442c8d9b6",
+  "prediction_sha256": "8c0449cd46b44de289e828ebedb746877f68df211685920c0df35024cd5d7798",
+  "cases": [
+    {
+      "id": "eight-distinct-parity-blocks-with-a-modular-language",
+      "optimum": "1",
+      "terms": [
+        [
+          "1",
+          "768"
+        ]
+      ],
+      "terms_at_ceiling": "768",
+      "experiments": [
+        {
+          "atMost": "1",
+          "scalar": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              0,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 1463,
+              "output_updates": 1,
+              "discarded_by_suffix_floor": 1061,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 19,
+              "peak_residue_coefficients": 36
+            },
+            "certificate_sha256": "3b55fadd2cceb4e741d5a72b51381314272e7295aa14c53917e8670973c6f3df",
+            "unconditioned_floor": "-14",
+            "triple_count_at_or_below": "768",
+            "conclusion": "optimal",
+            "objective": "1",
+            "optimal_count": "768",
+            "certificate_bytes": 200
+          },
+          "guided": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              0,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 70,
+              "output_updates": 1,
+              "discarded_by_suffix_floor": 58,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 2,
+              "peak_residue_coefficients": 2,
+              "residue_bound_trials": 1162,
+              "residue_bound_cells": 192
+            },
+            "certificate_sha256": "3b55fadd2cceb4e741d5a72b51381314272e7295aa14c53917e8670973c6f3df",
+            "unconditioned_floor": "-14",
+            "residue_bound": {
+              "status": "finite",
+              "lower_bound": "1"
+            },
+            "triple_count_at_or_below": "768",
+            "conclusion": "optimal",
+            "objective": "1",
+            "optimal_count": "768",
+            "certificate_bytes": 200
+          },
+          "frontier": {
+            "schema_version": "truth-harness.three-route-language-report.v0",
+            "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 983,
+              "suffix_transition_checks": 567,
+              "pruned_by_cost": 170,
+              "candidate_cost_checks": 1361,
+              "successor_bundles": 987,
+              "expanded_states": 674,
+              "peak_pending_states": 32,
+              "peak_pending_coefficients": 44,
+              "peak_row_support": 4,
+              "physical_collisions_pruned": 208
+            },
+            "certificate_sha256": "3b55fadd2cceb4e741d5a72b51381314272e7295aa14c53917e8670973c6f3df",
+            "mode": "disjoint",
+            "triple_count_at_or_below": "768",
+            "conclusion": "optimal",
+            "objective": "1",
+            "optimal_count": "768",
+            "certificate_bytes": 200
+          }
+        },
+        {
+          "atMost": "0",
+          "scalar": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              0,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 1316,
+              "output_updates": 0,
+              "discarded_by_suffix_floor": 966,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 16,
+              "peak_residue_coefficients": 32
+            },
+            "certificate_sha256": "2b4ef56012a4c9ec4a2ce1c1d749463469d651674ffafdfb667f72ebdda6d714",
+            "unconditioned_floor": "-14",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "1",
+            "certificate_bytes": 189
+          },
+          "guided": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              0,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 0,
+              "output_updates": 0,
+              "discarded_by_suffix_floor": 0,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 0,
+              "peak_residue_coefficients": 0,
+              "residue_bound_trials": 1162,
+              "residue_bound_cells": 192
+            },
+            "certificate_sha256": "2b4ef56012a4c9ec4a2ce1c1d749463469d651674ffafdfb667f72ebdda6d714",
+            "unconditioned_floor": "-14",
+            "residue_bound": {
+              "status": "finite",
+              "lower_bound": "1"
+            },
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "1",
+            "certificate_bytes": 189
+          },
+          "frontier": {
+            "schema_version": "truth-harness.three-route-language-report.v0",
+            "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 719,
+              "suffix_transition_checks": 567,
+              "pruned_by_cost": 143,
+              "candidate_cost_checks": 1022,
+              "successor_bundles": 790,
+              "expanded_states": 525,
+              "peak_pending_states": 32,
+              "peak_pending_coefficients": 40,
+              "peak_row_support": 4,
+              "physical_collisions_pruned": 160
+            },
+            "certificate_sha256": "2b4ef56012a4c9ec4a2ce1c1d749463469d651674ffafdfb667f72ebdda6d714",
+            "mode": "disjoint",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "1",
+            "certificate_bytes": 189
+          }
+        }
+      ],
+      "table_sha256": "abe2d19f5bd46b88e8ea76ebb6ccba50d43deb9a7ae07021a942503ca923a7b1",
+      "proof": {
+        "theorem": "rw_concrete_residue_table_optimum",
+        "challenge_sha256": "572767f5eb75eb2bea7b3ceba6ac39baf0f814cdf687550d7001bc9e8e8e56fa",
+        "solution_sha256": "b4c11bdf42740a36450500a1c321c49a5ff3eff9eb6cb3fea16e3643a0d57f87"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "rw_concrete_residue_table_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "572767f5eb75eb2bea7b3ceba6ac39baf0f814cdf687550d7001bc9e8e8e56fa",
+        "submitted_source_sha256": "b4c11bdf42740a36450500a1c321c49a5ff3eff9eb6cb3fea16e3643a0d57f87",
+        "challenge_export_sha256": "fbd042467a359626f4ae5629818178a1b19eba2e64b55e02a8bd75c328134b86",
+        "solution_export_sha256": "1aed737031994550c216d809c05b9f86d009db0d25d3de5e64b556825a3fa0f5",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        7405,
+        11640
+      ],
+      "witness": {
+        "schema_version": "truth-harness.three-route-language-witness.v0",
+        "query_sha256": "0788571e8cbb10d89336557b11acc07dc42e3f1cc801db2b02ce73c14ebd9d9b",
+        "cost": "1",
+        "paths": [
+          [
+            0,
+            3,
+            5,
+            9,
+            12,
+            15,
+            17,
+            21,
+            24,
+            33,
+            36,
+            45,
+            48,
+            57,
+            60,
+            69,
+            72,
+            81,
+            84,
+            93
+          ],
+          [
+            1,
+            10,
+            13,
+            22,
+            25,
+            34,
+            37,
+            40,
+            43,
+            46,
+            49,
+            52,
+            55,
+            58,
+            61,
+            64,
+            67,
+            70,
+            73,
+            76,
+            79,
+            82,
+            85,
+            88,
+            91,
+            94
+          ],
+          [
+            2,
+            6,
+            7,
+            11,
+            14,
+            18,
+            19,
+            23,
+            26,
+            29,
+            32,
+            35,
+            38,
+            41,
+            44,
+            47,
+            50,
+            53,
+            56,
+            59,
+            62,
+            65,
+            68,
+            71,
+            74,
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95
+          ]
+        ]
+      }
+    },
+    {
+      "id": "heterogeneous-residue-table-with-edited-bridge",
+      "optimum": "-14",
+      "terms": [
+        [
+          "-14",
+          "256"
+        ],
+        [
+          "0",
+          "256"
+        ]
+      ],
+      "terms_at_ceiling": "512",
+      "experiments": [
+        {
+          "atMost": "0",
+          "scalar": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "a"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              1,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 1316,
+              "output_updates": 2,
+              "discarded_by_suffix_floor": 966,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 16,
+              "peak_residue_coefficients": 32
+            },
+            "certificate_sha256": "2058c589f541000168c1112094808d7c3d25047020510f8ff3ea6423909d35e8",
+            "unconditioned_floor": "-14",
+            "triple_count_at_or_below": "512",
+            "conclusion": "optimal",
+            "objective": "-14",
+            "optimal_count": "256",
+            "certificate_bytes": 214
+          },
+          "guided": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "a"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              1,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 105,
+              "output_updates": 2,
+              "discarded_by_suffix_floor": 89,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 2,
+              "peak_residue_coefficients": 2,
+              "residue_bound_trials": 1162,
+              "residue_bound_cells": 192
+            },
+            "certificate_sha256": "2058c589f541000168c1112094808d7c3d25047020510f8ff3ea6423909d35e8",
+            "unconditioned_floor": "-14",
+            "residue_bound": {
+              "status": "finite",
+              "lower_bound": "-14"
+            },
+            "triple_count_at_or_below": "512",
+            "conclusion": "optimal",
+            "objective": "-14",
+            "optimal_count": "256",
+            "certificate_bytes": 214
+          },
+          "frontier": {
+            "schema_version": "truth-harness.three-route-language-report.v0",
+            "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 894,
+              "suffix_transition_checks": 567,
+              "pruned_by_cost": 159,
+              "candidate_cost_checks": 1233,
+              "successor_bundles": 908,
+              "expanded_states": 615,
+              "peak_pending_states": 26,
+              "peak_pending_coefficients": 40,
+              "peak_row_support": 3,
+              "physical_collisions_pruned": 180
+            },
+            "certificate_sha256": "2058c589f541000168c1112094808d7c3d25047020510f8ff3ea6423909d35e8",
+            "mode": "disjoint",
+            "triple_count_at_or_below": "512",
+            "conclusion": "optimal",
+            "objective": "-14",
+            "optimal_count": "256",
+            "certificate_bytes": 214
+          }
+        },
+        {
+          "atMost": "-15",
+          "scalar": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "a"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              1,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 7,
+              "output_updates": 0,
+              "discarded_by_suffix_floor": 7,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 0,
+              "peak_residue_coefficients": 0
+            },
+            "certificate_sha256": "2722068f0d17a00ab768e8530b807a9e6c8376ecc98beba0ce51b69a00a43cd5",
+            "unconditioned_floor": "-14",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-14",
+            "certificate_bytes": 191
+          },
+          "guided": {
+            "schema_version": "truth-harness.three-route-language-series-report.v0",
+            "scope": "disjoint-spectra-through-mandatory-bridges-and-cyclic-state-translations",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "separators": [
+              {
+                "cut": 11,
+                "crossings": [
+                  [
+                    9,
+                    12,
+                    "-9007199254741137",
+                    1,
+                    "a"
+                  ],
+                  [
+                    10,
+                    13,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    11,
+                    14,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 23,
+                "crossings": [
+                  [
+                    21,
+                    24,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    22,
+                    25,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    23,
+                    26,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 35,
+                "crossings": [
+                  [
+                    33,
+                    36,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    34,
+                    37,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    35,
+                    38,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 47,
+                "crossings": [
+                  [
+                    45,
+                    48,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    46,
+                    49,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    47,
+                    50,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 59,
+                "crossings": [
+                  [
+                    57,
+                    60,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    58,
+                    61,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    59,
+                    62,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 71,
+                "crossings": [
+                  [
+                    69,
+                    72,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    70,
+                    73,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    71,
+                    74,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "cut": 83,
+                "crossings": [
+                  [
+                    81,
+                    84,
+                    "-9007199254741137",
+                    1,
+                    "b"
+                  ],
+                  [
+                    82,
+                    85,
+                    "9007199254741140",
+                    2,
+                    "b"
+                  ],
+                  [
+                    83,
+                    86,
+                    "-5",
+                    4,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "bridge_cost": "-14",
+            "initial_after_bridges": [
+              1,
+              0,
+              0
+            ],
+            "block_summaries": [
+              {
+                "offset": 0,
+                "query_sha256": "3420199bd80ee48c3ac34c26c7bd00e2216b4b57e40971d14725418d0ea8197f",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 12,
+                "query_sha256": "898f980a391666c60f36e701e93c45be4152a0e37c21cf2525e8886cbfbe3bad",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 24,
+                "query_sha256": "a685124d1c1cb91a02fd152a74842045560d192f3418355406d591041b3052f3",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 36,
+                "query_sha256": "22a2bdb98b8e2cacaacfc4860e15018e1f8747c64f53cf2f8d3f0adc1ff1fabb",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 48,
+                "query_sha256": "754ee55ac528449528502d88f087c62bf50b01786c9c449d27548043edd086ed",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 60,
+                "query_sha256": "da04304c2f6ed3b1d69ecd35e753fa8243474bd5068bc19886dddd0760b1dae4",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 72,
+                "query_sha256": "44948b902195a3e322f79d2d025b73834b0e456f813094129543d42fbd058388",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              },
+              {
+                "offset": 84,
+                "query_sha256": "850acef556b9748fa04d2bcba50cf3b45842c0e4b1eeefaa20e9ab84937abed1",
+                "residues": 7,
+                "unconditioned_floor": "0"
+              }
+            ],
+            "work": {
+              "term_budget": 1024,
+              "block_count": 8,
+              "block_runs": 8,
+              "block_coefficient_updates": 776,
+              "convolution_updates": 0,
+              "output_updates": 0,
+              "discarded_by_suffix_floor": 0,
+              "peak_block_pending_coefficients": 21,
+              "peak_residue_buckets": 0,
+              "peak_residue_coefficients": 0,
+              "residue_bound_trials": 1162,
+              "residue_bound_cells": 192
+            },
+            "certificate_sha256": "2722068f0d17a00ab768e8530b807a9e6c8376ecc98beba0ce51b69a00a43cd5",
+            "unconditioned_floor": "-14",
+            "residue_bound": {
+              "status": "finite",
+              "lower_bound": "-14"
+            },
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-14",
+            "certificate_bytes": 191
+          },
+          "frontier": {
+            "schema_version": "truth-harness.three-route-language-report.v0",
+            "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+            "proof_checker_backed": false,
+            "status": "accepted",
+            "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+            "work": {
+              "term_budget": 1024,
+              "coefficient_updates": 185,
+              "suffix_transition_checks": 567,
+              "pruned_by_cost": 40,
+              "candidate_cost_checks": 271,
+              "successor_bundles": 270,
+              "expanded_states": 180,
+              "peak_pending_states": 8,
+              "peak_pending_coefficients": 8,
+              "peak_row_support": 1,
+              "physical_collisions_pruned": 46
+            },
+            "certificate_sha256": "2722068f0d17a00ab768e8530b807a9e6c8376ecc98beba0ce51b69a00a43cd5",
+            "mode": "disjoint",
+            "triple_count_at_or_below": "0",
+            "conclusion": "no-triple-at-or-below",
+            "lower_bound": "-14",
+            "certificate_bytes": 191
+          }
+        }
+      ],
+      "table_sha256": "430f87effed8009dbbc6ff0bded92a7cf7615493037e2362ffadcf8cb127bfd2",
+      "proof": {
+        "theorem": "rw_concrete_residue_table_optimum",
+        "challenge_sha256": "9f518287d9628bf03eb1585b02a7c8e4d5bdbe9ce228b7994b4717abeffa486f",
+        "solution_sha256": "2bad4ca4f357df61dbaa0aa20dc8ec6d8fecaa88f9c5c9cb86a0863e17fe136a"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "rw_concrete_residue_table_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "9f518287d9628bf03eb1585b02a7c8e4d5bdbe9ce228b7994b4717abeffa486f",
+        "submitted_source_sha256": "2bad4ca4f357df61dbaa0aa20dc8ec6d8fecaa88f9c5c9cb86a0863e17fe136a",
+        "challenge_export_sha256": "c26af51a5166d7f6b62b8f364809accda441328b8a1e523777499a2b9949c65e",
+        "solution_export_sha256": "baae692964537159b595ad9aeb32e66832fc709b0d57344f0176dac26daeffaa",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        7413,
+        11668
+      ],
+      "witness": {
+        "schema_version": "truth-harness.three-route-language-witness.v0",
+        "query_sha256": "bb4f1a277d61f17771800c1c458ac3d14953e1933595afd361e2047c3ebd09fe",
+        "cost": "-14",
+        "paths": [
+          [
+            0,
+            9,
+            12,
+            21,
+            24,
+            33,
+            36,
+            45,
+            48,
+            57,
+            60,
+            69,
+            72,
+            81,
+            84,
+            93
+          ],
+          [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            22,
+            25,
+            28,
+            31,
+            34,
+            37,
+            40,
+            43,
+            46,
+            49,
+            52,
+            55,
+            58,
+            61,
+            64,
+            67,
+            70,
+            73,
+            76,
+            79,
+            82,
+            85,
+            88,
+            91,
+            94
+          ],
+          [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23,
+            26,
+            29,
+            32,
+            35,
+            38,
+            41,
+            44,
+            47,
+            50,
+            53,
+            56,
+            59,
+            62,
+            65,
+            68,
+            71,
+            74,
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95
+          ]
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "corrupted_table": {
+      "status": "rejected",
+      "edit": "root_value_1_to_0",
+      "reason": "export_exit_1",
+      "receipt_produced": false
+    },
+    "bridge_prediction": {
+      "status": "refuted",
+      "claimed": "0",
+      "observed": "-14",
+      "valid_fallback_count": 8
+    }
+  }
+}

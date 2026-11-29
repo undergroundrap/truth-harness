@@ -1,0 +1,20 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "eight-distinct-parity-blocks-with-a-modular-language",
+  "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "provenance": "Extend the cyclic language case to eight parity blocks and charge a different surcharge for the second lane's fallback in each block. An optimum uses six first-lane and three second-lane fallbacks. The second lane uses the three cheapest blocks. The first lane may miss two of those three. Every block has two compatible cheap path choices in those patterns.",
+  "block_count": 8,
+  "second_lane_fallback_surcharges": ["0", "1", "4", "16", "64", "256", "1024", "4096"],
+  "expected": {
+    "vertex_count": 96,
+    "optimum": "1",
+    "optimal_count": "768",
+    "price_unconditioned_floor": "-14",
+    "optimal_cutoff": "1",
+    "infeasible_cutoff": "0",
+    "unique_local_replays": 8,
+    "infeasible_bound_has_zero_transfer_updates": true,
+    "same_cutoff_certificate_with_and_without_residue_bounds": true
+  },
+  "controls": ["state-conditioned suffix lower exceeds the scalar floor", "below-optimal cutoff has no feasible coefficient", "changing a bridge label changes the state graph"]
+}

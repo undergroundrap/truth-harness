@@ -24,3 +24,12 @@ test("the series cutoff keeps bridge labels and nonzero starting states in the s
   expect(result).toMatchObject({ status: "accepted", initial_after_bridges: [0, 0, 0], objective: "5" });
   expect(result.certificate).toEqual(replayThreeRouteLanguage(raw, undefined, { disjointOnly: true, atMost }).certificate);
 });
+
+test("the residue suffix table prunes a cap below the optimum while preserving replay bytes", () => {
+  const query = readFileSync(new URL("../evidence/three-route-language-residue-bound/query.json", import.meta.url), "utf8");
+  const atMost = "0";
+  const result = replayThreeRouteLanguageSeries(query, { atMost, residueBound: true });
+  expect(result).toMatchObject({ status: "accepted", lower_bound: "1", residue_bound: { status: "finite", lower_bound: "1" },
+    work: { convolution_updates: 0 } });
+  expect(result.certificate).toEqual(replayThreeRouteLanguageSeries(query, { atMost }).certificate);
+});
