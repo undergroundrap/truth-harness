@@ -1,0 +1,103 @@
+# Problem coverage and gaps
+
+This page groups public evidence by problem type and lists the stable IDs from the linked catalogs and trial packets.
+The [results guide](../docs/RESULTS.md) explains how to review a proof or reproduce a result.
+
+This page is generated from [coverage.json](coverage.json). To update it, run `node tools/evidence-coverage.mjs --write` from the checkout.
+
+## Evidence key
+
+- **`kernel-replay`** A fixed, separately specified theorem has a Lean and NanoDa replay route. The claim is limited to the formal statement.
+- **`exact-replay`** An executable check establishes a certificate, computation, or counterexample under explicit instance assumptions.
+- **`engine-replay`** A recorded CAS or SMT job can be rerun on the same input. Evidence is limited to the encoded problem and the reported backend result.
+- **`bounded-replay`** The checker recomputes a conservative enclosure under explicit input bounds.
+- **`agent-trial`** A recorded trial measures how agents selected or reused evidence on particular inputs.
+- **`compile-only`** The current generic Lean adapter provides compilation diagnostics with an unresolved proof-admission gate.
+- **`gap`** This problem family has an identified missing verifier, model binding, or proof admission path.
+
+## Problem families
+
+| Stable ID | Problem type | Evidence | Checked scope | Gap |
+| --- | --- | --- | --- | --- |
+| `cs.graph.unit-distance` | Unweighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [BFS Distance Certificate](../docs/BFS_CERTIFICATE.md) | A directed unit-edge graph and one source. Verify finite distance labels and unreachable vertices. | A proof that the executable checker implements the formal model. |
+| `cs.graph.weighted-distance` | Weighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [Weighted Shortest-Path Certificate](../docs/WEIGHTED_PATH_CERTIFICATE.md) | One source and nonnegative integer edge weights. Ranked tight predecessors handle zero-weight cycles. | Signed-weight shortest paths and negative-cycle certificates. |
+| `cs.assignment.optimality` | Minimum-cost assignment | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | Square one-to-one assignment with signed integer costs and optional forbidden pairs. Check a matching and dual potentials. | Formal binding from a supplied routing or scheduling problem into the assignment model. |
+| `cs.assignment.infeasibility` | Assignment infeasibility | `kernel-replay`, `exact-replay` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md) | A submitted Hall-deficient row set with its neighbor set recomputed from the allowed edges. | A witness path for infeasibility when the model has shared route capacities. |
+| `cs.routing.independent-assignment` | Independent routes into assignment | `exact-replay`, `agent-trial` · [Exact assignment certificates](../docs/EXACT_ASSIGNMENT_CERTIFICATES.md), [scored replay](../evidence/assignment-transfer/scored-replay.json) | Nonnegative shortest pair costs with additive charges, free edge sharing, and distinct destinations. | A kernel-checked composition for the full original routing claim. |
+| `cs.routing.capacitated-flow` | Shared-capacity routing and capacity changes | `exact-replay`, `agent-trial` · [Exact capacitated routing certificates](../docs/CAPACITATED_ROUTING_CERTIFICATES.md), [lineage](../evidence/capacitated-routing/lineage.json), [resume scored](../evidence/capacitated-routing/resume-scored.json) | Directed acyclic graph with signed integer costs, finite shared capacities, and interchangeable destinations. Check integral flow, residual costs, and recovered routes. | Typed admission of an accepted routing receipt into the general claim ledger. |
+| `cs.routing.fixed-pairs` | Shared-capacity routing with fixed pairs | `exact-replay`, `agent-trial`, `gap` · [scored](../evidence/capacitated-routing/scored.json) | The public small case is verified by finite enumeration. The aggregate flow handoff refuses fixed source identities. | A reusable checker for source-specific certificates beyond the enumerated case. |
+| `cs.automata.least-cost-distinction` | Least-cost distinction of deterministic automata | `kernel-replay`, `exact-replay` · [Least-cost distinguishing inputs](../docs/LEAST_COST_DISTINGUISHING_INPUT.md), [automata cost theorem receipt golden](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) | Total deterministic transitions and nonnegative integer fees. A bound certificate is checked on a product graph. | Partial or nondeterministic machines, epsilon moves, and verification of the model encoder. |
+| `cs.sequence.prefix-range` | Prefix sums and range queries | `kernel-replay` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md) | The fixed integer-list theorem for ordered half-open bounds with clamped list indices. | An implementation equivalence proof for machine-integer prefix scans. |
+| `cs.recurrence.operation-count` | Recurrences and operation counts | `exact-replay`, `compile-only` · [Bounded Polynomial Recurrences](../docs/POLYNOMIAL_RECURRENCE.md), [Exhaustive Three-Item Search](../docs/CS_TRIPLE_COUNT.md), [Divide-And-Conquer Operation Count](../docs/CS_DIVIDE_CONQUER.md) | Supported polynomial and bounded rational-base exponential recurrence certificates, with formal sources for equal-split divide-and-conquer models. | Current independent proof admission for the divide-and-conquer family and a verified mapping from program code to its cost model. |
+| `cs.parallel.tree-cost` | Parallel reduction and scan costs | `exact-replay`, `compile-only` · [Balanced Parallel Reduction](../docs/CS_PARALLEL_REDUCTION.md) | Known tree shapes under a fixed arithmetic cost model. Replay concrete work, span, and scan outputs. | Independent proof admission plus a mapping to a real scheduler or implementation. |
+| `cs.algebra.sparse-identity` | Sparse polynomial identities and inequivalence | `exact-replay` · [Bounded Sparse Polynomial Witnesses](../docs/PIT_WITNESS.md), [Sparse Polynomial Identity: M2](../docs/SPARSE_IDENTITY_PROOF.md) | Restricted arithmetic circuits with exact counterexample evaluations or sparse coefficient certificates within documented limits. | General deterministic polynomial identity testing for arbitrary circuits. |
+| `agents.verifier-routing` | Agent selection and reuse of verifiers | `agent-trial` · [Reproducible CS evidence · November 28, 2026](../evidence/README.md), [Held-Out CS Proof Reuse](../docs/CS_PROOF_REUSE_BENCHMARK.md) | Frozen held-out graph, assignment, and flow trials with replayable successes and failures. | Bind the target claim before selection so a verifier for a relaxation cannot be mistaken for a verifier for the original claim. |
+| `math.public.bounded-probes` | Externally sourced bounded math problems | `exact-replay` · [Hard Math Readiness](../docs/HARD_MATH_READINESS.md), [public math problem catalog](../packages/benchmarks/catalog/public-math-problem-catalog.json) | Cataloged finite sums, recurrence, modular arithmetic, combinatorics, bounded inequality, and supported symbolic probes. | Broader theorem-level statements and symbolic operations beyond the individual checker boundaries. |
+| `math.symbolic.cas` | Symbolic identities, derivatives, and simplification | `engine-replay` · [Engine Math Lane](../docs/ENGINE_MATH_LANE.md), [public symbolic probes](../packages/benchmarks/suites/public-symbolic-probes.json) | Supported expression forms routed to a CAS, with independent backend agreement available for selected probes. | A general-purpose proof certificate for CAS transformations and their side conditions. |
+| `math.constraints.smt` | Encoded satisfiability and consistency | `engine-replay` · [Engine Math Lane](../docs/ENGINE_MATH_LANE.md), [constraints](../docs/examples/constraints.smt2) | Concrete SMT-LIB inputs replay with supported local Z3 or cvc5 backends. | Verifying that the SMT encoding faithfully expresses the original mathematical claim. |
+| `math.numerics.interval` | Conservative numeric bounds | `bounded-replay` · [Hard Math Readiness](../docs/HARD_MATH_READINESS.md), [Strict Claim Examples](../docs/examples/strict-claims.md) | Supported expressions on explicit intervals, including checks for singularities in the bounded domain. | General rigorous numerical proof beyond the expression forms and domains handled by the current checker. |
+| `physics.units.dimensional-analysis` | Dimensional consistency and mismatch | `exact-replay` · [Hard Math Readiness](../docs/HARD_MATH_READINESS.md), [Strict Claim Examples](../docs/examples/strict-claims.md) | Recompute and compare dimension exponents of supported unit expressions. | Derivation and empirical validation of the physical law separately from its dimensions. |
+| `math.frontier.theorem-admission` | Frontier and general formal claims | `compile-only`, `gap` · [Lean Proof Lane](../docs/LEAN_PROOF_LANE.md), [millennium stress test catalog](../packages/benchmarks/catalog/millennium-stress-test-catalog.json) | The Millennium stress catalog tracks review and verifier boundaries. Generic Lean compilation remains diagnostic. | Independent proof admission for arbitrary exact statements and expert review of the problem formalization. |
+
+## Public problem IDs
+
+The source collections own the problem statements, scope and provenance. Agent verdicts refer to the published runs.
+
+### Public math probes
+
+[Source collection](../packages/benchmarks/catalog/public-math-problem-catalog.json)
+
+| Problem key | Type | Recorded outcome |
+| --- | --- | --- |
+| `public-math/project-euler-001` | `finite-combinatorics` | solved-by-local-receipt |
+| `public-math/project-euler-002` | `finite-recurrence` | solved-by-local-receipt |
+| `public-math/project-euler-006` | `finite-summation` | solved-by-local-receipt |
+| `public-math/project-euler-048` | `modular-arithmetic` | solved-by-local-receipt |
+| `public-math/project-euler-053` | `bounded-inequality` | solved-by-local-receipt |
+| `public-math/wikipedia-binomial-square-identity` | `symbolic-polynomial` | solved-by-local-receipt |
+| `public-math/wikipedia-pythagorean-trig-identity` | `symbolic-trigonometry` | solved-by-local-receipt |
+
+### Millennium stress cases
+
+[Source collection](../packages/benchmarks/catalog/millennium-stress-test-catalog.json)
+
+| Problem key | Type | Recorded outcome |
+| --- | --- | --- |
+| `millennium/millennium-riemann-hypothesis` | `analytic-number-theory` | unsupported-adapter-gap |
+| `millennium/millennium-p-vs-np` | `computational-complexity` | unsupported-adapter-gap |
+| `millennium/millennium-navier-stokes` | `partial-differential-equations` | unsupported-adapter-gap |
+| `millennium/millennium-birch-swinnerton-dyer` | `arithmetic-geometry` | unsupported-adapter-gap |
+| `millennium/millennium-hodge-conjecture` | `algebraic-geometry` | unsupported-adapter-gap |
+| `millennium/millennium-yang-mills-mass-gap` | `mathematical-physics` | unsupported-adapter-gap |
+| `millennium/millennium-poincare-conjecture` | `geometric-topology-known-solved` | external-review-needed |
+
+### Held-out shortest paths into assignment
+
+[Source collection](../evidence/assignment-transfer/suite.json) · [Replay results](../evidence/assignment-transfer/scored-replay.json)
+
+| Problem key | Type | Recorded outcome |
+| --- | --- | --- |
+| `assignment-transfer/relay` | `cs.routing.independent-assignment` | Optimum replayed in both arms |
+| `assignment-transfer/proposal` | `cs.routing.independent-assignment` | False optimum refuted in both arms |
+| `assignment-transfer/crossing` | `cs.routing.capacitated-flow` | Relaxation gap replayed in both arms |
+
+### Held-out routing into min-cost flow
+
+[Source collection](../evidence/capacitated-routing/suite.json) · [Replay results](../evidence/capacitated-routing/scored.json)
+
+| Problem key | Type | Recorded outcome |
+| --- | --- | --- |
+| `capacitated-routing/canal` | `cs.routing.capacitated-flow` | Both arms replayed both optima using one potential vector |
+| `capacitated-routing/depot` | `cs.routing.fixed-pairs` | Control replayed both optima. Catalog chose an inapplicable verifier |
+
+### Flow continuation claims
+
+[Source collection](../evidence/capacitated-routing/lineage.json) · [Replay results](../evidence/capacitated-routing/resume-scored.json)
+
+| Problem key | Type | Recorded outcome |
+| --- | --- | --- |
+| `flow-lineage/canal-capacity-1` | `cs.routing.capacitated-flow` | Original optimum replayed |
+| `flow-lineage/canal-capacity-2` | `cs.routing.capacitated-flow` | Changed optimum replayed with the original potentials |
+| `flow-lineage/canal-capacity-3-inherited-bound` | `cs.routing.capacitated-flow` | Inherited lower bound was valid and loose |
+| `flow-lineage/canal-capacity-3` | `cs.routing.capacitated-flow` | Fresh agent reused the flow and replayed a new certificate |
+| `flow-lineage/depot-fixed-pair-gap` | `cs.routing.fixed-pairs` | Fixed and interchangeable minima differ in the checked instance |

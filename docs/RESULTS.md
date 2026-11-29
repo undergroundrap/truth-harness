@@ -1,0 +1,41 @@
+# Results and evidence
+
+Truth Harness publishes formal proof artifacts, exact instance checks, and agent trials. Each result links to its scope and a way to inspect or replay the evidence.
+
+## Formal statements
+
+The recorded least-cost deterministic-automata theorem passed both Lean and NanoDa on the bundled statements. The saved receipt names the exact theorems and records rejection of a different statement and an unfinished proof. [Accepted theorem receipt](../fixtures/weighted-paths/automata-cost-theorem-receipt-golden.json) · [Formal statement and replay](LEAST_COST_DISTINGUISHING_INPUT.md#replay)
+
+| Fixed proof replay | Scope |
+| --- | --- |
+| [Prefix-range sum](LEAN_PROOF_LANE.md#independent-checker-pilot) | Subtracting two prefix sums gives the half-open slice sum for an integer list and ordered indices. |
+| [BFS certificate soundness](BFS_CERTIFICATE.md#lean-soundness-theorem) | Unit-edge distance labels identify exact distances and unreachable vertices under the certificate conditions. |
+| [Weighted path certificate soundness](WEIGHTED_PATH_CERTIFICATE.md#offline-lean-replay) | Ranked predecessors and edge bounds certify nonnegative weighted distances, including zero-weight cycles. |
+| [Assignment and Hall witness soundness](EXACT_ASSIGNMENT_CERTIFICATES.md#replay-the-general-theorem) | Tight feasible assignments meet their dual lower bound. A deficient row set certifies infeasibility. |
+
+The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
+
+## Exact results to replay
+
+| Result | Evidence |
+| --- | --- |
+| Shortest paths into assignment | The weighted checkpoint replays at **7**. On held-out cases, the optimum is **11**, a claimed **12** is refuted by a feasible **6**, and shared capacity separates the relaxed **8** from the constrained **11**. [Checkpoint](../evidence/assignment-transfer/checkpoint-docker-receipt.json) · [Held-out replays](../evidence/assignment-transfer/scored-replay.json) |
+| Shared-capacity routing | The signed-cost checker verifies integral flow, objective, lower bound, and recovered routes. On the public capacity-change case, exact optima are **9**, **2**, and **2** at successive capacities. [Verifier](CAPACITATED_ROUTING_CERTIFICATES.md) · [Linked replays](../evidence/capacitated-routing/lineage.json) |
+| Fixed source-to-destination pairs | Finite enumeration verifies **8** for the fixed-pair problem and **3** for its interchangeable-destination relaxation. The aggregate flow checker refuses the fixed-pair query. [Witnesses and scope receipt](../evidence/capacitated-routing/scored.json) |
+
+## What agents demonstrated
+
+- **Transfer to unseen inputs.** Both arms solved the three held-out shortest-path and assignment cases. All six witnesses replayed. Both arms earned the same scores. [Trials and replay](../evidence/README.md#shortest-paths-into-assignment)
+- **Reuse across related inputs.** Both arms reused a potential vector across a capacity change. A fresh agent then started from the saved evidence, recognized that the inherited bound had become loose, and repaired the certificate for the next instance. [Continuation record](../evidence/README.md#continue-from-evidence)
+- **A scope failure caught by the tool.** One agent recognized the fixed-pair issue in its explanation and still selected aggregate flow. The verifier rejected the choice. [Trial call and response](../evidence/capacitated-routing/feedback.json) · [Scored outcome](../evidence/capacitated-routing/scored.json)
+
+## Find a problem or gap
+
+The [coverage key](../evidence/COVERAGE.md) lists stable problem-family IDs, evidence kinds, checked assumptions, and open gaps. It also lists IDs and outcomes from the [public math catalog](../packages/benchmarks/catalog/public-math-problem-catalog.json), [Millennium stress catalog](../packages/benchmarks/catalog/millennium-stress-test-catalog.json), and public trial packets. The [machine-readable index](../evidence/coverage.json) links to these sources for agents and other tools.
+
+## Where evidence lives
+
+- `evidence/` holds public result packets with inputs, provenance, assumptions, dependency links, raw outputs, failures, and replay instructions. The [routing packets](../evidence/README.md) include the original preregistrations and saved receipts.
+- `docs/examples/` and `fixtures/` hold source statements, proofs, and reusable test inputs. Verifiers live in `tools/` and the runtime packages.
+- `packages/benchmarks/catalog/` owns the externally sourced problem statements, outcomes, and per-problem checker boundaries. When adding a public result, link its canonical record from `evidence/coverage.json` and regenerate the coverage page with `node tools/evidence-coverage.mjs --write`.
+- `.truth-harness/` holds private workspace evidence and runbooks. Publication starts with a reviewed selection of files for the public packet.

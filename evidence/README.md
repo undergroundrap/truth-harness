@@ -1,5 +1,7 @@
 # Reproducible CS evidence · November 28, 2026
 
+[All results](../docs/RESULTS.md) · [Problem coverage and gaps](COVERAGE.md)
+
 These packets preserve two synthetic experiments on whether fresh Codex agents can connect reusable verification results on previously unseen instances. Each packet contains the original cases, frozen protocol, raw agent responses, scoring code, and offline replay output. The numerical conclusions are exact for these inputs. The runs establish no new general theorem.
 
 Publication was authorized after collection. The original protocols preserve which material was kept outside the solvers' context during each trial.
