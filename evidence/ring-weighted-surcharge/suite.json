@@ -1,0 +1,211 @@
+{
+  "oracle": {
+    "max_labels": 7,
+    "weight_patterns": [
+      "unit",
+      "squares_from_zero",
+      "alternating_zero_two",
+      "every_third_forbidden",
+      "all_forbidden"
+    ]
+  },
+  "cases": [
+    {
+      "id": "shifted-asymmetric-reversal",
+      "width": 6,
+      "sources": [
+        5,
+        0,
+        1,
+        2
+      ],
+      "targets": [
+        5,
+        4,
+        1,
+        0
+      ],
+      "ordinary_costs": [
+        "-3",
+        "1",
+        "2",
+        "0",
+        "-2",
+        "2",
+        "0",
+        "1"
+      ],
+      "deviations": [
+        {
+          "layer": 0,
+          "arc": [
+            0,
+            4,
+            "-1"
+          ]
+        },
+        {
+          "layer": 2,
+          "arc": [
+            2,
+            0,
+            "11"
+          ]
+        }
+      ],
+      "upper_witness": [
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          0,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": {
+        "optimum": "15",
+        "pooled_lower": "8",
+        "weighted_lower": "15",
+        "changed_triples": 4
+      }
+    },
+    {
+      "id": "asymmetric-local-swap",
+      "width": 6,
+      "sources": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "targets": [
+        0,
+        3,
+        2,
+        5
+      ],
+      "ordinary_costs": [
+        "2",
+        "-2",
+        "4",
+        "-1",
+        "0",
+        "3",
+        "-1"
+      ],
+      "deviations": [
+        {
+          "layer": 0,
+          "arc": [
+            0,
+            4,
+            "3"
+          ]
+        },
+        {
+          "layer": 3,
+          "arc": [
+            3,
+            2,
+            "6"
+          ]
+        }
+      ],
+      "upper_witness": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "expected": {
+        "optimum": "27",
+        "pooled_lower": "21",
+        "weighted_lower": "27",
+        "changed_triples": 2
+      }
+    }
+  ],
+  "tampered_witness": {
+    "case": "shifted-asymmetric-reversal",
+    "pair": 1,
+    "layer": 1,
+    "position": 1,
+    "expected_failure": {
+      "condition": "witness_positions",
+      "layer": 1
+    }
+  }
+}

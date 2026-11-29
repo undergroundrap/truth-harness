@@ -19,6 +19,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Typed layered ring bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#kernel-replay-of-the-typed-graph) | Arc membership, collision-free paths, different endpoint orders, and the two computed minima imply the signed routing lower bound. |
 | [Four-route triple projection](CYCLIC_ORDER_ROUTING_BOUNDS.md#four-route-triple-projection) | If the endpoint order changes on every triple, two distinct labels must deviate and the signed bound counts two surcharges. |
 | [Paid-arc reachability](CYCLIC_ORDER_ROUTING_BOUNDS.md#reachable-deviation-surcharges) | Every arc used by a typed path passes both its own source-prefix and target-suffix reachability tests. |
+| [Weighted cyclic-order bound](CYCLIC_ORDER_ROUTING_BOUNDS.md#weighted-cyclic-order-surcharges) | A changed projected triple forces a deviation. Agreement on all retained triples is equivalent to agreement from one retained anchor. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -36,6 +37,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Cyclic-order routing invariant | Ring with Vacancies reaches **42** in both checkers. The invariant scans the arcs and checks a route family with zero joint-state enumeration. The complete checker verifies 963 reachable state entries. [Replay comparison](../evidence/cyclic-order-routing/README.md) |
 | Four-label ring reversal | Triple projection closes **[19, 22]** at **22** using zero joint states and a 241-byte upper witness. The complete checker verifies 1,679 state entries. [Replay comparison](../evidence/ring-triple-projection/README.md) |
 | Reachable deviation surcharges | Filtering the unusable cheap arc closes **[18, 22]** at **22** for both endpoint controls. A usable cheap arc gives **[18, 20]** and is retained. [Replay comparison](../evidence/ring-reachable-surcharge/README.md) |
+| Weighted deviations | Label-specific surcharges close **[8, 15]** at **15** and **[21, 27]** at **27** on two new cases. They also close the earlier usable cheap arc at **20**. [Replay comparison](../evidence/ring-weighted-surcharge/README.md) |
 
 ## What agents demonstrated
 

@@ -66,7 +66,7 @@ $packet = '.truth-harness/proofs/ring-graph-example'
 ## Replay
 
 ```text
-node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] <query.json> [witness.json]
+node tools/cyclic-order-routing-bound.mjs [--triple-projection] [--reachable-surcharge] [--weighted-surcharge] <query.json> [witness.json]
 ```
 
 The optional `truth-harness.layered-routing-witness.v0` object has `query_sha256` for the exact UTF-8 query bytes and `paths`, one array of layer positions per pair in source order. Replay checks the endpoints, arc existence, per-layer disjointness, and exact total cost. Each input is limited to 64 KiB. One input may be `-` for stdin.
@@ -105,4 +105,23 @@ $ring = 'docs/examples/lean-ring-order'
 $packet = '.truth-harness/proofs/ring-reachable-example'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_paid_arc_passes_reachability -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_paid_arc_passes_reachability -Packet $packet
+```
+
+## Weighted cyclic-order surcharges
+
+Use `--weighted-surcharge` to charge each potentially deviating label its own minimum eligible surplus. For any feasible schedule, its deviating labels hit every changed triple. Each distinct deviator pays at least its own minimum over eligible arcs, and every other move pays at least its transition floor. The minimum weight of a set hitting all changed triples is therefore a lower bound on total surplus. A label with no eligible deviation must remain outside the hit set.
+
+The complement of a hit set preserves all triple orders. Take any retained label as the anchor. Preserving the triple orders with that anchor is equivalent to the other retained labels appearing in the same linear order from it, and preserving this anchored order also preserves all triples. Sets of at most two labels agree cyclically. Thus the maximum retained weight is the maximum weight of a common cyclic subsequence. Subtract it from total label weight to get the minimum hitting-set cost.
+
+The checker tries each anchor and computes a maximum-weight increasing subsequence of target ranks in source order. It assigns each unavailable deletion a weight greater than the sum of all finite costs. A minimum deletion cost at least that large certifies infeasibility. The receipt reports the retained labels, the deletion cost, and the number of anchored states and rank comparisons. The calculation uses exact integers and cubic time in the number of labels. The current public graph parser supports at most four routes. [Frozen comparisons and exhaustive oracle](../evidence/ring-weighted-surcharge/README.md)
+
+Lean and NanoDa check that a changed projected triple forces a deviation and that agreement of all triple comparisons is equivalent to the comparison from an arbitrary retained anchor. The exact oracle separately verifies the dynamic program on small orders. The executable's decoding, cost scan, and dynamic program run through exact replay. [Projected triple receipt](../evidence/ring-weighted-surcharge/kernel-projected-triple-receipt.json) · [Anchored equivalence receipt](../evidence/ring-weighted-surcharge/kernel-anchored-receipt.json)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+foreach ($theorem in @('changed_projected_triple_has_deviation', 'triple_agreement_iff_anchored')) {
+  $packet = ".truth-harness/proofs/$theorem"
+  ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem $theorem -Packet $packet
+  ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem $theorem -Packet $packet
+}
 ```

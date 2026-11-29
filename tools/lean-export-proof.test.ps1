@@ -169,3 +169,14 @@ if (($reachChecked | ConvertFrom-Json).trust -cne 'proved' -or $reachChecked -cn
   throw 'The paid-arc reachability theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS paid arc survives both reachability passes and identical offline replay'
+
+foreach ($theorem in @('changed_projected_triple_has_deviation', 'triple_agreement_iff_anchored')) {
+  $ringArgs.Theorem = $theorem
+  $ringArgs.Packet = Join-Path $work $theorem
+  $weightedChecked = & $runner @ringArgs -Solution $ringSolution
+  $weightedReplayed = & $runner @ringArgs -Replay
+  if (($weightedChecked | ConvertFrom-Json).trust -cne 'proved' -or $weightedChecked -cne $weightedReplayed) {
+    throw "Weighted cyclic-order theorem failed acceptance or replay ($theorem)."
+  }
+  Write-Output "PASS $theorem and identical offline replay"
+}

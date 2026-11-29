@@ -1,0 +1,495 @@
+{
+  "status": "replayed",
+  "suite_sha256": "598485e279f9626e215b33a4704ef9c3d82df00a54d0cd3f9009b930796e3764",
+  "oracle": {
+    "orders": 874,
+    "instances": 4370,
+    "subsets_checked": 503630,
+    "dynamic_states": 201595,
+    "infeasible": 1227
+  },
+  "cases": [
+    {
+      "id": "shifted-asymmetric-reversal",
+      "frontier_state_entries": 1398,
+      "frontier_certificate_bytes": 23119,
+      "upper_witness_bytes": 233,
+      "weighted_lower_certificate_bytes": 0,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "5dc38f65ffbe3679d4ed4dec074864ea731fee7ea95bf103c963e8b3d82f7b57",
+        "certificate_sha256": "2af986778681571346cb1c415e1acab996902fede1072242ca410c4d16969c04",
+        "frontier_sizes": [
+          1,
+          11,
+          31,
+          70,
+          134,
+          213,
+          281,
+          318,
+          339
+        ],
+        "conclusion": "optimal",
+        "objective": "15",
+        "lower_bound": "15"
+      },
+      "pooled": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "5dc38f65ffbe3679d4ed4dec074864ea731fee7ea95bf103c963e8b3d82f7b57",
+        "witness_sha256": "f920ae19ad50a5ec4aa3ba1b9aa0606768c3f0877ed91cb79786fc2beb773ed3",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "triple_projection": {
+          "changed_triples": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "required_distinct_deviating_labels": 2
+        },
+        "reachable_surcharge": {
+          "label_minima": [
+            null,
+            "2",
+            "9",
+            "9"
+          ],
+          "excluded_deviation_arcs": 0,
+          "reachability_arc_checks": 784
+        },
+        "cost_floor": "4",
+        "change_surcharge": "2",
+        "lower_bound": "8",
+        "upper_bound": "15",
+        "arcs_checked": 98,
+        "conclusion": "bounded"
+      },
+      "weighted": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "5dc38f65ffbe3679d4ed4dec074864ea731fee7ea95bf103c963e8b3d82f7b57",
+        "witness_sha256": "f920ae19ad50a5ec4aa3ba1b9aa0606768c3f0877ed91cb79786fc2beb773ed3",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "joint_states_enumerated": 0,
+        "triple_projection": {
+          "changed_triples": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "required_distinct_deviating_labels": 2
+        },
+        "reachable_surcharge": {
+          "label_minima": [
+            null,
+            "2",
+            "9",
+            "9"
+          ],
+          "excluded_deviation_arcs": 0,
+          "reachability_arc_checks": 784
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0,
+            2
+          ],
+          "deletion_cost": "11",
+          "anchored_states": 16,
+          "rank_comparisons": 12
+        },
+        "cost_floor": "4",
+        "change_surcharge": "2",
+        "lower_bound": "15",
+        "upper_bound": "15",
+        "arcs_checked": 98,
+        "conclusion": "optimal",
+        "objective": "15"
+      }
+    },
+    {
+      "id": "asymmetric-local-swap",
+      "frontier_state_entries": 800,
+      "frontier_certificate_bytes": 13737,
+      "upper_witness_bytes": 225,
+      "weighted_lower_certificate_bytes": 0,
+      "frontier": {
+        "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+        "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "b1654a94a8841aad2c6d34676d32415fa1346bbaeb82e400323101689ab1dd30",
+        "certificate_sha256": "1a8752097d9705debe94b4c6d0702f4100687ec444d68daffa1e8724c53593ab",
+        "frontier_sizes": [
+          1,
+          11,
+          28,
+          48,
+          95,
+          151,
+          209,
+          257
+        ],
+        "conclusion": "optimal",
+        "objective": "27",
+        "lower_bound": "27"
+      },
+      "pooled": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "b1654a94a8841aad2c6d34676d32415fa1346bbaeb82e400323101689ab1dd30",
+        "witness_sha256": "8f8d3ccd0af5daf127b04847abb61bb8a63c78ca317bdcad8fa564cd7d7c603c",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "joint_states_enumerated": 0,
+        "triple_projection": {
+          "changed_triples": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "required_distinct_deviating_labels": 1
+        },
+        "reachable_surcharge": {
+          "label_minima": [
+            "1",
+            "7",
+            "7",
+            null
+          ],
+          "excluded_deviation_arcs": 0,
+          "reachability_arc_checks": 688
+        },
+        "cost_floor": "20",
+        "change_surcharge": "1",
+        "lower_bound": "21",
+        "upper_bound": "27",
+        "arcs_checked": 86,
+        "conclusion": "bounded"
+      },
+      "weighted": {
+        "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+        "scope": "fixed-pair-layered-routing-cyclic-order-change",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "b1654a94a8841aad2c6d34676d32415fa1346bbaeb82e400323101689ab1dd30",
+        "witness_sha256": "8f8d3ccd0af5daf127b04847abb61bb8a63c78ca317bdcad8fa564cd7d7c603c",
+        "source_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "target_order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "joint_states_enumerated": 0,
+        "triple_projection": {
+          "changed_triples": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "required_distinct_deviating_labels": 1
+        },
+        "reachable_surcharge": {
+          "label_minima": [
+            "1",
+            "7",
+            "7",
+            null
+          ],
+          "excluded_deviation_arcs": 0,
+          "reachability_arc_checks": 688
+        },
+        "weighted_surcharge": {
+          "kept_labels": [
+            0,
+            1,
+            3
+          ],
+          "deletion_cost": "7",
+          "anchored_states": 16,
+          "rank_comparisons": 12
+        },
+        "cost_floor": "20",
+        "change_surcharge": "1",
+        "lower_bound": "27",
+        "upper_bound": "27",
+        "arcs_checked": 86,
+        "conclusion": "optimal",
+        "objective": "27"
+      }
+    }
+  ],
+  "continuation": {
+    "id": "usable-cheap-deviation",
+    "frontier_state_entries": 1795,
+    "frontier_certificate_bytes": 30419,
+    "upper_witness_bytes": 241,
+    "weighted_lower_certificate_bytes": 0,
+    "frontier": {
+      "schema_version": "truth-harness.layered-routing-certificate-report.v0",
+      "scope": "bounded-adjacent-layer-fixed-pair-vertex-disjoint-routing",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "057b000359b2a7e10ab171897c952510acbc1f145b8dae8a54c40351c528304b",
+      "certificate_sha256": "5a3866354a44380b85d6fadea2896d811b5e1b9499e93f2932cddf551b681148",
+      "frontier_sizes": [
+        1,
+        7,
+        30,
+        67,
+        111,
+        204,
+        307,
+        348,
+        360,
+        360
+      ],
+      "conclusion": "optimal",
+      "objective": "20",
+      "lower_bound": "20"
+    },
+    "pooled": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "057b000359b2a7e10ab171897c952510acbc1f145b8dae8a54c40351c528304b",
+      "witness_sha256": "f307587c227fdb2f1f42a16e4225f2da5dd46573d9ba5e57cab23a49420f3c1b",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "triple_projection": {
+        "changed_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "required_distinct_deviating_labels": 2
+      },
+      "reachable_surcharge": {
+        "label_minima": [
+          "3",
+          "1",
+          "3",
+          "3"
+        ],
+        "excluded_deviation_arcs": 0,
+        "reachability_arc_checks": 888
+      },
+      "cost_floor": "16",
+      "change_surcharge": "1",
+      "lower_bound": "18",
+      "upper_bound": "20",
+      "arcs_checked": 111,
+      "conclusion": "bounded"
+    },
+    "weighted": {
+      "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+      "scope": "fixed-pair-layered-routing-cyclic-order-change",
+      "proof_checker_backed": false,
+      "status": "accepted",
+      "query_sha256": "057b000359b2a7e10ab171897c952510acbc1f145b8dae8a54c40351c528304b",
+      "witness_sha256": "f307587c227fdb2f1f42a16e4225f2da5dd46573d9ba5e57cab23a49420f3c1b",
+      "source_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "joint_states_enumerated": 0,
+      "triple_projection": {
+        "changed_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "required_distinct_deviating_labels": 2
+      },
+      "reachable_surcharge": {
+        "label_minima": [
+          "3",
+          "1",
+          "3",
+          "3"
+        ],
+        "excluded_deviation_arcs": 0,
+        "reachability_arc_checks": 888
+      },
+      "weighted_surcharge": {
+        "kept_labels": [
+          0,
+          2
+        ],
+        "deletion_cost": "4",
+        "anchored_states": 16,
+        "rank_comparisons": 12
+      },
+      "cost_floor": "16",
+      "change_surcharge": "1",
+      "lower_bound": "20",
+      "upper_bound": "20",
+      "arcs_checked": 111,
+      "conclusion": "optimal",
+      "objective": "20"
+    }
+  },
+  "rejected_witness": {
+    "schema_version": "truth-harness.cyclic-order-routing-report.v0",
+    "scope": "fixed-pair-layered-routing-cyclic-order-change",
+    "proof_checker_backed": false,
+    "status": "rejected",
+    "query_sha256": "5dc38f65ffbe3679d4ed4dec074864ea731fee7ea95bf103c963e8b3d82f7b57",
+    "witness_sha256": "07226ed74cdef1f31757a6627e8768daec94a9e83ff60db5ee859beb0c44d9f8",
+    "failure": {
+      "condition": "witness_positions",
+      "layer": 1
+    }
+  }
+}
