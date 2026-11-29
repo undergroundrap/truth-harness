@@ -4,30 +4,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { replayDisjointDagSpectrum } from "../../tools/disjoint-dag-cost-spectrum.mjs";
+import { binaryChoiceGraph, sources, targets } from "./choice-graph.mjs";
 
 const raw = readFileSync(new URL("suite.json", import.meta.url));
 const suite_sha256 = createHash("sha256").update(raw).digest("hex");
 assert.equal(suite_sha256, "cc70a9d9ad03704c2d6bdbf12850529420160f064872352a12892d4c14c5f2d4");
 const suite = JSON.parse(raw);
 const { pairs, route_costs } = suite;
-const sources = [0, 1, 2], targets = [9, 10, 11];
-
-function graph(opposite) {
-  const chosen = sources.map(source => [0, 1].map(() => [source]));
-  for (const [index, [i, j]] of pairs.entries()) {
-    for (const first of [0, 1]) {
-      const forbidden = opposite[index] ? first : 1 - first;
-      const vertex = 3 + index * 2 + first;
-      chosen[i][first].push(vertex);
-      chosen[j][forbidden].push(vertex);
-    }
-  }
-  const masks = chosen.map((choices, commodity) => choices.flatMap(path => {
-    path.push(targets[commodity]);
-    return path.slice(1).map((to, i) => [path[i], to, i === 0 ? route_costs[commodity] : "0"]);
-  }));
-  return { vertex_count: 12, sources, targets, masks, chosen };
-}
 
 function pairCertificate(instance, [a, b]) {
   const model = { schema_version: "truth-harness.disjoint-dag-cost-spectrum.v0",
@@ -43,7 +26,7 @@ function pairCertificate(instance, [a, b]) {
 }
 
 const cases = suite.cases.map(frozen => {
-  const instance = graph(frozen.opposite);
+  const instance = binaryChoiceGraph(pairs, route_costs, frozen.opposite);
   const checked_pairs = pairs.map(pair => pairCertificate(instance, pair));
   assert.deepEqual(checked_pairs.map(pair => pair.disjoint), suite.expected_pair_disjoint);
   const compatibility = pairs.map(([a, b]) => [0, 1].map(i => [0, 1].map(j =>

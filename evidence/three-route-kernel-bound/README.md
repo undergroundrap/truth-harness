@@ -43,4 +43,4 @@ foreach ($variant in @('original', 'edited', 'holdout')) {
 }
 ```
 
-The transplant control submits `original-Solution.lean` against `edited-Challenge.lean` and expects the comparison stage to reject with exit 1 and emit no admission packet. Price discovery and a typed optimality proof for cases beyond vertex pricing remain open.
+The transplant control submits `original-Solution.lean` against `edited-Challenge.lean` and expects the comparison stage to reject with exit 1 and emit no admission packet. The follow-up discovers prices for all three examples and checks a case beyond vertex pricing. [Price discovery and the finite gap](../three-route-price-discovery/README.md)
