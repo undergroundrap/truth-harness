@@ -38,6 +38,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Concrete automata input and minimum cost](WEIGHTED_AUTOMATA_EQUIVALENCE.md#prove-a-canonical-cost-query) | Both kernels check exact input and certificate serialization, both rational outputs, and the minimum word cost. |
 | [Shifted transition trace](WEIGHTED_AUTOMATA_EQUIVALENCE.md#shifted-transition-trace) | Both kernels verify the trace obstruction to a nonnegative realization at the minimum signed dimension. |
 | [Weighted expression operations](WEIGHTED_AUTOMATA_EQUIVALENCE.md#verify-weighted-word-expressions) | Both kernels verify direct sums and the Cauchy product that preserves letter order and allows empty factors. |
+| [Proper weighted repetition](WEIGHTED_AUTOMATA_EQUIVALENCE.md#repeat-proper-word-expressions) | Both kernels verify the feedback construction against segmentation into nonempty words. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -76,6 +77,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Concrete automata input | The canonical models replay at minimum cost **3**. A one-entry edit creates a free distinction with output **1/9007199254740993**, and the old proof is rejected against it. [Exact bytes, proof sources, and replays](../evidence/weighted-automata-wire/README.md) |
 | Shifted trace lower bound | Composing two reflections exchanges a weak lower bound of **2** for an exact nonnegative minimum of **4**. The six-phase control retains **[5, 6]**. [Signed and nonnegative state bounds](../evidence/weighted-automata-shift/README.md) |
 | Noncommutative word expressions | The factored and expanded expressions agree on every word. Reversing one term gives **2/21** and **0** on `ab` while preserving the commutative projection. [Exact compilation and controls](../evidence/weighted-automata-cauchy/README.md) |
+| Proper weighted repetition | Exact cancellation makes the operand proper. A two-row span verifies the resulting expression on every word. [Frozen cases and controls](../evidence/weighted-automata-star/README.md) |
 
 ## What agents demonstrated
 
