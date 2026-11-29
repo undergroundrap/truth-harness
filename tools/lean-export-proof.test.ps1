@@ -400,3 +400,34 @@ if (($starChecked | ConvertFrom-Json).trust -cne 'proved' -or $starChecked -cne 
   throw 'The proper star theorem failed acceptance or identical replay.'
 }
 Write-Output 'PASS proper rational star and identical offline replay'
+
+$compiler = Join-Path $root 'evidence/weighted-automata-compiler'
+$compilerChallenge = Fixture 'weighted-expression-compiler-challenge' (
+  [IO.File]::ReadAllText($starChallenge) + [IO.File]::ReadAllText((Join-Path $compiler 'Challenge.lean.inc')))
+$compilerSolution = Fixture 'weighted-expression-compiler-solution' (
+  [IO.File]::ReadAllText($starSolution) + [IO.File]::ReadAllText((Join-Path $compiler 'Solution.lean.inc')))
+$weightedArgs.Challenge = $compilerChallenge
+$weightedArgs.Theorem = 'rational_word_compiler_sound'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-compiler'
+$compilerChecked = & $runner @weightedArgs -Solution $compilerSolution
+$compilerReplayed = & $runner @weightedArgs -Replay
+if (($compilerChecked | ConvertFrom-Json).trust -cne 'proved' -or $compilerChecked -cne $compilerReplayed) {
+  throw 'The typed expression compiler failed acceptance or identical replay.'
+}
+$weightedArgs.Challenge = Join-Path $compiler 'Challenge.lean'
+$weightedArgs.Theorem = 'weighted_wire_expression_equivalent'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-wire'
+$compilerWireChecked = & $runner @weightedArgs -Solution (Join-Path $compiler 'Solution.lean')
+$compilerWireReplay = & $runner @weightedArgs -Replay
+if (($compilerWireChecked | ConvertFrom-Json).trust -cne 'proved' -or $compilerWireChecked -cne $compilerWireReplay) {
+  throw 'The canonical expression proof failed acceptance or identical replay.'
+}
+$weightedArgs.Challenge = Join-Path $compiler 'changed-Challenge.lean'
+$weightedArgs.Packet = Join-Path $work 'weighted-expression-transplant'
+try {
+  & $runner @weightedArgs -Solution (Join-Path $compiler 'Solution.lean') | Out-Null
+  throw 'The canonical expression proof was incorrectly accepted for edited input.'
+} catch {
+  if ($_.Exception.Message -notmatch 'stage failed \(compare, exit 1\)') { throw }
+}
+Write-Output 'PASS typed expression compiler, canonical equivalence, and edited-input rejection'

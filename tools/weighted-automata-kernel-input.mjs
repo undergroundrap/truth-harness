@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { Rational } from "../packages/core/dist/rational.js";
 import { boundedInput } from "./pit-witness.mjs";
 import { replayWeightedAutomata } from "./weighted-automata-equivalence.mjs";
+import { compileWeightedWordExpressionQuery, replayWeightedWordExpression } from "./weighted-word-expression.mjs";
 
 const base = new URL("../docs/examples/lean-weighted-automata-equivalence/", import.meta.url);
 const cost = new URL("../evidence/weighted-automata-minimum-cost/", import.meta.url);
@@ -163,17 +164,163 @@ export function prepareWeightedAutomataKernelInput(queryRaw, certificateRaw) {
     challenge_source, solution_source });
 }
 
+
+const expressionProofParts = ["weighted-automata-cauchy", "weighted-automata-star", "weighted-automata-compiler"];
+const expressionWire = new URL("../docs/examples/lean-weighted-automata-wire/Expression.lean", import.meta.url);
+
+function canonicalExpression(node) {
+  if (node.op === "scalar") return { op: "scalar", value: rational(node.value).toString() };
+  if (node.op === "letter") return { op: "letter", symbol: node.symbol, weight: rational(node.weight).toString() };
+  if (node.op === "star") {
+    const body = canonicalExpression(node.body);
+    return body && { op: "star", body };
+  }
+  const key = node.op === "add" ? "terms" : "factors";
+  if (node[key].length !== 2) return undefined;
+  const children = node[key].map(canonicalExpression);
+  return children.every(Boolean) ? { op: node.op, [key]: children } : undefined;
+}
+
+function leanExpression(node, alphabet) {
+  if (node.op === "scalar") return "(.scalar " + leanRat(node.value) + ")";
+  if (node.op === "letter") {
+    return "(.letter (" + alphabet.indexOf(node.symbol) + " : Fin " + alphabet.length + ") " + leanRat(node.weight) + ")";
+  }
+  if (node.op === "star") return "(.star " + leanExpression(node.body, alphabet) + ")";
+  const [first, second] = node.op === "add" ? node.terms : node.factors;
+  return "(." + node.op + " " + leanExpression(first, alphabet) + " " + leanExpression(second, alphabet) + ")";
+}
+
+function leanExpressionModel(node, alphabet, proper) {
+  if (node.op === "scalar") return "(rationalScalarModel (Fin " + alphabet.length + ") " + leanRat(node.value) + ")";
+  if (node.op === "letter") {
+    return "(rationalLetterModel (" + alphabet.indexOf(node.symbol) + " : Fin " +
+      alphabet.length + ") " + leanRat(node.weight) + ")";
+  }
+  if (node.op === "star") {
+    const body = leanExpressionModel(node.body, alphabet, proper);
+    proper.add(body);
+    return "(rationalStarModel " + body + ")";
+  }
+  const [first, second] = node.op === "add" ? node.terms : node.factors;
+  const operator = node.op === "add" ? "rationalSumModel" : "rationalProductModel";
+  return "(" + operator + " " + leanExpressionModel(first, alphabet, proper) + " " +
+    leanExpressionModel(second, alphabet, proper) + ")";
+}
+
+function expressionProofAccepted(query, compiled, span) {
+  const letters = query.alphabet.length;
+  const rank = span.basis.length;
+  const width = compiled.left_states + compiled.right_states;
+  const proper = new Set();
+  const left = leanExpressionModel(query.left, query.alphabet, proper);
+  const right = leanExpressionModel(query.right, query.alphabet, proper);
+  return [
+    "private def wireExpressionLeftModel : RationalWordModel (Fin " + letters + ") " + compiled.left_states + " := " + left,
+    "private def wireExpressionRightModel : RationalWordModel (Fin " + letters + ") " + compiled.right_states + " := " + right,
+    "private def wireExpressionLeft : RationalWordExpression (Fin " + letters + ") := " + leanExpression(query.left, query.alphabet),
+    "private def wireExpressionRight : RationalWordExpression (Fin " + letters + ") := " + leanExpression(query.right, query.alphabet),
+    "private def wireExpressionLeftPacked : Sigma (RationalWordModel (Fin " + letters + ")) := ⟨" +
+      compiled.left_states + ", wireExpressionLeftModel⟩",
+    "private def wireExpressionRightPacked : Sigma (RationalWordModel (Fin " + letters + ")) := ⟨" +
+      compiled.right_states + ", wireExpressionRightModel⟩",
+    "private def wireExpressionBasis : Fin " + rank + " → Fin " + width + " → Rat := " + matrixDef(span.basis),
+    "private def wireExpressionInitial : Fin " + rank + " → Rat := " + rowDef(span.initial_coordinates),
+    "private def wireExpressionClosure : Fin " + letters + " → Fin " + rank + " → Fin " + rank + " → Rat := " +
+      tensors(span.transition_coordinates)
+  ].join("\n");
+}
+
+function dischargeExpression(query) {
+  const proper = new Set();
+  leanExpressionModel(query.left, query.alphabet, proper);
+  leanExpressionModel(query.right, query.alphabet, proper);
+  const checks = [...proper].map((body,index) =>
+    "  have properStar" + index + " : rationalModelCoefficient " + body + " [] = 0 := by decide +kernel");
+  const rules = [...proper].map((_, index) => "properStar" + index);
+  const lemmas = ["rationalCompileWordExpression", ...rules];
+  return [
+  ...checks,
+  "  have preparedLeft : rationalCompileWordExpression wireExpressionLeft = some wireExpressionLeftPacked := by",
+  "    simp [" + [...lemmas, "wireExpressionLeft", "wireExpressionLeftPacked", "wireExpressionLeftModel"].join(", ") + "]",
+  "  have preparedRight : rationalCompileWordExpression wireExpressionRight = some wireExpressionRightPacked := by",
+  "    simp [" + [...lemmas, "wireExpressionRight", "wireExpressionRightPacked", "wireExpressionRightModel"].join(", ") + "]",
+  "  let left := wireExpressionLeftModel",
+  "  let right := wireExpressionRightModel",
+  "  have initPoints : ∀ j, rationalRowProduct wireExpressionInitial wireExpressionBasis j =",
+  "      rationalPairRow left.initial (fun i => -right.initial i) j := by decide +kernel",
+  "  have closePoints : ∀ a i j,",
+  "      rationalRowProduct (wireExpressionBasis i) (rationalPairMatrix (left.matrices a) (right.matrices a)) j =",
+  "        rationalRowProduct (wireExpressionClosure a i) wireExpressionBasis j := by decide +kernel",
+  "  have invisible : ∀ i, rationalAutomataOutput (wireExpressionBasis i) (rationalPairRow left.final right.final) = 0 := by",
+  "    decide +kernel",
+  "  have equalWord := rational_weighted_automata_equivalent left.matrices right.matrices left.initial left.final",
+  "    right.initial right.final wireExpressionBasis wireExpressionClosure wireExpressionInitial",
+  "    (funext initPoints) (fun a i => funext (closePoints a i)) invisible",
+  "  refine ⟨wireExpressionLeft, wireExpressionRight, by decide +kernel, ?_⟩",
+  "  intro word",
+  "  rw [← rational_word_compiler_sound wireExpressionLeft _ preparedLeft word,",
+  "    ← rational_word_compiler_sound wireExpressionRight _ preparedRight word]",
+  "  exact equalWord word"
+].join("\n");
+}
+
+export function prepareWeightedExpressionKernelInput(queryRaw, certificateRaw) {
+  const result = replayWeightedWordExpression(queryRaw, certificateRaw);
+  if (result.status !== "accepted" || result.verification.conclusion !== "equivalent") {
+    return report({ status: "rejected", scope: "preparation-of-canonical-word-expression-equivalence",
+      failure: { condition: "accepted_expression_span_required", checked: result } });
+  }
+  const context = { scope: "preparation-of-canonical-word-expression-equivalence",
+    query_sha256: result.query_sha256, certificate_sha256: result.certificate_sha256 };
+  const reject = condition => report({ status: "rejected", ...context, failure: { condition } });
+  const query = JSON.parse(queryRaw);
+  if (query.letter_costs) return reject("unpriced_expression_required");
+  const left = canonicalExpression(query.left);
+  const right = canonicalExpression(query.right);
+  if (!left || !right) return reject("binary_expression_required");
+  const canonical = { schema_version: query.schema_version, alphabet: query.alphabet, left, right };
+  if (queryRaw !== JSON.stringify(canonical) + "\n") return reject("canonical_query_bytes_required");
+  const { automata_certificate: span } = JSON.parse(certificateRaw);
+  const compiled = compileWeightedWordExpressionQuery(queryRaw);
+  const wireInputs = [
+    "def wireExpressionAlphabet (a : Fin " + query.alphabet.length + ") : String := " +
+      select(leanList(query.alphabet.map(value => JSON.stringify(value))), "String", "a", "\"\""),
+    "def wireExpressionInput : String := " + JSON.stringify(queryRaw)
+  ].join("\n");
+  const statement = [
+    "set_option maxRecDepth 8192 in",
+    "set_option maxHeartbeats 4000000 in",
+    "theorem weighted_wire_expression_equivalent :",
+    "    ∃ (left right : RationalWordExpression (Fin " + query.alphabet.length + ")),",
+    "      rationalExpressionQueryJson wireExpressionAlphabet left right = wireExpressionInput ∧",
+    "      ∀ word, rationalExpressionCoefficient left word = rationalExpressionCoefficient right word := by"
+  ].join("\n");
+  const sources = kind => [readSource(new URL(kind + ".lean", base)),
+    ...expressionProofParts.map(part => readSource(new URL("../evidence/" + part + "/" + kind + ".lean.inc", import.meta.url))),
+    readSource(new URL(kind + ".lean.inc", cost)), readSource(wire),
+    readSource(expressionWire), wireInputs];
+  const challenge_source = [...sources("Challenge"), statement + "\n  sorry"].join("\n\n") + "\n";
+  const solution_source = [...sources("Solution"), expressionProofAccepted(canonical, compiled, span),
+    statement + "\n" + dischargeExpression(canonical)].join("\n\n") + "\n";
+  return report({ status: "prepared", ...context, theorem: "weighted_wire_expression_equivalent",
+    conclusion: "equivalent", challenge_sha256: sha256(challenge_source), solution_sha256: sha256(solution_source),
+    challenge_source, solution_source });
+}
+
 const main = import.meta.main ?? (process.argv[1] &&
   await realpath(process.argv[1]).catch(() => null) === await realpath(fileURLToPath(import.meta.url)));
 if (main) {
   const paths = process.argv.slice(2);
   let result;
+  const expression = paths[0] === "--expression";
+  if (expression) paths.shift();
   if (paths.length !== 2 || paths.some(path => !path || path.startsWith("--")) || paths.filter(path => path === "-").length > 1) {
-    result = report({ status: "invalid", error: "Usage: weighted-automata-kernel-input.mjs <canonical-query> <canonical-certificate>" });
+    result = report({ status: "invalid", error: "Usage: weighted-automata-kernel-input.mjs [--expression] <canonical-query> <canonical-certificate>" });
   } else {
     try {
       const [query, certificate] = await Promise.all(paths.map(path => boundedInput(path)));
-      result = prepareWeightedAutomataKernelInput(query, certificate);
+      result = expression ? prepareWeightedExpressionKernelInput(query, certificate) : prepareWeightedAutomataKernelInput(query, certificate);
     } catch {
       result = report({ status: "invalid", error: "input_read_failed" });
     }

@@ -1,0 +1,121 @@
+{
+  "status": "replayed",
+  "suite_sha256": "f252f4cad4c1f33091c085140169300f0bcdb9ca09253845cc40218724f3be7a",
+  "binding": {
+    "schema_version": "truth-harness.weighted-automata-kernel-input-report.v0",
+    "scope": "preparation-of-canonical-word-expression-equivalence",
+    "status": "prepared",
+    "query_sha256": "f25ca6fe0fac587c8d76eaed60647c2fb7f24492e2212ad2fd93f23d353042aa",
+    "certificate_sha256": "05dda751b8f0ab27bf1d19be8a87df64dcd754edf4602298b82ef4d34cea5793",
+    "theorem": "weighted_wire_expression_equivalent",
+    "conclusion": "equivalent",
+    "challenge_sha256": "2f25d3714b61e4b60c7de4242605a77a7646591fa6b96c9a51bf8a622cc7384e",
+    "solution_sha256": "504c813c5348bcddd6a89626136ec33aec6270a0c6ae9ca967d5d7468fb13c45"
+  },
+  "verification": {
+    "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+    "scope": "finite-linear-representations-over-exact-rationals",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "889122d42d67eccdaf4afe13582fe961c97e20150cc52c1a87001c7f05b0c7d4",
+    "certificate_sha256": "12bc2ea3597ae83bba2b2c956c01ba9051db09dba0207c44631e4f04c66e24ae",
+    "conclusion": "equivalent",
+    "basis_rows": 3,
+    "closure_equalities": 3,
+    "work": {
+      "scalar_operations": 72,
+      "largest_scalar_digits": 5
+    }
+  },
+  "left_states": 3,
+  "right_states": 6,
+  "witness": {
+    "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+    "scope": "finite-linear-representations-over-exact-rationals",
+    "proof_checker_backed": false,
+    "status": "accepted",
+    "query_sha256": "718af98a5faa9ff1ca7beee985cb13175e3570789f001213ba66c839fe01432b",
+    "certificate_sha256": "861a5e196de357e47375cc94b672c06a839cf89024ca7667e12c3567c5076f8c",
+    "conclusion": "inequivalent",
+    "word": [
+      "a"
+    ],
+    "left_value": "-2/3",
+    "right_value": "-1/2",
+    "work": {
+      "scalar_operations": 14,
+      "largest_scalar_digits": 3
+    }
+  },
+  "oracle": {
+    "constant": "1",
+    "word_lengths": 33,
+    "edited": [
+      "-2/3",
+      "-1/2"
+    ]
+  },
+  "controls": {
+    "stale_span": {
+      "condition": "accepted_expression_span_required",
+      "checked": {
+        "schema_version": "truth-harness.weighted-word-expression-report.v0",
+        "scope": "rational-linear-representations-of-word-expressions",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "56162da7db3b60ce426be67be6e6dba49dc5303edf93a46c40735cae705acacf",
+        "automata_query_sha256": "718af98a5faa9ff1ca7beee985cb13175e3570789f001213ba66c839fe01432b",
+        "left_states": 3,
+        "right_states": 6,
+        "compilation_work": {
+          "scalar_operations": 12
+        },
+        "certificate_sha256": "05dda751b8f0ab27bf1d19be8a87df64dcd754edf4602298b82ef4d34cea5793",
+        "failure": {
+          "condition": "query_digest_mismatch"
+        }
+      }
+    },
+    "noncanonical_query": {
+      "condition": "canonical_query_bytes_required"
+    },
+    "nonbinary_expression": {
+      "condition": "binary_expression_required"
+    },
+    "cost_query": {
+      "condition": "unpriced_expression_required"
+    },
+    "same_input_false_certificate": {
+      "condition": "accepted_expression_span_required",
+      "checked": {
+        "schema_version": "truth-harness.weighted-word-expression-report.v0",
+        "scope": "rational-linear-representations-of-word-expressions",
+        "proof_checker_backed": false,
+        "status": "rejected",
+        "query_sha256": "f25ca6fe0fac587c8d76eaed60647c2fb7f24492e2212ad2fd93f23d353042aa",
+        "automata_query_sha256": "889122d42d67eccdaf4afe13582fe961c97e20150cc52c1a87001c7f05b0c7d4",
+        "left_states": 3,
+        "right_states": 6,
+        "compilation_work": {
+          "scalar_operations": 12
+        },
+        "certificate_sha256": "56f5ee6c4c9a7e5fd2fdd5e25e9c832a70cf42d7facf6b21b6a14e2314ccba65",
+        "verification": {
+          "schema_version": "truth-harness.weighted-automata-equivalence-report.v0",
+          "scope": "finite-linear-representations-over-exact-rationals",
+          "proof_checker_backed": false,
+          "status": "rejected",
+          "query_sha256": "889122d42d67eccdaf4afe13582fe961c97e20150cc52c1a87001c7f05b0c7d4",
+          "certificate_sha256": "ceb8ee9302e9efe1b91803ee33abebe5fe3d4c8cefdc8a1510c88431408cc898",
+          "failure": {
+            "condition": "initial_span"
+          },
+          "work": {
+            "scalar_operations": 6,
+            "largest_scalar_digits": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -109,3 +109,13 @@ The AST operation `{"op":"star","body":...}` sums every finite concatenation of 
 [Offline examples, assumptions, and controls](../evidence/weighted-automata-star/README.md) · [Accepted operator theorem](../evidence/weighted-automata-star/kernel-star-receipt.json)
 
 To replay `rational_automata_proper_star` through both kernels, append the [proper-star proof fragments](../evidence/weighted-automata-star/) to the [Cauchy fragments](../evidence/weighted-automata-cauchy/) and the base [automata proof lane](examples/lean-weighted-automata-equivalence/) in base, Cauchy, star order. Use the assembled challenge and solution with the [proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof). The regression script `tools/lean-export-proof.test.ps1` shows the exact assembly.
+
+## Bind expression proofs to canonical input
+
+Prepare a checked equivalence span for a canonical, unpriced binary expression query. The typed compiler accepts scalars, letters, binary addition and concatenation, and proper star. The statement fixes the exact compact query with an LF terminator. Lean confirms that its independently typed syntax serializes to those bytes.
+
+```powershell
+docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges truth-harness:dev node tools/weighted-automata-kernel-input.mjs --expression evidence/weighted-automata-compiler/query.json evidence/weighted-automata-compiler/certificate.json
+```
+
+Preparation supplies the generated source and its digest. Use the [offline proof runner](LEAN_PROOF_LANE.md#replay-an-exported-proof) for kernel acceptance. The statement binds the canonical query bytes and proves equality for every word. The span is checked through typed rational equations. The receipt records the accepted source digest. The raw certificate bytes are covered by exact checker replay. [Frozen example, assumptions and commands](../evidence/weighted-automata-compiler/README.md)
