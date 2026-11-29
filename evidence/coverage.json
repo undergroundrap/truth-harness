@@ -63,16 +63,16 @@
       "problem_type": "Integral minimum-cost flow on a cyclic graph",
       "kinds": ["kernel-replay", "engine-replay", "gap"],
       "scope": "Both kernels check an attaining flow and a universal integer lower bound given a potential certificate. The typed model supports cycles, parallel arcs and signed bounds, with checked instances through 501 arcs.",
-      "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md"],
-      "gap": "Formal input parser equivalence and performance at larger scales."
+      "evidence": ["evidence/published-flow-transfer/README.md", "evidence/min-cost-flow-certificates/README.md", "evidence/min-cost-flow-wire/README.md"],
+      "gap": "Formal binding for noncanonical whitespace and performance at larger scales."
     },
     {
       "id": "cs.flow.infeasibility",
       "problem_type": "Signed capacity cuts for integral flow infeasibility",
       "kinds": ["kernel-replay", "exact-replay", "gap"],
       "scope": "A submitted vertex subset produces a lower or upper cut contradiction with the original bounds and balances. The same certificate form accepts a translated Hall witness.",
-      "evidence": ["evidence/min-cost-flow-cuts/README.md"],
-      "gap": "Automatic cut discovery on large inputs and a formal input parser."
+      "evidence": ["evidence/min-cost-flow-cuts/README.md", "evidence/min-cost-flow-wire/README.md"],
+      "gap": "Automatic cut discovery on large inputs and formal binding for noncanonical whitespace."
     },
     {
       "id": "cs.routing.fixed-pairs",
@@ -481,6 +481,29 @@
         }
       },
       "source": "evidence/min-cost-flow-cuts/scored.json"
+    },
+    {
+      "id": "min-cost-flow-wire",
+      "title": "Exact source bytes in the formal flow statement",
+      "source": "evidence/min-cost-flow-wire/scored.json",
+      "entries": "cases",
+      "cases": {
+        "example_00": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "Both kernels link the canonical input to the known optimum. Changing the candidate header from five to four arcs fails export",
+          "continuation_of": "min-cost-flow-certificates/example_00"
+        },
+        "handmade_03": {
+          "family": "cs.flow.cyclic-min-cost",
+          "outcome": "The 501-arc result includes equality to the original 7,800-byte Library Checker input in an 8,102,213-byte export",
+          "continuation_of": "min-cost-flow-certificates/handmade_03"
+        },
+        "signed-lower-cut": {
+          "family": "cs.flow.infeasibility",
+          "outcome": "The same exact input equality accompanies the infeasibility theorem for the signed lower-bound case",
+          "continuation_of": "min-cost-flow-cuts-in-house/signed-lower-cut"
+        }
+      }
     },
     {
       "id": "assignment-transfer",

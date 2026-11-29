@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"id": "example_00", "sha256": "f4909ee0d3c01672cdb017fc2016b1a6c74f6c4481920e7c08666ed08dda9337", "bytes": 63, "objective": "-2", "export_bytes": 6276210},
+    {"id": "handmade_03", "sha256": "cfa77d7baee7dfdeced3975a4bf2da18ad78695a4ebd8099eba9ab13e127fb83", "bytes": 7800, "objective": "-6684939", "export_bytes": 8102213},
+    {"id": "signed-lower-cut", "sha256": "fc102c17f463ef4b807563c617e08254dba7dc1f3d97b83751c85966905b55de", "bytes": 77, "cut_gap": "1", "export_bytes": 6252554}
+  ]
+}
