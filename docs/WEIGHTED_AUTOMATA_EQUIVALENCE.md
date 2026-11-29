@@ -123,3 +123,11 @@ Preparation supplies the generated source and its digest. Use the [offline proof
 ## Reconstruct wide spans from prefix links
 
 When a dense certificate exceeds the packet limit, the producer can emit a `reachable-span`. Each basis row is either the initial signed row or a prior row extended by a single letter. The exact checker reconstructs every row and checks the same closure equations and zero outputs used by dense spans. [16-row input, independent conjugacy oracle and rejected controls](../evidence/weighted-automata-compact/README.md)
+
+## Bound the extra states from bounded output
+
+The optional `transition_trace.bounded: true` mode demands a full-rank signed input and checks the nonnegative upper model’s row sums. Uniform output boundedness limits the eigenvalues of a trimmed equivalent candidate’s shift matrix. A negative signed trace then supplies a lower bound of signed rank plus the ceiling of its absolute value. [Exact replay, proof argument, controls and scope](../evidence/weighted-automata-bounded-trace/README.md)
+
+The sandwich theorem `rational_nonnegative_matrix_entry_sandwich` replays by assembling the base [automata proof sources](examples/lean-weighted-automata-equivalence/) followed by the [minimization](../evidence/weighted-automata-minimization/), [nonnegative](../evidence/weighted-automata-nonnegative/), and [bounded trace](../evidence/weighted-automata-bounded-trace/) fragments. The [proof lane](LEAN_PROOF_LANE.md#replay-an-exported-proof) and the regression script give exact commands.
+
+For the onto observation projection, assemble base, minimization, nonnegative, scaled trace, shifted trace, and the bounded-trace `ProjectionChallenge.lean.inc` and `ProjectionSolution.lean.inc` fragments. The accepted theorem is `rational_reachable_observation_projection`.

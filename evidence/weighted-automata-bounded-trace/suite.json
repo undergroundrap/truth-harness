@@ -1,0 +1,71 @@
+{
+  "frozen_on": "2026-11-29",
+  "construction": "Take the six-phase two-level unary series. Freeze the existing recurrence, a bounded strictly decaying perturbation, and an amplifying control before evaluating any new trace checker.",
+  "cases": [
+    {
+      "id": "six-phase-bounded",
+      "half_period": 3,
+      "low": "1/4",
+      "phase_factor": "1",
+      "exponential": null,
+      "power": 3,
+      "expected": {
+        "rank": 4,
+        "trace": "-2",
+        "prior": [
+          5,
+          6
+        ],
+        "bounded": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "id": "decaying-six-phase-plus-tail",
+      "half_period": 3,
+      "low": "1/4",
+      "phase_factor": "7/8",
+      "exponential": {
+        "initial": "1",
+        "transition": "1/2",
+        "final": "1/8"
+      },
+      "power": 3,
+      "expected": {
+        "rank": 5,
+        "trace": "-311/256",
+        "prior": [
+          6,
+          7
+        ],
+        "bounded": [
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "id": "amplifying-six-phase",
+      "half_period": 3,
+      "low": "1/4",
+      "phase_factor": "2",
+      "exponential": null,
+      "power": 3,
+      "expected": {
+        "rank": 4,
+        "trace": "-16",
+        "prior": [
+          5,
+          6
+        ],
+        "rejected": "upper_transition_not_substochastic"
+      }
+    }
+  ],
+  "controls": {
+    "stale": "query_digest_mismatch",
+    "false_hankel_inverse": "hankel_inverse"
+  }
+}

@@ -131,9 +131,10 @@
         "evidence/weighted-automata-nonnegative/README.md",
         "evidence/weighted-automata-trace/README.md",
         "evidence/weighted-automata-trace-discovery/README.md",
-        "evidence/weighted-automata-shift/README.md"
+        "evidence/weighted-automata-shift/README.md",
+        "evidence/weighted-automata-bounded-trace/README.md"
       ],
-      "gap": "Selection of observation words, stronger trace bounds for realizations with extra states, and typed binding of serialized state-minimality claims."
+      "gap": "Shifted traces can rule out extra states for uniformly bounded outputs. The observable projection replays in both kernels. The block trace and spectral modulus arguments need typed admission."
     },
     {
       "id": "cs.automata.weighted-word-expressions",
@@ -726,7 +727,7 @@
         },
         "six-phase-large-leakage": {
           "family": "cs.automata.nonnegative-rational-realization",
-          "outcome": "A negative trace strengthens the lower bound to five. The exact nonnegative minimum remains in [5, 6]"
+          "outcome": "The original shifted trace gives [5, 6]. The bounded trace continuation later closes the gap at six."
         },
         "two-reflections-compose": {
           "family": "cs.automata.nonnegative-rational-realization",
@@ -819,6 +820,36 @@
             },
             "source": "evidence/weighted-automata-compact/scored.json"
           }
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-bounded-trace",
+      "title": "Bounded transition trace obstructions",
+      "source": "evidence/weighted-automata-bounded-trace/suite.json",
+      "entries": "cases",
+      "replay": "evidence/weighted-automata-bounded-trace/scored.json",
+      "cases": {
+        "six-phase-bounded": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The bounded trace closes the existing six-phase interval [5, 6] at 6"
+        },
+        "decaying-six-phase-plus-tail": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "A bounded nonperiodic series has signed rank five and requires seven nonnegative states",
+          "tally": {
+            "checks": {
+              "/status": "replayed",
+              "/cases/1/id": "decaying-six-phase-plus-tail",
+              "/cases/1/result/minimum_nonnegative_states": 7,
+              "/cases/1/result/transition_trace": "-311/256",
+              "/cases/1/oracle/lower_bound": 7
+            }
+          }
+        },
+        "amplifying-six-phase": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The stronger obstruction rejects as a transition row exceeds the verified unit bound"
         }
       }
     },
