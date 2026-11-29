@@ -124,7 +124,8 @@
       "problem_type": "Minimum-state nonnegative realization of rational automata",
       "kinds": [
         "exact-replay",
-        "kernel-replay"
+        "kernel-replay",
+        "compile-only"
       ],
       "scope": "A checked nonnegative equivalent model gives an upper bound. Crossed products and a scaled Hankel trace give exact lower bounds even on blocks with no zeros.",
       "evidence": [
@@ -134,9 +135,10 @@
         "evidence/weighted-automata-trace-discovery/README.md",
         "evidence/weighted-automata-shift/README.md",
         "evidence/weighted-automata-bounded-trace/README.md",
-        "evidence/weighted-automata-growth-trace/README.md"
+        "evidence/weighted-automata-growth-trace/README.md",
+        "evidence/weighted-automata-spectral-chain/README.md"
       ],
-      "gap": "Calibrated growth can rule out extra states when the positive potential checks. The output and useful entry growth arguments and the observable projection replay in both kernels. The block trace and spectral modulus arguments need typed admission."
+      "gap": "The output and useful-entry growth arguments and the observation projection replay in both kernels. The full spectral chain compiles in pinned Mathlib. Its dependency export exceeds the independent admission limit, leaving dual-kernel replay open."
     },
     {
       "id": "cs.automata.weighted-word-expressions",
@@ -1236,6 +1238,28 @@
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "A reused physical price trims a 71-vertex disjoint cutoff from 2,214 to 434 coefficient updates and proves optimum minus two in both kernels",
           "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate"
+        }
+      }
+    },
+    {
+      "id": "weighted-automata-spectral-chain",
+      "title": "Spectral trace-deficit proof and larger exact positive-realization holdouts",
+      "source": "evidence/weighted-automata-spectral-chain/scored.json",
+      "entries": "cases",
+      "cases": {
+        "eight-phase-antiperiodic-spike": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The exact bounded trace with signed rank five and trace minus three closes the nonnegative state count at eight",
+          "continuation_of": "weighted-automata-bounded-trace/decaying-six-phase-plus-tail"
+        },
+        "fourteen-phase-two-letter-antiperiodic-spike": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The four-letter shift has signed rank eight and trace minus six, closing the nonnegative state count at fourteen",
+          "continuation_of": "weighted-automata-bounded-trace/decaying-six-phase-plus-tail"
+        },
+        "amplified-two-letter-antiperiodic-spike": {
+          "family": "cs.automata.nonnegative-rational-realization",
+          "outcome": "The unit bound refuses an amplifying upper realization with signed trace minus forty-eight"
         }
       }
     },

@@ -36,6 +36,8 @@ The six-phase continuation is already in the catalog. The decaying case adds one
 
 Both kernels check the matrix-entry sandwich in step 2 and the onto observation projection and transition map in step 3. The block-triangular spectral inclusion and spectral modulus steps remain mathematical justification for the exact checker. They have no kernel receipt. The trace-deficit mechanism in positive realization has established prior art. This checkpoint gives an ordered-word replay and a new in-house holdout. [Sandwich theorem receipt](kernel-sandwich-receipt.json) · [Observation projection receipt](kernel-projection-receipt.json) · [Benvenuti’s lower bound and its antecedent](https://iris.uniroma1.it/retrieve/handle/11573/1355765/1343828/Benvenuti_Preprint_Alower-bound_2020.pdf)
 
+Pinned Mathlib now compiles the complete spectral argument. The independent export limit keeps the resulting chain at compile-only. Two larger exact replays close at eight and fourteen states. [Spectral follow-up](../weighted-automata-spectral-chain/README.md)
+
 ```powershell
 docker build --target dev -t truth-harness:dev .
 docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges truth-harness:dev node evidence/weighted-automata-bounded-trace/replay.mjs
