@@ -66,6 +66,8 @@ The signed cost checker carries multiplicities through independent path sums and
 
 Reduced costs let the checker discard high-cost terms safely even on a graph with a negative exit. A new case retains its unique optimum of **−10** with at most two terms per row. The complete spectrum peaks at 40. [Capped replay and independent oracle](disjoint-dag-cost-cap/README.md)
 
+A capped certificate also supports recovering explicit paths. On a tied-optimum graph, grouped edge removal takes **17** probes compared with **58** individual probes. The standalone witness checker confirms cost **−5** on the original graph. [Recovered witness and rejected controls](disjoint-dag-witness/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.

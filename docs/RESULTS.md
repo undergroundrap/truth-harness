@@ -28,6 +28,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | [Ambiguous routing separators](CYCLIC_ORDER_ROUTING_BOUNDS.md#compose-bounds-at-ambiguous-separators) | A minimum-cost chain through finite interface tables bounds every compatible sequence when each entry is a sound slice bound. |
 | [First collisions and cost counts](DISJOINT_DAG_COST_SPECTRA.md) | Earliest shared vertices partition intersecting route pairs. Later suffixes preserve the first collision, and signed-cost convolution counts concatenations. |
 | [Truncation of signed-cost counting](DISJOINT_DAG_COST_SPECTRA.md#check-a-cost-ceiling) | Potential shifts telescope to an endpoint quantity. Truncating nonnegative factors preserves all coefficients through the cutoff. |
+| [Optimal route witness recovery](DISJOINT_DAG_COST_SPECTRA.md#recover-and-check-an-optimal-path-pair) | A rejected single-edge deletion stays rejected as the candidate graph shrinks. The remaining paths replay independently. |
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
@@ -55,6 +56,7 @@ The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Exe
 | Routing through ambiguous separators | Separate slice minima give **0**. Matching cut assignments across slices certifies **3**, and a signed control closes at **−4**. The earlier ambiguous cut is resolved at **25**. [Matrix checks and independent frontiers](../evidence/ring-separator-tables/README.md) |
 | Signed DAG route counts | A signed non-layered DAG has six vertex-disjoint route pairs. Their costs are **−2, 1, 2, 5**, and the optimum has multiplicity one. [Coefficient replay and oracle](../evidence/disjoint-dag-cost-spectrum/README.md) |
 | Low-cost replay on signed DAGs | Reweighting preserves a unique optimum of **−10** under a two-term budget. The full spectrum peaks at 40 terms, and a lower cutoff certifies **−10** as a lower bound. [Signed control and replay](../evidence/disjoint-dag-cost-cap/README.md) |
+| Witness recovery from a signed cost count | Both recovery strategies find a disjoint pair at the checked optimum **−5**. Grouped removal takes 17 probes and individual removal takes 58. [Recovered paths, oracle, and controls](../evidence/disjoint-dag-witness/README.md) |
 
 ## What agents demonstrated
 
