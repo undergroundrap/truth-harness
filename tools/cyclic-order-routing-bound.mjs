@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { boundedInput } from "./pit-witness.mjs";
 import { parseLayeredRoutingQuery, readLayeredRoutingInput } from "./layered-routing-certificate.mjs";
+import { endpointReachability } from "./layered-route-reachability.mjs";
 import { cyclicOrder, minimumCyclicDeletion, ordersDiffer } from "./ring-cyclic-deletion.mjs";
 import { ringArcDeviates, routeCategoryCosts } from "./ring-route-cost.mjs";
 import { readVertexPrices } from "./ring-vertex-prices.mjs";
@@ -35,28 +36,6 @@ function compareTriples(sources, targets, width) {
     changed_triples,
     required_distinct_deviating_labels: changed_triples.length === labels.length ? 2 : 1
   };
-}
-
-function endpointReachability(transitions, source, target) {
-  const forward = [new Set([source])];
-  for (const [layer, arcs] of transitions.entries()) {
-    const next = new Set();
-    for (const [from, to] of arcs) {
-      if (forward[layer].has(from)) next.add(to);
-    }
-    forward.push(next);
-  }
-
-  const backward = Array(transitions.length + 1);
-  backward[transitions.length] = new Set([target]);
-  for (let layer = transitions.length - 1; layer >= 0; layer--) {
-    const previous = new Set();
-    for (const [from, to] of transitions[layer]) {
-      if (backward[layer + 1].has(to)) previous.add(from);
-    }
-    backward[layer] = previous;
-  }
-  return { forward, backward };
 }
 
 function minimum(current, candidate) {
@@ -137,15 +116,56 @@ function checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, 
     arc_relaxations: leaves.reduce((sum, leaf) => sum + leaf.route_costs.arc_relaxations, 0)
   };
   const arcsChecked = leaves[0].arcs_checked;
+  return finishSplitRouting(bounds, arcsChecked, lower, upper, "no_feasible_split_leaf");
+}
+
+function finishSplitRouting(bounds, arcsChecked, lower, upper, infeasibleReason) {
   if (lower === undefined) {
     if (upper !== undefined) return report({
       status: "invalid", ...bounds, upper_bound: String(upper), error: "inconsistent_bounds"
     });
     return report({
-      status: "accepted", ...bounds, arcs_checked: arcsChecked, conclusion: "infeasible", reason: "no_feasible_split_leaf"
+      status: "accepted", ...bounds, arcs_checked: arcsChecked, conclusion: "infeasible", reason: infeasibleReason
     });
   }
   return checkCostInterval(bounds, { lower_bound: String(lower) }, arcsChecked, lower, upper);
+}
+
+function slicePrices(prices, from, to) {
+  if (!prices) return;
+  const table = prices.table.slice(from, to + 1);
+  const charged = table.slice(1).flat();
+  return { table, total: charged.reduce((sum, amount) => sum + amount, 0n), count: charged.length };
+}
+
+function checkSegmentedSplitRouting(query, outgoing, width, bounds, upper, prices, policy) {
+  const { boundaries, trees } = policy;
+  const parts = trees.map((tree, index) => {
+    const { layer: from, positions: sources } = boundaries[index];
+    const { layer: to, positions: targets } = boundaries[index + 1];
+    const slice = {
+      widths: query.widths.slice(from, to + 1),
+      sources,
+      targets,
+      transitions: query.transitions.slice(from, to)
+    };
+    const orders = { source_order: cyclicOrder(sources, width), target_order: cyclicOrder(targets, width) };
+    const replay = checkVertexSplitRouting(slice, outgoing.slice(from, to), width, orders, undefined,
+      slicePrices(prices, from, to), tree);
+    return {
+      from_layer: from, to_layer: to, lower_bound: replay.lower_bound ?? null, ...replay.vertex_splits
+    };
+  });
+  const arcsChecked = query.transitions.reduce((sum, arcs) => sum + arcs.length, 0);
+  const lower = parts.some(part => part.lower_bound === null) ? undefined :
+    parts.reduce((sum, part) => sum + BigInt(part.lower_bound), 0n);
+  bounds.segmented_vertex_splits = {
+    cuts: boundaries.slice(1, -1),
+    reachability_arc_checks: 2 * query.sources.length * arcsChecked,
+    arc_relaxations: parts.reduce((sum, part) => sum + part.arc_relaxations, 0),
+    segments: parts
+  };
+  return finishSplitRouting(bounds, arcsChecked, lower, upper, "no_feasible_segment");
 }
 
 export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
@@ -198,7 +218,8 @@ export function replayCyclicOrderRouting(queryRaw, witnessRaw, {
   if (tripleProjection && sources.length === 4 && orderChanged) {
     bounds.triple_projection = compareTriples(sources, targets, width);
   }
-  if (splitPolicy) return checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy.tree);
+  if (splitPolicy?.boundaries) return checkSegmentedSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy);
+  if (splitPolicy?.tree) return checkVertexSplitRouting(query, outgoing, width, bounds, upper, prices, splitPolicy.tree);
   if (wholeRoute) return checkWholeRouteCost(query, outgoing, width, bounds, upper, prices);
   const reachability = reachableSurcharge || weightedSurcharge
     ? sources.map((source, pair) => endpointReachability(transitions, source, targets[pair]))

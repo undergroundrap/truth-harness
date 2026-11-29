@@ -208,3 +208,16 @@ $packet = '.truth-harness/proofs/ring-vertex-split-tree'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_vertex_split_tree_lower_bound -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_vertex_split_tree_lower_bound -Packet $packet
 ```
+
+## Compose bounds at forced separators
+
+The `--vertex-splits` input also accepts `truth-harness.layered-routing-segmented-splits.v0`. Supply `query_sha256`, a strictly increasing array of interior `cuts`, and one preorder tree in `trees` per segment. A tree's layers are local to its segment. It may be a single `null` leaf. The 127-node packet limit applies across all trees.
+
+The checker computes forward reachability from each source and backward reachability from its paired target on the original graph. Each named cut must give every label exactly one position in the intersection, and the positions must be distinct. The verifier slices at those positions and sums the finite segment bounds. If any slice proves infeasible, the original query is infeasible. Optional prices at a cut belong to the segment arriving there. The feasibility witness is checked on the full graph at original costs. [Measured comparison and ambiguous-cut control](../evidence/ring-segments/README.md)
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-forced-separator'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_forced_separator_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_forced_separator_lower_bound -Packet $packet
+```

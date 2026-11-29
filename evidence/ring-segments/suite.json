@@ -1,0 +1,31 @@
+{
+  "frozen_on": "2026-11-29",
+  "base_source": "../ring-price-ceiling/suite.json",
+  "base_sha256": "793f494142d00318c11679667a4e109c5cf4980142608e82e18c8249a463088f",
+  "base_case": "four-crossing-price-gap",
+  "bypass_reuses_first_cheap_arrival": true,
+  "width": 6,
+  "permanent_positions": [0, 1, 2, 3],
+  "vacant_positions": [4, 5],
+  "cases": [
+    {
+      "id": "three-crossing-blocks",
+      "blocks": [{ "labels": [0, 1], "toll": "8" }, { "labels": [1, 2], "toll": "5" }, { "labels": [2, 3], "toll": "9" }],
+      "cuts": [6, 12],
+      "expected": {
+        "unconditioned_lower": "0",
+        "optimum": "22",
+        "forced_cuts": true,
+        "segmented_arc_relaxations_less_than_flat": true
+      }
+    },
+    {
+      "id": "cycle-can-change-cut",
+      "blocks": [{ "labels": [0, 1], "toll": "8" }, { "labels": [1, 2], "toll": "5" }, { "labels": [2, 3], "toll": "9" }, { "labels": [3, 0], "toll": "3" }],
+      "cuts": [6, 12, 18],
+      "expected": { "optimum": "25", "forced_cuts": false, "first_ambiguous_layer": 6, "first_ambiguous_label": 0 }
+    }
+  ],
+  "score": ["frontier objective", "flat and segmented lower bounds", "route arc relaxations", "split leaves", "certificate bytes"],
+  "rejections": ["wrong_digest", "unsorted_cuts", "endpoint_cut", "nonforced_cut", "missing_tree", "invalid_local_split", "colliding_witness"]
+}

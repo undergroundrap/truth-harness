@@ -56,6 +56,8 @@ Four-Crossing Price Gap has a checked optimum of **8**. An accepted mixture show
 
 A six-leaf vertex-split certificate closes Four-Crossing Price Gap at **8**. On a new crossing-and-toll problem, the best single split gives **3** and a seven-leaf policy certifies **11**. The complete frontier independently confirms both optima. [Vertex-split policies, controls, and replay](ring-vertex-splits/README.md)
 
+Three Crossing Blocks composes bounds across forced positions and certifies **22**. The check reduces route arc relaxations from **2,981** to **567** and scans **984** arcs to establish the two cuts. A control with ambiguous positions is rejected. [Forced separator replay](ring-segments/README.md)
+
 ## Independent replay
 
 The original image IDs are recorded in the two plans. The checkers verify the frozen packet and source hashes. For a fresh reproduction, run the checks below using images built from the specified source. Pass the historical image ID to the runner as a packet binding. Docker chooses the actual image by the tag passed to `docker run`. A rebuild can have a different image ID because the base tag, image metadata, and build date can change. The outputs are reproducible from the frozen responses. Generating new agent responses is a fresh trial.
