@@ -1,0 +1,279 @@
+{
+  "status": "replayed",
+  "suite_sha256": "65c7a8c4aa5975d0f4d70a15df1e53fc8f5f616875dcaef1a5e80b837c25c87d",
+  "cases": [
+    {
+      "id": "different-savings-at-a-shared-priced-gate",
+      "optimum": "-2",
+      "full": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 3385,
+          "suffix_transition_checks": 276,
+          "pruned_by_cost": 0,
+          "candidate_cost_checks": 3279,
+          "successor_bundles": 319,
+          "expanded_states": 245,
+          "peak_pending_states": 8,
+          "peak_pending_coefficients": 152,
+          "peak_row_support": 40
+        },
+        "certificate_sha256": "7313b5194c99d2ee05bbf5ce1796ab66a8071d971f170dee2b9b09c5144ba47c",
+        "triple_count": "1048576",
+        "conclusion": "optimal",
+        "objective": "-2",
+        "optimal_count": "1",
+        "certificate_bytes": 2224
+      },
+      "full_cutoff": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 2454,
+          "suffix_transition_checks": 276,
+          "pruned_by_cost": 67,
+          "candidate_cost_checks": 2487,
+          "successor_bundles": 316,
+          "expanded_states": 242,
+          "peak_pending_states": 8,
+          "peak_pending_coefficients": 92,
+          "peak_row_support": 13
+        },
+        "certificate_sha256": "bb4ac010cf60e1e890dcccbb83b56e6385de97a14bd60a89d6a2dcb1a230ce81",
+        "triple_count_at_or_below": "172",
+        "conclusion": "optimal",
+        "objective": "-2",
+        "optimal_count": "1",
+        "certificate_bytes": 888
+      },
+      "disjoint_cutoff": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 2214,
+          "suffix_transition_checks": 276,
+          "pruned_by_cost": 56,
+          "candidate_cost_checks": 2299,
+          "successor_bundles": 294,
+          "expanded_states": 221,
+          "peak_pending_states": 8,
+          "peak_pending_coefficients": 92,
+          "peak_row_support": 13,
+          "physical_collisions_pruned": 29
+        },
+        "certificate_sha256": "768f24d4ea14da8c345ed035d9845b09cae35b35d76b1b3f7c6120e319f32e6b",
+        "mode": "disjoint",
+        "triple_count_at_or_below": "172",
+        "conclusion": "optimal",
+        "objective": "-2",
+        "optimal_count": "1",
+        "certificate_bytes": 223
+      },
+      "priced_cutoff": {
+        "schema_version": "truth-harness.three-route-language-report.v0",
+        "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+        "proof_checker_backed": false,
+        "status": "accepted",
+        "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+        "work": {
+          "term_budget": 1024,
+          "coefficient_updates": 434,
+          "suffix_transition_checks": 276,
+          "pruned_by_cost": 69,
+          "candidate_cost_checks": 504,
+          "successor_bundles": 273,
+          "expanded_states": 202,
+          "peak_pending_states": 7,
+          "peak_pending_coefficients": 12,
+          "peak_row_support": 3,
+          "physical_collisions_pruned": 1
+        },
+        "certificate_sha256": "768f24d4ea14da8c345ed035d9845b09cae35b35d76b1b3f7c6120e319f32e6b",
+        "mode": "disjoint",
+        "guidance": {
+          "prices_sha256": "52b35ff7df4a65609aac16fb1fa9107db08cb9ab72f090316fe1f4e2114d9844",
+          "physical_prices": 1,
+          "total_fee": "9"
+        },
+        "triple_count_at_or_below": "172",
+        "conclusion": "optimal",
+        "objective": "-2",
+        "optimal_count": "1",
+        "certificate_bytes": 223
+      },
+      "below_optimum": {
+        "unpriced": {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 1824,
+            "suffix_transition_checks": 276,
+            "pruned_by_cost": 59,
+            "candidate_cost_checks": 1903,
+            "successor_bundles": 287,
+            "expanded_states": 215,
+            "peak_pending_states": 8,
+            "peak_pending_coefficients": 68,
+            "peak_row_support": 10,
+            "physical_collisions_pruned": 20
+          },
+          "certificate_sha256": "bf9e3ca7336165af5d11b7261f34d6e60534b938b89ce62bd4f9cad097e14f2a",
+          "mode": "disjoint",
+          "triple_count_at_or_below": "0",
+          "conclusion": "no-triple-at-or-below",
+          "lower_bound": "-2",
+          "certificate_bytes": 190
+        },
+        "priced": {
+          "schema_version": "truth-harness.three-route-language-report.v0",
+          "scope": "signed-three-route-spectra-with-deterministic-language-and-physical-vertex-capacity",
+          "proof_checker_backed": false,
+          "status": "accepted",
+          "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+          "work": {
+            "term_budget": 1024,
+            "coefficient_updates": 0,
+            "suffix_transition_checks": 276,
+            "pruned_by_cost": 1,
+            "candidate_cost_checks": 1,
+            "successor_bundles": 0,
+            "expanded_states": 0,
+            "peak_pending_states": 0,
+            "peak_pending_coefficients": 0,
+            "peak_row_support": 0,
+            "physical_collisions_pruned": 0
+          },
+          "certificate_sha256": "bf9e3ca7336165af5d11b7261f34d6e60534b938b89ce62bd4f9cad097e14f2a",
+          "mode": "disjoint",
+          "guidance": {
+            "prices_sha256": "52b35ff7df4a65609aac16fb1fa9107db08cb9ab72f090316fe1f4e2114d9844",
+            "physical_prices": 1,
+            "total_fee": "9"
+          },
+          "triple_count_at_or_below": "0",
+          "conclusion": "no-triple-at-or-below",
+          "lower_bound": "-2",
+          "certificate_bytes": 190
+        }
+      },
+      "disjoint_terms": [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "-1",
+          "18"
+        ],
+        [
+          "0",
+          "153"
+        ]
+      ],
+      "proof": {
+        "schema_version": "truth-harness.three-route-language-optimum-report.v0",
+        "scope": "typed-physical-capacity-optimum-using-automaton-product-potentials",
+        "status": "prepared",
+        "query_sha256": "4df36e1d1d6e05629b55ffae84cb351b55bf7cf6c40d205969592aa3794e02d0",
+        "witness_sha256": "afecd2ae62af4f863ef451484f3e4b449b681bacd3d5e832eb3cb82e34e523f9",
+        "prices_sha256": "52b35ff7df4a65609aac16fb1fa9107db08cb9ab72f090316fe1f4e2114d9844",
+        "lower_bound": "-2",
+        "upper_bound": "-2",
+        "lane_floors": [
+          "-2",
+          "3",
+          "6"
+        ],
+        "final_states": [
+          0,
+          0,
+          0
+        ],
+        "theorem": "three_wire_language_optimum",
+        "challenge_sha256": "0d5fd45e41a1e7f30a00fbbfd761ee6712c5571339aa821cc4ab2dd4673ae094",
+        "solution_sha256": "edf181a32dc7f09906c6f7c2867fdc8669acc009466a590b131da8aa9a1f389c"
+      },
+      "kernel": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "three_wire_language_optimum",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "0d5fd45e41a1e7f30a00fbbfd761ee6712c5571339aa821cc4ab2dd4673ae094",
+        "submitted_source_sha256": "edf181a32dc7f09906c6f7c2867fdc8669acc009466a590b131da8aa9a1f389c",
+        "challenge_export_sha256": "c1214b5291ab7e9a04e375e9d11be919f01f55d768ba214b6dcb86327c7c6dad",
+        "solution_export_sha256": "d5beeed450375368c3892355e10a38d29bcb394631aef4d100663eb2d8908db6",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "source_bytes": [
+        30961,
+        49764
+      ]
+    }
+  ],
+  "budget_lemma": {
+    "schema_version": "truth-harness.lean-export-proof.v0",
+    "status": "accepted",
+    "trust": "proved",
+    "proof_checker_backed": true,
+    "scope": "trusted-formal-statement-and-accepted-export",
+    "theorem": "rw_frontier_cutoff_sound",
+    "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+    "challenge_sha256": "92a6e8e577e986fd2baf1cafe393173ffd0e58555d2d32db4d2ba10cd0e1d92c",
+    "submitted_source_sha256": "093fd3cd99d2290fdbb5471dbea7088163c1b5599de89d02e8796b5d3bfa9614",
+    "challenge_export_sha256": "b49b461a724a5b03abf314dedfb0c2253c29b73dea353b2999ddec60f8fb4c02",
+    "solution_export_sha256": "02c409ec465e18315e58eb85aaae3ac243ae3dd2bcb538945217ef38c330328d",
+    "kernels": [
+      "lean",
+      "nanoda"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "guidance_audits": 18,
+  "controls": {
+    "stale": {
+      "condition": "prices_query_digest_mismatch"
+    },
+    "shape": "invalid_certificate_shape",
+    "wrong": {
+      "condition": "spectrum_mismatch",
+      "field": "disjoint"
+    },
+    "extra_unused_prices": {
+      "prices_sha256": "d561523963e361190223cf2dcf1107e7f70556461a6d2338b676713006b64f11",
+      "physical_prices": 3,
+      "total_fee": "29"
+    }
+  }
+}

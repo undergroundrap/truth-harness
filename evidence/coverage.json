@@ -193,8 +193,8 @@
       "id": "cs.routing.regular-language-physical-capacity",
       "problem_type": "Regular-language-constrained signed routes with physical vertex capacity",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact frontier spectra classify physical collisions. Both kernels check a physical-price optimum against canonical graph, automata and witness bytes.",
-      "evidence": ["evidence/three-route-language/README.md"],
+      "scope": "Three masked routes on a signed DAG, each with a deterministic language. Exact frontier spectra classify physical collisions. Verified prices tighten disjoint cutoffs. Both kernels check canonical optima and the remaining capacity-budget inequality.",
+      "evidence": ["evidence/three-route-language/README.md", "evidence/three-route-language-priced-cutoff/README.md"],
       "gap": "Verifier equivalence for the spectrum frontier, automatic price discovery, regular-language cut composition, and nondeterministic automata."
     },
     {
@@ -1222,6 +1222,19 @@
         "wide-language-frontier-with-signed-private-prefixes": {
           "family": "cs.routing.regular-language-physical-capacity",
           "outcome": "The 71-vertex continuation counts 1,048,576 feasible triples using a small exact frontier and replays the optimum in both kernels",
+          "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate"
+        }
+      }
+    },
+    {
+      "id": "three-route-language-priced-cutoff",
+      "title": "Checked physical prices tighten a language-constrained cutoff",
+      "source": "evidence/three-route-language-priced-cutoff/scored.json",
+      "entries": "cases",
+      "cases": {
+        "different-savings-at-a-shared-priced-gate": {
+          "family": "cs.routing.regular-language-physical-capacity",
+          "outcome": "A reused physical price trims a 71-vertex disjoint cutoff from 2,214 to 434 coefficient updates and proves optimum minus two in both kernels",
           "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate"
         }
       }

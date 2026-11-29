@@ -1,0 +1,21 @@
+{
+  "frozen_on": "2026-11-29",
+  "id": "different-savings-at-a-shared-priced-gate",
+  "continuation_of": "three-route-language/three-distinct-automaton-states-at-one-physical-gate",
+  "derivation": "Replace the private fallback costs by minus two, three, and eight. Keep cheap accepted costs minus five, minus four, and minus three. Prepend the 18 wide signed private diamonds from the language holdout. Reuse the checked gate price nine on freshly bound input bytes.",
+  "fallback_costs": ["-2", "3", "8"],
+  "expected": {
+    "vertex_count": 71,
+    "gate": 63,
+    "gate_price": "9",
+    "optimum": "-2",
+    "optimum_count": "1",
+    "feasible_count": "1048576",
+    "cutoff": "0",
+    "disjoint_terms": [["-2", "1"], ["-1", "18"], ["0", "153"]],
+    "lower_infeasible_cutoff": "-3",
+    "guided_root_successors_for_infeasible_cap": 0,
+    "equal_disjoint_terms_with_and_without_prices": true
+  },
+  "controls": ["prior_graph_digest_rejects", "stale_collision_mode_certificate_rejects", "wrong_disjoint_count_rejects", "prices_on_skipped_vertices_remain_safe"]
+}
