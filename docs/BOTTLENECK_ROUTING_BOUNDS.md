@@ -10,6 +10,8 @@ In a branch, add each pair's shortest cost in its required state. Every original
 
 The verifier computes these distances by topological dynamic programming. For `k` fixed pairs, `V` vertices and `E` arcs it uses `O(k(V+E))` graph operations and `O(k²)` additions for the branch totals. It compares the submitted table to the exact recomputation and derives every branch from the query. The runtime receipt records `proof_checker_backed: false`.
 
+When either of two capacity-one arcs leaves a loose interval, the [two-bottleneck checker](TWO_BOTTLENECK_ROUTING_BOUNDS.md) conditions on both owners and retains the case where one route uses both arcs.
+
 ## Replay
 
 ```text
