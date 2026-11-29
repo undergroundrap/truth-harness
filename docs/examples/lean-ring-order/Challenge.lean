@@ -60,3 +60,47 @@ theorem relabeled_ring_endpoint_change {count : Nat} (width : Int)
     RingOrder width (fun i => sources (sourceOrder i)) ∧
       ¬ RingOrder width (fun i => targets (sourceOrder i)) := by
   sorry
+
+structure RingArc (width : Nat) where
+  origin : Fin width
+  destination : Fin width
+  cost : Int
+
+structure RingPathFamily {width length routes : Nat}
+    (graph : Fin length → List (RingArc width)) where
+  positions : Nat → Fin routes → Fin width
+  move : Fin length → Fin routes → RingArc width
+  disjoint : ∀ t, t < length → ∀ i j, i ≠ j → positions (t + 1) i ≠ positions (t + 1) j
+  legal : ∀ t i, move t i ∈ graph t ∧
+    (move t i).origin = positions t.val i ∧ (move t i).destination = positions (t.val + 1) i
+
+def ringTransitionFloor {width : Nat} (arcs : List (RingArc width)) : Option Int :=
+  (arcs.map RingArc.cost).min?
+
+def ringArcSurplus {width : Nat} (floor : Int) (arc : RingArc width) : Option Int :=
+  let origin : Int := arc.origin.val
+  let destination : Int := arc.destination.val
+  if destination ≠ origin % (width : Int) ∧ destination ≠ (origin + 1) % (width : Int)
+  then some (arc.cost - floor) else none
+
+def ringDeviationSurcharge {width length : Nat} (graph : Fin length → List (RingArc width))
+    (floor : Fin length → Int) : Option Int :=
+  (List.ofFn fun t => (graph t).filterMap (ringArcSurplus (floor t))).flatten.min?
+
+def ringPaidCost {width length routes : Nat} {graph : Fin length → List (RingArc width)}
+    (paths : RingPathFamily (routes := routes) graph) : Int :=
+  ringScheduleCost (fun t i => (paths.move t i).cost)
+
+theorem ring_graph_cost_lower_bound {width length count : Nat}
+    (graph : Fin length → List (RingArc width))
+    (paths : RingPathFamily (routes := count + 1) graph)
+    (sourceOrder targetOrder : Fin (count + 1) → Fin (count + 1))
+    (positive : 0 < width)
+    (sourceSorted : SortedRingLabels width (fun i => (paths.positions 0 i).val) sourceOrder)
+    (targetSorted : SortedRingLabels width (fun i => (paths.positions length i).val) targetOrder)
+    (different : sourceOrder ≠ targetOrder)
+    (floor : Fin length → Int) (surcharge : Int)
+    (floorsComputed : ∀ t, ringTransitionFloor (graph t) = some (floor t))
+    (surchargeComputed : ringDeviationSurcharge graph floor = some surcharge) :
+    ringCostFloor (count + 1) floor + surcharge ≤ ringPaidCost paths := by
+  sorry

@@ -20,7 +20,7 @@ The proof carries over the checked adjacent-lift lemma. It applies the lemma to 
 
 The cost theorem uses the deviation forced by the change in order. It assumes every move pays at least its transition floor and every deviation pays at least that floor plus the surcharge. It proves that the sum of all actual move costs is at least the sum of the floors for every pair plus one surcharge. The argument allows signed integer costs. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/cyclic-order-routing/kernel-cost-receipt.json)
 
-The executable checker obtains the floors and the surcharge from the input arcs. The formal binding from parsed paths and arc charges to the schedule assumptions remains open.
+The typed graph theorem below derives those cost assumptions from arc membership and the two minimum scans.
 
 Build the [pinned Lean image](LEAN_PROOF_LANE.md#check-and-replay-a-submitted-proof), then run the following commands from the repository root in PowerShell.
 
@@ -46,6 +46,21 @@ $ring = 'docs/examples/lean-ring-order'
 $packet = '.truth-harness/proofs/ring-endpoint-example'
 ./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem relabeled_ring_endpoint_change -Packet $packet
 ./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem relabeled_ring_endpoint_change -Packet $packet
+```
+
+## Kernel replay of the typed graph
+
+Each transition stores a list of directed arcs with bounded endpoints and exact integer costs. A feasible path family selects an arc from each transition for each label, uses its recorded endpoints, and has distinct destinations at every step. The floor is the minimum arc cost in that transition. The surcharge is the minimum cost above its own floor among all deviation arcs. When both scans give numeric results and the endpoint orders differ, the formal lower bound holds for every such family. The proof composes the endpoint and cost theorems and shows that relabeling preserves total paid cost. [Formal statement](examples/lean-ring-order/Challenge.lean) · [Proof](examples/lean-ring-order/Solution.lean) · [Recorded acceptance receipt](../evidence/cyclic-order-routing/kernel-graph-receipt.json)
+
+The executable checker parses JSON, identifies each witness arc by its endpoint pair, checks the input digest, and runs its own minimum scans. The Lean theorem applies once the parsed widths, paths, charges, and endpoint orders are represented as the typed data and satisfy its premises. Soundness of that conversion and equivalence to the JavaScript implementation remain open. The theorem covers numeric bounds with `some` from each scan. The executable empty-transition and no-deviation cases have their own exact replay.
+
+Using the pinned Lean image, run the typed graph check and replay from the repository root.
+
+```powershell
+$ring = 'docs/examples/lean-ring-order'
+$packet = '.truth-harness/proofs/ring-graph-example'
+./tools/lean-export-proof.ps1 -Challenge "$ring/Challenge.lean" -Solution "$ring/Solution.lean" -Theorem ring_graph_cost_lower_bound -Packet $packet
+./tools/lean-export-proof.ps1 -Replay -Challenge "$ring/Challenge.lean" -Theorem ring_graph_cost_lower_bound -Packet $packet
 ```
 
 ## Replay

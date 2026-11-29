@@ -70,9 +70,9 @@
       "id": "cs.routing.layered-shortest-paths",
       "problem_type": "Fixed-pair vertex-disjoint routing on layered DAGs",
       "kinds": ["exact-replay", "kernel-replay"],
-      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check that different offset-sorted endpoint orders force a change in lift order and that a deviation pays at least one surcharge above the transition floors.",
+      "scope": "Conditioned Hall witnesses and complete position frontiers on bounded adjacent-layer graphs. Both kernels check that typed arc membership, collision-free routes, different sorted endpoint orders, and computed cost minima yield the signed cyclic-order lower bound.",
       "evidence": ["evidence/layered-shortest-paths/README.md", "docs/LAYERED_ROUTING_CERTIFICATES.md", "evidence/layered-routing-frontiers/README.md", "docs/CYCLIC_ORDER_ROUTING_BOUNDS.md", "evidence/cyclic-order-routing/README.md", "docs/LEAN_PROOF_LANE.md"],
-      "gap": "A kernel-checked binding from parsed paths and arc charges to the ring schedule assumptions, and small certificates for arbitrary DAGs."
+      "gap": "Verification of the JSON parser and conversion into the typed graph, and small certificates for arbitrary DAGs."
     },
     {
       "id": "cs.automata.least-cost-distinction",
