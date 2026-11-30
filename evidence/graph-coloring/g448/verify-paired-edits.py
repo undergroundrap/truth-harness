@@ -253,6 +253,7 @@ def main():
     parser.add_argument("--export", type=pathlib.Path)
     parser.add_argument("--follow-up", type=pathlib.Path)
     parser.add_argument("--checker", type=pathlib.Path)
+    parser.add_argument("--repair-example", nargs=2, metavar=("INDEX", "OUTPUT"))
     args = parser.parse_args()
     local = pathlib.Path(__file__).parent
     plan_raw = (local / "paired-edit-plan.json").read_bytes()
@@ -308,6 +309,15 @@ def main():
                 file.write(dimacs(graphs[index], 447, 4))
             with (args.export / f"{index}-five.cnf").open("xb") as file:
                 file.write(dimacs(graphs[index], 447, 5))
+    if args.repair_example:
+        label, output = args.repair_example
+        index = int(label)
+        row = attempts[index, "reuse"]
+        assert row["status"] == CHECKED and row["method"] == "repair"
+        graph = {"key": f"{scope['key']}/{index}", "vertices": 447, "colors": 4,
+                 "edges": graphs[index], "witness": list(map(int, row["witness"]))}
+        with pathlib.Path(output).open("xb") as file:
+            file.write(compact(graph) + b"\n")
     if args.follow_up:
         assert args.shards, "follow-up replay requires arm records"
         results = follow_up_results(args.follow_up, followup, cases, graphs, plan["followUp"], args.checker)
