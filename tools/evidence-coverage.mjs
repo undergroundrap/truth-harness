@@ -142,7 +142,7 @@ function render() {
     "The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.",
     "Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.", "",
     "| Source | Count |", "| --- | ---: |",
-    `| In-house synthetic experiment cases | ${total("in-house")} |`,
+    `| In-house experiment cases | ${total("in-house")} |`,
     `| Known public math probes | ${total("public-math")} |`,
     `| Externally published benchmark instances | ${total("external-benchmark")} |`,
     `| Publicly open research problems with a checked resolution | ${total("open-research")} |`, "",

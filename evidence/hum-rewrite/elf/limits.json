@@ -1,0 +1,11 @@
+{
+  "status": "dense-limit",
+  "referenceExportBytes": 17583841,
+  "admissionExportByteLimit": 16777216,
+  "denseSourceSha256": "106e6921b7361af383ba021cf5414d5f3210a9f613f089491ddd8606da57d016",
+  "leanNativeExit": 137,
+  "containerExit": 137,
+  "oomKilled": true,
+  "memoryBytes": 1073741824,
+  "balancedSolutionExportBytes": 1456174
+}

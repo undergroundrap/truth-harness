@@ -20,6 +20,14 @@
       "gap": "Kernel admission of the streamed LSR trace and dual-kernel admission of the Lean-compiled Euclidean bridge. The unrestricted 447-vertex research question remains open."
     },
     {
+      "id": "cs.compiler.fixed-word-rewrites",
+      "problem_type": "Fixed-width compiler and library rewrites",
+      "kinds": ["kernel-replay", "exact-replay", "gap"],
+      "scope": "Lean and NanoDa check a signed classification control, a bitwise SHA-256 rewrite over every u32 input triple, both isolated x86-64 bodies, and the link from both original ELF objects to those code bytes. The pinned native and library runs record output and codegen measurements.",
+      "evidence": ["evidence/hum-rewrite/README.md"],
+      "gap": "Machine verification covers the two isolated bodies under a register-only System V model. Equivalence of full inlined code and broader instruction semantics remain open."
+    },
+    {
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
@@ -330,6 +338,20 @@
     }
   ],
   "problem_collections": [
+    {
+      "id": "hum-rewrite",
+      "title": "Compiler and library rewrite experiments",
+      "source": "evidence/hum-rewrite/measurement.json",
+      "entries": "cases",
+      "replay": "evidence/hum-rewrite/majority/receipt.json",
+      "cases": {
+        "sha256-majority-u32": {
+          "family": "cs.compiler.fixed-word-rewrites",
+          "outcome": "Lean and NanoDa verify equality on every u32 input triple. Separate kernel replays bind the two original ELF objects and show both emitted instruction sequences implement the same word function. The variants tie on code size and have no clear whole-digest speed difference.",
+          "tally": { "checks": { "/status": "accepted", "/theorem": "HumMajority.rewriteAndControl", "/proof_checker_backed": true, "/kernels/0": "lean", "/kernels/1": "nanoda" } }
+        }
+      }
+    },
     {
       "id": "graph-coloring",
       "title": "Graph coloring certificate transfer",

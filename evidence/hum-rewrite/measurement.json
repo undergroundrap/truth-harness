@@ -1,0 +1,86 @@
+{
+  "status": "measured",
+  "key": "hum-rewrite/sha256-majority-u32",
+  "cases": [
+    {
+      "id": "sha256-majority-u32",
+      "statement": "Hum's factored SHA-256 majority returns its original word on every u32 input triple."
+    }
+  ],
+  "inputs": {
+    "key": "hum-rewrite/sha256-majority-u32",
+    "planSha256": "fe9fa64712e60a54a1f1a4e020eace9715ae17c4adcb197ed1c66e1c1d2149c2",
+    "sourceCommit": "74fbbef7e70db8f5249589ffa257d6aeca1b9fbe",
+    "sourceSha256": {
+      "crates/hum-sha256/src/lib.rs": "35a6aa56c7c9807be1e9c16ce3a1938b5d577cc89ba66a446561002546d1cf1c",
+      "examples/core/minimal_add.hum": "aeae6ae9de975eee9873c3d9ece891e66bd7d6881b5035c24b1a11f3902a52b6",
+      "programs/integer_sign.hum": "6879bcb028cab033d431a7bf3cc246ffcbd1ab63f8f8ccea62c9c360ebc1bdca",
+      "fixtures/backend_input/integer_sign.backend_input.v1.json": "fc7bae3f7f56e8fbc5479f87a8fd76e12af81679adb27d3a8f61ea770376c6c6"
+    },
+    "changedCrateSha256": "d9dd1100e0c82b8d74c48ccc72e825c4236d02711092a80233ac99c2b6b22bc5",
+    "controls": {
+      "sourceRevision": "sha256:6879bcb028cab033d431a7bf3cc246ffcbd1ab63f8f8ccea62c9c360ebc1bdca",
+      "branches": 3,
+      "abi": "i64"
+    }
+  },
+  "emitted": {
+    "baseline": {
+      "objectBytes": 1072,
+      "objectSha256": "a60071b591f14aa089b1f6558d6500164324341c934697892c2d6d1711959e6a",
+      "codeBytes": 11,
+      "codeSha256": "7c0bb236a19dd8d1e11ac44f18b268926ae3feb5f117d91563a7fbcadc0e2855",
+      "codeHex": "89d031f021f821f231d0c3",
+      "instructionCount": 6,
+      "assemblySha256": "d68ee6f8e89fc233c675608ec9a5b05e51d1a601034b9aa2a1b24e79fc91831d",
+      "codeRelocations": 0,
+      "pinnedTestsPassed": true
+    },
+    "candidate": {
+      "objectBytes": 1072,
+      "objectSha256": "117072aed83983e2961d46956a0fdb63f4e82931cf36d341c33162b17f9465e6",
+      "codeBytes": 11,
+      "codeSha256": "865658cc6848b2536d2d42108ffb77aa3d0b1167dcb432ceb007b40825009844",
+      "codeHex": "89f021f809fe21d609f0c3",
+      "instructionCount": 6,
+      "assemblySha256": "218ea66f8551d605b5fbc4bc2664cbd1f8374d058a6e5c52b8b95de7cf8c9c3d",
+      "codeRelocations": 0,
+      "pinnedTestsPassed": true
+    }
+  },
+  "timingSha256": "c17027e573d2368a2644699cd5acf97d439def3d7f47ab338136128bdc369512",
+  "pairedTiming": [
+    {
+      "bytes": 64,
+      "iterations": 50000,
+      "rounds": 9,
+      "baselineMedianNs": 19417970,
+      "candidateMedianNs": 19473264,
+      "ratioMedian": 1.0183517343650559,
+      "ratioMin": 0.9246793137737872,
+      "ratioMax": 1.0484202924113233
+    },
+    {
+      "bytes": 4096,
+      "iterations": 4096,
+      "rounds": 9,
+      "baselineMedianNs": 49086804,
+      "candidateMedianNs": 49041510,
+      "ratioMedian": 1.001119774332014,
+      "ratioMin": 0.9714672263154822,
+      "ratioMax": 1.0097245250504296
+    },
+    {
+      "bytes": 65536,
+      "iterations": 256,
+      "rounds": 9,
+      "baselineMedianNs": 48173009,
+      "candidateMedianNs": 48909563,
+      "ratioMedian": 1.012377266735788,
+      "ratioMin": 0.9860273305881107,
+      "ratioMax": 1.0330076299749589
+    }
+  ],
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics"
+}

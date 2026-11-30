@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "HumSign.controls",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "5b69253f45cb4cb5f68012e47a871fd141b3f399d40dd4a9ddf8c46caec955e9",
+  "submitted_source_sha256": "d6ed0510dad7cecd969b29b93fa0f1dc6764c79183d62e35f926768c8a8b9cb5",
+  "challenge_export_sha256": "586f3f248eec12439ec91564c6328ac612b75abac15b187aa72181d51102cbed",
+  "solution_export_sha256": "3bd6d729f407c7a1fdd24573be7b83cd30d50912e94b9d323ee9c03fc2153113",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

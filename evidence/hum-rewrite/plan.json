@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-30",
+  "key": "hum-rewrite/sha256-majority-u32",
+  "source": {
+    "repository": "https://github.com/undergroundrap/hum-lang",
+    "commit": "74fbbef7e70db8f5249589ffa257d6aeca1b9fbe",
+    "sha256": {
+      "crates/hum-sha256/src/lib.rs": "35a6aa56c7c9807be1e9c16ce3a1938b5d577cc89ba66a446561002546d1cf1c",
+      "examples/core/minimal_add.hum": "aeae6ae9de975eee9873c3d9ece891e66bd7d6881b5035c24b1a11f3902a52b6",
+      "programs/integer_sign.hum": "6879bcb028cab033d431a7bf3cc246ffcbd1ab63f8f8ccea62c9c360ebc1bdca",
+      "fixtures/backend_input/integer_sign.backend_input.v1.json": "fc7bae3f7f56e8fbc5479f87a8fd76e12af81679adb27d3a8f61ea770376c6c6"
+    },
+    "priorArt": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+  },
+  "signControls": {
+    "inputWidth": 64,
+    "signed": "Two’s complement. The source tests signed less than zero before equality to zero.",
+    "positive": "Sum the Boolean indicators for signed >= 0 and signed > 0. The tag and selected literal must match for every word.",
+    "negative": "Use unsigned comparison to zero. At all-one bits, the source selects negative and the unsigned model selects positive.",
+    "observable": "The source-selected literal goes to the existing output adapter under the same authority and response. The theorem checks the tag and literal.",
+    "nativeValues": [
+      "-9223372036854775808",
+      "-1",
+      "0",
+      "1",
+      "9223372036854775807"
+    ]
+  },
+  "rewrite": {
+    "proofDomain": "All triples of 32-bit words.",
+    "before": "(a & b) ^ (a & c) ^ (b & c)",
+    "after": "(a & b) | ((a | b) & c)",
+    "incorrect": "(a & b) ^ ((a | b) & c)",
+    "counterexample": [
+      1,
+      1,
+      1
+    ],
+    "overflow": "The edited expression uses only wordwise bit operations. The neighboring 32-bit wrapping additions and the entire round transition are unchanged.",
+    "observable": "Each variant supplies the same u32 word to the existing round. The experiment changes exactly one Rust expression in a temporary copy of the pinned crate.",
+    "theorem": "HumMajority.rewriteAndControl"
+  },
+  "measurement": {
+    "image": "rust@sha256:5e2214abe154fe26e39f64488952e5c991eeed1d6d6da7cc8381ae83927f0cfc",
+    "rustcCommit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "target": "x86_64-unknown-linux-gnu",
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "target-cpu=x86-64-v3",
+      "-C",
+      "codegen-units=1"
+    ],
+    "isolated": "Emit the same standalone x86-64 symbol for each form. Save instructions, machine bytes, section size and relocation information.",
+    "integrated": "Compile the exact crate and its one-expression variant. Run the existing SHA-256 tests on both. Benchmark whole digests from fixed inputs in alternating arm order.",
+    "rounds": 9,
+    "armOrder": "Even round baseline first, odd round candidate first.",
+    "payloads": [
+      {
+        "bytes": 64,
+        "iterations": 50000
+      },
+      {
+        "bytes": 4096,
+        "iterations": 4096
+      },
+      {
+        "bytes": 65536,
+        "iterations": 256
+      }
+    ],
+    "cpus": 1,
+    "memoryMiB": 1024,
+    "pids": 64,
+    "network": "none",
+    "score": "Report code size and instruction counts for the isolated expression plus paired wall-time observations for whole digests. Report an unchanged code body or an inconclusive timing result as such."
+  },
+  "completion": "Publish the all-input kernel replay, negative controls, observed x86 emission and measurements, and the model-to-code trust boundary. Count this as one scoped in-house verification experiment."
+}
