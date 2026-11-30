@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { checkColoring, coloringDimacs, prepareColoringProof } from "./graph-coloring-proof.mjs";
+import { checkColoring, coloringDimacs, normalizedColoringDimacs, prepareColoringProof }
+  from "./graph-coloring-proof.mjs";
 
 describe("graph coloring certificates", () => {
   it("puts vertex clauses first and preserves edge and color order", () => {
@@ -23,5 +24,17 @@ describe("graph coloring certificates", () => {
     expect(() => coloringDimacs({ ...graph, edges: [[0, 1], [0, 1]] })).toThrow(/unique edges/u);
     expect(() => coloringDimacs({ ...graph, edges: [[0, 2]] })).toThrow(/distinct vertices/u);
     expect(() => prepareColoringProof(graph, "p cnf 3 0\n", "")).toThrow(/variable count/u);
+  });
+
+  it("anchors a real triangle and appends the six exclusive pairs per vertex", () => {
+    const graph = { vertices: 4, colors: 4, edges: [[0, 2], [0, 3], [2, 3]] };
+    const { anchor, dimacs } = normalizedColoringDimacs(graph);
+    expect(anchor).toEqual([0, 2, 3]);
+    const rows = dimacs.trimEnd().split("\n");
+    expect(rows[0]).toBe("p cnf 16 43");
+    expect(rows.slice(1, 17)).toEqual(coloringDimacs(graph).trimEnd().split("\n").slice(1));
+    expect(rows.slice(17, 23)).toEqual(["-1 -2 0", "-1 -3 0", "-1 -4 0", "-2 -3 0", "-2 -4 0", "-3 -4 0"]);
+    expect(rows.slice(-3)).toEqual(["1 0", "10 0", "15 0"]);
+    expect(() => normalizedColoringDimacs({ ...graph, edges: [[0, 2], [0, 3]] })).toThrow(/triangle/u);
   });
 });

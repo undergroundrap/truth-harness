@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/bprzybocki/G449",
+  "commit": "125bfda97ed1d336f84694de04dedcfb349c5164",
+  "paper": "https://arxiv.org/abs/2611.28518",
+  "sha256": {
+    "G449.k21": "58a45c4e653ff63e0218e1dec988e0a532905969dda3fc7bf84a3c83874a3848",
+    "G449.s6": "0db89dfb231a2722cb54a5bc3ce9e27afc672e73bd1230c41e08845b449e1b21",
+    "verify.sh": "2c32686513e1daf51c7a818825ce41e8809b852423d19e1cfdf1ba9ec4963b88",
+    "build.py": "ebeb4ad7b4f57d0b455a690199642c7309f37f1ed68a9f92afa3b288b2bb525c",
+    "stitch.py": "9856e1499cc85c538c2bf1e8f41d6071a3be23cc015440eb1c4eeedd0ac7d20f",
+    "tools/cadical-rel-3.0.1.tar.gz": "0a8ea563b5a25f5aa064634814edab45cc0e45111ea0f5d412a565f806fd7e11",
+    "tools/dsr-trim-7aaed39.tar.gz": "deffc8617ba05224e6ef782500562149f9eece5af460d8c6d0e6176d6657573a"
+  },
+  "fourColorFormula": {
+    "variables": 1796,
+    "clauses": 9241,
+    "bytes": 121052,
+    "sha256": "289d6b5d6922264a38075fc39ea42eab19044ff4b006a5c1b6fe475363bc2e62"
+  }
+}

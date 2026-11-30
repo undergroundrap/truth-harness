@@ -35,6 +35,32 @@ export function coloringDimacs(query) {
   return rows.join("\n") + "\n";
 }
 
+function firstTriangle(vertices, edges) {
+  const forward = Array.from({ length: vertices }, () => new Set());
+  for (const [u, v] of edges) forward[u].add(v);
+  for (const [u, v] of edges) {
+    for (const w of forward[v]) if (forward[u].has(w)) return [u, v, w];
+  }
+  throw new Error("Palette anchoring requires a triangle");
+}
+
+export function normalizedColoringDimacs(query) {
+  const { vertices, edges, colors } = query;
+  if (colors !== 4) throw new Error("Triangle anchoring uses a four-color palette");
+  const base = coloringDimacs(query);
+  const anchor = firstTriangle(vertices, edges);
+  const added = [];
+  for (let v = 0; v < vertices; v++) {
+    for (let a = 1; a <= colors; a++) {
+      for (let b = a + 1; b <= colors; b++) added.push(`${-(v * colors + a)} ${-(v * colors + b)} 0`);
+    }
+  }
+  for (const [i, v] of anchor.entries()) added.push(`${v * colors + i + 1} 0`);
+  const total = vertices + edges.length * colors + added.length;
+  const body = base.slice(base.indexOf("\n") + 1);
+  return { anchor, dimacs: `p cnf ${vertices * colors} ${total}\n${body}${added.join("\n")}\n` };
+}
+
 function witnessMatches({ vertices, edges }, colors, witness) {
   return Array.isArray(witness) && witness.length === vertices &&
     Array.from(witness).every(color => boundedInteger(color, 0, colors - 1)) &&

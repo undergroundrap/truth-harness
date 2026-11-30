@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "cases": 24,
+  "selection": "First 24 scheduled cases in the frozen interleaved order.",
+  "perCaseSeconds": 30,
+  "solverAndResources": "Same solver flags, two CPUs, 1 GiB, 64 PIDs, and witness reuse as the initial run.",
+  "change": "Append six exclusive color pairs per vertex and assign colors 0, 1 and 2 to the lexicographically first triangle.",
+  "criterion": "Count only explicit proper four-color witnesses on the original candidate edge list. Keep timeouts and UNSAT reports without a checked proof unresolved."
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "dense-ordered-equality",
+  "exit": 137,
+  "wallMilliseconds": 24145,
+  "cgroupPeakBytes": 1073741824,
+  "memoryLimitBytes": 1073741824,
+  "stageSeconds": 60,
+  "sourceBytes": 334143,
+  "sourceSha256": "683dba5f299dac62cae224ceae578e9cfdf6eaaef5c63152256752920eff2d18"
+}

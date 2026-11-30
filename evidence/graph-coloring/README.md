@@ -15,6 +15,8 @@ For each case, the proof establishes equality between the ordered clauses parsed
 
 Removing edge `(1,2)` from the spindle gives a proper three-coloring. Reusing the original DIMACS and proof on the edited graph fails the ordered formula equality. Replacing the first hint on the final empty clause by its own ID fails LRAT import. The corresponding forward reference injected into the generated RUP steps also fails Lean reduction. [Frozen control outcomes](controls.json) · [Receipt comparison](scored.json)
 
+The same graph encoding binds the full 9,241-clause G449 formula in both kernels. The exact geometry checker reconstructs the graph and checks the published five-color witness. A separate theorem verifies color exclusivity and triangle anchors, which can be applied to a four-color search under explicit hypotheses. [G449](g449/README.md) · [Palette normalization](normalization.md) · [Frozen 447-vertex search](research-plan.json)
+
 ## Offline replay
 
 Prepare the [pinned SAT and kernel images](../sorting-network/raw-sat/README.md#offline-replay). Run the source generator from the repository root. The proof command compares the generated theorem to the trusted statement and checks its export in fresh Lean and NanoDa containers.

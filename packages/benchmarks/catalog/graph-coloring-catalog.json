@@ -5,6 +5,8 @@
     { "id": "complete-four", "statement": "The complete graph on four vertices has chromatic number four.", "source": "evidence/graph-coloring/plan.json" },
     { "id": "moser-spindle", "statement": "The abstract Moser spindle has chromatic number four.", "source": "https://doi.org/10.1017/S0008439500025765" },
     { "id": "changed-edge", "statement": "The original Moser spindle proof applies after removing its bridge edge.", "source": "evidence/graph-coloring/plan.json" },
-    { "id": "corrupted-proof", "statement": "The final empty-clause step may cite itself.", "source": "evidence/graph-coloring/plan.json" }
+    { "id": "corrupted-proof", "statement": "The final empty-clause step may cite itself.", "source": "evidence/graph-coloring/plan.json" },
+    { "id": "g449", "statement": "Heule and Przybocki's 449-vertex unit-distance graph has chromatic number five.", "source": "https://arxiv.org/abs/2611.28518" },
+    { "id": "open-unit-distance-447", "statement": "A planar unit-distance graph with at most 447 vertices has chromatic number five.", "source": "evidence/graph-coloring/research-plan.json" }
   ]
 }

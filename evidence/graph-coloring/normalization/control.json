@@ -1,0 +1,10 @@
+{
+  "status": "rejected",
+  "stage": "trusted-statement-comparison",
+  "exit": 1,
+  "controlChallengeSha256": "3d6d0284310b3857fbaf2d7be912e55cc574f8424f49a725a0b78fa110d55ca8",
+  "acceptedExampleClauses": 96,
+  "verifiedExampleDimacsSha256": "0e9b337dce77f639224976c6a29c8c469a19d5f134dcf26629cfe7402391e273",
+  "exportBytes": 2365438,
+  "freshReplayMilliseconds": 5794
+}
