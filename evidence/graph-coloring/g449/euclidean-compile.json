@@ -1,0 +1,34 @@
+{
+  "status": "compiled-lean-only",
+  "lean": "4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "compileImage": "sha256:f34a499c30356f01782d172a55df63fb1b6661e2108e65f9de69359c69302bc3",
+  "sources": {
+    "CyclotomicEuclidean.lean": "2c5362fe72f349001dc7924e27d1d55e7b21940e057d8a89bb7c6ba84fa70bb1",
+    "CyclotomicResidues.lean": "ccb398cbb0da81c0f48ceada390e58e3c80c28614021852a03a69a3183c685b7"
+  },
+  "declarations": [
+    "TruthHarness.Cyclotomic.exact_euclidean_model",
+    "TruthHarness.Cyclotomic.exact_euclidean_edges"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "compile": {
+    "exit": 0,
+    "wallSeconds": 10,
+    "budgetSeconds": 60,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64,
+    "containerPeakBytes": 1073741824
+  },
+  "exportProbe": {
+    "target": "TruthHarness.Cyclotomic.exact_euclidean_model",
+    "status": "standard-export-output-limit",
+    "standardLimitBytes": 16777216,
+    "challengeSourceSha256": "c551f4db23af29ba8e1f1f6079b3bde3a938ecf4251ab7fb0a75d11e60b4bf9f",
+    "solutionSourceSha256": "fa400d7b815fc5ab4fddbc3f39aefb5cb87940886f0e41835120d8a8e336b67a",
+    "diagnosticCapBytes": 67108864,
+    "challenge": { "exit": 153, "wallSeconds": 61, "partialExportBytes": 67108864, "containerPeakBytes": 1073741824 },
+    "solution": { "exit": 153, "wallSeconds": 56, "partialExportBytes": 67108864, "containerPeakBytes": 1073741824 }
+  }
+}

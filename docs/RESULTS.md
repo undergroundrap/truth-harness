@@ -103,6 +103,8 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 
 The fixed Lean/NanoDa routes apply to their bundled mathematical statements. Executable checker correctness and general workspace proof admission remain separate obligations. [Proof admission boundary](LEAN_PROOF_LANE.md)
 
+Lean compiles the Euclidean distance equivalence and injectivity for the G449 coordinate model. The independent exports reach the output cap. [Compile-only Euclidean bridge](../evidence/graph-coloring/g449/euclidean-proof.md)
+
 ## Exact results to replay
 
 | Result | Evidence |
