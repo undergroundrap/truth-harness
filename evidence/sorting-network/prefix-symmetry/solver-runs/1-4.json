@@ -1,0 +1,122 @@
+{
+  "key": "sorting-network/published-5-size-9",
+  "wires": 5,
+  "prefix": [
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "slots": 6,
+  "tests": [
+    1,
+    2,
+    7,
+    3,
+    8,
+    9,
+    10,
+    11,
+    23,
+    15,
+    17,
+    18,
+    25
+  ],
+  "rounds": [
+    {
+      "vars": 155,
+      "clauses": 481,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 155,
+      "clauses": 910,
+      "solverStatus": 10,
+      "counterexample": 2
+    },
+    {
+      "vars": 164,
+      "clauses": 1339,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 234,
+      "clauses": 1768,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 304,
+      "clauses": 2197,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 374,
+      "clauses": 2626,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 444,
+      "clauses": 3055,
+      "solverStatus": 10,
+      "counterexample": 10
+    },
+    {
+      "vars": 514,
+      "clauses": 3484,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 584,
+      "clauses": 3913,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 654,
+      "clauses": 4342,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 724,
+      "clauses": 4771,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 794,
+      "clauses": 5200,
+      "solverStatus": 10,
+      "counterexample": 18
+    },
+    {
+      "vars": 864,
+      "clauses": 5629,
+      "solverStatus": 10,
+      "counterexample": 25
+    },
+    {
+      "vars": 934,
+      "clauses": 6058,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 1390539,
+  "shape": "chain-down",
+  "cgroupPeakBytes": 24788992,
+  "processMillis": 1813,
+  "dimacsSha256": "fe3372c72af34bebcc6dcae5b2faf9bc62bb5c6700ac7733f92a1ea4b3193e8f",
+  "lratSha256": "a3c7539b8d4ab6296fad5b557bfcad1c3a855c02635f1a78a11186e1e8315595"
+}

@@ -1,0 +1,80 @@
+{
+  "frozenOn": "2026-11-29",
+  "theorem": "For any sorting network on at least two wires and any chosen oriented comparator, there is a sorting network of the same length whose first comparator is that comparator. The rest can then be normalized with that fixed prefix.",
+  "provenance": "https://arxiv.org/abs/1502.05209",
+  "precursor": "evidence/sorting-network/normalized-sat/endgame-plan.json",
+  "cases": [
+    {
+      "key": "sorting-network/published-3-size-3",
+      "wires": 3,
+      "prefix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "slots": 1,
+      "expected": "unsat-log"
+    },
+    {
+      "key": "sorting-network/published-5-size-9-lower-bound",
+      "wires": 5,
+      "prefix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "slots": 7,
+      "expected": "unsat-log"
+    },
+    {
+      "key": "sorting-network/published-9-size-lower-bound",
+      "wires": 9,
+      "prefix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "slots": 23,
+      "expected": "unsat-log"
+    },
+    {
+      "key": "sorting-network/open-14-size-50",
+      "wires": 14,
+      "prefix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "slots": 49,
+      "expected": "unresolved"
+    }
+  ],
+  "limits": {
+    "rounds": 48,
+    "solverSecondsPerRound": 120,
+    "totalSeconds": 1200,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "knownLimits": {
+    "rounds": 32,
+    "solverSecondsPerRound": 30,
+    "totalSeconds": 360,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "seeded": {
+    "case": 3,
+    "initialWords": 12,
+    "pool": "evidence/sorting-network/search-result.json#/witnesses",
+    "policy": "Maximize the minimum Hamming distance from the selected witnesses. Break ties by closer Hamming weight to seven, then smaller word number. The first selection uses only the tie-breaker.",
+    "rounds": 36,
+    "maxTotalWords": 48
+  }
+}

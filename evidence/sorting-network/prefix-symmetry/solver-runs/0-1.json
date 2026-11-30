@@ -1,0 +1,59 @@
+{
+  "key": "sorting-network/published-4-size-5",
+  "wires": 4,
+  "prefix": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "slots": 2,
+  "tests": [
+    1,
+    4,
+    3,
+    7
+  ],
+  "rounds": [
+    {
+      "vars": 33,
+      "clauses": 65,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 33,
+      "clauses": 160,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 54,
+      "clauses": 255,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 78,
+      "clauses": 350,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 102,
+      "clauses": 445,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 4517,
+  "shape": "shared-low",
+  "cgroupPeakBytes": 14266368,
+  "processMillis": 302,
+  "dimacsSha256": "4bb58775eee62e5e6fde28b9aad0a30862abe68b9d3c58e817df2e2671f9f116",
+  "lratSha256": "327361698a815a80b18dc236ae7784e7757d7c5b0b187b3b2eb1471dbf2ae0e7"
+}

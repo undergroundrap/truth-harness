@@ -7,7 +7,8 @@ param(
     'sat-three', 'sat-wrong-formula', 'ranked-46', 'ranked-44', 'ranked-raised',
     'normal-three-final', 'normal-four-batch', 'normal-self-hint',
     'sets-five-lower', 'sets-five-upper', 'sets-five-raised',
-    'subset-forty-two', 'subset-five', 'subset-bad-ref')][string]$Case,
+    'subset-forty-two', 'subset-five', 'subset-bad-ref',
+    'symmetry-first', 'symmetry-four', 'symmetry-false-five')][string]$Case,
   [Parameter(Mandatory)][string]$Directory,
   [switch]$Replay,
   [string]$Docker = 'docker',
@@ -22,7 +23,7 @@ $dir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($
 $packet = Join-Path $dir 'packet'
 $challenge = Join-Path $dir 'Challenge.lean'
 $solution = Join-Path $dir 'Solution.lean'
-$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state', 'packed-broken', 'sat-wrong-formula', 'ranked-raised', 'normal-self-hint', 'sets-five-raised', 'subset-bad-ref'
+$negative = $Case -in 'invalid', 'wrong-formula', 'state-omit-state', 'packed-broken', 'sat-wrong-formula', 'ranked-raised', 'normal-self-hint', 'sets-five-raised', 'subset-bad-ref', 'symmetry-false-five'
 if ($Replay -and $negative) { throw 'Choose a positive packet to replay.' }
 if (-not $Replay -and (Test-Path -LiteralPath $dir)) { throw 'Choose a new working directory.' }
 $limits = @('--pull=never', '--rm', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
@@ -51,6 +52,9 @@ if ($Case.StartsWith('state-')) {
 } elseif ($Case.StartsWith('subset-')) {
   $sourceScript = '/workspace/evidence/sorting-network/subset-bounds/replay.mjs'
   $caseArgument = $Case.Substring(7)
+} elseif ($Case.StartsWith('symmetry-')) {
+  $sourceScript = '/workspace/evidence/sorting-network/prefix-symmetry/replay.mjs'
+  $caseArgument = $Case.Substring(9)
 }
 $raw = & $docker run @limits --entrypoint node $AppImage $sourceScript --sources $caseArgument
 if ($LASTEXITCODE -ne 0) { throw 'Offline source generation failed.' }
