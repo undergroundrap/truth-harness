@@ -20,6 +20,14 @@
       "gap": "Kernel admission of the streamed LSR trace and dual-kernel admission of the Lean-compiled Euclidean bridge. The unrestricted 447-vertex research question remains open."
     },
     {
+      "id": "cs.compiler.fixed-word-rewrites",
+      "problem_type": "Fixed-width compiler and library rewrites",
+      "kinds": ["kernel-replay", "exact-replay", "gap"],
+      "scope": "Lean and NanoDa check signed classification and the production Cranelift sign body, a SHA-256 rewrite over every u32 input triple, and the isolated x86-64 bodies bound to their original ELF objects. The emitted LLVM modules agree outside the checked inlined slice after local renaming. Both kernels check defined words and a separate independent-bit refinement model. Native runs and crate measurements supply execution and codegen evidence.",
+      "evidence": ["evidence/hum-rewrite/README.md"],
+      "gap": "The inlined check covers the exact emitted LLVM slice for defined words and a separate independent-bit model. The full compiled machine code, correlated undefined values, and broader instruction semantics remain open."
+    },
+    {
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
@@ -330,6 +338,20 @@
     }
   ],
   "problem_collections": [
+    {
+      "id": "hum-rewrite",
+      "title": "Compiler and library rewrite experiments",
+      "source": "evidence/hum-rewrite/measurement.json",
+      "entries": "cases",
+      "replay": "evidence/hum-rewrite/majority/receipt.json",
+      "cases": {
+        "sha256-majority-u32": {
+          "family": "cs.compiler.fixed-word-rewrites",
+          "outcome": "Both kernels verify the u32 word equality, both ELF-bound isolated bodies, and the fragment found in the matching inlined LLVM contexts. The isolated bodies tie in size. The candidate digest symbol is one byte smaller and the 90-block replication finds no repeatable whole-digest speedup.",
+          "tally": { "checks": { "/status": "accepted", "/theorem": "HumMajority.rewriteAndControl", "/proof_checker_backed": true, "/kernels/0": "lean", "/kernels/1": "nanoda" } }
+        }
+      }
+    },
     {
       "id": "graph-coloring",
       "title": "Graph coloring certificate transfer",

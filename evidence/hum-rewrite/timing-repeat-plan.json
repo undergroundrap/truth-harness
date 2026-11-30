@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "key": "hum-rewrite/sha256-majority-u32",
+  "originalPlanSha256": "fe9fa64712e60a54a1f1a4e020eace9715ae17c4adcb197ed1c66e1c1d2149c2",
+  "rationale": "Check whether the one-byte difference in the inlined digest symbol corresponds to a timing difference that survives different crate identities and same-source controls.",
+  "blocks": 90,
+  "iterationsMultiplier": 50,
+  "order": {
+    "layouts": [
+      "AB",
+      "BA",
+      "AA"
+    ],
+    "mapping": {
+      "AB": "Baseline source compiled as crate A. Candidate source compiled as crate B.",
+      "BA": "Baseline source compiled as crate B. Candidate source compiled as crate A.",
+      "AA": "The baseline source compiled under both identities."
+    },
+    "sequence": "Use AB, BA and AA in rotation. Alternate the first timed arm whenever each layout recurs.",
+    "primaryUnit": "Median candidate-to-baseline ratio from each nine-pair block. Report the distribution separately for each input size and layout."
+  },
+  "constraints": {
+    "target": "Exactly the original compiler, options, payloads and benchmark body",
+    "cpus": 1,
+    "logicalCpuOnRecordedHost": 15,
+    "memoryMiB": 1024,
+    "pids": 64,
+    "network": "none",
+    "watchdogSeconds": 10800
+  },
+  "retention": "Keep completed blocks, both variants' symbol tables, and any incomplete output. Report elapsed block counts and the same-source timing distribution alongside both experimental layouts."
+}

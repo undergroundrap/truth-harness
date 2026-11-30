@@ -1,0 +1,10 @@
+{
+  "native": [
+    {"input":"-9223372036854775808","stdout":"negative","exit":0},
+    {"input":"-1","stdout":"negative","exit":0},
+    {"input":"0","stdout":"zero","exit":0},
+    {"input":"1","stdout":"positive","exit":0},
+    {"input":"9223372036854775807","stdout":"positive","exit":0}
+  ],
+  "withoutConsent":{"input":"-1","stdout":"","exit":1,"error":"stdout.write operator consent denied"}
+}
