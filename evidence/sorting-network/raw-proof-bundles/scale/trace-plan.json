@@ -1,0 +1,7 @@
+{
+  "frozenOn": "2026-11-30",
+  "method": "Validate bounded ASCII syntax and chronological positive hints in one forward pass. Traverse records backward from the final empty clause to measure the necessary RUP subtrace. Retain every original input clause for formula equality.",
+  "control": {"scope": "Five-wire shared-high start and six remaining comparators", "retainedAdditions": 4085, "retainedReferences": 136298},
+  "target": {"scope": "The frozen 14-wire prefix of length 40 with at most ten remaining comparisons", "traces": ["distinct-prefix-outputs", "cold-cegar"]},
+  "limits": {"traceBytes": 268435456, "seconds": 300, "memoryBytes": 1073741824, "cpus": 2, "pids": 64}
+}

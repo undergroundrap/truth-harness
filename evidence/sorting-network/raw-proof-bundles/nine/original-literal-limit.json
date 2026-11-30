@@ -1,0 +1,9 @@
+{
+  "status": "rejected",
+  "module": "Group3",
+  "clausesInGroup": 719,
+  "clausesPerLiteralLimit": 512,
+  "exit": 1,
+  "peakBytes": 91602944,
+  "message": "Expected a bounded formula literal"
+}

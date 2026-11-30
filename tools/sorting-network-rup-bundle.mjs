@@ -77,6 +77,17 @@ export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
   }
   const clauseData = rows => packedGroups(rows, 12, litBits, literal => 2 * (Math.abs(literal) - 1) + Number(literal > 0));
   const hintData = rows => packedGroups(rows, 12, idxBits);
+  const formulaLiteral = rows => `rupFormula% ${litBits} ${rows.length} ${clauseData(rows)}`;
+  function packedFormula(rows) {
+    // Match the Lean macro's per-literal clause limit.
+    const blockLimit = 512;
+    if (rows.length <= blockLimit) return formulaLiteral(rows);
+    const blocks = [];
+    for (let first = 0; first < rows.length; first += blockLimit) {
+      blocks.push(`(${formulaLiteral(rows.slice(first, first + blockLimit))})`);
+    }
+    return blocks.join(" ++ ");
+  }
   const list = values => `[${values.join(", ")}]`;
   const open = normalizedOpenings;
   const modules = [];
@@ -103,7 +114,7 @@ export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
   save("PackedRupSyntax", ["RupModel"], example("PackedRupSyntax"));
 
   const groups = inputGroups.map(({ name, module, first, count: length, expected, clauses: rows }, i) => {
-    save(module, ["PackedRupSyntax"], `${open}def ${name} : Formula := rupFormula% ${litBits} ${length} ${clauseData(rows)}\n`);
+    save(module, ["PackedRupSyntax"], `${open}def ${name} : Formula := ${packedFormula(rows)}\n`);
     const clauseType = `theorem agrees : ${name} = ${expected} := by`;
     const equality = component("Bind" + i, "agrees", [module], clauseType, clauseType + "\n  decide +kernel\n");
     return { name, module, first, length, expected, equality };

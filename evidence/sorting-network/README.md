@@ -33,6 +33,8 @@ The [packed prefix certificate](packed-bounds/README.md) fixes the first 38 comp
 
 The [exact CNF and chronological RUP proof](raw-proof-bundles/README.md) checks equality with all 6,487 original clauses for a five-wire subcase and replays the necessary part of the solver's 950,179-byte LRAT log in 129 components. The joined lower-bound export exceeds the 16 MiB gate.
 
+The [nine-wire transfer](raw-proof-bundles/README.md#nine-wire-transfer) uses the same raw certificate path. It replays one complete packet for the first 21 comparators and all continuations with up to three more.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

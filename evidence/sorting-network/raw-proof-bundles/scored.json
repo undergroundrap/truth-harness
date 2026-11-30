@@ -60,5 +60,83 @@
     "milliseconds": 1939,
     "peakBytes": 130551808
   },
-  "globalFourteen": "unresolved"
+  "globalFourteen": "unresolved",
+  "transferNine": {
+    "status": "replayed",
+    "target": "sorting-network/published-9-prefix-21-at-most-24/raw",
+    "dimacsSha256": "9747e7c264b934d56e586aab3329c63ae6908c6c8c00ede4525ceb711a65585a",
+    "lratSha256": "d662efa28517e0ef18a38881faa6320414f9b202c7ea683aa297cf282ae2a9af",
+    "inputClauses": 5248,
+    "variables": 378,
+    "originalSteps": 685,
+    "retainedSteps": 318,
+    "retainedHints": 3277,
+    "chronologicalComponents": 36,
+    "proofBytes": 240068,
+    "formula": {
+      "name": "solution",
+      "theorem": "exact_formula",
+      "accepted": true,
+      "exportBytes": 5598480,
+      "referenceSha256": "941527414cece1e50bc0bb18fd4fb8252a210274a5c6970714c90acf870e0fe9",
+      "exportSha256": "a4bb820fdb752dd4af391d70641ee3db1f88d9f5e9aef7535dea0141719b08b3",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4419,
+          "peakBytes": 365752320
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4130,
+          "peakBytes": 97869824
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6557,
+          "peakBytes": 175370240
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4340,
+          "peakBytes": 167387136
+        }
+      }
+    },
+    "combined": {
+      "name": "solution",
+      "theorem": "raw_nine_fixed_prefix",
+      "accepted": true,
+      "exportBytes": 13589326,
+      "referenceSha256": "d11215c9e3c068a58a4308f1b8efb7030eec2b94dd5dd029b068ad4cfef99d85",
+      "exportSha256": "1830f9af773dcf3f87dc424bd823c4744dac683ff4096ce63b023e8f74d2b273",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6017,
+          "peakBytes": 412155904
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5227,
+          "peakBytes": 112934912
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 35741,
+          "peakBytes": 452251648
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 18470,
+          "peakBytes": 404475904
+        }
+      }
+    },
+    "invalidControl": {
+      "exit": 1,
+      "milliseconds": 1209,
+      "peakBytes": 110714880
+    }
+  }
 }
