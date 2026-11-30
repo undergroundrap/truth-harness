@@ -2827,6 +2827,14 @@
       "peakBytes": 91942912
     }
   },
+  "independentArchiveReplay": {
+    "commit": "87a9b4f49f792c87525fc327a77faf54b32f9ce0",
+    "acceptedComponents": 93,
+    "sameSourceAndExportDigests": true,
+    "leanMilliseconds": 31891,
+    "nanodaMilliseconds": 16786,
+    "invalidControlExit": 1
+  },
   "repeatedInsertionSchedule": {
     "sourceBytes": 865704,
     "sourceSha256": "6ba9b0a15526fbafbf4640f4224af8044dbadc5e0901e22d8b6babacb585ab54",

@@ -10,6 +10,8 @@ The factored proof uses the same ordered edits and witnesses. The 672 cases have
 
 The changed-color and changed-edge-word controls fail Lean reduction. The variants that use an exact removal union check that changing that union also fails. All versions reuse the same problem key for the 672 checked graphs.
 
+A fresh Git archive replay regenerated the same factored statement and proof exports and checked all 93 components in both kernels. It also replayed the joined theorem again. A separate [coordinate proof](g449/insertion-geometry.md) checks the twelve insertion neighbor lists in both kernels.
+
 ## Offline replay
 
 Use the [pinned coordinate input, Node image, and proof image](README.md#offline-replay). In a network-disabled container, mount the repository at `/source`, the original coordinate file at `/inputs/G449.k21`, and a fresh writable directory at `/evidence`.
