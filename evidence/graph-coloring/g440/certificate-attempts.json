@@ -1,0 +1,108 @@
+{
+  "key": "graph-coloring/g440-certificate",
+  "status": "partially-replayed",
+  "freezeCommit": "83844fbdbefdb85bacc131efe25dffd3f6b7e918",
+  "image": "sha256:53bf1124194f0aa766164426fb26ab09daa7d535d9e720579a78e18e8f30f0f6",
+  "inputManifest": "certificate-inputs.json",
+  "structure": "certificate-structure.json",
+  "kernelCoverage": "coverage-receipt.json",
+  "reportedAuthorCubeArtifacts": "unavailable-in-pinned-release",
+  "checkedRootSide": {
+    "literal": 1076,
+    "leaves": [
+      "split00",
+      "split01"
+    ]
+  },
+  "independentLowerBound": "unresolved",
+  "arms": [
+    {
+      "arm": "original",
+      "formulaSha256": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae",
+      "solverExit": 124,
+      "started": "2026-11-30T22:19:10Z",
+      "solverSeconds": 900,
+      "solverCpuMicroseconds": 663566318,
+      "solverPeakBytes": 41418752,
+      "proofBytes": 2127642478,
+      "proofSha256": "5b59f2156d8c8ca5e75717e5efee5e30479219b35cb669bf61fdc4d179e52004",
+      "status": "unresolved",
+      "solverLimit": "wall-time",
+      "checkerPeakBytes": 10842112
+    },
+    {
+      "arm": "strengthened",
+      "formulaSha256": "de764ef732db8464d584585a861df40d0e7ff3b8e44d0468256fb716622c4fb0",
+      "solverExit": 124,
+      "started": "2026-11-30T22:19:10Z",
+      "solverSeconds": 900,
+      "solverCpuMicroseconds": 682881986,
+      "solverPeakBytes": 37343232,
+      "proofBytes": 1939642510,
+      "proofSha256": "89b8edf62b69607fc413a13da8eeb06cb80cd5e69d53fb1a8aa20b243dcfc636",
+      "status": "unresolved",
+      "solverLimit": "wall-time",
+      "checkerPeakBytes": 9531392
+    },
+    {
+      "arm": "split00",
+      "formulaSha256": "e640f068fe2adc27154f768d0eff4a93b3661c6341800913ff8bf85934b44605",
+      "solverExit": 20,
+      "started": "2026-11-30T22:19:10Z",
+      "solverSeconds": 119,
+      "solverCpuMicroseconds": 75301421,
+      "solverPeakBytes": 15011840,
+      "proofBytes": 372683518,
+      "proofSha256": "3bc2b608168a37a7aec22fcc132550e4ffbd7381ebe2284a91af711d9e8dca1f",
+      "status": "checked-refutation",
+      "checkerExit": 0,
+      "checkerStatus": "VERIFIED UNSAT",
+      "checkerSeconds": 27.097,
+      "checkerPeakBytes": 86065152
+    },
+    {
+      "arm": "split01",
+      "formulaSha256": "ff39e04dced1724f37a3867fc2c938fd71691eba0df8f0360df1422fca10f096",
+      "solverExit": 20,
+      "started": "2026-11-30T22:19:11Z",
+      "solverSeconds": 118,
+      "solverCpuMicroseconds": 75006252,
+      "solverPeakBytes": 14577664,
+      "proofBytes": 369925974,
+      "proofSha256": "07071f53754eb8e8dd6b2dbe1aff8eabe0d46ac4fc96078c820edee602744356",
+      "status": "checked-refutation",
+      "checkerExit": 0,
+      "checkerStatus": "VERIFIED UNSAT",
+      "checkerSeconds": 26.031,
+      "checkerPeakBytes": 85417984
+    },
+    {
+      "arm": "split10",
+      "formulaSha256": "ce7f33ae2660706069038d7c770ebb34d66c145d108c936f54ed82d062ae20e2",
+      "solverExit": 124,
+      "started": "2026-11-30T22:19:11Z",
+      "solverSeconds": 900,
+      "solverCpuMicroseconds": 672478311,
+      "solverPeakBytes": 33353728,
+      "proofBytes": 2048876544,
+      "proofSha256": "99f8f5c29e3d25ee9e82bb216cb6f7925c3ad4c6261aab96ffe2fbab978470d8",
+      "status": "unresolved",
+      "solverLimit": "wall-time",
+      "checkerPeakBytes": 9596928
+    },
+    {
+      "arm": "split11",
+      "formulaSha256": "6d7dc2d3845ddcfde410b2f040788b63699199da95d161575d382e2064ee69f1",
+      "solverExit": 124,
+      "started": "2026-11-30T22:19:12Z",
+      "solverSeconds": 900,
+      "solverCpuMicroseconds": 683464489,
+      "solverPeakBytes": 41033728,
+      "proofBytes": 1951109120,
+      "proofSha256": "6e5a4db480e3472e6aa667a4ecdf19f3ec7590bad4064c0df800a33494b24b30",
+      "status": "unresolved",
+      "solverLimit": "wall-time",
+      "checkerPeakBytes": 10035200
+    }
+  ]
+}
