@@ -8,6 +8,12 @@ Lean and NanoDa replay equality between all **9,241 ordered clauses** in the aut
 
 The direct equality attempt reached the **1 GiB** memory limit. Checking the raw clauses in named ranges and proving the assembly step brings the joined export to **4,256,257 bytes**. Both kernels replay all 28 component statements and the joined proof. Flipping one literal in the first vertex block fails Lean reduction. [Dense attempt](dense-limit.json) · [Component and combined receipts](formula-receipt.json)
 
+### Parse the original DIMACS bytes
+
+The byte proof starts with the author's **121,052-byte** ASCII file. Its source generator checks byte equality with the independently reconstructed formula, then preserves the original header and ordered clause-line bytes in named ranges. Lean and NanoDa check the parse result, clause order and lengths in each range. A separate closing proof checks the header, exact concatenation and byte bound, and establishes `parseFile originalBytes = some (1796, encoding claimedEdges 4)` from those same component statements. Changing the first clause's bytes fails Lean reduction. [Partition theorem](../../../docs/examples/lean-graph-coloring/DimacsSegments.lean) · [Component and closing receipts](raw-dimacs-receipt.json)
+
+The first joined replay reached the 60-second watchdog in both kernels after exporting a 12,346,441-byte packet. The independently replayed closing proof uses 12,151,484 bytes and takes the checked range statements as premises. [Joined replay limit](raw-dimacs-limit.json)
+
 ## Five-color witness
 
 Both kernels also check the author's exact assigned colors against all 2,198 labeled edges. The proof checks 35 edge ranges and composes them into one 2,182,589-byte packet. An earlier array lookup version reached the Lean stage limit with a peak of 958,337,024 bytes. The balanced lookup checks the same colors in 2.408 seconds in Lean and 2.886 seconds in NanoDa, and the comparator binds the statement to the specific witness. Making the first edge monochromatic fails Lean reduction. [Accepted proof and control](witness-receipt.json) · [Array lookup limit](witness-array-limit.json)
@@ -37,6 +43,8 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 ```
 
 Run `geometry.mjs /inputs/G449.k21 /evidence` in the same Node image and a fresh output directory to generate the exact graph and base CNF independently.
+
+For the raw byte proof, replace `--partitioned` with `--raw-partitioned` and use fresh paths. `Closing.checked` appears in the component receipts alongside the 39 clause ranges and vertex-coverage proof. `-MeasureCombined` additionally records both joined kernel replays.
 
 For the upper-bound replay, use `/source/evidence/graph-coloring/witness-sources.mjs --g449 /inputs/G449.k21 /evidence` with a fresh output directory and the same proof command. The `--g449-array` mode regenerates the recorded array lookup version.
 
