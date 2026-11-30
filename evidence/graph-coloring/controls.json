@@ -1,0 +1,18 @@
+[
+  {
+    "key": "changed-edge",
+    "stage": "lean-kernel-reduction",
+    "exit": 1,
+    "diagnostic": "originalClauses = encoding claimedEdges 3",
+    "challengeSha256": "ae3ecb76865692339262613ce2af2e09502c96bfe06a3087aabba44fddb02585",
+    "solutionSha256": "9050d505224823f04576b33bdf1a5f8734711037d4b46dd790fdb036cde3870b"
+  },
+  {
+    "key": "corrupted-proof",
+    "stage": "lean-kernel-reduction",
+    "exit": 1,
+    "diagnostic": "check originalClauses claimedSteps = true",
+    "challengeSha256": "5761ddd50f09255ea8efd8e9fd0c831760148dd5102e1fc5883560402554fa8f",
+    "solutionSha256": "f9e2f76f1f4c6a45e667ea91533cb989a6ca549a206c8bb2aed1d3fba7b3d61b"
+  }
+]

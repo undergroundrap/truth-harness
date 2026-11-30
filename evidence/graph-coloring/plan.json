@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "baseline": "244e9759e077af38619baaa0689480b91ed94607",
+  "model": "Simple undirected graphs indexed from zero. The CNF requires at least one color at each vertex and disallows each shared color on each edge, with vertex clauses followed by edge clauses.",
+  "limits": {
+    "solverSeconds": 30,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64,
+    "proofStageSeconds": 60,
+    "proofSourceMiB": 1,
+    "proofExportMiB": 16
+  },
+  "cases": [
+    {
+      "key": "graph-coloring/complete-four",
+      "role": "development",
+      "vertices": 4,
+      "edges": [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]],
+      "colors": 3,
+      "expected": "unsat",
+      "upperWitness": [0, 1, 2, 3],
+      "provenance": "The complete graph on four vertices."
+    },
+    {
+      "key": "graph-coloring/moser-spindle",
+      "role": "held-out",
+      "vertices": 7,
+      "edges": [[0, 3], [0, 4], [0, 5], [0, 6], [1, 2], [1, 3], [1, 4], [2, 5], [2, 6], [3, 4], [5, 6]],
+      "colors": 3,
+      "expected": "unsat",
+      "upperWitness": [0, 0, 3, 1, 2, 1, 2],
+      "provenance": "Leo and William Moser, Solution to Problem 10, Canadian Mathematical Bulletin 4 (1961), 187–189. Two diamonds share one tip, and the other tips are adjacent.",
+      "source": "https://doi.org/10.1017/S0008439500025765"
+    }
+  ],
+  "controls": [
+    {
+      "key": "graph-coloring/changed-edge",
+      "case": "graph-coloring/moser-spindle",
+      "remove": [1, 2],
+      "witness": [0, 0, 0, 1, 2, 1, 2],
+      "expected": "changed graph admits a proper three-coloring, and the original ordered CNF fails the changed graph's binding check"
+    },
+    {
+      "key": "graph-coloring/corrupted-proof",
+      "case": "graph-coloring/moser-spindle",
+      "mutation": "Replace the first hint of the final empty-clause step with that step's own ID.",
+      "expected": "LRAT import rejects the forward reference and Lean reduction rejects the analogous indexed RUP step"
+    }
+  ]
+}

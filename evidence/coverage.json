@@ -12,6 +12,14 @@
   },
   "families": [
     {
+      "id": "cs.graph.coloring",
+      "problem_type": "Graph coloring and chromatic lower bounds",
+      "kinds": ["kernel-replay", "exact-replay", "gap"],
+      "scope": "Both kernels recheck the ordered SAT encoding, a lower bound from the original RUP trace, and a matching coloring witness for a labeled finite graph. The complete four-vertex graph and the Moser spindle share the same encoding theorem and checker.",
+      "evidence": ["evidence/graph-coloring/README.md"],
+      "gap": "Kernel admission for larger proof formats and exact binding of geometric inputs to the abstract edge list."
+    },
+    {
       "id": "cs.sorting.network-size",
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
@@ -322,6 +330,34 @@
     }
   ],
   "problem_collections": [
+    {
+      "id": "graph-coloring",
+      "title": "Graph coloring certificate transfer",
+      "source": "packages/benchmarks/catalog/graph-coloring-catalog.json",
+      "entries": "problems",
+      "replay": "evidence/graph-coloring/scored.json",
+      "external_benchmarks": true,
+      "cases": {
+        "complete-four": {
+          "family": "cs.graph.coloring",
+          "outcome": "Lean and NanoDa verify chromatic number four against the exact 22-clause CNF and 15 RUP additions",
+          "tally": { "checks": { "/status": "replayed", "/cases/complete-four/key": "graph-coloring/complete-four", "/cases/complete-four/status": "accepted", "/cases/complete-four/chromaticNumber": 4, "/cases/complete-four/excludedColors": 3 } }
+        },
+        "moser-spindle": {
+          "family": "cs.graph.coloring",
+          "outcome": "The unchanged proof generator verifies chromatic number four for the held-out seven-vertex graph against the exact 40-clause CNF and 30 RUP additions",
+          "tally": { "checks": { "/status": "replayed", "/cases/moser-spindle/key": "graph-coloring/moser-spindle", "/cases/moser-spindle/status": "accepted", "/cases/moser-spindle/chromaticNumber": 4, "/cases/moser-spindle/excludedColors": 3 } }
+        },
+        "changed-edge": {
+          "family": "cs.graph.coloring",
+          "outcome": "A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding"
+        },
+        "corrupted-proof": {
+          "family": "cs.graph.coloring",
+          "outcome": "LRAT import and Lean reject the empty clause's forward reference"
+        }
+      }
+    },
     {
       "id": "sorting-network",
       "title": "Sorting-network benchmarks and research target",

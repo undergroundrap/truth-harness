@@ -1,0 +1,10 @@
+{
+  "title": "Graph coloring SAT certificate transfer",
+  "frozenInputs": "evidence/graph-coloring/plan.json",
+  "problems": [
+    { "id": "complete-four", "statement": "The complete graph on four vertices has chromatic number four.", "source": "evidence/graph-coloring/plan.json" },
+    { "id": "moser-spindle", "statement": "The abstract Moser spindle has chromatic number four.", "source": "https://doi.org/10.1017/S0008439500025765" },
+    { "id": "changed-edge", "statement": "The original Moser spindle proof applies after removing its bridge edge.", "source": "evidence/graph-coloring/plan.json" },
+    { "id": "corrupted-proof", "statement": "The final empty-clause step may cite itself.", "source": "evidence/graph-coloring/plan.json" }
+  ]
+}
