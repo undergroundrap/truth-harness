@@ -15,8 +15,8 @@
       "id": "cs.graph.coloring",
       "problem_type": "Graph coloring and chromatic lower bounds",
       "kinds": ["kernel-replay", "exact-replay", "gap"],
-      "scope": "Both kernels check the exact ordered SAT encoding, original RUP lower bound, and matching coloring witness for the complete four-vertex graph and the Moser spindle. Named ranges bind the full G449 formula. Exact coordinate arithmetic reconstructs G449 and checks its five-color witness. The normalization theorem covers triangle anchors and color exclusivity.",
-      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md"],
+      "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449, and both kernels replay its ordered CNF and named five-color witness. Checked triangle clauses and reusable colorings support bounded searches.",
+      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md"],
       "gap": "Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open."
     },
     {
@@ -359,11 +359,11 @@
         },
         "g449": {
           "family": "cs.graph.coloring",
-          "outcome": "Exact coordinate arithmetic reconstructs all edges and verifies the five-color witness. Both kernels bind the original 9,241-clause formula. The four-color lower-bound replay uses the upstream LSR checker"
+          "outcome": "Exact coordinate arithmetic reconstructs all edges. Both kernels bind the 9,241-clause formula and accept the specific five-color witness. The four-color lower-bound replay uses the upstream LSR checker"
         },
         "open-unit-distance-447": {
           "family": "cs.graph.coloring",
-          "outcome": "A frozen neighborhood of 672 three-delete one-insert candidates gives an explicit local search for a 447-vertex construction; the global question remains open"
+          "outcome": "Three matched solver runs found five valid four-colorings on 24 edits. Reusing three witnesses with local completion rules out 57 of the 672 scheduled edits. The global question remains open"
         }
       }
     },

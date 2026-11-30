@@ -1,0 +1,10 @@
+{
+  "status": "rejected",
+  "stage": "trusted-statement-comparison",
+  "exit": 1,
+  "exampleTriangles": 4,
+  "exampleClauses": 120,
+  "exportBytes": 6511862,
+  "proofMilliseconds": 13329,
+  "incompletePremiseSha256": "f9d75fa59a35a3511ecf702ca5edbeb6bc351dc01135993670d3436829d91c03"
+}

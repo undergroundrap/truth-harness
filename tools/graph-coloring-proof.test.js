@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { checkColoring, coloringDimacs, normalizedColoringDimacs, prepareColoringProof }
+import { checkColoring, coloringDimacs, completeColorNeighborhood, completePartialColoring,
+  normalizedColoringDimacs, prepareColoringProof, triangleColoringDimacs }
   from "./graph-coloring-proof.mjs";
 
 describe("graph coloring certificates", () => {
@@ -36,5 +37,36 @@ describe("graph coloring certificates", () => {
     expect(rows.slice(17, 23)).toEqual(["-1 -2 0", "-1 -3 0", "-1 -4 0", "-2 -3 0", "-2 -4 0", "-3 -4 0"]);
     expect(rows.slice(-3)).toEqual(["1 0", "10 0", "15 0"]);
     expect(() => normalizedColoringDimacs({ ...graph, edges: [[0, 2], [0, 3]] })).toThrow(/triangle/u);
+  });
+
+  it("completes a small missing part without changing retained colors", () => {
+    const graph = { vertices: 4, colors: 3, edges: [[0, 1], [0, 2], [1, 2], [2, 3]] };
+    const partial = Object.freeze([0, -1, -1, 2]);
+    expect(completePartialColoring(graph, partial)).toEqual([0, 2, 1, 2]);
+    expect(completePartialColoring(graph, [0, 0, -1, 2])).toBeNull();
+    expect(completePartialColoring({ ...graph, colors: 2 }, [0, -1, -1, 0])).toBeNull();
+  });
+
+  it("can release neighbors when all four colors block a missing vertex", () => {
+    const graph = { vertices: 6, colors: 4, edges: [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5]] };
+    const partial = Object.freeze([-1, 0, 1, 2, 3, 2]);
+    expect(completePartialColoring(graph, partial)).toBeNull();
+    expect(completeColorNeighborhood(graph, partial, 1)).toBeNull();
+    const repaired = completeColorNeighborhood(graph, partial, 128);
+    expect(repaired.neighborhoodVertices).toBe(5);
+    expect(repaired.witness[5]).toBe(2);
+    expect(checkColoring(graph, repaired.witness)).toBe(true);
+  });
+
+  it("adds each pair of colors for the actual triangles", () => {
+    const graph = { vertices: 4, colors: 4, edges: [[0, 2], [0, 3], [2, 3]] };
+    const result = triangleColoringDimacs(graph);
+    expect(result.triangles).toEqual([[0, 2, 3]]);
+    const rows = result.dimacs.trimEnd().split("\n");
+    expect(rows[0]).toBe("p cnf 16 49");
+    expect(rows.slice(-6)).toEqual([
+      "1 2 9 10 13 14 0", "1 3 9 11 13 15 0", "1 4 9 12 13 16 0",
+      "2 3 10 11 14 15 0", "2 4 10 12 14 16 0", "3 4 11 12 15 16 0"
+    ]);
   });
 });

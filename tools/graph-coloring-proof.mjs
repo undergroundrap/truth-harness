@@ -35,20 +35,20 @@ export function coloringDimacs(query) {
   return rows.join("\n") + "\n";
 }
 
-function firstTriangle(vertices, edges) {
+function* orderedTriangles(vertices, edges) {
   const forward = Array.from({ length: vertices }, () => new Set());
   for (const [u, v] of edges) forward[u].add(v);
   for (const [u, v] of edges) {
-    for (const w of forward[v]) if (forward[u].has(w)) return [u, v, w];
+    for (const w of forward[v]) if (forward[u].has(w)) yield [u, v, w];
   }
-  throw new Error("Palette anchoring requires a triangle");
 }
 
 export function normalizedColoringDimacs(query) {
   const { vertices, edges, colors } = query;
   if (colors !== 4) throw new Error("Triangle anchoring uses a four-color palette");
   const base = coloringDimacs(query);
-  const anchor = firstTriangle(vertices, edges);
+  const anchor = orderedTriangles(vertices, edges).next().value;
+  if (!anchor) throw new Error("Palette anchoring requires a triangle");
   const added = [];
   for (let v = 0; v < vertices; v++) {
     for (let a = 1; a <= colors; a++) {
@@ -61,6 +61,21 @@ export function normalizedColoringDimacs(query) {
   return { anchor, dimacs: `p cnf ${vertices * colors} ${total}\n${body}${added.join("\n")}\n` };
 }
 
+export function triangleColoringDimacs(query) {
+  const { vertices, edges, colors } = query;
+  const base = normalizedColoringDimacs(query);
+  const { variableCount, formula } = parseDimacs(base.dimacs);
+  const triangles = [...orderedTriangles(vertices, edges)];
+  for (const triangle of triangles) {
+    for (let a = 1; a <= colors; a++) {
+      for (let b = a + 1; b <= colors; b++) formula.push(triangle.flatMap(v => [v * colors + a, v * colors + b]));
+    }
+  }
+  const dimacs = `p cnf ${variableCount} ${formula.length}\n` +
+    formula.map(clause => clause.join(" ") + " 0\n").join("");
+  return { anchor: base.anchor, triangles, dimacs };
+}
+
 function witnessMatches({ vertices, edges }, colors, witness) {
   return Array.isArray(witness) && witness.length === vertices &&
     Array.from(witness).every(color => boundedInteger(color, 0, colors - 1)) &&
@@ -70,6 +85,109 @@ function witnessMatches({ vertices, edges }, colors, witness) {
 export function checkColoring(query, witness) {
   validateGraph(query);
   return witnessMatches(query, query.colors, witness);
+}
+
+export function completePartialColoring(query, partial) {
+  validateGraph(query);
+  const { vertices, edges, colors } = query;
+  if (!Array.isArray(partial) || partial.length !== vertices) return null;
+  const witness = Array.from(partial);
+  if (!witness.every(color => boundedInteger(color, -1, colors - 1))) return null;
+  const missing = witness.flatMap((color, vertex) => color === -1 ? [vertex] : []);
+  if (missing.length > 4) throw new Error("Expected at most four uncolored vertices");
+  const neighbors = Array.from({ length: vertices }, () => []);
+  for (const [u, v] of edges) {
+    if (witness[u] !== -1 && witness[u] === witness[v]) return null;
+    neighbors[u].push(v);
+    neighbors[v].push(u);
+  }
+
+  const palette = Array.from({ length: colors }, (_, color) => color);
+  function extend(remaining) {
+    if (remaining.length === 0) return true;
+    const domains = remaining.map(vertex => {
+      const excluded = new Set(neighbors[vertex].map(other => witness[other]));
+      return { vertex, available: palette.filter(color => !excluded.has(color)) };
+    });
+    domains.sort((a, b) => a.available.length - b.available.length || a.vertex - b.vertex);
+    const [{ vertex, available }] = domains;
+    const later = remaining.filter(other => other !== vertex);
+    for (const color of available) {
+      witness[vertex] = color;
+      if (extend(later)) return true;
+    }
+    witness[vertex] = -1;
+    return false;
+  }
+  return extend(missing) && witnessMatches(query, colors, witness) ? witness : null;
+}
+
+export function completeColorNeighborhood(query, partial, nodeLimit) {
+  validateGraph(query);
+  const { vertices, edges, colors } = query;
+  if (colors !== 4 || !boundedInteger(nodeLimit, 1, Number.MAX_SAFE_INTEGER)) {
+    throw new Error("Expected four colors and a positive search node limit");
+  }
+  if (!Array.isArray(partial) || partial.length !== vertices) return null;
+  const witness = Array.from(partial);
+  if (!witness.every(color => boundedInteger(color, -1, colors - 1))) return null;
+  const missing = new Set(witness.flatMap((color, vertex) => color === -1 ? [vertex] : []));
+  const released = new Set(missing);
+  for (const [u, v] of edges) {
+    if (missing.has(u)) released.add(v);
+    if (missing.has(v)) released.add(u);
+  }
+  const free = [...released].sort((a, b) => a - b);
+  const index = new Map(free.map((vertex, i) => [vertex, i]));
+  const adjacent = free.map(() => []);
+  const domains = new Uint8Array(free.length).fill(15);
+  for (const [u, v] of edges) {
+    const a = index.get(u);
+    const b = index.get(v);
+    if (a !== undefined && b !== undefined) {
+      adjacent[a].push(b);
+      adjacent[b].push(a);
+    } else if (a !== undefined) domains[a] &= ~(1 << witness[v]);
+    else if (b !== undefined) domains[b] &= ~(1 << witness[u]);
+    else if (witness[u] === witness[v]) return null;
+  }
+
+  const singleton = mask => mask !== 0 && (mask & (mask - 1)) === 0;
+  const bits = [1, 2, 4, 8];
+  let nodes = 0;
+  function search(current) {
+    if (nodes >= nodeLimit || current.includes(0)) return null;
+    nodes++;
+    const queue = [];
+    for (const [i, mask] of current.entries()) if (singleton(mask)) queue.push(i);
+    for (let next = 0; next < queue.length; next++) {
+      const from = queue[next];
+      for (const to of adjacent[from]) {
+        if (!(current[from] & current[to])) continue;
+        current[to] &= ~current[from];
+        if (current[to] === 0) return null;
+        if (singleton(current[to])) queue.push(to);
+      }
+    }
+    let best;
+    for (const [i, mask] of current.entries()) {
+      if (singleton(mask)) continue;
+      const choices = bits.filter(bit => (mask & bit) !== 0);
+      if (!best || choices.length < best.choices.length) best = { i, choices };
+    }
+    if (!best) return current;
+    for (const bit of best.choices) {
+      const child = current.slice();
+      child[best.i] = bit;
+      const found = search(child);
+      if (found) return found;
+    }
+    return null;
+  }
+  const found = search(domains);
+  if (!found) return null;
+  for (const [i, vertex] of free.entries()) witness[vertex] = bits.indexOf(found[i]);
+  return witnessMatches(query, colors, witness) ? { witness, nodes, neighborhoodVertices: free.length } : null;
 }
 
 const list = values => `[${values.join(", ")}]`;

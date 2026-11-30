@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { pointKey, subtractPoints, unitNeighbors } from "../../tools/cyclotomic-unit-distance.mjs";
-import { checkColoring, coloringDimacs, normalizedColoringDimacs } from "../../tools/graph-coloring-proof.mjs";
+import { checkColoring, coloringDimacs, completeColorNeighborhood, completePartialColoring,
+  normalizedColoringDimacs, triangleColoringDimacs } from "../../tools/graph-coloring-proof.mjs";
 import { sha256 } from "../../tools/rup-proof.mjs";
 import { checkG449 } from "./g449/geometry.mjs";
 
@@ -27,7 +29,7 @@ function triples(pool) {
     pool.slice(i + offset + 2).map(c => [a, b, c].sort((u, v) => u - v))));
 }
 
-function freezeScope(coordinates, graph) {
+export function freezeScope(coordinates, graph) {
   const { points } = coordinates;
   const directions = new Map();
   const degrees = Array.from({ length: graph.vertices }, () => 0);
@@ -74,7 +76,7 @@ function freezeScope(coordinates, graph) {
     scheduledCases: cases.length, orderedCasesSha256: sha256(JSON.stringify(cases)), cases };
 }
 
-function candidate(graph, scope, { insertion, remove }) {
+export function candidate(graph, scope, { insertion, remove }) {
   const deleted = new Set(remove);
   const originals = Array.from({ length: graph.vertices }, (_, v) => v).filter(v => !deleted.has(v));
   const remap = new Map(originals.map((original, index) => [original, index]));
@@ -111,7 +113,7 @@ function reuse(graph, bank) {
   return null;
 }
 
-function solverWitness(graph, stdout) {
+export function solverWitness(graph, stdout) {
   const witness = Array.from({ length: graph.vertices }, () => -1);
   for (const line of stdout.split("\n").filter(line => line.startsWith("v "))) {
     for (const token of line.slice(2).trim().split(/\s+/u)) {
@@ -127,7 +129,13 @@ function solverWitness(graph, stdout) {
   return witness;
 }
 
-function run(graph, scope, output, normalized = false) {
+function formulaFor(graph, encoding) {
+  if (encoding === "triangles") return triangleColoringDimacs(graph);
+  if (encoding === "normalized") return normalizedColoringDimacs(graph);
+  return { dimacs: coloringDimacs(graph) };
+}
+
+function run(graph, scope, output, encoding = "base") {
   const bank = new Map();
   const records = join(output, "attempts.jsonl");
   const query = join(output, "current.cnf");
@@ -144,7 +152,7 @@ function run(graph, scope, output, normalized = false) {
     const remaining = plan.budget.maxTotalSolverSeconds * 1000 - solverMilliseconds;
     if (remaining < 100) continue;
     const limitMilliseconds = Math.min(plan.budget.perCaseSeconds * 1000, Math.floor(remaining));
-    const formula = normalized ? normalizedColoringDimacs(instance) : { dimacs: coloringDimacs(instance) };
+    const formula = formulaFor(instance, encoding);
     writeFileSync(query, formula.dimacs);
     const began = performance.now();
     const result = spawnSync("timeout", ["--kill-after=1s", `${limitMilliseconds / 1000}s`,
@@ -153,9 +161,10 @@ function run(graph, scope, output, normalized = false) {
     solverMilliseconds += milliseconds;
     if (result.error) throw result.error;
     const details = { index, solverExit: result.status, signal: result.signal, limitMilliseconds, milliseconds };
-    if (normalized) {
+    if (encoding !== "base") {
       details.anchor = formula.anchor;
       details.dimacsSha256 = sha256(formula.dimacs);
+      if (formula.triangles) details.triangles = formula.triangles.length;
     }
     let record;
     if (result.status === 10 && /^s SATISFIABLE$/mu.test(result.stdout)) {
@@ -172,10 +181,12 @@ function run(graph, scope, output, normalized = false) {
   }
 }
 
-function replay(graph, scope, attempts, normalized = false) {
+const readAttempts = raw => raw.trim() ? raw.trim().split("\n").map(line => JSON.parse(line)) : [];
+
+function replay(graph, scope, attempts, encoding = "base") {
   const bank = new Map();
   const counts = { "solver-coloring": 0, "reused-coloring": 0, timeout: 0, "unconfirmed-unsat": 0, "solver-error": 0 };
-  const records = attempts.trim() ? attempts.trim().split("\n").map(line => JSON.parse(line)) : [];
+  const records = readAttempts(attempts);
   let previous = -1;
   let solverMilliseconds = 0;
   for (const record of records) {
@@ -188,10 +199,11 @@ function replay(graph, scope, attempts, normalized = false) {
       assert.equal(record.limitMilliseconds, Math.min(plan.budget.perCaseSeconds * 1000, Math.floor(remaining)));
       assert.ok(record.limitMilliseconds >= 100 && Number.isSafeInteger(record.milliseconds) && record.milliseconds > 0);
       solverMilliseconds += record.milliseconds;
-      if (normalized) {
-        const formula = normalizedColoringDimacs(candidate(graph, scope, scope.cases[record.index]));
+      if (encoding !== "base") {
+        const formula = formulaFor(candidate(graph, scope, scope.cases[record.index]), encoding);
         assert.deepEqual(record.anchor, formula.anchor);
         assert.equal(record.dimacsSha256, sha256(formula.dimacs));
+        if (formula.triangles) assert.equal(record.triangles, formula.triangles.length);
       }
     }
     if (record.status === "timeout") assert.equal(record.solverExit, 124);
@@ -219,31 +231,106 @@ function replay(graph, scope, attempts, normalized = false) {
   };
 }
 
-const [mode, coordinatePath, scopePath, output] = process.argv.slice(2);
-assert.ok(coordinatePath && scopePath);
-const { coordinates, graph } = checkG449(readFileSync(coordinatePath, "utf8"));
-const scope = freezeScope(coordinates, graph);
-const { cases, ...descriptor } = scope;
-const normalized = mode === "--run-normalized" || mode === "--replay-normalized";
-const matched = normalized || mode === "--replay-baseline-prefix";
-if (matched) {
-  const study = JSON.parse(readFileSync(new URL("./normalization-plan.json", import.meta.url), "utf8"));
-  assert.equal(study.scope, plan.key);
-  assert.equal(study.perCaseSeconds, plan.budget.perCaseSeconds);
-  assert.equal(study.orderedCasesSha256, scope.orderedCasesSha256);
-  assert.equal(study.cases, 24);
-  scope.cases = scope.cases.slice(0, study.cases);
+function repairWithRecordedColorings(graph, scope, baseline, normalizedLog, neighbors = false) {
+  const known = new Set();
+  const bank = new Map();
+  const seen = new Set();
+  function retain(key, instance, witness) {
+    const original = retainOldColors(instance, witness, graph.vertices);
+    const code = original.join(",");
+    if (seen.has(code)) return;
+    seen.add(code);
+    bank.set(key, original);
+  }
+  const inputs = [{ name: "baseline", raw: baseline, encoding: "base" }];
+  if (normalizedLog !== undefined) inputs.push({ name: "normalized", raw: normalizedLog, encoding: "normalized" });
+  for (const input of inputs) {
+    const solverScope = input.encoding !== "base" ? { ...scope, cases: scope.cases.slice(0, 24) } : scope;
+    replay(graph, solverScope, input.raw, input.encoding);
+    for (const { index, status, witness } of readAttempts(input.raw)) {
+      if (status !== "solver-coloring" && status !== "reused-coloring") continue;
+      known.add(index);
+      retain(`${input.name}/${index}`, candidate(graph, scope, scope.cases[index]), Array.from(witness, Number));
+    }
+  }
+  const checkedBefore = known.size;
+  const seedWitnesses = bank.size;
+  const repairs = [];
+  const maximumChecks = 50_000;
+  const nodeLimit = 256;
+  let checks = 0;
+  for (let pass = 0; pass < 3; pass++) {
+    const before = known.size;
+    for (const [index, edit] of scope.cases.entries()) {
+      if (known.has(index)) continue;
+      const instance = candidate(graph, scope, edit);
+      for (const [source, original] of bank) {
+        if (checks >= maximumChecks) break;
+        checks++;
+        const partial = [...instance.originals.map(v => original[v]), -1];
+        const colorSearch = neighbors ? completeColorNeighborhood(instance, partial, nodeLimit) : null;
+        const witness = neighbors ? colorSearch?.witness : completePartialColoring(instance, partial);
+        if (!witness) continue;
+        assert.ok(checkColoring(instance, witness));
+        const result = { index, source, restoredVertices: partial.filter(color => color === -1).length - 1,
+          witness: witness.join("") };
+        if (colorSearch) {
+          result.neighborhoodVertices = colorSearch.neighborhoodVertices;
+          result.nodes = colorSearch.nodes;
+          result.changedRetainedColors = partial.filter((color, v) => color !== -1 && witness[v] !== color).length;
+        }
+        repairs.push(result);
+        known.add(index);
+        retain(`repair/${index}`, instance, witness);
+        break;
+      }
+      if (checks >= maximumChecks) break;
+    }
+    if (known.size === before || checks >= maximumChecks) break;
+  }
+  return {
+    status: known.size === scope.cases.length ? "neighborhood-exhausted" : "unresolved",
+    orderedCasesSha256: scope.orderedCasesSha256,
+    inputs: inputs.map(({ name, raw }) => ({ name, sha256: sha256(raw) })),
+    method: neighbors ? "one-hop-neighborhood" : "changed-vertices", maxChecks: maximumChecks,
+    nodeLimit: neighbors ? nodeLimit : null, candidates: scope.cases.length, seedWitnesses, checkedBefore, checks,
+    additionalColorings: repairs.length, unresolved: scope.cases.length - known.size, repairs
+  };
 }
-if (mode === "--freeze") {
-  writeFileSync(scopePath, JSON.stringify(descriptor, null, 2) + "\n", { flag: "wx" });
-  console.log(JSON.stringify({ insertedPoints: scope.insertions.length, candidates: cases.length,
-    directions: scope.directions, possibleInsertions: scope.possibleInsertions, orderedCasesSha256: scope.orderedCasesSha256 }));
-} else if ((mode === "--run" || mode === "--run-normalized") && output) {
-  assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
-  run(graph, scope, output, normalized);
-} else if ((mode === "--replay" || mode === "--replay-normalized" || mode === "--replay-baseline-prefix") && output) {
-  assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
-  console.log(JSON.stringify(replay(graph, scope, readFileSync(output, "utf8"), normalized), null, 2));
-} else {
-  throw new Error("Use --freeze or --run with pinned coordinates and a scope path, or --replay with the attempt log");
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode, coordinatePath, scopePath, output, extra] = process.argv.slice(2);
+  assert.ok(coordinatePath && scopePath);
+  const { coordinates, graph } = checkG449(readFileSync(coordinatePath, "utf8"));
+  const scope = freezeScope(coordinates, graph);
+  const { cases, ...descriptor } = scope;
+  const encoding = mode?.endsWith("-triangles") ? "triangles" : mode?.endsWith("-normalized") ? "normalized" : "base";
+  const matched = encoding !== "base" || mode === "--replay-baseline-prefix";
+  if (matched) {
+    const planName = encoding === "triangles" ? "./triangle-search-plan.json" : "./normalization-plan.json";
+    const study = JSON.parse(readFileSync(new URL(planName, import.meta.url), "utf8"));
+    assert.equal(study.scope, plan.key);
+    assert.equal(study.perCaseSeconds, plan.budget.perCaseSeconds);
+    assert.equal(study.orderedCasesSha256, scope.orderedCasesSha256);
+    assert.equal(study.cases, 24);
+    scope.cases = scope.cases.slice(0, study.cases);
+  }
+  if (mode === "--freeze") {
+    writeFileSync(scopePath, JSON.stringify(descriptor, null, 2) + "\n", { flag: "wx" });
+    console.log(JSON.stringify({ insertedPoints: scope.insertions.length, candidates: cases.length,
+      directions: scope.directions, possibleInsertions: scope.possibleInsertions, orderedCasesSha256: scope.orderedCasesSha256 }));
+  } else {
+    assert.ok(output, "Expected an output directory or saved log for the selected replay mode");
+    assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
+    if (mode === "--run" || mode === "--run-normalized" || mode === "--run-triangles") run(graph, scope, output, encoding);
+    else if (mode === "--replay" || mode === "--replay-normalized" || mode === "--replay-baseline-prefix" ||
+        mode === "--replay-triangles") {
+      console.log(JSON.stringify(replay(graph, scope, readFileSync(output, "utf8"), encoding), null, 2));
+    } else if (mode === "--repair" || mode === "--repair-neighbors") {
+      const extraLog = extra ? readFileSync(extra, "utf8") : undefined;
+      const repaired = repairWithRecordedColorings(graph, scope, readFileSync(output, "utf8"), extraLog,
+        mode === "--repair-neighbors");
+      console.log(JSON.stringify(repaired, null, 2));
+    } else throw new Error("Unknown 447-vertex search or replay mode");
+  }
 }

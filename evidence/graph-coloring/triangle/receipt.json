@@ -1,0 +1,22 @@
+{
+  "schema_version": "truth-harness.lean-export-proof.v0",
+  "status": "accepted",
+  "trust": "proved",
+  "proof_checker_backed": true,
+  "scope": "trusted-formal-statement-and-accepted-export",
+  "theorem": "triangle_clauses",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "challenge_sha256": "c8b2b6fa840ac7ea8f87d5dc95c208ed57d611003a4ed7f0289c4d5116a898a3",
+  "submitted_source_sha256": "b05cbaf40fe2b90bbc7767e4f9fcf2ad3b535411bb07bffa31b3a359701324de",
+  "challenge_export_sha256": "00db18ab3a48858bb5dde51f3bbc3a404063cb4ae5bd2718da11b6860134e669",
+  "solution_export_sha256": "b9c10313d1abb5119979100753f371d7d5b5a59c16d3f027d0a128259a1ecf6f",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
