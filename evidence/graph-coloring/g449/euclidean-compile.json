@@ -21,6 +21,10 @@
     "pids": 64,
     "containerPeakBytes": 1073741824
   },
+  "independentArchiveReplay": [
+    { "exit": 124, "budgetSeconds": 60, "memoryMiB": 1024, "memorySwapMiB": 1024 },
+    { "exit": 0, "theoremAndAuditSeconds": 16, "budgetSeconds": 60, "memoryMiB": 1024, "containerPeakBytes": 1073741824, "swapPeakBytes": 0 }
+  ],
   "exportProbe": {
     "target": "TruthHarness.Cyclotomic.exact_euclidean_model",
     "status": "standard-export-output-limit",
