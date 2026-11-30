@@ -1,0 +1,10 @@
+{
+  "title": "Frozen unit-distance edit neighborhood",
+  "problems": [
+    {
+      "id": "g449-672-edits",
+      "statement": "Every one of the 672 frozen three-delete, one-insert edits of G449 admits a proper four-coloring.",
+      "source": "evidence/graph-coloring/four-colorings-of-g449-edits.md"
+    }
+  ]
+}

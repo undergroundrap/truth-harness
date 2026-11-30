@@ -15,8 +15,8 @@
       "id": "cs.graph.coloring",
       "problem_type": "Graph coloring and chromatic lower bounds",
       "kinds": ["kernel-replay", "exact-replay", "gap"],
-      "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449. Both kernels check its original DIMACS ranges, their closing implication, and the named five-color witness. Checked triangle clauses and reusable colorings support bounded searches.",
-      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md"],
+      "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449. Both kernels check its original DIMACS ranges, their closing implication, and the named five-color witness. Two executable replays check witnesses for all 672 frozen edits.",
+      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md", "evidence/graph-coloring/four-colorings-of-g449-edits.md"],
       "gap": "Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open."
     },
     {
@@ -363,7 +363,21 @@
         },
         "open-unit-distance-447": {
           "family": "cs.graph.coloring",
-          "outcome": "Exact rotations group the 672 edits into 372 classes. Solving, completing, and rotating checked four-color witnesses rules out 214 edits in 72 classes. Both kernels replay the named witness for edit 29. The global question remains open"
+          "outcome": "All 672 edits in the frozen local neighborhood have independently checked proper four-colorings. The unrestricted 447-vertex question remains open"
+        }
+      }
+    },
+    {
+      "id": "graph-coloring-neighborhood",
+      "title": "Frozen unit-distance edit neighborhood",
+      "source": "packages/benchmarks/catalog/graph-coloring-neighborhood-catalog.json",
+      "entries": "problems",
+      "replay": "evidence/graph-coloring/witness-reuse/complete/independent-receipt.json",
+      "cases": {
+        "g449-672-edits": {
+          "family": "cs.graph.coloring",
+          "outcome": "Explicit four-color witnesses cover the full frozen neighborhood. The independent Python replay reconstructs the geometry and checks 1,469,477 edge tests across the 672 assignments",
+          "tally": { "checks": { "/status": "replayed", "/key": "graph-coloring-neighborhood/g449-672-edits", "/properFourColorings": 672, "/checkedEdgesAcrossEdits": 1469477, "/changedColorRejected": true } }
         }
       }
     },

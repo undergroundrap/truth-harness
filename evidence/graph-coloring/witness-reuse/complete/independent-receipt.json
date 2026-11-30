@@ -1,0 +1,11 @@
+{
+  "status": "replayed",
+  "key": "graph-coloring-neighborhood/g449-672-edits",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "witnessesSha256": "30a0a2cea3731372b3a113816ec495e959038e5a4ef6366822bf192813222015",
+  "originalPointPairs": 100576,
+  "insertionPointPairs": 5388,
+  "checkedEdgesAcrossEdits": 1469477,
+  "properFourColorings": 672,
+  "changedColorRejected": true
+}

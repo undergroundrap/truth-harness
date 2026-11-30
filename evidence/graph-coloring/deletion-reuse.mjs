@@ -7,6 +7,7 @@ import { checkColoring, completeColorNeighborhood, completePartialColoring, tria
   from "../../tools/graph-coloring-proof.mjs";
 import { sha256 } from "../../tools/rup-proof.mjs";
 import { checkG449 } from "./g449/geometry.mjs";
+import { checkedG449Rotations } from "./rotation-447.mjs";
 import { candidate, freezeScope, solverWitness } from "./search-447.mjs";
 
 const colors = 4;
@@ -38,7 +39,7 @@ function liveWeights(scope, vertices) {
 function spread(graph, scope, donors, known) {
   const witnesses = [];
   const originalColors = donors.map(donor => ({ removed: donor.removed,
-    values: projectBack(oneDeletion(graph, donor.removed), donor.witness, graph.vertices) }));
+    turns: donor.turns, values: projectBack(oneDeletion(graph, donor.removed), donor.witness, graph.vertices) }));
   for (const [index, edit] of scope.cases.entries()) {
     if (known.has(index)) continue;
     const instance = candidate(graph, scope, edit);
@@ -48,7 +49,7 @@ function spread(graph, scope, donors, known) {
       if (!witness) continue;
       assert.ok(checkColoring(instance, witness));
       known.add(index);
-      witnesses.push({ index, removedInDonor: donor.removed, witness: witness.join("") });
+      witnesses.push({ index, removedInDonor: donor.removed, turns: donor.turns, witness: witness.join("") });
       break;
     }
   }
@@ -92,6 +93,83 @@ function transfer(graph, scope, paths) {
     donors: donors.map(donor => ({ ...donor, witness: donor.witness.join("") })),
     additionalColorings: witnesses.length, unresolved: scope.cases.length - known.size, witnesses
   };
+}
+
+function repairDonors(graph, scope, paths) {
+  const bank = new Map();
+  const inputs = paths.map(path => {
+    const raw = read(path);
+    const doc = JSON.parse(raw);
+    if (!Array.isArray(doc)) assert.equal(doc.orderedCasesSha256, scope.orderedCasesSha256);
+    const records = Array.isArray(doc) ? doc : doc.repairs ?? doc.transferred;
+    assert.ok(Array.isArray(records));
+    for (const { index, witness } of records) {
+      assert.ok(Number.isSafeInteger(index) && index >= 0 && index < scope.cases.length);
+      assert.match(witness, /^[0-3]+$/u);
+      const instance = candidate(graph, scope, scope.cases[index]);
+      const values = Array.from(witness, Number);
+      assert.ok(checkColoring(instance, values));
+      if (!bank.has(index)) bank.set(index, projectBack(instance, values, graph.vertices));
+    }
+    return { sha256: sha256(raw), records: records.length };
+  });
+  const radius = 3;
+  const nodeLimit = 2048;
+  const donors = [];
+  const trials = [];
+  for (const { removed, candidates } of liveWeights(scope, graph.vertices)) {
+    const smaller = oneDeletion(graph, removed);
+    let checks = 0;
+    for (const [sourceIndex, colors] of bank) {
+      checks++;
+      const partial = smaller.originals.map(vertex => colors[vertex]);
+      const found = completeColorNeighborhood(smaller, partial, nodeLimit, radius);
+      if (!found) continue;
+      assert.ok(checkColoring(smaller, found.witness));
+      donors.push({ removed, sourceIndex, ...found });
+      break;
+    }
+    trials.push({ removed, candidates, checks });
+  }
+  const known = new Set(bank.keys());
+  const witnesses = spread(graph, scope, donors, known);
+  return { orderedCasesSha256: scope.orderedCasesSha256, inputs, radius, nodeLimit,
+    knownBefore: bank.size, trials, donors: donors.map(donor => ({ ...donor, witness: donor.witness.join("") })),
+    additionalColorings: witnesses.length, unresolved: scope.cases.length - known.size, witnesses };
+}
+
+function rotateDonors(coordinates, graph, scope, donorPath, censusPath) {
+  const donorRaw = read(donorPath);
+  const censusRaw = read(censusPath);
+  const saved = JSON.parse(donorRaw);
+  const census = JSON.parse(censusRaw);
+  assert.equal(saved.orderedCasesSha256, scope.orderedCasesSha256);
+  assert.equal(census.orderedCasesSha256, scope.orderedCasesSha256);
+  const known = new Set([...census.directlyChecked, ...census.transferred.map(({ index }) => index)]);
+  for (const { index, witness } of saved.witnesses) {
+    assert.ok(checkColoring(candidate(graph, scope, scope.cases[index]), Array.from(witness, Number)));
+    known.add(index);
+  }
+  const knownBefore = known.size;
+  const rotations = checkedG449Rotations(coordinates, graph);
+  const donors = [];
+  for (const savedDonor of saved.donors) {
+    const old = oneDeletion(graph, savedDonor.removed);
+    const witness = Array.from(savedDonor.witness, Number);
+    assert.ok(checkColoring(old, witness));
+    for (const [turns, labels] of rotations.entries()) {
+      const removed = labels[savedDonor.removed];
+      const rotated = oneDeletion(graph, removed);
+      const mapped = new Map(old.originals.map((vertex, i) => [labels[vertex], witness[i]]));
+      const rotatedWitness = rotated.originals.map(vertex => mapped.get(vertex));
+      assert.ok(checkColoring(rotated, rotatedWitness));
+      donors.push({ removed, turns, witness: rotatedWitness });
+    }
+  }
+  const witnesses = spread(graph, scope, donors, known);
+  return { orderedCasesSha256: scope.orderedCasesSha256, donorSha256: sha256(donorRaw), censusSha256: sha256(censusRaw),
+    knownBefore, donors: donors.map(donor => ({ ...donor, witness: donor.witness.join("") })),
+    additionalColorings: witnesses.length, unresolved: scope.cases.length - known.size, witnesses };
 }
 
 function donorPlan(scope) {
@@ -160,6 +238,8 @@ const scope = freezeScope(coordinates, graph);
 const { cases: _cases, ...descriptor } = scope;
 assert.deepEqual(JSON.parse(read(scopePath)), descriptor);
 if (mode === "--reuse") console.log(JSON.stringify(transfer(graph, scope, logs), null, 2));
+else if (mode === "--repair-donors") console.log(JSON.stringify(repairDonors(graph, scope, logs), null, 2));
+else if (mode === "--rotate-donors") console.log(JSON.stringify(rotateDonors(coordinates, graph, scope, ...logs), null, 2));
 else if (mode === "--solve") solveDonors(graph, scope, logs[0]);
 else if (mode === "--replay") console.log(JSON.stringify(replayDonors(graph, scope, logs[0]), null, 2));
-else throw new Error("Expected --reuse, --solve or --replay for the deletion witnesses");
+else throw new Error("Expected --reuse, --repair-donors, --rotate-donors, --solve or --replay for the deletion witnesses");
