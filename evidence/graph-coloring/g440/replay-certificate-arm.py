@@ -50,8 +50,10 @@ def main():
               "proofBytes": proof_bytes, "proofSha256": measured["proof_sha256"], "status": "unresolved"}
     if budget:
         assert int(measured["cpu_budget_seconds"]) == budget["cpuSeconds"]
-        assert 0 <= output["solverCpuMicroseconds"] <= (budget["cpuSeconds"] * 1_000_000 + 100_000)
+        assert output["solverCpuMicroseconds"] >= 0
+        assert measured["solver_cutoff"] in ("none", "cpu-time", "wall-time")
         output["cpuBudgetSeconds"] = budget["cpuSeconds"]
+        output["withinCpuBudget"] = output["solverCpuMicroseconds"] <= budget["cpuSeconds"] * 1_000_000
     log = (proof_path / "solver.log").read_bytes().splitlines()
     if solver_exit == 20:
         assert b"s UNSATISFIABLE" in log and proof_bytes > 0
@@ -71,6 +73,8 @@ def main():
     elif solver_exit == 10:
         assert b"s SATISFIABLE" in log
         output["status"] = "model-verification-required"
+    elif budget and measured["solver_cutoff"] != "none":
+        output["solverLimit"] = measured["solver_cutoff"]
     elif solver_exit == 124:
         output["solverLimit"] = "wall-time"
     elif solver_exit == 153:

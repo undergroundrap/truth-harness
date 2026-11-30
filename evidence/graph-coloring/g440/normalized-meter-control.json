@@ -1,0 +1,20 @@
+[
+  {
+    "case": "finished",
+    "cutoff": "none",
+    "childCpuSeconds": 0.007304,
+    "exit": 20
+  },
+  {
+    "case": "busy",
+    "cutoff": "cpu-time",
+    "childCpuSeconds": 2.505012,
+    "exit": -9
+  },
+  {
+    "case": "sleeping",
+    "cutoff": "wall-time",
+    "childCpuSeconds": 0.005645,
+    "exit": -9
+  }
+]

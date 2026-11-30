@@ -1,6 +1,7 @@
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import resource
 import subprocess
@@ -16,6 +17,28 @@ def sha(path):
 def cpu_time():
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     return usage.ru_utime + usage.ru_stime
+
+
+def wait_for_solver(worker, budget, start):
+    ticks_per_second = os.sysconf("SC_CLK_TCK")
+    cpu_cutoff = (budget["cpuSeconds"] - 0.5) * ticks_per_second
+    wall_cutoff = start + budget["wallSeconds"]
+    stat = pathlib.Path(f"/proc/{worker.pid}/stat")
+    while worker.poll() is None:
+        try:
+            fields = stat.read_text(encoding="ascii").rsplit(")", 1)[1].split()
+        except (FileNotFoundError, ProcessLookupError):
+            return worker.wait(), "none"
+        # The fields after the executable name start at field 3 of proc_pid_stat.
+        used = int(fields[11]) + int(fields[12])
+        if used >= cpu_cutoff:
+            worker.kill()
+            return worker.wait(), "cpu-time"
+        if time.monotonic() >= wall_cutoff:
+            worker.kill()
+            return worker.wait(), "wall-time"
+        time.sleep(0.1)
+    return worker.wait(), "none"
 
 
 def main():
@@ -36,8 +59,10 @@ def main():
 
     def set_limits():
         cpu, size = budget["cpuSeconds"], budget["proofBytes"]
-        resource.setrlimit(resource.RLIMIT_CPU, (cpu - 1, cpu))
+        # The monitored process clock is the cutoff. The kernel CPU limit is a fallback.
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu + 1, cpu + 1))
         resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     begin = time.monotonic()
@@ -45,23 +70,14 @@ def main():
     with (output / "solver.log").open("xb") as log:
         worker = subprocess.Popen([solver, *plan["solverArgs"], formula, proof], stdout=log,
                                   stderr=subprocess.STDOUT, preexec_fn=set_limits)
-        try:
-            code = worker.wait(timeout=budget["wallSeconds"])
-            code = code if code >= 0 else 128 - code
-        except subprocess.TimeoutExpired:
-            worker.terminate()
-            try:
-                worker.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                worker.kill()
-                worker.wait()
-            code = 124
+        code, cutoff = wait_for_solver(worker, budget, begin)
+        code = code if code >= 0 else 128 - code
     duration = round(time.monotonic() - begin)
     micros = round((cpu_time() - before_cpu) * 1_000_000)
-    assert micros <= budget["cpuSeconds"] * 1_000_000 + 100_000
     peak = int(pathlib.Path("/sys/fs/cgroup/memory.peak").read_text())
     measured = {"arm": arm, "started": started, "formula_sha256": formula_hash, "solver_exit": code,
-                "solver_seconds": duration, "cpu_microseconds": micros, "cpu_budget_seconds": budget["cpuSeconds"],
+                "solver_seconds": duration, "solver_cutoff": cutoff, "cpu_microseconds": micros,
+                "cpu_budget_seconds": budget["cpuSeconds"],
                 "peak_bytes": peak, "proof_bytes": proof.stat().st_size if proof.is_file() else 0,
                 "proof_sha256": sha(proof) if proof.is_file() else "none"}
     receipt = "".join(f"{key}={value}\n" for key, value in measured.items())

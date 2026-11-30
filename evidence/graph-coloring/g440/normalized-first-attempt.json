@@ -1,0 +1,54 @@
+{
+  "status": "invalid-for-comparison",
+  "freezeCommit": "ef4c14d3eef7665785c1750fd7c860c99fcbc152",
+  "reason": "The runner asserted an exact CPU threshold after child exit and discarded the color-arm timing receipts.",
+  "baseline": "Stopped to restart the matched pair with corrected metering.",
+  "baselineContainerMicrosecondsSampledBeforeStop": 297215944,
+  "arms": [
+    {
+      "arm": "unsplit",
+      "containerExit": 137,
+      "started": "2026-11-30T23:25:31.75414068Z",
+      "finished": "2026-11-30T23:32:45.761025293Z",
+      "proofPrefixBytes": 1324781568,
+      "solverVerdict": "absent",
+      "solverMeasurementPresent": false
+    },
+    {
+      "arm": "color0",
+      "containerExit": 1,
+      "started": "2026-11-30T23:25:32.088808688Z",
+      "finished": "2026-11-30T23:31:04.470030244Z",
+      "proofPrefixBytes": 958500864,
+      "solverVerdict": "absent",
+      "solverMeasurementPresent": false
+    },
+    {
+      "arm": "color1",
+      "containerExit": 1,
+      "started": "2026-11-30T23:25:32.417748317Z",
+      "finished": "2026-11-30T23:31:03.169654293Z",
+      "proofPrefixBytes": 950767616,
+      "solverVerdict": "absent",
+      "solverMeasurementPresent": false
+    },
+    {
+      "arm": "color2",
+      "containerExit": 1,
+      "started": "2026-11-30T23:25:32.751319784Z",
+      "finished": "2026-11-30T23:31:06.974643673Z",
+      "proofPrefixBytes": 989843456,
+      "solverVerdict": "absent",
+      "solverMeasurementPresent": false
+    },
+    {
+      "arm": "color3",
+      "containerExit": 1,
+      "started": "2026-11-30T23:25:33.092668617Z",
+      "finished": "2026-11-30T23:31:05.571207016Z",
+      "proofPrefixBytes": 966889472,
+      "solverVerdict": "absent",
+      "solverMeasurementPresent": false
+    }
+  ]
+}

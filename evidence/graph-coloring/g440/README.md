@@ -23,7 +23,7 @@ The independent partition splits on variable 1076, then on 105 in its positive c
 
 Both checked refutations belong to the positive side of the root split. Literal 1076 chooses a second color for vertex 268, whose anchor already selects color 1 in zero-based numbering. The original Boolean formula permits multicolor assignments, so the split spent two leaves ruling out a choice a proper coloring can avoid. The negative side remains unresolved. The original and strengthened direct runs both ended at the watchdog before a verdict. The timings and proof digests are public, and the large raw traces are retained locally. [Pre-run freeze](https://github.com/undergroundrap/truth-harness/commit/83844fbdbefdb85bacc131efe25dffd3f6b7e918) · [Attempt and replay records](certificate-attempts.json)
 
-A future partition can normalize to exactly one color per vertex, with the same anchors, before choosing an unanchored vertex to branch on. Selecting one true color per vertex from any satisfying assignment preserves proper coloring and can retain the anchored colors. That supports a split on actual coloring choices after the equivalence is bound to the chosen CNFs. [Existing palette normalization](../normalization.md)
+The subsequent study normalizes to exactly one color per vertex, keeps the same anchors and branches on an unanchored vertex. It compares the four color cases with an unsplit run under equal total solver CPU caps. [Normalized G440 comparison](normalized.md)
 
 ## Offline replay
 
