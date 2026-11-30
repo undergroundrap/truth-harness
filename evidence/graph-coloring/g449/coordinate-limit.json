@@ -1,0 +1,11 @@
+{
+  "status": "compilation-timeout",
+  "target": "RawPoints",
+  "sourceSha256": "b1aeb2e841623283cf81d5f4ae64b1d9d580d8b061133229e905583928710ce9",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "secondsPerStage": 60,
+  "memoryMiB": 1024,
+  "exit": 124,
+  "cgroupPeakBytes": 196997120,
+  "recovery": "Compile the twelve original byte ranges in separate model modules. The final assembly uses their exact shared definitions."
+}

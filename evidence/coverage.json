@@ -15,9 +15,9 @@
       "id": "cs.graph.coloring",
       "problem_type": "Graph coloring and chromatic lower bounds",
       "kinds": ["kernel-replay", "exact-replay", "gap"],
-      "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449. Both kernels check its original DIMACS ranges, their closing implication, and the named five-color witness. Two executable replays check witnesses for all 672 frozen edits.",
-      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md", "evidence/graph-coloring/four-colorings-of-g449-edits.md"],
-      "gap": "Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open."
+      "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Both kernels check the original G449 coordinate bytes, the coefficient model's exact edge correspondence, the original DIMACS ranges and their closing implication, and the named five-color witness. Two executable replays check witnesses for all 672 frozen edits.",
+      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/g449/coordinate-proof.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md", "evidence/graph-coloring/four-colorings-of-g449-edits.md"],
+      "gap": "Kernel admission of the streamed LSR trace and the bridge from the coefficient model to Euclidean distance. The unrestricted 447-vertex research question remains open."
     },
     {
       "id": "cs.sorting.network-size",
