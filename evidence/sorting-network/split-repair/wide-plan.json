@@ -1,0 +1,14 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50",
+  "anchor": "sorting-network/published-14-size-51",
+  "deleteIndex": 33,
+  "firstUnchanged": 0,
+  "join": 25,
+  "left": {"begin": 0, "end": 25, "edits": 2},
+  "right": {"begin": 25, "end": 50, "edits": 2},
+  "limits": {"seconds": 900, "memoryBytes": 1073741824, "cpus": 2, "pids": 64},
+  "screen": "Use the control run's frozen 12 binary words and both earlier witness banks in the same order.",
+  "expectedScheduledPairs": 5904900000000,
+  "overlapWithFirstScope": 165337200000
+}

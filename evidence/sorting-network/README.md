@@ -80,4 +80,6 @@ A second bounded search tested every pair of replacements after one deletion. Th
 
 The deeper search covered 141,758,803,326 scheduled evaluations across nine three-replacement slices of the 51-comparator construction and all two-deletion, up-to-two-replacement slices of the 52-comparator construction. Both focused repair arms found the same schedule with six counterexamples. Global existence remains unresolved. [Deeper replay](deep-neighborhood/README.md)
 
+The split repair search reuses those six counterexamples and the earlier witness banks to join two edits per half. The two named scopes finish without a valid repair. A matched trial uses more earlier witnesses and sends fewer pairs to the verification stage. [Split-repair evidence and replay](split-repair/README.md)
+
 The published 9-wire optimality result also has a full offline replay with Harder's Isabelle-extracted checker. The 12,014-step certificate establishes the missing lower bound for every 9-wire network. The Lean/NanoDa SAT path currently covers the fixed-prefix cases. The original SAT argument covers 914,444 representative prefixes of length 14, and the authors' separate generate-and-prune log is 747 MB compressed. [Full lower-bound replay](full-nine/README.md) · [Original SAT proof](https://arxiv.org/abs/1405.5754) · [Authors' logs and verification](https://imada.sdu.dk/u/petersk/sn/)
