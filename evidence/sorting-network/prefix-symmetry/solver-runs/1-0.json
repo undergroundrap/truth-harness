@@ -1,0 +1,115 @@
+{
+  "key": "sorting-network/published-5-size-9",
+  "wires": 5,
+  "prefix": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "slots": 6,
+  "tests": [
+    1,
+    3,
+    4,
+    7,
+    15,
+    13,
+    19,
+    12,
+    5,
+    23,
+    17,
+    21
+  ],
+  "rounds": [
+    {
+      "vars": 155,
+      "clauses": 481,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 155,
+      "clauses": 910,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 164,
+      "clauses": 1339,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 234,
+      "clauses": 1768,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 304,
+      "clauses": 2197,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 374,
+      "clauses": 2626,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 444,
+      "clauses": 3055,
+      "solverStatus": 10,
+      "counterexample": 19
+    },
+    {
+      "vars": 514,
+      "clauses": 3484,
+      "solverStatus": 10,
+      "counterexample": 12
+    },
+    {
+      "vars": 584,
+      "clauses": 3913,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 654,
+      "clauses": 4342,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 724,
+      "clauses": 4771,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 794,
+      "clauses": 5200,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 864,
+      "clauses": 5629,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 1914702,
+  "shape": "disjoint",
+  "cgroupPeakBytes": 23810048,
+  "processMillis": 1806,
+  "dimacsSha256": "6d5b1f027bf6a4d9186f3f65d014210b56897d900a13e8ea14149697590f5d0e",
+  "lratSha256": "8819a834c33d6acc0e855764c79f44df382a09012635d8bcc854e8fd81e4aef9"
+}

@@ -1,0 +1,298 @@
+{
+  "key": "sorting-network/open-14-size-50",
+  "wires": 14,
+  "prefix": [
+    [
+      0,
+      1
+    ]
+  ],
+  "slots": 49,
+  "tests": [
+    1,
+    4,
+    3,
+    7,
+    15,
+    11,
+    5,
+    24,
+    16,
+    13,
+    8,
+    21,
+    25,
+    9,
+    23,
+    31,
+    27,
+    29,
+    35,
+    36,
+    63,
+    47,
+    40,
+    76,
+    32,
+    17,
+    95,
+    57,
+    59,
+    55,
+    64,
+    60,
+    61,
+    39,
+    65,
+    68,
+    125,
+    103,
+    41
+  ],
+  "rounds": [
+    {
+      "vars": 9358,
+      "clauses": 188307,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 9358,
+      "clauses": 216460,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 9358,
+      "clauses": 244613,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 9358,
+      "clauses": 272766,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 9358,
+      "clauses": 300919,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 9358,
+      "clauses": 329072,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 9358,
+      "clauses": 357225,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 10143,
+      "clauses": 385378,
+      "solverStatus": 10,
+      "counterexample": 24
+    },
+    {
+      "vars": 11543,
+      "clauses": 413531,
+      "solverStatus": 10,
+      "counterexample": 16
+    },
+    {
+      "vars": 12943,
+      "clauses": 441684,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 14343,
+      "clauses": 469837,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 15743,
+      "clauses": 497990,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 17143,
+      "clauses": 526143,
+      "solverStatus": 10,
+      "counterexample": 25
+    },
+    {
+      "vars": 18543,
+      "clauses": 554296,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 19943,
+      "clauses": 582449,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 21343,
+      "clauses": 610602,
+      "solverStatus": 10,
+      "counterexample": 31
+    },
+    {
+      "vars": 22743,
+      "clauses": 638755,
+      "solverStatus": 10,
+      "counterexample": 27
+    },
+    {
+      "vars": 24143,
+      "clauses": 666908,
+      "solverStatus": 10,
+      "counterexample": 29
+    },
+    {
+      "vars": 25543,
+      "clauses": 695061,
+      "solverStatus": 10,
+      "counterexample": 35
+    },
+    {
+      "vars": 26943,
+      "clauses": 723214,
+      "solverStatus": 10,
+      "counterexample": 36
+    },
+    {
+      "vars": 28343,
+      "clauses": 751367,
+      "solverStatus": 10,
+      "counterexample": 63
+    },
+    {
+      "vars": 29743,
+      "clauses": 779520,
+      "solverStatus": 10,
+      "counterexample": 47
+    },
+    {
+      "vars": 31143,
+      "clauses": 807673,
+      "solverStatus": 10,
+      "counterexample": 40
+    },
+    {
+      "vars": 32543,
+      "clauses": 835826,
+      "solverStatus": 10,
+      "counterexample": 76
+    },
+    {
+      "vars": 33943,
+      "clauses": 863979,
+      "solverStatus": 10,
+      "counterexample": 32
+    },
+    {
+      "vars": 35343,
+      "clauses": 892132,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 36743,
+      "clauses": 920285,
+      "solverStatus": 10,
+      "counterexample": 95
+    },
+    {
+      "vars": 38143,
+      "clauses": 948438,
+      "solverStatus": 10,
+      "counterexample": 57
+    },
+    {
+      "vars": 39543,
+      "clauses": 976591,
+      "solverStatus": 10,
+      "counterexample": 59
+    },
+    {
+      "vars": 40943,
+      "clauses": 1004744,
+      "solverStatus": 10,
+      "counterexample": 55
+    },
+    {
+      "vars": 42343,
+      "clauses": 1032897,
+      "solverStatus": 10,
+      "counterexample": 64
+    },
+    {
+      "vars": 43743,
+      "clauses": 1061050,
+      "solverStatus": 10,
+      "counterexample": 60
+    },
+    {
+      "vars": 45143,
+      "clauses": 1089203,
+      "solverStatus": 10,
+      "counterexample": 61
+    },
+    {
+      "vars": 46543,
+      "clauses": 1117356,
+      "solverStatus": 10,
+      "counterexample": 39
+    },
+    {
+      "vars": 47943,
+      "clauses": 1145509,
+      "solverStatus": 10,
+      "counterexample": 65
+    },
+    {
+      "vars": 49343,
+      "clauses": 1173662,
+      "solverStatus": 10,
+      "counterexample": 68
+    },
+    {
+      "vars": 50743,
+      "clauses": 1201815,
+      "solverStatus": 10,
+      "counterexample": 125
+    },
+    {
+      "vars": 52143,
+      "clauses": 1229968,
+      "solverStatus": 10,
+      "counterexample": 103
+    },
+    {
+      "vars": 53543,
+      "clauses": 1258121,
+      "solverStatus": 10,
+      "counterexample": 41
+    },
+    {
+      "vars": 54943,
+      "clauses": 1286274,
+      "solverStatus": null
+    }
+  ],
+  "status": "unresolved",
+  "reason": "ETIMEDOUT",
+  "seed": [],
+  "cgroupPeakBytes": 333692928,
+  "processMillis": 788629
+}

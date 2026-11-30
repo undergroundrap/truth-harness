@@ -1,0 +1,151 @@
+{
+  "key": "sorting-network/published-5-size-9-lower-bound",
+  "wires": 5,
+  "prefix": [
+    [
+      0,
+      1
+    ]
+  ],
+  "slots": 7,
+  "tests": [
+    1,
+    3,
+    4,
+    7,
+    8,
+    9,
+    11,
+    15,
+    13,
+    5,
+    19,
+    17,
+    27,
+    23,
+    12,
+    25,
+    21,
+    20
+  ],
+  "rounds": [
+    {
+      "vars": 181,
+      "clauses": 567,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 181,
+      "clauses": 1066,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 188,
+      "clauses": 1565,
+      "solverStatus": 10,
+      "counterexample": 4
+    },
+    {
+      "vars": 268,
+      "clauses": 2064,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 348,
+      "clauses": 2563,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 428,
+      "clauses": 3062,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 508,
+      "clauses": 3561,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 588,
+      "clauses": 4060,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 668,
+      "clauses": 4559,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 748,
+      "clauses": 5058,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 828,
+      "clauses": 5557,
+      "solverStatus": 10,
+      "counterexample": 19
+    },
+    {
+      "vars": 908,
+      "clauses": 6056,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 988,
+      "clauses": 6555,
+      "solverStatus": 10,
+      "counterexample": 27
+    },
+    {
+      "vars": 1068,
+      "clauses": 7054,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 1148,
+      "clauses": 7553,
+      "solverStatus": 10,
+      "counterexample": 12
+    },
+    {
+      "vars": 1228,
+      "clauses": 8052,
+      "solverStatus": 10,
+      "counterexample": 25
+    },
+    {
+      "vars": 1308,
+      "clauses": 8551,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 1388,
+      "clauses": 9050,
+      "solverStatus": 10,
+      "counterexample": 20
+    },
+    {
+      "vars": 1468,
+      "clauses": 9549,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 7030430,
+  "seed": [],
+  "cgroupPeakBytes": 30269440,
+  "processMillis": 4030
+}

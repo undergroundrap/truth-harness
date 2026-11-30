@@ -1,0 +1,107 @@
+{
+  "frozenOn": "2026-11-29",
+  "rules": "Match the first two oriented comparators of a shortest sorting network to one of the five shapes. Relabel the complete network and standardize the tail while preserving the prefix.",
+  "prefixes": [
+    {
+      "name": "disjoint",
+      "prefix": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "shared-low",
+      "prefix": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "shared-high",
+      "prefix": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "chain-up",
+      "prefix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "chain-down",
+      "prefix": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "wires": 4,
+      "slots": 2,
+      "key": "sorting-network/published-4-size-5",
+      "expected": "unsat-log"
+    },
+    {
+      "wires": 5,
+      "slots": 6,
+      "key": "sorting-network/published-5-size-9",
+      "expected": "unsat-log"
+    },
+    {
+      "wires": 14,
+      "slots": 48,
+      "key": "sorting-network/open-14-size-50",
+      "expected": "unresolved"
+    }
+  ],
+  "knownLimits": {
+    "rounds": 32,
+    "solverSecondsPerRound": 30,
+    "totalSeconds": 360,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  },
+  "researchLimits": {
+    "rounds": 48,
+    "solverSecondsPerRound": 120,
+    "totalSeconds": 1200,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

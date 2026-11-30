@@ -1,0 +1,6 @@
+{
+  "case": "symmetry-false-five",
+  "status": "rejected",
+  "failure": "kernel-reduction",
+  "packetProduced": false
+}

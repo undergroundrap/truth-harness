@@ -1,0 +1,7 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/two-prefix-four-false-five-control",
+  "valid": "Every four-wire sorter uses more than four comparators.",
+  "invalid": "Every four-wire sorter uses more than five comparators.",
+  "expected": "The five-branch proof accepts the four-comparator exclusion and rejects the five-comparator exclusion."
+}

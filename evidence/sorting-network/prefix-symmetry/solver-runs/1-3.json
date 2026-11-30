@@ -1,0 +1,129 @@
+{
+  "key": "sorting-network/published-5-size-9",
+  "wires": 5,
+  "prefix": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "slots": 6,
+  "tests": [
+    1,
+    3,
+    5,
+    7,
+    8,
+    13,
+    19,
+    11,
+    9,
+    21,
+    15,
+    27,
+    17,
+    23
+  ],
+  "rounds": [
+    {
+      "vars": 155,
+      "clauses": 481,
+      "solverStatus": 10,
+      "counterexample": 1
+    },
+    {
+      "vars": 155,
+      "clauses": 910,
+      "solverStatus": 10,
+      "counterexample": 3
+    },
+    {
+      "vars": 164,
+      "clauses": 1339,
+      "solverStatus": 10,
+      "counterexample": 5
+    },
+    {
+      "vars": 234,
+      "clauses": 1768,
+      "solverStatus": 10,
+      "counterexample": 7
+    },
+    {
+      "vars": 304,
+      "clauses": 2197,
+      "solverStatus": 10,
+      "counterexample": 8
+    },
+    {
+      "vars": 374,
+      "clauses": 2626,
+      "solverStatus": 10,
+      "counterexample": 13
+    },
+    {
+      "vars": 444,
+      "clauses": 3055,
+      "solverStatus": 10,
+      "counterexample": 19
+    },
+    {
+      "vars": 514,
+      "clauses": 3484,
+      "solverStatus": 10,
+      "counterexample": 11
+    },
+    {
+      "vars": 584,
+      "clauses": 3913,
+      "solverStatus": 10,
+      "counterexample": 9
+    },
+    {
+      "vars": 654,
+      "clauses": 4342,
+      "solverStatus": 10,
+      "counterexample": 21
+    },
+    {
+      "vars": 724,
+      "clauses": 4771,
+      "solverStatus": 10,
+      "counterexample": 15
+    },
+    {
+      "vars": 794,
+      "clauses": 5200,
+      "solverStatus": 10,
+      "counterexample": 27
+    },
+    {
+      "vars": 864,
+      "clauses": 5629,
+      "solverStatus": 10,
+      "counterexample": 17
+    },
+    {
+      "vars": 934,
+      "clauses": 6058,
+      "solverStatus": 10,
+      "counterexample": 23
+    },
+    {
+      "vars": 1004,
+      "clauses": 6487,
+      "solverStatus": 20
+    }
+  ],
+  "status": "unsat-log",
+  "lratBytes": 1151632,
+  "shape": "chain-up",
+  "cgroupPeakBytes": 28901376,
+  "processMillis": 1952,
+  "dimacsSha256": "98ec9738915e13df507066da8e62cd88c4e7c579b57d7430fdc5247019d1362e",
+  "lratSha256": "83cb3f70cf6b81fb97433b431213acc4d6f6954fc1747838ec69d27e633a525f"
+}
