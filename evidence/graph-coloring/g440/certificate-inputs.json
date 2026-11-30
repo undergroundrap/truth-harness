@@ -1,0 +1,78 @@
+{
+  "status": "prepared",
+  "planSha256": "61933edec79c3e281bb484b061e18566cbdcce06500fdb140b3dc71da37a0d29",
+  "triangles": 456,
+  "rupAdditions": 8208,
+  "strengthenedClauses": 17047,
+  "conflictPropagationScore": 1761,
+  "split": {
+    "baseSha256": "de764ef732db8464d584585a861df40d0e7ff3b8e44d0468256fb716622c4fb0",
+    "baseClauses": 17047,
+    "firstSplit": 1076,
+    "firstPropagated": [
+      26,
+      1
+    ],
+    "children": [
+      {
+        "firstLiteral": 1076,
+        "split": 105,
+        "propagated": [
+          38,
+          37
+        ]
+      },
+      {
+        "firstLiteral": -1076,
+        "split": 123,
+        "propagated": [
+          25,
+          1
+        ]
+      }
+    ],
+    "branches": [
+      {
+        "name": "split00",
+        "cube": [
+          1076,
+          105
+        ],
+        "sha256": "e640f068fe2adc27154f768d0eff4a93b3661c6341800913ff8bf85934b44605"
+      },
+      {
+        "name": "split01",
+        "cube": [
+          1076,
+          -105
+        ],
+        "sha256": "ff39e04dced1724f37a3867fc2c938fd71691eba0df8f0360df1422fca10f096"
+      },
+      {
+        "name": "split10",
+        "cube": [
+          -1076,
+          123
+        ],
+        "sha256": "ce7f33ae2660706069038d7c770ebb34d66c145d108c936f54ed82d062ae20e2"
+      },
+      {
+        "name": "split11",
+        "cube": [
+          -1076,
+          -123
+        ],
+        "sha256": "6d7dc2d3845ddcfde410b2f040788b63699199da95d161575d382e2064ee69f1"
+      }
+    ]
+  },
+  "artifacts": {
+    "original.cnf": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae",
+    "strengthened.cnf": "de764ef732db8464d584585a861df40d0e7ff3b8e44d0468256fb716622c4fb0",
+    "strengthening.lrat": "224590e56d57d288092ced6bef44da0c6361fd6df2509da34f2f646315efcdcb",
+    "split.json": "9ac4d15bd8363d84ab34d97508a88c5dcca4fd3da768fe54eff9d790f65fd70c",
+    "coverage.cnf": "8c99f418bcf62780eb8d678f751ab741df3f65f349d5a159c2dcda6431b32430",
+    "coverage-missing.cnf": "dd19f6a03227c804c860b5f62364b465bc64c78ec4882ce157c98dbbbd051abc",
+    "coverage.lrat": "2ec9563877e44054617b0950c6b0b880ae5a153e870f84a80c21f5ed22129cea"
+  }
+}

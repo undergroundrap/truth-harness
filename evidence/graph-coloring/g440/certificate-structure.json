@@ -1,0 +1,13 @@
+{
+  "status": "bound",
+  "originalClauses": 8839,
+  "rupAdditions": 8208,
+  "strengthenedClauses": 17047,
+  "exactLeafFormulas": 4,
+  "negatedCubes": 4,
+  "changedLiveClauseRejected": true,
+  "missingCubeLeavesModel": true,
+  "prefixVerdict": "VALID",
+  "coverageVerdict": "VERIFIED UNSAT",
+  "missingCoverageExit": 1
+}

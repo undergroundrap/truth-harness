@@ -1,0 +1,21 @@
+{
+  "key": "graph-coloring/g440-certificate",
+  "baseSha256": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae",
+  "solverSha256": "a5770e4279edc02c212abb6cfb185ed8f789400effb655bf72c6afecc6afb7d5",
+  "checkerSha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
+  "strengthening": "For each triangle and each pair of colors, add its two RUP helper clauses and the resulting clause that at least one of the two colors occurs. Keep all added clauses in LRAT order.",
+  "partition": "Use a complete binary tree of depth two on the strengthened formula. Choose an unassigned variable maximizing the smaller increase in unit propagation, then the larger increase, then the lowest variable ID. At the root consider variables for which both children remain live. For the second split a contradiction scores above any finite increase. Check coverage on just the four negated cubes.",
+  "arms": ["original", "strengthened", "split00", "split01", "split10", "split11"],
+  "solverArgs": ["--unsat", "--lrat", "--binary=false"],
+  "limits": {
+    "solverSecondsPerArm": 900,
+    "checkerSecondsPerArm": 600,
+    "proofBytesPerArm": 6442450944,
+    "solverCPUsPerArm": 1,
+    "solverMemoryMiBPerArm": 1024,
+    "checkerMemoryMiBPerArm": 2560,
+    "pidsPerArm": 64,
+    "network": "none"
+  },
+  "acceptance": "Check the original or strengthened direct refutation or all four exact leaf refutations. A strengthened result also requires a checked prefix from the original and exact live-clause equality. A split result additionally requires the checked cover and exact leaf inputs. The reported upstream cubes are a separate certificate."
+}
