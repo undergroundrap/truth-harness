@@ -2,7 +2,9 @@
 
 Every edit in the frozen family is four-colorable. The published certificate gives all 672 colorings, and independent integer-arithmetic replay checked every edge. [Statement and evidence](four-colorings-of-g449-edits.md)
 
-Heule and Przybocki report that each proper induced subgraph of their 449-vertex graph is four-colorable. Pegg and Filho subsequently reported two 448-vertex constructions. We froze a search that removes three original points and inserts one new point. Exact coordinate arithmetic determines every retained and new edge. The resulting **672 cases** cover the stated edit neighborhood. The unrestricted question of a 447-vertex five-chromatic unit-distance graph remains open. [Author paper](https://arxiv.org/html/2611.28518v1) · [Exact geometry of both reported 448-vertex constructions](g448/README.md) · [Frozen plan](research-plan.json) · [Exact scope](research-scope.json)
+Heule and Przybocki report that each proper induced subgraph of their 449-vertex graph is four-colorable. Pegg and Filho subsequently reported two 448-vertex constructions. We froze a search that removes three original points and inserts one new point. Exact coordinate arithmetic determines every retained and new edge. The resulting **672 cases** cover the stated edit neighborhood. [Author paper](https://arxiv.org/html/2611.28518v1) · [Exact geometry of both reported 448-vertex constructions](g448/README.md) · [Frozen plan](research-plan.json) · [Exact scope](research-scope.json)
+
+Erik deNeve subsequently published a 440-vertex construction and reported checked refutations of four-colorability. Truth Harness replayed its geometry, five-coloring and exact SAT formula. [G440 evidence and lower-bound replay gap](g440/README.md)
 
 ## Checked witnesses on a matched sample
 

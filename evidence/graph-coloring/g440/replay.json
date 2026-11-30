@@ -1,0 +1,23 @@
+{
+  "key": "graph-coloring/g440",
+  "status": "upper-bound-and-formula-replayed",
+  "sourceCommit": "7905e11454634fe148e229e5f3a0ec4c0ee456e9",
+  "coordinatesSha256": "ec96c3a0a527cbe0ee184fc6b1e7b9b6654f363f0ebb485ba36595beedaa6b52",
+  "vertices": 440,
+  "edges": 2099,
+  "pairsChecked": 96580,
+  "upperBound": 5,
+  "invalidColoringRejected": true,
+  "fourColorFormula": {
+    "variables": 1760,
+    "clauses": 8839,
+    "triangle": [
+      113,
+      268,
+      347
+    ],
+    "exactBytes": true,
+    "sha256": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae"
+  },
+  "fourColorRefutation": "author-reported"
+}

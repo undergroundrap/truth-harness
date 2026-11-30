@@ -1,0 +1,9 @@
+{
+  "freezeCommit": "4675246a9b78f02372859ed80fa3b8d32d7f9480",
+  "startedAt": "2026-11-30T22:02:04.3322615Z",
+  "image": "sha256:71bcd231fbcb8fb2af94d46495477699baaace74fcb1c0ada877a0f0ea40c927",
+  "elapsedSeconds": 3.413,
+  "userCpuSeconds": 2.807,
+  "systemCpuSeconds": 0.378,
+  "includes": "The timed command includes the exact Node geometry reconstruction, all donor attempts and receipt serialization. It excludes Docker startup and the separate Python replay."
+}

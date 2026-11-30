@@ -29,7 +29,7 @@ The final trial released vertices within three hops and used up to 2,048 search 
 | [1](witness-reuse/wide/round-1/plan.json) | 100 | 83 | 84 | 649 | 356 |
 | [2](witness-reuse/wide/round-2/plan.json) | 16 | 16 | 16 | 672 | 372 |
 
-The complete certificate supplies a separately checkable witness for every physical edit, including all rotated cases. The global 447-vertex question remains open. [Full certificate](witness-reuse/complete/witnesses.json) · [Direct replay](witness-reuse/complete/receipt.json) · [Independent replay](witness-reuse/complete/independent-receipt.json)
+The complete certificate supplies a separately checkable witness for every physical edit, including all rotated cases. A later prior-art check found Erik deNeve’s report of a smaller five-chromatic graph on 440 vertices. [Full certificate](witness-reuse/complete/witnesses.json) · [Direct replay](witness-reuse/complete/receipt.json) · [Independent replay](witness-reuse/complete/independent-receipt.json) · [G440 evidence](g440/README.md)
 
 ## Offline replay
 

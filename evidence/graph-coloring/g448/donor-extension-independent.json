@@ -1,0 +1,10 @@
+{
+  "status": "replayed",
+  "key": "graph-coloring/g448-donor-extension",
+  "receiptSha256": "d238c6270005ff73e1cf6d7f0d9e5537c1f8c6986292e37bb35767bdc09d1378",
+  "direct": 163,
+  "repaired": 0,
+  "checkedEdges": 356516,
+  "unresolved": 204,
+  "changedColorRejected": true
+}

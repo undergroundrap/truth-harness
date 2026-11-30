@@ -2,7 +2,7 @@
 
 This experiment asks whether one of the frozen 447-point edits needs five colors. Each edit starts from 448A or 448B, removes three original points, and inserts two distinct points with an exact unit edge between them. The two insertions cannot be colored independently. [Pinned input geometry](README.md) · [Published construction report](https://mathworld.wolfram.com/Pegg-FilhoGraphs.html)
 
-The November 30 literature check found the published 449-vertex construction and the authors’ reported 448-vertex examples. The 448B report describes a solver refutation with DRAT certification in progress. Searches of the author sources and recent papers found no published 447-vertex resolution. [Heule and Przybocki](https://arxiv.org/abs/2611.28518) · [Pegg and Filho’s reported examples](https://mathworld.wolfram.com/Pegg-FilhoGraphs.html)
+The original search used the published 449-vertex construction and the two reported 448-vertex examples. Before the donor-extension follow-up, a fresh literature check found Erik deNeve’s earlier report of a five-chromatic graph on 440 vertices. The frozen 447-vertex family now serves as a benchmark for certificate transfer. [Heule and Przybocki](https://arxiv.org/abs/2611.28518) · [Pegg and Filho’s reported examples](https://mathworld.wolfram.com/Pegg-FilhoGraphs.html) · [G440 evidence](../g440/README.md)
 
 ## Frozen scope
 
@@ -27,7 +27,27 @@ Of the reuse arm's 87 witnesses, 84 came from the solver with donor phases and t
 
 ## Follow-up on the unresolved edits
 
-The frozen rule selected the first twelve edits with timeouts in both arms. Each unanchored four-color solve reached the 512 MiB proof-file cap in 120 to 131 seconds and exited with `SIGXFSZ` (153). Each trace is partial. The solver reached neither verdict, so the refutation checker and five-color stage were inapplicable. The independent replay verifies the 480 exact candidate graphs and both ordered CNFs, rejects a changed neighbor list and rejects a changed coloring. It leaves **367** candidates unresolved. The unrestricted 447-vertex question and the shared 447-point seed core also remain open in this record. [Replay receipt](paired-run/replay.json) · [Selected attempts and recorded failures](paired-run/followup)
+The frozen rule selected the first twelve edits with timeouts in both arms. Each unanchored four-color solve reached the 512 MiB proof-file cap in 120 to 131 seconds and exited with `SIGXFSZ` (153). Each trace is partial. The solver reached neither verdict, so the refutation checker and five-color stage were inapplicable. The independent replay verifies the 480 exact candidate graphs and both ordered CNFs, rejects a changed neighbor list and rejects a changed coloring. This stage left **367** candidates unresolved. The shared 447-point seed core also remains unresolved. [Replay receipt](paired-run/replay.json) · [Selected attempts and recorded failures](paired-run/followup)
+
+## Transfer between edits with the same insertion pair
+
+Two edits of the same seed with the same insertion pair differ only in the original points they remove. Restrict a checked donor coloring to the common points. For each of the 317 eligible recipients, a closest donor leaves one or two vertices uncolored, so at most 16 assignments are needed for that projection. Other donors leave at most three. The experiment freezes the donor bank and deduplicates identical projections up to palette permutation. [Frozen rules](donor-extension-plan.json) · [Pre-run commit](https://github.com/undergroundrap/truth-harness/commit/4675246a9b78f02372859ed80fa3b8d32d7f9480)
+
+The run tested **532** projections and produced **163** additional checked four-colorings, 62 on 448A and 101 on 448B. Node took 3.413 seconds inside Docker, including geometry and receipt generation. The twelve follow-up cases supplied 61 radius-one repair attempts, with zero additional witnesses. In those cases several distinct donor projections fixed neighbors of a restored vertex in all four colors. The saved attempts record which neighbors blocked each color. An unsuccessful trial concerns only that projection or the bounded repair search. [Timing and identity](donor-extension-run.json) · [Per-candidate results](donor-extension-result.json)
+
+The independent Python replay rebuilt the graphs and verified all **356,516** edge checks on the new witnesses. It checked that each extension preserved the donor colors on the shared points and rejected a changed witness. The two studies now cover **276 of 480** edits, with **204** unresolved including 50 without a donor. These edits share the same coverage entry. [Independent receipt](donor-extension-independent.json)
+
+Use the [pinned inputs and images](README.md#offline-replay), with the repo at `/source`, the imported seeds at `/graphs` and the author checkout at `/upstream`. Run the first command in the offline Node image and the second in the offline Python image. The frozen run uses one CPU, 1 GiB of memory, 64 PIDs and a 120-second timeout.
+
+```bash
+set -euo pipefail
+base=/source/evidence/graph-coloring/g448
+timeout -k 3s 120s node "$base/donor-extension.mjs" /graphs /upstream/G449.k21 \
+  | cmp - "$base/donor-extension-result.json"
+timeout -k 3s 120s python3 -B "$base/verify-donor-extension.py" \
+  /graphs /upstream/build.py "$base/donor-extension-result.json" \
+  | cmp - "$base/donor-extension-independent.json"
+```
 
 ## Regenerate the scope offline
 
