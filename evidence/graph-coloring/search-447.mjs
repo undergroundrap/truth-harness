@@ -4,7 +4,8 @@ import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { pointKey, subtractPoints, unitNeighbors } from "../../tools/cyclotomic-unit-distance.mjs";
-import { checkColoring, coloringDimacs, normalizedColoringDimacs } from "../../tools/graph-coloring-proof.mjs";
+import { checkColoring, coloringDimacs, completePartialColoring, normalizedColoringDimacs }
+  from "../../tools/graph-coloring-proof.mjs";
 import { sha256 } from "../../tools/rup-proof.mjs";
 import { checkG449 } from "./g449/geometry.mjs";
 
@@ -172,10 +173,12 @@ function run(graph, scope, output, normalized = false) {
   }
 }
 
+const readAttempts = raw => raw.trim() ? raw.trim().split("\n").map(line => JSON.parse(line)) : [];
+
 function replay(graph, scope, attempts, normalized = false) {
   const bank = new Map();
   const counts = { "solver-coloring": 0, "reused-coloring": 0, timeout: 0, "unconfirmed-unsat": 0, "solver-error": 0 };
-  const records = attempts.trim() ? attempts.trim().split("\n").map(line => JSON.parse(line)) : [];
+  const records = readAttempts(attempts);
   let previous = -1;
   let solverMilliseconds = 0;
   for (const record of records) {
@@ -219,7 +222,65 @@ function replay(graph, scope, attempts, normalized = false) {
   };
 }
 
-const [mode, coordinatePath, scopePath, output] = process.argv.slice(2);
+function repairWithRecordedColorings(graph, scope, baseline, normalizedLog) {
+  const known = new Set();
+  const bank = new Map();
+  const seen = new Set();
+  function retain(key, instance, witness) {
+    const original = retainOldColors(instance, witness, graph.vertices);
+    const code = original.join(",");
+    if (seen.has(code)) return;
+    seen.add(code);
+    bank.set(key, original);
+  }
+  const inputs = [{ name: "baseline", raw: baseline, normalized: false }];
+  if (normalizedLog !== undefined) inputs.push({ name: "normalized", raw: normalizedLog, normalized: true });
+  for (const input of inputs) {
+    const solverScope = input.normalized ? { ...scope, cases: scope.cases.slice(0, 24) } : scope;
+    replay(graph, solverScope, input.raw, input.normalized);
+    for (const { index, status, witness } of readAttempts(input.raw)) {
+      if (status !== "solver-coloring" && status !== "reused-coloring") continue;
+      known.add(index);
+      retain(`${input.name}/${index}`, candidate(graph, scope, scope.cases[index]), Array.from(witness, Number));
+    }
+  }
+  const checkedBefore = known.size;
+  const seedWitnesses = bank.size;
+  const repairs = [];
+  const maximumChecks = 50_000;
+  let checks = 0;
+  for (let pass = 0; pass < 3; pass++) {
+    const before = known.size;
+    for (const [index, edit] of scope.cases.entries()) {
+      if (known.has(index)) continue;
+      const instance = candidate(graph, scope, edit);
+      for (const [source, original] of bank) {
+        if (checks >= maximumChecks) break;
+        checks++;
+        const partial = [...instance.originals.map(v => original[v]), -1];
+        const witness = completePartialColoring(instance, partial);
+        if (!witness) continue;
+        assert.ok(checkColoring(instance, witness));
+        repairs.push({ index, source, restoredVertices: partial.filter(color => color === -1).length - 1,
+          witness: witness.join("") });
+        known.add(index);
+        retain(`repair/${index}`, instance, witness);
+        break;
+      }
+      if (checks >= maximumChecks) break;
+    }
+    if (known.size === before || checks >= maximumChecks) break;
+  }
+  return {
+    status: known.size === scope.cases.length ? "neighborhood-exhausted" : "unresolved",
+    orderedCasesSha256: scope.orderedCasesSha256,
+    inputs: inputs.map(({ name, raw }) => ({ name, sha256: sha256(raw) })),
+    candidates: scope.cases.length, seedWitnesses, checkedBefore, checks,
+    additionalColorings: repairs.length, unresolved: scope.cases.length - known.size, repairs
+  };
+}
+
+const [mode, coordinatePath, scopePath, output, extra] = process.argv.slice(2);
 assert.ok(coordinatePath && scopePath);
 const { coordinates, graph } = checkG449(readFileSync(coordinatePath, "utf8"));
 const scope = freezeScope(coordinates, graph);
@@ -244,6 +305,10 @@ if (mode === "--freeze") {
 } else if ((mode === "--replay" || mode === "--replay-normalized" || mode === "--replay-baseline-prefix") && output) {
   assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
   console.log(JSON.stringify(replay(graph, scope, readFileSync(output, "utf8"), normalized), null, 2));
+} else if (mode === "--repair" && output) {
+  assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
+  const extraLog = extra ? readFileSync(extra, "utf8") : undefined;
+  console.log(JSON.stringify(repairWithRecordedColorings(graph, scope, readFileSync(output, "utf8"), extraLog), null, 2));
 } else {
   throw new Error("Use --freeze or --run with pinned coordinates and a scope path, or --replay with the attempt log");
 }

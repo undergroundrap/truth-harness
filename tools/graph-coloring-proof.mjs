@@ -72,6 +72,41 @@ export function checkColoring(query, witness) {
   return witnessMatches(query, query.colors, witness);
 }
 
+export function completePartialColoring(query, partial) {
+  validateGraph(query);
+  const { vertices, edges, colors } = query;
+  if (!Array.isArray(partial) || partial.length !== vertices) return null;
+  const witness = Array.from(partial);
+  if (!witness.every(color => boundedInteger(color, -1, colors - 1))) return null;
+  const missing = witness.flatMap((color, vertex) => color === -1 ? [vertex] : []);
+  if (missing.length > 4) throw new Error("Expected at most four uncolored vertices");
+  const neighbors = Array.from({ length: vertices }, () => []);
+  for (const [u, v] of edges) {
+    if (witness[u] !== -1 && witness[u] === witness[v]) return null;
+    neighbors[u].push(v);
+    neighbors[v].push(u);
+  }
+
+  const palette = Array.from({ length: colors }, (_, color) => color);
+  function extend(remaining) {
+    if (remaining.length === 0) return true;
+    const domains = remaining.map(vertex => {
+      const excluded = new Set(neighbors[vertex].map(other => witness[other]));
+      return { vertex, available: palette.filter(color => !excluded.has(color)) };
+    });
+    domains.sort((a, b) => a.available.length - b.available.length || a.vertex - b.vertex);
+    const [{ vertex, available }] = domains;
+    const later = remaining.filter(other => other !== vertex);
+    for (const color of available) {
+      witness[vertex] = color;
+      if (extend(later)) return true;
+    }
+    witness[vertex] = -1;
+    return false;
+  }
+  return extend(missing) && witnessMatches(query, colors, witness) ? witness : null;
+}
+
 const list = values => `[${values.join(", ")}]`;
 const model = path => readFileSync(new URL(path, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 

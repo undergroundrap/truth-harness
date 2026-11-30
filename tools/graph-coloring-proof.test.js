@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkColoring, coloringDimacs, normalizedColoringDimacs, prepareColoringProof }
+import { checkColoring, coloringDimacs, completePartialColoring, normalizedColoringDimacs, prepareColoringProof }
   from "./graph-coloring-proof.mjs";
 
 describe("graph coloring certificates", () => {
@@ -36,5 +36,13 @@ describe("graph coloring certificates", () => {
     expect(rows.slice(17, 23)).toEqual(["-1 -2 0", "-1 -3 0", "-1 -4 0", "-2 -3 0", "-2 -4 0", "-3 -4 0"]);
     expect(rows.slice(-3)).toEqual(["1 0", "10 0", "15 0"]);
     expect(() => normalizedColoringDimacs({ ...graph, edges: [[0, 2], [0, 3]] })).toThrow(/triangle/u);
+  });
+
+  it("completes a small missing part without changing retained colors", () => {
+    const graph = { vertices: 4, colors: 3, edges: [[0, 1], [0, 2], [1, 2], [2, 3]] };
+    const partial = Object.freeze([0, -1, -1, 2]);
+    expect(completePartialColoring(graph, partial)).toEqual([0, 2, 1, 2]);
+    expect(completePartialColoring(graph, [0, 0, -1, 2])).toBeNull();
+    expect(completePartialColoring({ ...graph, colors: 2 }, [0, -1, -1, 0])).toBeNull();
   });
 });
