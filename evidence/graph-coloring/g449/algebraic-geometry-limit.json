@@ -1,0 +1,16 @@
+{
+  "status": "joined-replay-timeout",
+  "sourceSha256": "46561a7328b6594d1335adadb42a2cca40d671580b82138b42227950d480a453",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "secondsPerStage": 60,
+  "memoryMiB": 1024,
+  "partsCheckedByBothKernels": 80,
+  "joinedProof": {
+    "exportBytes": 9440757,
+    "exportSha256": "7dc75e6026d63fe9be88044dca330ac3ca4bce93c0f41aa44abae189e329d518",
+    "export": { "exit": 0, "milliseconds": 10247, "peakBytes": 386383872 },
+    "compare": { "exit": 0, "milliseconds": 7217, "peakBytes": 114925568 },
+    "lean": { "exit": 124, "milliseconds": 60643, "peakBytes": 360308736 },
+    "nanoda": { "exit": 124, "milliseconds": 60723, "peakBytes": 435392512 }
+  }
+}
