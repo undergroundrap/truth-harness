@@ -12,6 +12,9 @@ fn elapsed(digest: fn(&[u8]) -> Option<[u8; 32]>, bytes: &[u8], iterations: usiz
 }
 
 fn main() {
+    let first_arg = std::env::args().nth(1);
+    assert!(first_arg.is_none() || first_arg.as_deref() == Some("--candidate-first"));
+    let candidate_first = usize::from(first_arg.is_some());
     println!("[");
     let mut first = true;
     for &(size, iterations) in CASES {
@@ -23,7 +26,7 @@ fn main() {
             let _ = black_box(candidate::digest(black_box(&input)));
         }
         for round in 0..ROUNDS {
-            let (base, changed) = if round % 2 == 0 {
+            let (base, changed) = if (round + candidate_first) % 2 == 0 {
                 let base = elapsed(baseline::digest, &input, iterations);
                 let changed = elapsed(candidate::digest, &input, iterations);
                 (base, changed)
