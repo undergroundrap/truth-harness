@@ -1,0 +1,51 @@
+{
+  "notebookSha256": "133cadbae598ac3972d4efdf4580028e6eede70b557cf22cc26420ce48b94b2f",
+  "graphBuilderSha256": "ebeb4ad7b4f57d0b455a690199642c7309f37f1ed68a9f92afa3b288b2bb525c",
+  "cases": [
+    {
+      "label": "448A",
+      "vertices": 448,
+      "edges": 2190,
+      "coordinateBlockSha256": "29aaa08183a7fbef1b67af5ffedca0f791b6bac4e1dfd58356db59c637f3693d",
+      "exactGraphSha256": "d1cc284124db5f6f6ee517415102970d245bc649f1a0f9d1f998d8ede99dba62"
+    },
+    {
+      "label": "448B",
+      "vertices": 448,
+      "edges": 2191,
+      "coordinateBlockSha256": "e0c5acfc6349cfb96a20bd9eddcaa75d3f459446d0dd28118d2d7c053962b5cd",
+      "exactGraphSha256": "b5e83f8cfa929156c05b7ecdb4b90139d954bd1e64a87e1b3c9d51eb6dd08e0f"
+    }
+  ],
+  "sharedPoints": 447,
+  "exchangedPoints": [
+    [
+      14,
+      -7,
+      42,
+      -14,
+      -35,
+      14,
+      14,
+      14,
+      -14,
+      -56,
+      -7,
+      14
+    ],
+    [
+      63,
+      -7,
+      -7,
+      -14,
+      14,
+      14,
+      14,
+      -35,
+      -14,
+      -7,
+      42,
+      14
+    ]
+  ]
+}

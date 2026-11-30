@@ -1,0 +1,16 @@
+{
+  "status": "unresolved",
+  "key": "graph-coloring/g448-shared-447",
+  "planSha256": "35cf10d01d0bcef757a82a93e016a0ebc478a7a51e3275ea95998d848df81035",
+  "image": "sha256:53bf1124194f0aa766164426fb26ab09daa7d535d9e720579a78e18e8f30f0f6",
+  "fourColorDimacsSha256": "2fd1ff371d8d22f1a6a7a97c9d3dc89ec68d5ac8ee3695fd0823e068e49e97c3",
+  "solverExit": 124,
+  "solverSecondsBudget": 90,
+  "solverWallSeconds": 91,
+  "containerPeakBytes": 10985472,
+  "solverConflictsAtStop": 347778,
+  "checker": "not-run",
+  "partialProofBytes": 194478892,
+  "partialProofSha256": "2f035ba3cd471bd79041d0d05c2dd168dc2510f7def2d8570d7f1c0cff2acd6e",
+  "solverLogSha256": "2eb5924314dc2f1f26d17f60a4d770e493b52c83c4422638810e2563316ac98a"
+}

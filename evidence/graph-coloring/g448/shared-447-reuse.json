@@ -1,0 +1,106 @@
+{
+  "key": "graph-coloring/g448-shared-447",
+  "graphSha256": "d7d70bca0496c3f0c737f1471ffc4d1a796aac18a048b062d215339471a2d388",
+  "donorsSha256": "643a197c48c99b9aa18846e7955905e8a921c1933cf669642909f6b40d61b37b",
+  "witnesses": 0,
+  "attempts": [
+    {
+      "turns": 0,
+      "removed": 1,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 1,
+      "removed": 344,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 2,
+      "removed": 347,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 3,
+      "removed": 334,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 4,
+      "removed": 90,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 5,
+      "removed": 86,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 6,
+      "removed": 445,
+      "retainedColors": 394,
+      "radius": 1,
+      "status": "unresolved"
+    },
+    {
+      "turns": 0,
+      "removed": 1,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 1,
+      "removed": 344,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 2,
+      "removed": 347,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 3,
+      "removed": 334,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 4,
+      "removed": 90,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 5,
+      "removed": 86,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    },
+    {
+      "turns": 6,
+      "removed": 445,
+      "retainedColors": 394,
+      "radius": 2,
+      "status": "unresolved"
+    }
+  ]
+}
