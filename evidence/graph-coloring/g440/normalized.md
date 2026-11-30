@@ -16,6 +16,13 @@ The split and unsplit strategies each get 900 seconds of solver CPU time and 6 G
 
 The first launch lost the color-worker timing receipts because its runner asserted a tight cutoff after the kernel had already stopped the child. The corresponding unsplit job was stopped to restart both strategies together. The retry polls Linux process CPU usage and stops each worker half a second before its cap, then records the reaped child’s actual CPU time. A control checks normal completion, a busy process reaching the CPU cutoff and a sleeping process reaching the wall cutoff. The frozen formulas and solver arguments are identical across the two launches. [First launch failure](normalized-first-attempt.json) · [Meter control](normalized-meter-control.json)
 
+| Strategy | Solver CPU seconds | Raw proof bytes | Checked refutations |
+| --- | ---: | ---: | ---: |
+| Unsplit | 899.531 | 3,842,105,344 | 0 of 1 |
+| Four color cases | 898.196 | 4,083,724,288 | 0 of 4 |
+
+Each solver reached its CPU cutoff before a verdict. The independent artifact replay confirms the formula and proof-prefix digests. The proofs of normalization and coverage replay separately. The experiment gives no lower bound for G440 and leaves all four genuine color choices unresolved. The largest color-worker wall time was 336 seconds, and the unsplit wall time was 1,248 seconds. Since neither strategy reached a verdict, these wall times measure resource use. Raw proof prefixes remain local. [Run and replay records](normalized-attempts.json) · [Frozen inputs commit](https://github.com/undergroundrap/truth-harness/commit/ef4c14d3eef7665785c1750fd7c860c99fcbc152) · [Meter correction](https://github.com/undergroundrap/truth-harness/commit/5d2c403f54222326e40fd63fc6add3993fe464c3)
+
 ## Offline replay
 
 Use the [pinned author inputs, images and binaries](README.md#offline-replay), with the repo at `/source`, the author checkout at `/external`, the binaries at `/tools` and a fresh writable `/input`. Run generation and the LSR checks in the offline C++ image. Use the same `/input` read-only for the Node binding check.
