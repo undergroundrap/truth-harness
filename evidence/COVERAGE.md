@@ -7,14 +7,14 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 78 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 79 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
 
 | Source | Count |
 | --- | ---: |
-| In-house synthetic experiment cases | 55 |
+| In-house synthetic experiment cases | 56 |
 | Known public math probes | 7 |
 | Externally published benchmark instances | 16 |
 | Publicly open research problems with a checked resolution | 0 |
@@ -38,7 +38,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 
 | Stable ID | Problem type | Evidence | Checked scope | Gap |
 | --- | --- | --- | --- | --- |
-| `cs.graph.coloring` | Graph coloring and chromatic lower bounds | `kernel-replay`, `exact-replay`, `gap` · [Exact SAT certificates for graph coloring](../evidence/graph-coloring/README.md), [Exact G449 geometry and SAT formula](../evidence/graph-coloring/g449/README.md), [Color exclusivity and triangle anchors](../evidence/graph-coloring/normalization.md), [A bounded search for a 447-vertex unit-distance graph](../evidence/graph-coloring/research-447.md) | Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449. Both kernels check its original DIMACS ranges, their closing implication, and the named five-color witness. Checked triangle clauses and reusable colorings support bounded searches. | Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open. |
+| `cs.graph.coloring` | Graph coloring and chromatic lower bounds | `kernel-replay`, `exact-replay`, `gap` · [Exact SAT certificates for graph coloring](../evidence/graph-coloring/README.md), [Exact G449 geometry and SAT formula](../evidence/graph-coloring/g449/README.md), [Color exclusivity and triangle anchors](../evidence/graph-coloring/normalization.md), [A bounded search for a 447-vertex unit-distance graph](../evidence/graph-coloring/research-447.md), [Four-colorings of 672 frozen G449 edits](../evidence/graph-coloring/four-colorings-of-g449-edits.md) | Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Exact arithmetic reconstructs G449. Both kernels check its original DIMACS ranges, their closing implication, and the named five-color witness. Two executable replays check witnesses for all 672 frozen edits. | Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open. |
 | `cs.sorting.network-size` | Sorting-network verification and size lower bounds | `exact-replay`, `kernel-replay`, `extracted-checker-replay`, `gap` · [Sorting-network certificates and the 14-wire search](../evidence/sorting-network/README.md), [Kernel verification of published sorting constructions](../evidence/sorting-network/packed-constructions/README.md), [Full published 9-wire lower-bound replay](../evidence/sorting-network/full-nine/README.md), [Multi-comparator bounds from reachable states](../evidence/sorting-network/state-certificates/README.md), [Two-replacement search around the 14-wire construction](../evidence/sorting-network/neighborhood/README.md), [Streaming and frame clauses for sorting-network SAT](../evidence/sorting-network/raw-sat/README.md), [Ranked-state bounds for a fixed 14-wire prefix](../evidence/sorting-network/ranked-suffixes/README.md), [Verified symmetry rules and batched SAT replay](../evidence/sorting-network/normalized-sat/README.md), [Output-set certificates for sorting networks](../evidence/sorting-network/output-sets/README.md), [Subset certificates for fixed sorting prefixes](../evidence/sorting-network/subset-bounds/README.md), [Deeper repair of 14-wire sorting networks](../evidence/sorting-network/deep-neighborhood/README.md), [Symmetry reduction for the first two comparators](../evidence/sorting-network/prefix-symmetry/README.md), [Composed certificates for longer sorting prefixes](../evidence/sorting-network/composed-bounds/README.md), [Packed certificates for sorting-network suffixes](../evidence/sorting-network/packed-bounds/README.md), [Exact formula binding and batched RUP certificates](../evidence/sorting-network/raw-proof-bundles/README.md), [Split repair of the 14-wire sorting network](../evidence/sorting-network/split-repair/README.md), [Terminal comparator normalization](../evidence/sorting-network/terminal-normalization/README.md) | Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, verify the 3- and 4-wire optima through exact raw SAT proofs, verify the 5-wire optimum with output sets, check a larger scoped five-wire SAT proof in components and a fixed-prefix nine-wire raw proof as one dual-kernel packet, and check the 15,535-clause fourteen-wire fixed-prefix formula and its partitioned chronological proof, and check prefix bounds through symmetry, ranks, and subset coverage. | Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires. |
 | `cs.graph.unit-distance` | Unweighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [BFS Distance Certificate](../docs/BFS_CERTIFICATE.md) | A directed unit-edge graph and one source. Verify finite distance labels and unreachable vertices. | A proof that the executable checker implements the formal model. |
 | `cs.graph.weighted-distance` | Weighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [Weighted Shortest-Path Certificate](../docs/WEIGHTED_PATH_CERTIFICATE.md) | One source and nonnegative integer edge weights. Ranked tight predecessors handle zero-weight cycles. | Signed-weight shortest paths and negative-cycle certificates. |
@@ -88,7 +88,15 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `graph-coloring/changed-edge` | `cs.graph.coloring` | A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding | — |
 | `graph-coloring/corrupted-proof` | `cs.graph.coloring` | LRAT import and Lean reject the empty clause's forward reference | — |
 | `graph-coloring/g449` | `cs.graph.coloring` | Exact coordinate arithmetic reconstructs all edges. Both kernels parse the original DIMACS ranges, replay their closing implication for the 9,241-clause formula, and accept the specific five-color witness. The four-color lower-bound replay uses the upstream LSR checker | — |
-| `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | Exact rotations group the 672 edits into 372 classes. Solving, completing, and rotating checked four-color witnesses rules out 214 edits in 72 classes. Both kernels replay the named witness for edit 29. The global question remains open | — |
+| `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | All 672 edits in the frozen local neighborhood have independently checked proper four-colorings. The unrestricted 447-vertex question remains open | — |
+
+### Frozen unit-distance edit neighborhood
+
+[Source collection](../packages/benchmarks/catalog/graph-coloring-neighborhood-catalog.json) · [Replay results](../evidence/graph-coloring/witness-reuse/complete/independent-receipt.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `graph-coloring-neighborhood/g449-672-edits` | `cs.graph.coloring` | Explicit four-color witnesses cover the full frozen neighborhood. The independent Python replay reconstructs the geometry and checks 1,469,477 edge tests across the 672 assignments | [Counted](../evidence/graph-coloring/witness-reuse/complete/independent-receipt.json) |
 
 ### Sorting-network benchmarks and research target
 

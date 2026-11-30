@@ -1,0 +1,9 @@
+{
+  "frozenCommit": "8371e3e2d048a9610a7a9ab6a6295fec9e83d31b",
+  "solverBinarySha256": "334a107525710a46439d3db4f594d109fd9d7656884f1a1f4d36f751c2b9dc9d",
+  "network": "none",
+  "limits": { "cpus": 2, "memoryMiB": 1024, "pids": 64, "secondsPerCase": 30, "watchdogSeconds": 1490 },
+  "default": { "exit": 0, "wallSeconds": 1440, "cgroupPeakBytes": 52391936, "checkedIndices": [] },
+  "seed5": { "exit": 0, "wallSeconds": 1415, "cgroupPeakBytes": 52072448, "checkedIndices": [132] },
+  "seed29": { "exit": 0, "wallSeconds": 1422, "cgroupPeakBytes": 53903360, "checkedIndices": [132, 175] }
+}
