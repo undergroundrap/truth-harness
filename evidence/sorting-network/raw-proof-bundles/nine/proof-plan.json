@@ -1,0 +1,14 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/published-9-prefix-21-at-most-24/raw",
+  "anchor": "sorting-network/published-9-size-25",
+  "priorSamples": "evidence/sorting-network/state-certificates/nine-21/solver-run.json",
+  "prefixComparators": 21,
+  "cases": [
+    {"slots": 3, "expected": "unsat-log"},
+    {"slots": 4, "expected": "candidate"}
+  ],
+  "solverLimits": {"rounds": 24, "solverSecondsPerRound": 20, "totalSeconds": 180},
+  "certificate": {"theorem": "raw_nine_fixed_prefix", "maxClauseHeight": 7, "hintWidth": 8, "hintWindowsPerProof": 4},
+  "limits": {"sourceBytes": 1048576, "exportBytes": 16777216, "memoryBytes": 1073741824, "stageSeconds": 60, "cpus": 2, "pids": 64}
+}

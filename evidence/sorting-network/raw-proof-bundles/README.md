@@ -12,7 +12,17 @@ The LRAT parser checks source references in chronological order, including delet
 
 Both kernels replay all 129 components. The complete Lean statement compiles with the components applied in order. The largest component export is 15,864,998 bytes. The joined export reaches 25,976,990 bytes and fails the 16 MiB admission gate before kernel replay. Nine coarser hint groups hit the compiler memory limit. Narrowing the reduction windows and splitting eight of those groups into separate implication proofs preserves the original clauses and hints. [Joined export attempt](rup/combined.json) · [Partition measurements](rup/partitioning.json)
 
-These results add a replay route for a known scoped case. The full five-wire optimum already has [a separate dual-kernel proof](../output-sets/README.md). The unrestricted fourteen-wire question and the full nine-wire lower bound through the raw SAT path remain unresolved here.
+The full five-wire optimum also has [a separate dual-kernel proof](../output-sets/README.md).
+
+## Nine-wire transfer
+
+The next case fixes the 21-comparator prefix of the published 25-comparator network. Five reused binary witnesses suffice to exclude every completion with at most three more comparisons. The original DIMACS has 5,248 clauses over 378 variables. The original LRAT is 44,511 bytes, and the checked dependency closure contains 318 additions and 3,277 hint references. The four-slot control finds a 25-comparator network and checks all 512 binary inputs. [Frozen transfer](nine/proof-plan.json) · [DIMACS](nine/case/query.cnf) · [LRAT](nine/case/proof.lrat) · [Upper control](nine/case/upper-control.json)
+
+The original generator let one 719-clause group exceed the macro's per-literal limit. Splitting a larger group at 512 clauses preserves the exact order and keeps the five-wire sources byte-identical. [Original rejection](nine/original-literal-limit.json) · [Exact formula receipt](nine/formula/receipt.json) · [RUP components](nine/rup/components.json) · [Joined lower bound](nine/rup/combined.json)
+
+Both kernels replay the complete lower bound as one 13,589,326-byte packet. The slowest joined stage is Lean replay at 35.741 seconds and peaks at 452,251,648 bytes. The changed formula and chronological self-reference are rejected separately.
+
+The raw path covers the fixed prefix. The full nine-wire lower bound replays through the [Isabelle-extracted checker](../full-nine/README.md). The unrestricted fourteen-wire question remains unresolved. The [large raw trace study](scale/README.md) measures the remaining LRAT input and proof-size barrier on the fixed 40-comparator prefix.
 
 ## Offline replay
 
@@ -25,3 +35,5 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 ```
 
 For the chronology replay, choose fresh paths, use `--rup-sources`, and replace `-MeasureCombined` with `-ComponentsOnly`. That run checks each component and compiles the joined theorem. Running `replay.mjs` without options compares source bindings and recorded outcomes with [the scored receipt](scored.json).
+
+For the nine-wire case append `nine` after `/evidence` for either source generator and use `-MeasureCombined` with a fresh output directory.

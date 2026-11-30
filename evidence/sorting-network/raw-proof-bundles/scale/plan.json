@@ -1,0 +1,50 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50",
+  "baseline": "sorting-network/published-14-size-51",
+  "cases": [
+    {
+      "prefix": 40,
+      "slots": 10,
+      "outputs": 21,
+      "expected": "unsat-log"
+    },
+    {
+      "prefix": 40,
+      "slots": 11,
+      "outputs": 21,
+      "expected": "candidate"
+    },
+    {
+      "prefix": 36,
+      "slots": 14,
+      "outputs": 49,
+      "expected": "unresolved"
+    },
+    {
+      "prefix": 34,
+      "slots": 16,
+      "outputs": 62,
+      "expected": "unresolved"
+    },
+    {
+      "prefix": 32,
+      "slots": 18,
+      "outputs": 87,
+      "expected": "unresolved"
+    }
+  ],
+  "arms": [
+    "cold",
+    "outputs"
+  ],
+  "selection": "Simulate every binary word through the exact prefix. Drop sorted outputs and take the least input word for each distinct unsorted output. Keep the full output count and deterministically test the first representative for each output.",
+  "limits": {
+    "rounds": 32,
+    "solverSecondsPerRound": 120,
+    "totalSeconds": 420,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

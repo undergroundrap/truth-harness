@@ -1,0 +1,30 @@
+{
+  "name": "solution",
+  "theorem": "raw_nine_fixed_prefix",
+  "accepted": true,
+  "exportBytes": 13589326,
+  "referenceSha256": "d11215c9e3c068a58a4308f1b8efb7030eec2b94dd5dd029b068ad4cfef99d85",
+  "exportSha256": "1830f9af773dcf3f87dc424bd823c4744dac683ff4096ce63b023e8f74d2b273",
+  "checks": {
+    "export": {
+      "exit": 0,
+      "milliseconds": 6017,
+      "peakBytes": 412155904
+    },
+    "compare": {
+      "exit": 0,
+      "milliseconds": 5227,
+      "peakBytes": 112934912
+    },
+    "lean": {
+      "exit": 0,
+      "milliseconds": 35741,
+      "peakBytes": 452251648
+    },
+    "nanoda": {
+      "exit": 0,
+      "milliseconds": 18470,
+      "peakBytes": 404475904
+    }
+  }
+}
