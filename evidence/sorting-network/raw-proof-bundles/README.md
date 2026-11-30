@@ -30,7 +30,11 @@ Fix the 47-comparator prefix of the published 51-comparator network and allow at
 
 The original raw lower-bound proof contains 202,477 bytes of LRAT. The dense base-table check hits the 1 GiB compiler limit. The independently checked reachable-state proof establishes the same fixed-prefix bound. [Raw LRAT](fourteen/case/proof.lrat) · [Raw replay limit](fourteen/rup/original-base-limit.json) · [Reachable-state proof](../state-certificates/README.md)
 
+Named ranges of up to 512 clauses let Lean check the two dense groups with explicit offsets. The check that previously reached 1 GiB compiles at 222,380,032 bytes. Making the closing implication depend on the checked contradiction reduces its export from 19,085,074 to 11,836,025 bytes. Both kernels replay all 69 components of the original chronological proof, and Lean compiles their joined application. The assembled export reaches 21,282,638 bytes and fails the 16 MiB gate. [Range theorem](../../../docs/examples/lean-sorting-network/BaseRangeAppend.lean) · [Partition plan](fourteen/rup/partition-plan.json) · [Measurements](fourteen/rup/partition-measurements.json) · [Component receipts](fourteen/rup/components.json) · [Joined export attempt](fourteen/rup/combined.json)
+
 The prefix has five distinct unsorted binary outputs. Replaying every nonempty subset of their first representatives identifies a four-witness formula with an 86,520-byte LRAT log. The number of clauses is the same. The saved trial records the solver's result for every subset. [Witness plan](fourteen/witness-plan.json) · [Witness replay](fourteen/replay-witnesses.mjs) · [Solver observations](fourteen/witness-observations.json)
+
+The selected trace's joined export reaches 20,480,517 bytes with the same partition and closing theorem. It also exceeds the 16 MiB gate. [Selected trace export attempt](fourteen/rup/minimized-export-limit.json)
 
 ## Offline replay
 
@@ -47,3 +51,5 @@ For the chronology replay, choose fresh paths, use `--rup-sources`, and replace 
 For the nine-wire case append `nine` after `/evidence` for either source generator and use `-MeasureCombined` with a fresh output directory.
 
 For the fourteen-wire formula, append `fourteen` to the `--formula-sources` command and use `-MeasureCombined`. To measure the original raw proof blocker, generate `--rup-sources /evidence fourteen` and run the same replay on a fresh directory. For the witness comparison, run `fourteen/replay-witnesses.mjs /evidence` under the same flags in the [pinned solver image](../raw-sat/README.md#offline-replay).
+
+For the repaired chronological proof, generate `--partitioned-rup-sources /evidence fourteen` in a fresh directory and use `-ComponentsOnly`. That run independently checks each component and compiles the joined theorem.

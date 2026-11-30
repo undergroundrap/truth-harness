@@ -140,7 +140,7 @@
     }
   },
   "transferFourteen": {
-    "status": "formula-replayed",
+    "status": "components-replayed",
     "target": "sorting-network/open-14-size-50/prefix-47-raw",
     "dimacsSha256": "aa65d6762a5cb51c2b6e6328e6edcc3bd570e061934e5e6d349d871aa0f37bca",
     "lratSha256": "25f476cf16bd3e1f5aeebb3f1ac2946206256c9ac440d77b03ca436c4d76a3c2",
@@ -186,6 +186,53 @@
       "peakBytes": 1073741824,
       "milliseconds": 6059,
       "detail": "The original dense base-range check did not produce an admitted raw proof."
+    },
+    "chronologicalComponents": 69,
+    "proofBytes": 504249,
+    "combined": {
+      "name": "solution",
+      "theorem": "raw_fourteen_fixed_prefix",
+      "accepted": false,
+      "exportBytes": 21282638,
+      "referenceSha256": null,
+      "exportSha256": null,
+      "checks": {
+        "export": {
+          "exit": 1,
+          "milliseconds": 9154,
+          "peakBytes": 470106112
+        }
+      }
+    },
+    "minimized": {
+      "witnessMask": 27,
+      "binaryTests": [
+        23,
+        95,
+        319,
+        383
+      ],
+      "lratBytes": 86520,
+      "retainedSteps": 538,
+      "retainedHints": 5154,
+      "dimacsSha256": "4a06157fbb2fa4d885aa4da437ba97f8387f7892a545851f344766b96254812f",
+      "lratSha256": "75baf5ec55165423f48532d8ab978b17c6c1530298a46bd317b325a50ad7e287",
+      "sourceSha256": "801f93f8ddce0d18e7cfb499102a61e6e496465bfd698e1bad5c83ecfb474d9c",
+      "combined": {
+        "name": "solution",
+        "theorem": "raw_fourteen_fixed_prefix",
+        "accepted": false,
+        "exportBytes": 20480517,
+        "referenceSha256": null,
+        "exportSha256": null,
+        "checks": {
+          "export": {
+            "exit": 1,
+            "milliseconds": 10337,
+            "peakBytes": 458731520
+          }
+        }
+      }
     },
     "upperControl": {
       "sorts": true,

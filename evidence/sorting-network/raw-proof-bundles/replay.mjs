@@ -60,9 +60,17 @@ function caseInputs(key) {
   return { base, query, dimacs, lrat, plan };
 }
 
-function sources(lane, { query, dimacs, lrat, plan }) {
+function sources(lane, { query, dimacs, lrat, plan, base }, partitioned = false) {
+  const certificate = { target: plan.target, ...(plan.certificate ?? plan) };
+  if (partitioned) {
+    assert.equal(base, "fourteen/");
+    assert.equal(lane, "rup");
+    const partition = json(base + "rup/partition-plan.json");
+    assert.equal(partition.clausesPerRange, 512);
+    certificate.baseSplitGroups = partition.baseSplitGroups;
+  }
   const generated = lane === "formula" ? prepareNormalizedFormulaBundle(query, dimacs) :
-    prepareNormalizedRupBundle(query, dimacs, lrat, { target: plan.target, ...(plan.certificate ?? plan) });
+    prepareNormalizedRupBundle(query, dimacs, lrat, certificate);
   const { control, modules: proof, ...meta } = generated;
   const modules = proof.map(({ source: _source, ...definition }) => definition);
   const badCompositionSha256 = sha256(control);
@@ -94,6 +102,19 @@ function componentsMatch(record, manifest, limits) {
   bounded(record.invalidControl, limits, 1);
 }
 
+function checkJoined(record, goal, limits) {
+  if (record.accepted) {
+    receiptMatches(record, goal, limits);
+  } else {
+    assert.equal(record.name, goal.module);
+    assert.equal(record.theorem, goal.theorem);
+    assert.equal(record.accepted, false);
+    assert.ok(record.exportBytes > limits.exportBytes);
+    assert.deepEqual(Object.keys(record.checks), ["export"]);
+    bounded(record.checks.export, limits, 1);
+  }
+}
+
 function replayUpperControl(inputs) {
   const { base, plan, query } = inputs;
   const control = json(base + "case/upper-control.json");
@@ -123,21 +144,32 @@ function score(key) {
     assert.equal(failure.stage, "compile");
     assert.equal(failure.peakBytes, plan.limits.memoryBytes);
     assert.equal(failure.exit, 137);
-    return { status: "formula-replayed", target: plan.target, dimacsSha256: rup.dimacsSha256,
+    const repaired = sources("rup", inputs, true).manifest;
+    const batch = json(base + "rup/components.json");
+    const combined = json(base + "rup/combined.json");
+    assert.equal(repaired.dimacsSha256, rup.dimacsSha256);
+    assert.equal(repaired.lratSha256, rup.lratSha256);
+    componentsMatch(batch, repaired, plan.limits);
+    checkJoined(combined, repaired.goal, plan.limits);
+    const minimized = json(base + "rup/minimized-export-limit.json");
+    const winner = json(base + "witness-observations.json").winner;
+    assert.equal(minimized.witnessMask, winner.mask);
+    assert.deepEqual(minimized.binaryTests, winner.initialTests);
+    assert.equal(minimized.lratBytes, winner.lratBytes);
+    assert.equal(minimized.combined.accepted, false);
+    checkJoined(minimized.combined, repaired.goal, plan.limits);
+    return { status: combined.accepted ? "replayed" : "components-replayed", target: plan.target, dimacsSha256: rup.dimacsSha256,
       lratSha256: rup.lratSha256, inputClauses: rup.inputClauses, variables: rup.variables, formula: exact.combined,
       retainedSteps: rup.retainedSteps, retainedHints: rup.retainedHints, originalRupFailure: failure,
+      chronologicalComponents: repaired.components.length, proofBytes: repaired.proofBytes, combined, minimized,
       upperControl: replayUpperControl(inputs) };
   }
   const batch = json(base + "rup/components.json");
   componentsMatch(batch, rup, plan.limits);
   const combined = json(base + "rup/combined.json");
   if (key === "five") {
-    assert.equal(combined.name, rup.goal.module);
-    assert.equal(combined.theorem, rup.goal.theorem);
     assert.equal(combined.accepted, false);
-    assert.ok(combined.exportBytes > plan.limits.exportBytes);
-    assert.deepEqual(Object.keys(combined.checks), ["export"]);
-    bounded(combined.checks.export, plan.limits, 1);
+    checkJoined(combined, rup.goal, plan.limits);
   } else {
     receiptMatches(combined, rup.goal, plan.limits);
     replayUpperControl(inputs);
@@ -150,8 +182,9 @@ function score(key) {
 }
 
 const [mode, output, key = "five"] = process.argv.slice(2);
-if ((mode === "--formula-sources" || mode === "--rup-sources") && output) {
-  const { proof, control, manifest } = sources(mode === "--formula-sources" ? "formula" : "rup", caseInputs(key));
+if (["--formula-sources", "--rup-sources", "--partitioned-rup-sources"].includes(mode) && output) {
+  const lane = mode === "--formula-sources" ? "formula" : "rup";
+  const { proof, control, manifest } = sources(lane, caseInputs(key), mode === "--partitioned-rup-sources");
   for (const { name, source } of proof) writeFileSync(join(output, name + ".lean"), source, { flag: "wx" });
   writeFileSync(join(output, "BridgeBad.lean"), control, { flag: "wx" });
   writeFileSync(join(output, "modules.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
@@ -159,5 +192,5 @@ if ((mode === "--formula-sources" || mode === "--rup-sources") && output) {
   console.log(JSON.stringify({ ...score("five"), globalFourteen: "unresolved", transferNine: score("nine"),
     transferFourteen: score("fourteen") }, null, 2));
 } else {
-  throw new Error("Choose --formula-sources or --rup-sources with an output and optional case, or omit options to compare evidence");
+  throw new Error("Choose a source mode with an output and case, or omit options to compare evidence");
 }

@@ -1,0 +1,30 @@
+{
+  "witnessMask": 27,
+  "binaryTests": [
+    23,
+    95,
+    319,
+    383
+  ],
+  "lratBytes": 86520,
+  "retainedSteps": 538,
+  "retainedHints": 5154,
+  "dimacsSha256": "4a06157fbb2fa4d885aa4da437ba97f8387f7892a545851f344766b96254812f",
+  "lratSha256": "75baf5ec55165423f48532d8ab978b17c6c1530298a46bd317b325a50ad7e287",
+  "sourceSha256": "801f93f8ddce0d18e7cfb499102a61e6e496465bfd698e1bad5c83ecfb474d9c",
+  "combined": {
+    "name": "solution",
+    "theorem": "raw_fourteen_fixed_prefix",
+    "accepted": false,
+    "exportBytes": 20480517,
+    "referenceSha256": null,
+    "exportSha256": null,
+    "checks": {
+      "export": {
+        "exit": 1,
+        "milliseconds": 10337,
+        "peakBytes": 458731520
+      }
+    }
+  }
+}

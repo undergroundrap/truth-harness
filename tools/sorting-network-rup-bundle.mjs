@@ -5,6 +5,7 @@ import { normalizedFormulaGroups, normalizedFormulaModel, normalizedOpenings } f
 
 const example = name => readFileSync(new URL(`../docs/examples/lean-sorting-network/${name}.lean`, import.meta.url), "utf8")
   .replaceAll("\r\n", "\n");
+const formulaLiteralLimit = 512;
 
 export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
   if (!Number.isSafeInteger(frozen.maxClauseHeight) || frozen.maxClauseHeight < 1 || frozen.maxClauseHeight > 8 ||
@@ -20,6 +21,11 @@ export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
   }
   let control;
   const { groups: inputGroups, formula, variableCount, width, expected } = normalizedFormulaGroups(query, raw);
+  const splitGroups = new Set(frozen.baseSplitGroups ?? []);
+  for (const i of splitGroups) {
+    assert.ok(Number.isInteger(i) && i >= 0 && i < inputGroups.length && inputGroups[i].count > formulaLiteralLimit,
+      "Invalid base-range partition group");
+  }
   const cnf = { formula, variableCount };
   const { wires, slots } = query;
   const parsed = parseRupLrat(trace, cnf);
@@ -80,11 +86,10 @@ export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
   const formulaLiteral = rows => `rupFormula% ${litBits} ${rows.length} ${clauseData(rows)}`;
   function packedFormula(rows) {
     // Match the Lean macro's per-literal clause limit.
-    const blockLimit = 512;
-    if (rows.length <= blockLimit) return formulaLiteral(rows);
+    if (rows.length <= formulaLiteralLimit) return formulaLiteral(rows);
     const blocks = [];
-    for (let first = 0; first < rows.length; first += blockLimit) {
-      blocks.push(`(${formulaLiteral(rows.slice(first, first + blockLimit))})`);
+    for (let first = 0; first < rows.length; first += formulaLiteralLimit) {
+      blocks.push(`(${formulaLiteral(rows.slice(first, first + formulaLiteralLimit))})`);
     }
     return blocks.join(" ++ ");
   }
@@ -111,13 +116,22 @@ export function prepareNormalizedRupBundle(query, raw, trace, frozen) {
 
   save("Model", [], normalizedFormulaModel(query));
   save("RupModel", ["Model"], "\n" + ["RupIndexed", "RupBatch"].map(example).join("\n\n"));
+  if (splitGroups.size > 0) save("BaseRangeAppend", ["RupModel"], example("BaseRangeAppend"));
   save("PackedRupSyntax", ["RupModel"], example("PackedRupSyntax"));
 
   const groups = inputGroups.map(({ name, module, first, count: length, expected, clauses: rows }, i) => {
-    save(module, ["PackedRupSyntax"], `${open}def ${name} : Formula := ${packedFormula(rows)}\n`);
+    const parts = [];
+    for (let offset = 0; splitGroups.has(i) && offset < rows.length; offset += formulaLiteralLimit) {
+      const clauses = rows.slice(offset, offset + formulaLiteralLimit);
+      const alias = name + "Part" + parts.length;
+      parts.push({ alias, first: first + offset, length: clauses.length, literal: formulaLiteral(clauses) });
+    }
+    const declarations = parts.map(p => `def ${p.alias} : Formula := (${p.literal})\n`).join("");
+    const group = parts.length > 0 ? parts.map(p => p.alias).join(" ++ ") : packedFormula(rows);
+    save(module, ["PackedRupSyntax"], `${open}${declarations}def ${name} : Formula := ${group}\n`);
     const clauseType = `theorem agrees : ${name} = ${expected} := by`;
     const equality = component("Bind" + i, "agrees", [module], clauseType, clauseType + "\n  decide +kernel\n");
-    return { name, module, first, length, expected, equality };
+    return { name, module, first, length, expected, equality, parts };
   });
   save("InputFormula", groups.map(g => g.module), `${open}def inputBlocks : List Formula := ${list(groups.map(g => g.name))}
 def claimedFormula : Formula := inputBlocks.flatten
@@ -153,8 +167,34 @@ def claimedFormula : Formula := inputBlocks.flatten
   const rangeChecks = groups.map((g, i) => {
     const check = `liveTable.baseRange ${idxBits} ${g.first} ${g.name} = true`;
     const statement = `theorem validates : ${check} := by`;
-    const root = component("Base" + i, "validates", ["Live", g.module], statement, statement + "\n  decide +kernel\n");
-    return { check, root };
+    const module = "Base" + i;
+    if (g.parts.length === 0) {
+      const root = component(module, "validates", ["Live", g.module], statement, statement + "\n  decide +kernel\n");
+      return { check, root };
+    }
+    const parts = g.parts.map(({ alias, first, length }, i) => {
+      const check = `liveTable.baseRange ${idxBits} ${first} ${alias} = true`;
+      const claim = `theorem validates : ${check} := by`;
+      const root = component(module + "Part" + i, "validates", ["Live", g.module], claim, claim + "\n  decide +kernel\n");
+      return { alias, first, length, check, root };
+    });
+    const premises = parts.map((part, i) => `    (h${i} : ${part.check})`).join("\n");
+    const target = `theorem validates\n${premises} : ${check} := by`;
+    const lengths = parts.slice(0, -1).map(({ alias, length }, i) =>
+      `private theorem length${i} : ${alias}.length = ${length} := by decide +kernel\n`).join("");
+    const aliases = parts.map(part => part.alias);
+    const joins = [];
+    for (let k = parts.length - 2; k >= 0; k--) {
+      const { first, alias } = parts[k];
+      const next = parts[k + 1].first;
+      const after = k === parts.length - 2 ? "h" + (k + 1) : "whole" + (k + 1);
+      joins.push(`  have whole${k} : liveTable.baseRange ${idxBits} ${first} (${aliases.slice(k).join(" ++ ")}) = true :=\n` +
+        `    @ClauseTable.baseRange_append_at liveTable ${idxBits} ${first} ${next} ${alias} ` +
+        `(${aliases.slice(k + 1).join(" ++ ")}) h${k} (by rw [length${k}]) ${after}\n`);
+    }
+    const proof = lengths + "\n" + target + "\n" + joins.join("") + "  exact whole0\n";
+    const root = component(module, "validates", ["Live", g.module, "BaseRangeAppend"], target, proof);
+    return { check, root: `(${root} ${parts.map(p => p.root).join(" ")})` };
   });
   const prior = ["  intro a sat", "  have start : Earlier a liveTable " + idxBits + " 0 := fun id early => False.elim (Nat.not_lt_zero id early)"];
   let member = "List.mem_cons_self ..";
@@ -222,23 +262,28 @@ def claimedFormula : Formula := inputBlocks.flatten
   const theorem = frozen.theorem ?? "raw_five_lower_bound";
   const bound = `claimedFormula = ${expected} ∧
     (∀ tail : Network ${wires}, tail.length ≤ ${slots} → ¬Sorts Nat.le (claimedPrefix ++ tail))`;
+  const separateClosing = splitGroups.size > 0;
+  const closurePremises = separateClosing ? `    (unsat : Formula.Unsat claimedFormula)` :
+    `    (base : ∀ a : Nat → Bool, Formula.Holds a claimedFormula → Earlier a liveTable ${idxBits} ${initial})
+    (falsity : ∀ a : Nat → Bool, Earlier a liveTable ${idxBits} ${initial} → False)`;
   const closing = `theorem finish
     (cnfEq : claimedFormula = ${expected})
-    (base : ∀ a : Nat → Bool, Formula.Holds a claimedFormula → Earlier a liveTable ${idxBits} ${initial})
-    (falsity : ∀ a : Nat → Bool, Earlier a liveTable ${idxBits} ${initial} → False) :
+${closurePremises} :
     ${bound} := by`;
-  const bridge = component("Bridge","finish",["InputFormula","Live"],closing, closing + `
-  have unsat : Formula.Unsat claimedFormula := fun a holds => falsity a (base a holds)
-  exact ⟨cnfEq, normalized_bound claimedPrefix ${slots} binaryTests ${width} (cnfEq ▸ unsat)⟩
-`);
+  const unsat = "  have unsat : Formula.Unsat claimedFormula := fun a holds => falsity a (base a holds)\n";
+  const bridge = component("Bridge", "finish", separateClosing ? ["InputFormula"] : ["InputFormula", "Live"],
+    closing, closing + "\n" + (separateClosing ? "" : unsat) +
+    `  exact ⟨cnfEq, normalized_bound claimedPrefix ${slots} binaryTests ${width} (cnfEq ▸ unsat)⟩\n`);
   const claim = `${open}theorem ${theorem} : ${bound} := by\n`;
   save("challenge", ["InputFormula"], claim + "  sorry\n");
   const finalModules = [...components.map(c=>c.module)];
-  save("solution", finalModules, claim + `  exact ${bridge}
-    (${bindCnf} ${groups.map(g => g.equality).join(" ")})
-    (${baseClosure} ${rangeChecks.map(c => c.root).join(" ")})
-    (${rupClosure} ${hintPieces.map(p => p.root).join(" ")})
-`);
+  const literalFormula = `(${bindCnf} ${groups.map(g => g.equality).join(" ")})`;
+  const baseArgument = `(${baseClosure} ${rangeChecks.map(c => c.root).join(" ")})`;
+  const traceArgument = `(${rupClosure} ${hintPieces.map(p => p.root).join(" ")})`;
+  const closingArguments = separateClosing ?
+    `    (fun a holds => ${traceArgument} a (${baseArgument} a holds))\n` :
+    `    ${baseArgument}\n    ${traceArgument}\n`;
+  save("solution", finalModules, claim + `  exact ${bridge}\n    ${literalFormula}\n` + closingArguments);
   const sourceBytes = modules.filter(m=>!m.name.startsWith("Reference")&&m.name!=="challenge").reduce((a,m)=>a+m.sourceBytes,0);
   const manifest = { target: frozen.target, inputClauses: initial, variables: cnf.variableCount, originalSteps: parsed.length,
     retainedSteps: hints.length, retainedHints: hints.reduce((n,row)=>n+row.length,0), proofBytes: sourceBytes,
