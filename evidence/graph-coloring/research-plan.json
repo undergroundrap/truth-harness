@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "key": "graph-coloring/open-unit-distance-447",
+  "question": "Does the specified three-delete one-insert neighborhood contain a faithful unit-distance graph with chromatic number five on 447 vertices?",
+  "upstream": {
+    "repository": "https://github.com/bprzybocki/G449",
+    "commit": "125bfda97ed1d336f84694de04dedcfb349c5164",
+    "coordinates": "G449.k21",
+    "coordinatesSha256": "58a45c4e653ff63e0218e1dec988e0a532905969dda3fc7bf84a3c83874a3848"
+  },
+  "priorWork": [
+    {
+      "source": "https://arxiv.org/html/2611.28518v1",
+      "finding": "Heule and Przybocki give G449 and report that each proper induced subgraph is four-colorable. Deletions alone are a known case."
+    },
+    {
+      "source": "https://mathworld.wolfram.com/Pegg-FilhoGraphs.html",
+      "finding": "Pegg and Filho have reported 448-vertex constructions. Use at most 447 vertices as the candidate threshold and repeat the prior-art check for any surviving result."
+    }
+  ],
+  "neighborhood": {
+    "directions": "All oriented unit edge differences of the pinned G449 coordinates.",
+    "insertions": "Form p+d for each pinned point p and direction d. Discard existing points. Rank distinct candidates by descending number of existing neighbors witnessed by those directions, then ascending lexicographic order of their twelve integer coefficients. Take the first twelve and recompute all their exact neighbors.",
+    "deletions": "At each insertion take four adjacent and four nonadjacent original vertices, each group sorted by increasing original degree and then increasing original vertex index. Test every three-element subset of this eight-vertex pool.",
+    "scheduledCases": 672
+  },
+  "budget": {
+    "maxTotalSolverSeconds": 3600,
+    "perCaseSeconds": 30,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64
+  },
+  "evidenceRules": {
+    "rejection": "Check an explicit proper four-coloring of the exact candidate graph. Reuse a previously checked coloring only when its values cover the retained vertices and a legal color is available at the inserted point.",
+    "candidate": "Check distinct exact coordinates, all unit-distance edges, an explicit five-coloring, and an independently replayed proof of four-color UNSAT against the candidate graph CNF.",
+    "timeout": "Keep timed-out and unattempted cases unresolved. The search scope contains only the scheduled local replacements."
+  }
+}

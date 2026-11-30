@@ -79,13 +79,47 @@ function solve(name, output) {
     dimacsSha256: sha256(dimacs), lratSha256: sha256(lrat) };
 }
 
+function replay() {
+  const cases = {};
+  for (const query of plan.cases) {
+    const name = query.key.split("/").at(-1);
+    const proof = prepare(name);
+    const receipt = JSON.parse(read(`${name}/receipt.json`));
+    const { exportBytes } = JSON.parse(read(`${name}/proof-metrics.json`));
+    assert.equal(receipt.status, "accepted");
+    assert.equal(receipt.theorem, proof.theorem);
+    assert.equal(receipt.challenge_sha256, sha256(proof.challenge));
+    assert.equal(receipt.submitted_source_sha256, sha256(proof.solution));
+    assert.deepEqual(receipt.kernels, ["lean", "nanoda"]);
+    assert.ok(exportBytes > 0 && exportBytes <= plan.limits.proofExportMiB * 1024 * 1024);
+    const cnf = parseDimacs(read(`${name}/query.cnf`));
+    const additions = parseRupLrat(read(`${name}/proof.lrat`), cnf).length;
+    cases[name] = { key: query.key, role: query.role, vertices: query.vertices, edges: query.edges.length,
+      chromaticNumber: query.colors + 1, excludedColors: query.colors, clauses: cnf.formula.length, additions,
+      dimacsSha256: proof.dimacsSha256, lratSha256: proof.lratSha256, status: receipt.status,
+      kernels: receipt.kernels, exportBytes };
+  }
+  const controls = JSON.parse(read("controls.json"));
+  for (const control of controls) {
+    const proof = prepare(control.key);
+    assert.equal(control.stage, "lean-kernel-reduction");
+    assert.equal(control.exit, 1);
+    assert.equal(control.challengeSha256, sha256(proof.challenge));
+    assert.equal(control.solutionSha256, sha256(proof.solution));
+  }
+  assert.deepEqual(controls.map(control => control.key), ["changed-edge", "corrupted-proof"]);
+  return { status: "replayed", cases, controls };
+}
+
 const [mode, name, output] = process.argv.slice(2);
-if (mode === "--solve" && name && output) {
+if (mode === undefined) {
+  console.log(JSON.stringify(replay(), null, 2));
+} else if (mode === "--solve" && name && output) {
   console.log(JSON.stringify(solve(name, output), null, 2));
 } else if (mode === "--sources" && name && output) {
   const proof = prepare(name);
   writeFileSync(join(output, "challenge.lean"), proof.challenge, { flag: "wx" });
   writeFileSync(join(output, "solution.lean"), proof.solution, { flag: "wx" });
 } else {
-  throw new Error("Use --solve or --sources with a case name and a fresh output directory");
+  throw new Error("Use no arguments to replay receipts, or use --solve or --sources with a case name and a fresh output directory");
 }

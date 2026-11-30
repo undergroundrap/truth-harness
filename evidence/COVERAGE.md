@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 76 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 78 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -16,7 +16,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | --- | ---: |
 | In-house synthetic experiment cases | 55 |
 | Known public math probes | 7 |
-| Externally published benchmark instances | 14 |
+| Externally published benchmark instances | 16 |
 | Publicly open research problems with a checked resolution | 0 |
 
 The research watchlist tracks 7 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
@@ -38,6 +38,7 @@ The problem tables below link each counted key to its replay evidence or benchma
 
 | Stable ID | Problem type | Evidence | Checked scope | Gap |
 | --- | --- | --- | --- | --- |
+| `cs.graph.coloring` | Graph coloring and chromatic lower bounds | `kernel-replay`, `exact-replay`, `gap` · [Exact SAT certificates for graph coloring](../evidence/graph-coloring/README.md) | Both kernels recheck the ordered SAT encoding, a lower bound from the original RUP trace, and a matching coloring witness for a labeled finite graph. The complete four-vertex graph and the Moser spindle share the same encoding theorem and checker. | Kernel admission for larger proof formats and exact binding of geometric inputs to the abstract edge list. |
 | `cs.sorting.network-size` | Sorting-network verification and size lower bounds | `exact-replay`, `kernel-replay`, `extracted-checker-replay`, `gap` · [Sorting-network certificates and the 14-wire search](../evidence/sorting-network/README.md), [Kernel verification of published sorting constructions](../evidence/sorting-network/packed-constructions/README.md), [Full published 9-wire lower-bound replay](../evidence/sorting-network/full-nine/README.md), [Multi-comparator bounds from reachable states](../evidence/sorting-network/state-certificates/README.md), [Two-replacement search around the 14-wire construction](../evidence/sorting-network/neighborhood/README.md), [Streaming and frame clauses for sorting-network SAT](../evidence/sorting-network/raw-sat/README.md), [Ranked-state bounds for a fixed 14-wire prefix](../evidence/sorting-network/ranked-suffixes/README.md), [Verified symmetry rules and batched SAT replay](../evidence/sorting-network/normalized-sat/README.md), [Output-set certificates for sorting networks](../evidence/sorting-network/output-sets/README.md), [Subset certificates for fixed sorting prefixes](../evidence/sorting-network/subset-bounds/README.md), [Deeper repair of 14-wire sorting networks](../evidence/sorting-network/deep-neighborhood/README.md), [Symmetry reduction for the first two comparators](../evidence/sorting-network/prefix-symmetry/README.md), [Composed certificates for longer sorting prefixes](../evidence/sorting-network/composed-bounds/README.md), [Packed certificates for sorting-network suffixes](../evidence/sorting-network/packed-bounds/README.md), [Exact formula binding and batched RUP certificates](../evidence/sorting-network/raw-proof-bundles/README.md), [Split repair of the 14-wire sorting network](../evidence/sorting-network/split-repair/README.md), [Terminal comparator normalization](../evidence/sorting-network/terminal-normalization/README.md) | Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, verify the 3- and 4-wire optima through exact raw SAT proofs, verify the 5-wire optimum with output sets, check a larger scoped five-wire SAT proof in components and a fixed-prefix nine-wire raw proof as one dual-kernel packet, and check the 15,535-clause fourteen-wire fixed-prefix formula and its partitioned chronological proof, and check prefix bounds through symmetry, ranks, and subset coverage. | Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires. |
 | `cs.graph.unit-distance` | Unweighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [BFS Distance Certificate](../docs/BFS_CERTIFICATE.md) | A directed unit-edge graph and one source. Verify finite distance labels and unreachable vertices. | A proof that the executable checker implements the formal model. |
 | `cs.graph.weighted-distance` | Weighted shortest paths and reachability | `kernel-replay`, `exact-replay` · [Weighted Shortest-Path Certificate](../docs/WEIGHTED_PATH_CERTIFICATE.md) | One source and nonnegative integer edge weights. Ranked tight predecessors handle zero-weight cycles. | Signed-weight shortest paths and negative-cycle certificates. |
@@ -75,6 +76,17 @@ The problem tables below link each counted key to its replay evidence or benchma
 ## Public problem IDs
 
 The source collections own the problem statements, scope and provenance. Agent verdicts refer to the published runs.
+
+### Graph coloring certificate transfer
+
+[Source collection](../packages/benchmarks/catalog/graph-coloring-catalog.json) · [Replay results](../evidence/graph-coloring/scored.json)
+
+| Problem key | Type | Recorded outcome | Tally |
+| --- | --- | --- | --- |
+| `graph-coloring/complete-four` | `cs.graph.coloring` | Lean and NanoDa verify chromatic number four against the exact 22-clause CNF and 15 RUP additions | [Counted](../evidence/graph-coloring/scored.json) |
+| `graph-coloring/moser-spindle` | `cs.graph.coloring` | The unchanged proof generator verifies chromatic number four for the held-out seven-vertex graph against the exact 40-clause CNF and 30 RUP additions | [Counted](../evidence/graph-coloring/scored.json) |
+| `graph-coloring/changed-edge` | `cs.graph.coloring` | A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding | — |
+| `graph-coloring/corrupted-proof` | `cs.graph.coloring` | LRAT import and Lean reject the empty clause's forward reference | — |
 
 ### Sorting-network benchmarks and research target
 

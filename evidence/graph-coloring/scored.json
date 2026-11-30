@@ -1,0 +1,59 @@
+{
+  "status": "replayed",
+  "cases": {
+    "complete-four": {
+      "key": "graph-coloring/complete-four",
+      "role": "development",
+      "vertices": 4,
+      "edges": 6,
+      "chromaticNumber": 4,
+      "excludedColors": 3,
+      "clauses": 22,
+      "additions": 15,
+      "dimacsSha256": "b91a7a8e0718672619fdee1a27a216afcde571a567dd29fda2cf2b84a4a13887",
+      "lratSha256": "6edc28db55bd5377a637d622fe766e4555628ddd30cc426fb069ad23d9de474e",
+      "status": "accepted",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "exportBytes": 3555766
+    },
+    "moser-spindle": {
+      "key": "graph-coloring/moser-spindle",
+      "role": "held-out",
+      "vertices": 7,
+      "edges": 11,
+      "chromaticNumber": 4,
+      "excludedColors": 3,
+      "clauses": 40,
+      "additions": 30,
+      "dimacsSha256": "5223cb27cfd4c12f096dc79dc2033d025b0559bdfba4d56d37ff7eb4000e0d4b",
+      "lratSha256": "5bc3bd2c09a1152c105a839ebae2ba9c32c7c3f5f3cf7a4feccd58e81d291207",
+      "status": "accepted",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "exportBytes": 3582014
+    }
+  },
+  "controls": [
+    {
+      "key": "changed-edge",
+      "stage": "lean-kernel-reduction",
+      "exit": 1,
+      "diagnostic": "originalClauses = encoding claimedEdges 3",
+      "challengeSha256": "ae3ecb76865692339262613ce2af2e09502c96bfe06a3087aabba44fddb02585",
+      "solutionSha256": "9050d505224823f04576b33bdf1a5f8734711037d4b46dd790fdb036cde3870b"
+    },
+    {
+      "key": "corrupted-proof",
+      "stage": "lean-kernel-reduction",
+      "exit": 1,
+      "diagnostic": "check originalClauses claimedSteps = true",
+      "challengeSha256": "5761ddd50f09255ea8efd8e9fd0c831760148dd5102e1fc5883560402554fa8f",
+      "solutionSha256": "f9e2f76f1f4c6a45e667ea91533cb989a6ca549a206c8bb2aed1d3fba7b3d61b"
+    }
+  ]
+}

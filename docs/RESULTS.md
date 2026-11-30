@@ -18,6 +18,7 @@ The recorded least-cost deterministic-automata theorem passed both Lean and Nano
 | --- | --- |
 | [Prefix-range sum](LEAN_PROOF_LANE.md#independent-checker-pilot) | Subtracting two prefix sums gives the half-open slice sum for an integer list and ordered indices. |
 | [BFS certificate soundness](BFS_CERTIFICATE.md#lean-soundness-theorem) | Unit-edge distance labels identify exact distances and unreachable vertices under the certificate conditions. |
+| [Graph coloring SAT certificates](../evidence/graph-coloring/README.md) | Lean and NanoDa bind the exact CNF and check matching lower and upper bounds for the complete four-vertex graph and the held-out Moser spindle. |
 | [Sorting-network SAT certificates](../evidence/sorting-network/README.md) | Both kernels check the connection between a concrete CNF and a one-comparator suffix bound, plus a CaDiCaL RUP certificate for that formula. The 14-wire, 50-comparator search reports the exact neighborhood covered. |
 | [Full 9-wire sorting-network lower bound](../evidence/sorting-network/full-nine/README.md) | Harder's Isabelle-extracted checker replays 12,014 steps and certifies that all 9-wire sorting networks need at least 25 comparators. The published construction attains the bound. |
 | [Multi-comparator sorting bounds](../evidence/sorting-network/state-certificates/README.md) | Both kernels verify every successor for 22 final states reached from a fixed 14-wire prefix and check a matching 80-byte SAT proof. The same method verifies the full four-wire lower bound. |
