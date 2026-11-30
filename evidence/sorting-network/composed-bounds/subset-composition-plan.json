@@ -1,0 +1,15 @@
+{
+  "frozenOn": "2026-11-29",
+  "target": "sorting-network/open-14-size-50-prefix-40",
+  "premises": "Check every exact adjacent layer. When a layer has at least 350 rows, check each subtree separately and let the final Lean composition check the root row. Every stage uses the same exact table declarations. A separate theorem composes all premises into the fixed-prefix lower bound.",
+  "splitAtRows": 350,
+  "control": "Substitute the layer-one premise for the layer-zero closure in the composition proof. The exact theorem retains all original premise types.",
+  "limits": {
+    "sourceBytes": 1048576,
+    "exportBytes": 16777216,
+    "memoryBytes": 1073741824,
+    "stageSeconds": 60,
+    "cpus": 2,
+    "pids": 64
+  }
+}

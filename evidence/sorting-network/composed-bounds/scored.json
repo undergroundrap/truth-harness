@@ -1,0 +1,70 @@
+{
+  "status": "replayed",
+  "target": "sorting-network/open-14-size-50-prefix-40",
+  "prefix": 40,
+  "additionalSlots": 10,
+  "wordsBefore": 19144,
+  "wordsAfter": 18924,
+  "sourceSha256": "09f727165ba92e28f33e3de0fb27b61c9c20e9ceda9944e207a83dd5caf90cdf",
+  "transitionReferences": 27230,
+  "componentCount": 15,
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "combined": {
+    "name": "solution",
+    "theorem": "subset_bound",
+    "statementSha256": "0feeecaf144b59bccec7f1a6982e5d720bafc2c6cf0a58e68dcb0e74892b9b14",
+    "solutionSha256": "68b2863af639fe7d04151cfb36d2b9afdde3babf7852c1ec57214c9f517fded4",
+    "exportBytes": 12210528,
+    "checks": {
+      "export": {
+        "exit": 0,
+        "milliseconds": 6205,
+        "peakBytes": 376401920
+      },
+      "compare": {
+        "exit": 0,
+        "milliseconds": 5833,
+        "peakBytes": 108228608
+      },
+      "lean": {
+        "exit": 124,
+        "milliseconds": 60544,
+        "peakBytes": 157409280
+      },
+      "nanoda": {
+        "exit": 0,
+        "milliseconds": 59745,
+        "peakBytes": 155279360
+      }
+    }
+  },
+  "invalidComposition": {
+    "exit": 1,
+    "milliseconds": 1088,
+    "peakBytes": 95711232
+  },
+  "globalFourteen": "unresolved",
+  "probes": {
+    "monolithic": {
+      "sourceBytes": 647766,
+      "status": "timeout",
+      "stageSeconds": 60,
+      "peakBytes": 1010655232
+    },
+    "commonTableModule": {
+      "sourceBytes": 423918,
+      "status": "out-of-memory",
+      "exit": 137,
+      "peakBytes": 1073741824
+    },
+    "packedMoveCheck": {
+      "status": "combined-kernels-timeout",
+      "exportBytes": 13324208,
+      "leanPeakBytes": 167923712,
+      "nanodaPeakBytes": 154419200
+    }
+  }
+}

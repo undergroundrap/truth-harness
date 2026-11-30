@@ -16,7 +16,7 @@
       "problem_type": "Sorting-network verification and size lower bounds",
       "kinds": ["exact-replay", "kernel-replay", "extracted-checker-replay", "gap"],
       "scope": "Verify constructions through 16 wires with packed Lean/NanoDa checks, replay the full 9-wire lower bound with an Isabelle-extracted checker, verify the 3- and 4-wire optima through exact raw SAT proofs, verify the 5-wire optimum with output sets, and check prefix bounds through symmetry, ranks, and subset coverage.",
-      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/packed-constructions/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md", "evidence/sorting-network/raw-sat/README.md", "evidence/sorting-network/ranked-suffixes/README.md", "evidence/sorting-network/normalized-sat/README.md", "evidence/sorting-network/output-sets/README.md", "evidence/sorting-network/subset-bounds/README.md", "evidence/sorting-network/deep-neighborhood/README.md", "evidence/sorting-network/prefix-symmetry/README.md"],
+      "evidence": ["evidence/sorting-network/README.md", "evidence/sorting-network/packed-constructions/README.md", "evidence/sorting-network/full-nine/README.md", "evidence/sorting-network/state-certificates/README.md", "evidence/sorting-network/neighborhood/README.md", "evidence/sorting-network/raw-sat/README.md", "evidence/sorting-network/ranked-suffixes/README.md", "evidence/sorting-network/normalized-sat/README.md", "evidence/sorting-network/output-sets/README.md", "evidence/sorting-network/subset-bounds/README.md", "evidence/sorting-network/deep-neighborhood/README.md", "evidence/sorting-network/prefix-symmetry/README.md", "evidence/sorting-network/composed-bounds/README.md"],
       "gap": "Global 9-wire coverage on the Lean/NanoDa SAT path and the existence of a 50-comparator network for 14 wires."
     },
     {
@@ -377,7 +377,7 @@
         },
         "open-14-size-50": {
           "family": "cs.sorting.network-size",
-          "outcome": "Both kernels rule out the fixed 42-comparator prefix with eight more slots. Executable searches completed 141758803326 deeper scheduled repair evaluations with no candidate. Global existence remains open"
+          "outcome": "Both kernels replay the fixed 42-comparator exclusion and every proof component for the fixed 40-comparator prefix with ten more slots. The combined prefix-40 Lean replay timed out. Global existence remains open"
         }
       }
     },
