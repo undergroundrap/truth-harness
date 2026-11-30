@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "donors": 4,
+  "selection": "Rank original vertices by the number of scheduled deletions containing them, then by ascending vertex ID. Select the first four.",
+  "secondsPerDonor": 300,
+  "method": "Find a proper four-coloring after one deletion, then restrict it to every compatible triple deletion and try each legal color at the inserted vertex.",
+  "provenance": "The G449 paper reports that all proper induced subgraphs are four-colorable. Individual colorings here supply reusable evidence for the frozen edit search.",
+  "criterion": "Each donor and every claimed candidate rejection require separately checked proper four-color witnesses."
+}

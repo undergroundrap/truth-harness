@@ -35,20 +35,20 @@ export function coloringDimacs(query) {
   return rows.join("\n") + "\n";
 }
 
-function firstTriangle(vertices, edges) {
+function* orderedTriangles(vertices, edges) {
   const forward = Array.from({ length: vertices }, () => new Set());
   for (const [u, v] of edges) forward[u].add(v);
   for (const [u, v] of edges) {
-    for (const w of forward[v]) if (forward[u].has(w)) return [u, v, w];
+    for (const w of forward[v]) if (forward[u].has(w)) yield [u, v, w];
   }
-  throw new Error("Palette anchoring requires a triangle");
 }
 
 export function normalizedColoringDimacs(query) {
   const { vertices, edges, colors } = query;
   if (colors !== 4) throw new Error("Triangle anchoring uses a four-color palette");
   const base = coloringDimacs(query);
-  const anchor = firstTriangle(vertices, edges);
+  const anchor = orderedTriangles(vertices, edges).next().value;
+  if (!anchor) throw new Error("Palette anchoring requires a triangle");
   const added = [];
   for (let v = 0; v < vertices; v++) {
     for (let a = 1; a <= colors; a++) {
@@ -59,6 +59,21 @@ export function normalizedColoringDimacs(query) {
   const total = vertices + edges.length * colors + added.length;
   const body = base.slice(base.indexOf("\n") + 1);
   return { anchor, dimacs: `p cnf ${vertices * colors} ${total}\n${body}${added.join("\n")}\n` };
+}
+
+export function triangleColoringDimacs(query) {
+  const { vertices, edges, colors } = query;
+  const base = normalizedColoringDimacs(query);
+  const { variableCount, formula } = parseDimacs(base.dimacs);
+  const triangles = [...orderedTriangles(vertices, edges)];
+  for (const triangle of triangles) {
+    for (let a = 1; a <= colors; a++) {
+      for (let b = a + 1; b <= colors; b++) formula.push(triangle.flatMap(v => [v * colors + a, v * colors + b]));
+    }
+  }
+  const dimacs = `p cnf ${variableCount} ${formula.length}\n` +
+    formula.map(clause => clause.join(" ") + " 0\n").join("");
+  return { anchor: base.anchor, triangles, dimacs };
 }
 
 function witnessMatches({ vertices, edges }, colors, witness) {
