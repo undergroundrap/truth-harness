@@ -17,7 +17,7 @@
       "kinds": ["kernel-replay", "exact-replay", "compile-only", "gap"],
       "scope": "Both kernels parse the raw DIMACS and check the original RUP lower bound and matching coloring witness for the complete four-vertex graph and the Moser spindle. Both kernels check the original G449 coordinate bytes, the coefficient model's exact edge correspondence, the original DIMACS ranges and their closing implication, and the named five-color witness. Both kernels verify the exact insertion neighbor lists and check all 672 edit colorings in one theorem that derives the packed edge words from the explicit deletion and insertion schedules. Two executable replays independently check the G449 edit scope and witnesses. Independent replay checks 276 four-colorable Pegg–Filho edits, including 163 fixed-color donor extensions, and both kernels replay one repair from the original study. Exact replay checks deNeve's G440 geometry and five-coloring and reproduces the published four-color DIMACS.",
       "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/g449/coordinate-proof.md", "evidence/graph-coloring/g449/euclidean-proof.md", "evidence/graph-coloring/g449/insertion-geometry.md", "evidence/graph-coloring/g449/streamed-components.md", "evidence/graph-coloring/normalization.md", "evidence/graph-coloring/research-447.md", "evidence/graph-coloring/four-colorings-of-g449-edits.md", "evidence/graph-coloring/packed-neighborhood-proof.md", "evidence/graph-coloring/edit-neighborhood-proof.md", "evidence/graph-coloring/g448/README.md", "evidence/graph-coloring/g448/paired-edits.md", "evidence/graph-coloring/g440/README.md"],
-      "gap": "Kernel admission of the streamed LSR trace, dual-kernel admission of the Lean-compiled Euclidean bridge, and independent replay of the reported G440 four-color refutation."
+      "gap": "Kernel admission of the streamed LSR trace, dual-kernel admission of the Lean-compiled Euclidean bridge, and a complete G440 four-color refutation. Both negative-root leaves remain unresolved in the independent partition."
     },
     {
       "id": "cs.compiler.fixed-word-rewrites",
@@ -394,7 +394,7 @@
         },
         "g440": {
           "family": "cs.graph.coloring",
-          "outcome": "Exact replay checks 96,580 point pairs, the proper five-coloring and byte-exact ordered CNF. The author reports checked refutations for 3,207 cubes and the cover. The trace artifacts are absent from the pinned release"
+          "outcome": "Exact replay checks the geometry, five-coloring and published ordered CNF. Independent replay checks 8,208 RUP additions, the four-case cover, and both positive-root refutations. Both negative-root cases and both direct runs reach the watchdog. The author's 3,207 cube traces are absent from the pinned release"
         }
       }
     },
