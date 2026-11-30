@@ -15,9 +15,9 @@
       "id": "cs.graph.coloring",
       "problem_type": "Graph coloring and chromatic lower bounds",
       "kinds": ["kernel-replay", "exact-replay", "gap"],
-      "scope": "Both kernels recheck the ordered SAT encoding, a lower bound from the original RUP trace, and a matching coloring witness for a labeled finite graph. The complete four-vertex graph and the Moser spindle share the same encoding theorem and checker.",
-      "evidence": ["evidence/graph-coloring/README.md"],
-      "gap": "Kernel admission for larger proof formats and exact binding of geometric inputs to the abstract edge list."
+      "scope": "Both kernels check the exact ordered SAT encoding, original RUP lower bound, and matching coloring witness for the complete four-vertex graph and the Moser spindle. Named ranges bind the full G449 formula. Exact coordinate arithmetic reconstructs G449 and checks its five-color witness. The normalization theorem covers triangle anchors and color exclusivity.",
+      "evidence": ["evidence/graph-coloring/README.md", "evidence/graph-coloring/g449/README.md", "evidence/graph-coloring/normalization.md"],
+      "gap": "Kernel admission of the streamed LSR trace and kernel formalization of the exact geometric input bridge. The 447-vertex research question remains open."
     },
     {
       "id": "cs.sorting.network-size",
@@ -337,6 +337,7 @@
       "entries": "problems",
       "replay": "evidence/graph-coloring/scored.json",
       "external_benchmarks": true,
+      "open_problem_ids": ["open-unit-distance-447"],
       "cases": {
         "complete-four": {
           "family": "cs.graph.coloring",
@@ -355,6 +356,14 @@
         "corrupted-proof": {
           "family": "cs.graph.coloring",
           "outcome": "LRAT import and Lean reject the empty clause's forward reference"
+        },
+        "g449": {
+          "family": "cs.graph.coloring",
+          "outcome": "Exact coordinate arithmetic reconstructs all edges and verifies the five-color witness. Both kernels bind the original 9,241-clause formula. The four-color lower-bound replay uses the upstream LSR checker"
+        },
+        "open-unit-distance-447": {
+          "family": "cs.graph.coloring",
+          "outcome": "A frozen neighborhood of 672 three-delete one-insert candidates gives an explicit local search for a 447-vertex construction; the global question remains open"
         }
       }
     },
