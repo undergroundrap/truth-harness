@@ -19,6 +19,8 @@ The proof checks each output bit and lifts that identity to the complete word. T
 
 The native Hum sign example selected the expected literal at both signed limits, −1, 0 and 1. Withholding stdout authority produced exit 1 and zero stdout bytes. The separate 64-bit theorem proves that summing the signed `>= 0` and `> 0` indicators preserves the tag and selected literal for every input. The all-one word selects `negative` under signed comparison and `positive` under the unsigned substitution. [Native results](native-control.json) · [Independent sign receipt](sign/receipt.json)
 
+A temporary capture-only build records the same 55 relocation-free Cranelift bytes at all five inputs. It reproduces the original output receipts and reaches the authority denial before producing a capture. The machine theorem decodes the exact branches and verifies one store of the expected tag and a zero return status for every signed word, given a valid caller stack and separate result slot. Replacing the signed jump with the unsigned jump produces the wrong tag on −1. Splitting the proof into concrete flag paths and a signed-word lemma avoids the initial 200,000-heartbeat limit. [Captured bytes](sign/native.hex) · [Capture record](sign/capture.json) · [Initial proof attempt](sign/machine-heartbeat-limit.tar.gz) · [Machine proof](sign/machine-receipt.json)
+
 ## Measure the emitted code
 
 The study uses Rust 1.96.0 with LLVM 22.1.2, `x86_64-unknown-linux-gnu`, `x86-64-v3` and `opt-level=3`. Both compiler runs pass the pinned crate’s known-answer and length-boundary tests. The paired timings run nine rounds per input size on one AMD Ryzen 7 8845HS Docker CPU, alternating which arm runs first. Values below are medians per batch. The reported ratio is the median of the paired candidate-to-baseline ratios. [Raw timing samples](timing.json) · [Compiler and machine bytes](measurement.json)
@@ -39,6 +41,12 @@ The machine theorem decodes the unprefixed register-only `mov`, `and`, `or` and 
 
 The initial array formulation exceeded the 16 MiB export limit and its solution hit the 1 GiB memory cap. Balanced 16-byte lookups replayed the same objects with a 1,456,174-byte solution export. The archived dense source can reproduce the reported limit in the same admission image. [Measured limits](elf/limits.json) · [Dense sources](elf/dense-limit.tar.gz)
 
+## Check the inlined LLVM fragment
+
+Rebuilding both variants with the same crate identity produces `digest_checked` text symbols of 1,193 and 1,192 bytes. The kernel-checked isolated bodies above are 11 bytes each. In the compiled crate, the executable check traces the four pure `i32` instructions that produce the majority word. It matches the three loop inputs and requires that the temporary values have no users outside those four instructions. After replacing the checked slice with a common interface and renaming the SSA values, the remaining LLVM modules match byte for byte. The unchanged consumer is the wrapping `add i32`. Both kernels verify the expressions extracted from the two real modules for all defined words. [Context check and symbol sizes](ir/context.json) · [Exact compiled inputs](ir/inputs.tar.gz) · [Word proof](ir/receipt.json)
+
+Changing an instruction outside the slice fails the module comparison. Changing the final OR inside the slice keeps the surrounding module equal and gives a counterexample in the word proof. A separate proof covers 64 triples in an abstract bit model with concrete bits, independent `undef` choices at each use, and strict poison propagation. With `a = 1`, `b = undef` and `c = 1`, the original permits both bits and the candidate permits only `1`. The reverse refinement fails in that model. The model’s independence assumption is explicit. [Abstract bit proof](ir/refinement-receipt.json) · [LLVM language reference](https://llvm.org/docs/LangRef.html) · [LLVM undefined-behavior manual](https://llvm.org/docs/UndefinedBehavior.html)
+
 ## Offline replay
 
 Prepare the [pinned Node and proof images](../../docs/LEAN_PROOF_LANE.md), the Rust image named in `plan.json`, and a Git archive of the pinned Hum commit. Mount the extracted Hum tree at `/hum`, this evidence directory at `/study`, and a fresh working directory at `/out`. Use networking disabled, a read-only container root, all capabilities dropped, no new privileges, one CPU, 1 GiB of RAM and 64 PIDs. The Rust compiler needs a small writable, executable `/tmp`.
@@ -54,6 +62,8 @@ node /study/summarize.mjs /out /study/timing.json
 
 To rerun the native sign control, cache Hum’s locked crate dependencies once, then build the original checkout in the offline Rust image with `cargo build --offline --locked --release --bin hum`. Run `bash /study/native-control.sh /target/release/hum /out` from `/hum` in the same pinned image. Use a writable Cargo target directory during the build.
 
+For the capture replay, run `node /study/sign/capture-source.mjs /hum/src/backend_cranelift.rs /out/backend_cranelift.rs` in the offline Node image. Bind that generated file read-only over the original in a separate Hum build and use a fresh target directory. Add `--capture` to the native control command. Each resulting binary body matches `sign/native.hex`. Run `node /study/sign/render-machine.mjs /out` in the offline Node image to generate the two Lean inputs for `HumSignMachine.nativeTag`.
+
 Check `sign`, `majority`, and `machine` with `tools/lean-export-proof.ps1` and their saved `Challenge.lean` and `Solution.lean`. Their theorem names are `HumSign.controls`, `HumMajority.rewriteAndControl`, and `HumMajorityMachine.emittedBodies`. For `HumMajorityElf.binding`, first use `node /study/elf/render.mjs /out` in the offline Node image with a fresh output directory. Use the generated challenge and solution in the same proof command.
 
 ```powershell
@@ -63,3 +73,5 @@ $proof = 'evidence/hum-rewrite/majority'
 ```
 
 To replay a saved export on the image recorded in its receipt, unpack `solution.ndjson.gz` to `solution.ndjson` in a fresh packet directory and copy in the receipt. Run the same script with `-Replay`, the trusted challenge, and the packet directory. Fresh proof submission regenerates the export from the included solution.
+
+For the inlined case, unpack `ir/inputs.tar.gz` to an `/emit` mount. To regenerate those inputs, run `bash /study/ir/emit.sh` in the Rust image once per variant. Mount the prepared variant at `/pinned`, the preparation output containing the compiler flags at `/config`, and the variant’s empty folder at `/out`. In the offline Node image run `node /study/ir/render.mjs /emit/baseline /emit/candidate /out`. The resulting `context.json` matches the saved record. The generated word and refinement inputs use the theorem names `HumMajorityIr.inlinedMajority` and `HumMajorityBitModel.refinement`.

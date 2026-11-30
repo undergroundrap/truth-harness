@@ -1,0 +1,44 @@
+{
+  "status": "matched-context",
+  "theorem": "HumMajorityIr.inlinedMajority",
+  "symbol": "_ZN10hum_sha25614digest_checked17h6221553bcabcf886E",
+  "normalizedModuleSha256": "93ad4d5a301d7ebd1971a597c3471ef2fe30258b883943baa66f9b952d355170",
+  "baseline": {
+    "llvmSha256": "6daabe1e5761b8334f59ca88e23481c0aa57b3025686256894d427e47db3dcf0",
+    "objectSha256": "2c03cce9b8a1cac4136a587bd61299a0d2584580bcd976d82966e7739da984b5",
+    "digestCheckedBytes": 1193,
+    "ports": [
+      "%a.sroa.0.083.i",
+      "%b.sroa.0.076.i",
+      "%c.sroa.0.077.i"
+    ],
+    "slice": [
+      "  %_7852.i = xor i32 %b.sroa.0.076.i, %c.sroa.0.077.i",
+      "  %_74.i = and i32 %_7852.i, %a.sroa.0.083.i",
+      "  %_81.i = and i32 %b.sroa.0.076.i, %c.sroa.0.077.i",
+      "  %majority.i = xor i32 %_74.i, %_81.i"
+    ],
+    "consumer": "  %second.i = add i32 %majority.i, %upper_a.i"
+  },
+  "candidate": {
+    "llvmSha256": "d65affae75e70bf418e57d1107482a6f97efe0b7d36f249d18b73f2c4b168aa4",
+    "objectSha256": "c8b0acdc311d4b8604453b0635e99e9e3933dac20cb2f88a7580042f6d25c074",
+    "digestCheckedBytes": 1192,
+    "ports": [
+      "%a.sroa.0.081.i",
+      "%b.sroa.0.074.i",
+      "%c.sroa.0.075.i"
+    ],
+    "slice": [
+      "  %_74.i = and i32 %b.sroa.0.074.i, %a.sroa.0.081.i",
+      "  %_78.i = or i32 %b.sroa.0.074.i, %a.sroa.0.081.i",
+      "  %_77.i = and i32 %_78.i, %c.sroa.0.075.i",
+      "  %majority.i = or i32 %_77.i, %_74.i"
+    ],
+    "consumer": "  %second.i = add i32 %majority.i, %upper_a.i"
+  },
+  "controls": {
+    "changedOutsideInstructionRejected": true,
+    "changedSliceStillMatchesContext": true
+  }
+}

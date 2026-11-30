@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "74fbbef7e70db8f5249589ffa257d6aeca1b9fbe",
+  "source": {
+    "originalSha256": "f4bdf1e63946f528072096b3d5f9ca3ad381b6af6e7458ab6f744866dd57a26a",
+    "captureSha256": "d023c98c25636fd2a6bce2512d84ce0df742fd365a86af61a6b1ccb2a1551521"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "cranelift": "0.133.1",
+  "relocations": 0,
+  "identicalCapturedBodies": 5,
+  "bytes": 55,
+  "sha256": "65601d6e419d5a8356756ad253e2a6a1833782cc026f48e74e0e02b7c05e3ec1",
+  "stdoutReceipt": "evidence/hum-rewrite/native-control.json",
+  "deniedBeforeCapture": true,
+  "firstSymbolicAttempt": {
+    "status": "heartbeat-limit",
+    "leanHeartbeats": 200000,
+    "sourceSha256": "ee41c68e594b59a82d60fc5ab0d671ee7c609adef467b997768434f0b9a4ad0f"
+  },
+  "solutionExportBytes": 5953386
+}
