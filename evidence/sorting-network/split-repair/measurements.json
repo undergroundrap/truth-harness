@@ -1,0 +1,17 @@
+{
+  "local": {
+    "exit": 0,
+    "wallMilliseconds": 81088,
+    "peakBytes": 141029376
+  },
+  "wide": {
+    "exit": 0,
+    "wallMilliseconds": 661971,
+    "peakBytes": 251453440
+  },
+  "local-24": {
+    "exit": 0,
+    "wallMilliseconds": 44728,
+    "peakBytes": 161837056
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "status": "replayed",
+  "target": "sorting-network/open-14-size-50",
+  "localPlanSha256": "f36cca479572f099cea6f2353e90c6944b79b46223cb37d05bebcd46b4abcdd4",
+  "widePlanSha256": "2155988c7cfe624c9798c1693326f8d469430d8b0cea20d06aa5da8d259285c1",
+  "reusePlanSha256": "9fdd543ef1c96607b1827e0c5181519c154f5a6dc0ea17728bb0e70402dfea16",
+  "local": {
+    "status": "neighborhood-exhausted",
+    "left": 972000,
+    "right": 972000,
+    "scheduledPairs": 944784000000,
+    "middleWords": 1350,
+    "trieVisits": 893101438,
+    "sampleMatches": 683951821,
+    "earlierScreened": 683951816,
+    "adaptiveScreened": 3,
+    "exactChecks": 2,
+    "learned": [
+      3447,
+      375
+    ],
+    "observedSha256": "839af0284c07d28088a66d4f82073f841847f67945635423f639dc4aa9bbbee3",
+    "measurement": {
+      "exit": 0,
+      "wallMilliseconds": 81088,
+      "peakBytes": 141029376
+    }
+  },
+  "wide": {
+    "status": "neighborhood-exhausted",
+    "left": 2430000,
+    "right": 2430000,
+    "scheduledPairs": 5904900000000,
+    "middleWords": 2647,
+    "trieVisits": 2876714056,
+    "sampleMatches": 4029499296,
+    "earlierScreened": 4029498534,
+    "adaptiveScreened": 731,
+    "exactChecks": 31,
+    "learned": [
+      5399,
+      4081,
+      1840,
+      1503,
+      819,
+      1911,
+      1527,
+      3079,
+      2035,
+      975,
+      143,
+      4095,
+      2047,
+      3151,
+      5327,
+      2289,
+      827,
+      1843,
+      1036,
+      959,
+      4083,
+      197,
+      15,
+      3343,
+      829,
+      830,
+      335,
+      503,
+      375,
+      51,
+      8304
+    ],
+    "observedSha256": "1cf07dc0ed14adbba52128758a8b210d3403ea6abd048f011c086acc67705249",
+    "measurement": {
+      "exit": 0,
+      "wallMilliseconds": 661971,
+      "peakBytes": 251453440
+    }
+  },
+  "transfer": {
+    "status": "neighborhood-exhausted",
+    "left": 972000,
+    "right": 972000,
+    "scheduledPairs": 944784000000,
+    "middleWords": 1538,
+    "trieVisits": 1379652584,
+    "sampleMatches": 231425960,
+    "earlierScreened": 231425955,
+    "adaptiveScreened": 3,
+    "exactChecks": 2,
+    "learned": [
+      3447,
+      375
+    ],
+    "observedSha256": "d2b2d511978f5c58b268016bb605576d309d9fd9b5864567ed3cd59b2fb95542",
+    "measurement": {
+      "exit": 0,
+      "wallMilliseconds": 44728,
+      "peakBytes": 161837056
+    }
+  },
+  "distinctScheduledPairs": 6684346800000,
+  "globalTarget": "unresolved"
+}

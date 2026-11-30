@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50",
+  "scope": "The identical deletion-33 local two-by-two split as plan.json.",
+  "firstScreen": "Keep the twelve original words. Append the earliest twelve distinct prior two-replacement witnesses absent from that first screen.",
+  "limits": {"seconds": 900, "memoryBytes": 1073741824, "cpus": 2, "pids": 64},
+  "expected": "The compatible subset cannot grow. Compare pair screen, trie visits, exact checks, elapsed time and peak memory independently."
+}

@@ -1,0 +1,82 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50",
+  "anchor": "sorting-network/published-14-size-51",
+  "deleteIndex": 33,
+  "firstUnchanged": 18,
+  "join": 34,
+  "left": {
+    "begin": 18,
+    "end": 34,
+    "edits": 2
+  },
+  "right": {
+    "begin": 34,
+    "end": 50,
+    "edits": 2
+  },
+  "range": "Exactly two edited positions in each half. Each replacement is a legal comparator different from the one at that position. Positions refer to the schedule after deletion 33.",
+  "firstScreen": {
+    "nearMiss": [
+      207,
+      831,
+      1008,
+      15375,
+      15552,
+      16176
+    ],
+    "reuse": 6,
+    "rule": "Add the earliest six distinct words from the original single-edit witness bank."
+  },
+  "control": {
+    "left": [
+      24,
+      31
+    ],
+    "right": [
+      35,
+      42
+    ],
+    "alternatives": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "expected": "Direct and factored exact witness screens report identical compatibility and survivors."
+  },
+  "limits": {
+    "seconds": 900,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

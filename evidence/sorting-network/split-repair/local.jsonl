@@ -1,0 +1,12 @@
+{"control":"frozen witnesses","schedules":4096,"matched":0}
+{"control":"sorted positive control","schedules":4096,"matched":4096}
+{"rightChecked":100000,"sampleMatches":124217922,"trieVisits":129810725}
+{"rightChecked":200000,"sampleMatches":223807010,"trieVisits":237859623}
+{"rightChecked":300000,"sampleMatches":289371165,"trieVisits":316271874}
+{"rightChecked":400000,"sampleMatches":362982447,"trieVisits":401667122}
+{"rightChecked":500000,"sampleMatches":422623410,"trieVisits":478362579}
+{"rightChecked":600000,"sampleMatches":492875326,"trieVisits":580111560}
+{"rightChecked":700000,"sampleMatches":571401908,"trieVisits":691729875}
+{"rightChecked":800000,"sampleMatches":623731068,"trieVisits":752261185}
+{"rightChecked":900000,"sampleMatches":671452589,"trieVisits":844158243}
+{"status":"neighborhood-exhausted","left":972000,"right":972000,"scheduledPairs":944784000000,"middleWords":1350,"trieVisits":893101438,"sampleMatches":683951821,"earlierScreened":683951816,"adaptiveScreened":3,"exactChecks":2,"learned":[3447,375]}

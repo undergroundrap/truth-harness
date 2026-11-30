@@ -1,0 +1,27 @@
+{"control":"frozen witnesses","schedules":4096,"matched":0}
+{"control":"sorted positive control","schedules":4096,"matched":4096}
+{"rightChecked":100000,"sampleMatches":46217183,"trieVisits":97356485}
+{"rightChecked":200000,"sampleMatches":111841329,"trieVisits":213826302}
+{"rightChecked":300000,"sampleMatches":233045730,"trieVisits":332232242}
+{"rightChecked":400000,"sampleMatches":356941449,"trieVisits":460098068}
+{"rightChecked":500000,"sampleMatches":528085903,"trieVisits":583090620}
+{"rightChecked":600000,"sampleMatches":598238580,"trieVisits":677702632}
+{"rightChecked":700000,"sampleMatches":607863539,"trieVisits":785610781}
+{"rightChecked":800000,"sampleMatches":615898017,"trieVisits":865199880}
+{"rightChecked":900000,"sampleMatches":628571714,"trieVisits":950606539}
+{"rightChecked":1000000,"sampleMatches":717689182,"trieVisits":1013783588}
+{"rightChecked":1100000,"sampleMatches":763653416,"trieVisits":1073741711}
+{"rightChecked":1200000,"sampleMatches":793388415,"trieVisits":1133217320}
+{"rightChecked":1300000,"sampleMatches":828193742,"trieVisits":1199710961}
+{"rightChecked":1400000,"sampleMatches":913988974,"trieVisits":1280039306}
+{"rightChecked":1500000,"sampleMatches":1149141883,"trieVisits":1419006503}
+{"rightChecked":1600000,"sampleMatches":1517780800,"trieVisits":1613494400}
+{"rightChecked":1700000,"sampleMatches":1876981383,"trieVisits":1806484924}
+{"rightChecked":1800000,"sampleMatches":2141536136,"trieVisits":1918460771}
+{"rightChecked":1900000,"sampleMatches":2467277051,"trieVisits":2091263169}
+{"rightChecked":2000000,"sampleMatches":2830103848,"trieVisits":2249221113}
+{"rightChecked":2100000,"sampleMatches":3249918720,"trieVisits":2442823610}
+{"rightChecked":2200000,"sampleMatches":3545870515,"trieVisits":2601641479}
+{"rightChecked":2300000,"sampleMatches":3848389648,"trieVisits":2719022177}
+{"rightChecked":2400000,"sampleMatches":4025896666,"trieVisits":2851994236}
+{"status":"neighborhood-exhausted","left":2430000,"right":2430000,"scheduledPairs":5904900000000,"middleWords":2647,"trieVisits":2876714056,"sampleMatches":4029499296,"earlierScreened":4029498534,"adaptiveScreened":731,"exactChecks":31,"learned":[5399,4081,1840,1503,819,1911,1527,3079,2035,975,143,4095,2047,3151,5327,2289,827,1843,1036,959,4083,197,15,3343,829,830,335,503,375,51,8304]}
