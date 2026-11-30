@@ -14,6 +14,8 @@ The 447-vertex core remains unresolved. A 90-second CaDiCaL run stopped at 347,7
 
 These data support a wider follow-up with both 448-vertex seeds. A coordinated edit can remove three original points and insert two with a unit-distance edge between them. Their adjacency couples the two color choices, which the single-insertion G449 scope could never test. Freeze the point generator, candidate schedule, and resource budget before running that search.
 
+The [paired-edit protocol](paired-edits.md) freezes that experiment and its 480 exact cases.
+
 ## Offline replay
 
 Download the [notebook](https://mathworld.wolfram.com/notebooks/GraphTheory/Pegg-FilhoGraphs.nb) and use the [pinned G449 checkout and Docker images](../g449/README.md#offline-replay). The notebook is 34,357,220 bytes and its SHA-256 is `133cadbae598ac3972d4efdf4580028e6eede70b557cf22cc26420ce48b94b2f`. Mount it at `/inputs/Pegg-FilhoGraphs.nb`, the pinned author checkout at `/upstream`, the repository at `/source` and a fresh host directory at `/graphs`. The notebook remains a read-only input file.
