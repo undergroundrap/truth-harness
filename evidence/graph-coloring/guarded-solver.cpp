@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
 
 using Clock = std::chrono::steady_clock;
 using Milliseconds = std::chrono::milliseconds;
@@ -26,7 +27,7 @@ int fail(const char* message) {
 }
 
 int main(int argc, char** argv) {
-  if (argc != 3) return fail("Expected a guarded DIMACS file and an assumption schedule");
+  if (argc != 3 && argc != 4) return fail("Expected guarded DIMACS, an assumption schedule and optional phases");
   std::ifstream cnf(argv[1]);
   std::ifstream schedule(argv[2]);
   std::string p, kind;
@@ -56,6 +57,22 @@ int main(int argc, char** argv) {
     } while (literal != 0);
   }
   if (cnf >> p) return fail("Unexpected guarded CNF data");
+
+  if (argc == 4) {
+    std::ifstream phases(argv[3]);
+    if (!phases) return fail("Unable to read decision phases");
+    std::vector<bool> seen(witness_variables + 1);
+    int literal;
+    while (phases >> std::ws && !phases.eof()) {
+      if (!(phases >> literal) || !literal || literal < -witness_variables || literal > witness_variables ||
+          seen[std::abs(literal)]) {
+        return fail("Invalid decision phase");
+      }
+      seen[std::abs(literal)] = true;
+      solver.phase(literal);
+    }
+    if (!phases.eof()) return fail("Invalid decision phase input");
+  }
 
   long long elapsed = 0;
   const long long budget = 3600000;

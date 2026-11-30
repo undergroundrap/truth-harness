@@ -70,7 +70,7 @@ function verifyProjection(spec, instance, assumptions) {
   assert.equal(expected.size, 0, "Projected assumptions omit a graph clause");
 }
 
-function prepare(graph, scope, output) {
+function prepare(graph, scope, output, caseCount = scope.cases.length) {
   const spec = incrementalFormula(graph, scope);
   for (const [index, edit] of scope.cases.entries()) {
     verifyProjection(spec, candidate(graph, scope, edit), spec.assignments[index]);
@@ -82,14 +82,37 @@ function prepare(graph, scope, output) {
     /Projected assumptions/u);
   const dimacs = `p cnf ${spec.variables} ${spec.formula.length}\n` +
     spec.formula.map(clause => clause.join(" ") + " 0\n").join("");
-  const schedule = `p cases ${spec.assignments.length} ${spec.assignments[0].length} ${spec.witnessVariables}\n` +
-    spec.assignments.map((lits, index) => index + " " + lits.join(" ") + "\n").join("");
+  const schedule = `p cases ${caseCount} ${spec.assignments[0].length} ${spec.witnessVariables}\n` +
+    spec.assignments.slice(0, caseCount).map((lits, index) => index + " " + lits.join(" ") + "\n").join("");
   writeFileSync(join(output, "guarded.cnf"), dimacs, { flag: "wx" });
   writeFileSync(join(output, "schedule.txt"), schedule, { flag: "wx" });
   return { vertices: graph.vertices, variables: spec.variables, guardedClauses: spec.formula.length,
     replayedProjections: scope.cases.length, assumptionsPerCase: spec.assignments[0].length, anchor: spec.anchor,
     changedAssumptionRejected: true, orderedCasesSha256: scope.orderedCasesSha256,
     dimacsSha256: sha256(dimacs), scheduleSha256: sha256(schedule) };
+}
+
+function preparePhaseTrial(graph, scope, output, seedLog) {
+  const plan = JSON.parse(readFileSync(new URL("./phase-search-plan.json", import.meta.url), "utf8"));
+  assert.equal(plan.orderedCasesSha256, scope.orderedCasesSha256);
+  assert.equal(sha256(seedLog), plan.seedLogSha256);
+  const seed = seedLog.trim().split("\n").map(line => JSON.parse(line)).find(record => record.index === plan.seedCase);
+  assert.equal(seed?.status, "solver-coloring");
+  const instance = candidate(graph, scope, scope.cases[seed.index]);
+  assert.match(seed.witness, /^[0-3]+$/u);
+  const witness = Array.from(seed.witness, Number);
+  assert.ok(checkColoring(instance, witness));
+  const projection = prepare(graph, scope, output, plan.cases);
+  const anchorColors = projection.anchor.map(vertex => witness[instance.originals.indexOf(vertex)]);
+  assert.equal(new Set(anchorColors).size, 3);
+  assert.ok(anchorColors.every(color => Number.isSafeInteger(color) && color >= 0 && color < colors));
+  const colorOrder = [...anchorColors, [0, 1, 2, 3].find(color => !anchorColors.includes(color))];
+  const phases = instance.originals.flatMap((vertex, index) =>
+    colorOrder.map((color, c) => (color === witness[index] ? 1 : -1) * variable(vertex, c)));
+  const input = phases.join(" ") + "\n";
+  writeFileSync(join(output, "phases.txt"), input, { flag: "wx" });
+  return { ...projection, scheduledCases: plan.cases, seedCase: seed.index, phaseCount: phases.length,
+    phaseSha256: sha256(input) };
 }
 
 function replay(graph, scope, raw, output) {
@@ -130,5 +153,8 @@ const scope = freezeScope(coordinates, graph);
 const { cases: _cases, ...descriptor } = scope;
 assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
 if (mode === "--prepare") console.log(JSON.stringify(prepare(graph, scope, data), null, 2));
+else if (mode === "--prepare-phase-trial") {
+  console.log(JSON.stringify(preparePhaseTrial(graph, scope, data, readFileSync(witnessPath, "utf8")), null, 2));
+}
 else if (mode === "--replay") console.log(JSON.stringify(replay(graph, scope, readFileSync(data, "utf8"), witnessPath), null, 2));
-else throw new Error("Expected --prepare or --replay for the frozen incremental SAT search");
+else throw new Error("Expected --prepare, --prepare-phase-trial or --replay for the frozen incremental SAT search");
