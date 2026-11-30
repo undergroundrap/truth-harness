@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { checkColoring, coloringDimacs, completePartialColoring, normalizedColoringDimacs, prepareColoringProof }
+import { checkColoring, coloringDimacs, completeColorNeighborhood, completePartialColoring,
+  normalizedColoringDimacs, prepareColoringProof }
   from "./graph-coloring-proof.mjs";
 
 describe("graph coloring certificates", () => {
@@ -44,5 +45,16 @@ describe("graph coloring certificates", () => {
     expect(completePartialColoring(graph, partial)).toEqual([0, 2, 1, 2]);
     expect(completePartialColoring(graph, [0, 0, -1, 2])).toBeNull();
     expect(completePartialColoring({ ...graph, colors: 2 }, [0, -1, -1, 0])).toBeNull();
+  });
+
+  it("can release neighbors when all four colors block a missing vertex", () => {
+    const graph = { vertices: 6, colors: 4, edges: [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5]] };
+    const partial = Object.freeze([-1, 0, 1, 2, 3, 2]);
+    expect(completePartialColoring(graph, partial)).toBeNull();
+    expect(completeColorNeighborhood(graph, partial, 1)).toBeNull();
+    const repaired = completeColorNeighborhood(graph, partial, 128);
+    expect(repaired.neighborhoodVertices).toBe(5);
+    expect(repaired.witness[5]).toBe(2);
+    expect(checkColoring(graph, repaired.witness)).toBe(true);
   });
 });

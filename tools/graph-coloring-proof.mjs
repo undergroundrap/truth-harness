@@ -107,6 +107,74 @@ export function completePartialColoring(query, partial) {
   return extend(missing) && witnessMatches(query, colors, witness) ? witness : null;
 }
 
+export function completeColorNeighborhood(query, partial, nodeLimit) {
+  validateGraph(query);
+  const { vertices, edges, colors } = query;
+  if (colors !== 4 || !boundedInteger(nodeLimit, 1, Number.MAX_SAFE_INTEGER)) {
+    throw new Error("Expected four colors and a positive search node limit");
+  }
+  if (!Array.isArray(partial) || partial.length !== vertices) return null;
+  const witness = Array.from(partial);
+  if (!witness.every(color => boundedInteger(color, -1, colors - 1))) return null;
+  const missing = new Set(witness.flatMap((color, vertex) => color === -1 ? [vertex] : []));
+  const released = new Set(missing);
+  for (const [u, v] of edges) {
+    if (missing.has(u)) released.add(v);
+    if (missing.has(v)) released.add(u);
+  }
+  const free = [...released].sort((a, b) => a - b);
+  const index = new Map(free.map((vertex, i) => [vertex, i]));
+  const adjacent = free.map(() => []);
+  const domains = new Uint8Array(free.length).fill(15);
+  for (const [u, v] of edges) {
+    const a = index.get(u);
+    const b = index.get(v);
+    if (a !== undefined && b !== undefined) {
+      adjacent[a].push(b);
+      adjacent[b].push(a);
+    } else if (a !== undefined) domains[a] &= ~(1 << witness[v]);
+    else if (b !== undefined) domains[b] &= ~(1 << witness[u]);
+    else if (witness[u] === witness[v]) return null;
+  }
+
+  const singleton = mask => mask !== 0 && (mask & (mask - 1)) === 0;
+  const bits = [1, 2, 4, 8];
+  let nodes = 0;
+  function search(current) {
+    if (nodes >= nodeLimit || current.includes(0)) return null;
+    nodes++;
+    const queue = [];
+    for (const [i, mask] of current.entries()) if (singleton(mask)) queue.push(i);
+    for (let next = 0; next < queue.length; next++) {
+      const from = queue[next];
+      for (const to of adjacent[from]) {
+        if (!(current[from] & current[to])) continue;
+        current[to] &= ~current[from];
+        if (current[to] === 0) return null;
+        if (singleton(current[to])) queue.push(to);
+      }
+    }
+    let best;
+    for (const [i, mask] of current.entries()) {
+      if (singleton(mask)) continue;
+      const choices = bits.filter(bit => (mask & bit) !== 0);
+      if (!best || choices.length < best.choices.length) best = { i, choices };
+    }
+    if (!best) return current;
+    for (const bit of best.choices) {
+      const child = current.slice();
+      child[best.i] = bit;
+      const found = search(child);
+      if (found) return found;
+    }
+    return null;
+  }
+  const found = search(domains);
+  if (!found) return null;
+  for (const [i, vertex] of free.entries()) witness[vertex] = bits.indexOf(found[i]);
+  return witnessMatches(query, colors, witness) ? { witness, nodes, neighborhoodVertices: free.length } : null;
+}
+
 const list = values => `[${values.join(", ")}]`;
 const model = path => readFileSync(new URL(path, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "cases": 672,
+  "solver": "CaDiCaL 3.0.1 from the pinned G449 archive, configured with sat, forcephase, and scorefactor 950",
+  "perCaseMilliseconds": 30000,
+  "totalSolverMilliseconds": 3600000,
+  "memoryMiB": 1024,
+  "cpus": 2,
+  "pids": 64,
+  "encoding": "One shared formula. Missing vertices disable their incident clauses. One selector enables the exact neighbors of the inserted point. The triangle anchor is present in every frozen case.",
+  "criterion": "Reconstruct and verify the formula projection for every schedule before searching. Require a proper four-color witness in the original projected graph. An interrupted solve or a solver UNSAT status without an independently checked certificate remains unresolved."
+}
