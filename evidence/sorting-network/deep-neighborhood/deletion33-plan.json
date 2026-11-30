@@ -1,0 +1,22 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/fifty-repair-deletion-33",
+  "baseline": "The published 51-comparator construction. Delete comparator at zero-based index 33, the unique deletion used by both beam finalists.",
+  "evidence": "beam-analysis/analysis.json",
+  "regressionWords": [
+    207,
+    831,
+    1008,
+    15375,
+    15552,
+    16176
+  ],
+  "range": "All choices of exactly three remaining positions and each legal replacement different from its original comparator. The earlier exhaustive bounds covered zero, one, and two replacements.",
+  "evaluations": 14288400000,
+  "limits": {
+    "seconds": 900,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

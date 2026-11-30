@@ -1,0 +1,12 @@
+{
+  "frozenOn": "2026-11-29",
+  "target": "sorting-network/open-14-size-50",
+  "baseline": "sorting-network/published-14-size-51",
+  "deletionIndices": [50, 49, 48, 47, 46, 45, 44, 43],
+  "scope": "For each named deletion from the published network, replace exactly three remaining positions with different legal comparators. Enumerate increasing positions and lexicographic comparator options. An unfinished slice is covered only through its last recorded completed first position.",
+  "firstWitnessBank": "64 exact witnesses from the deletion-and-single-replacement replay",
+  "secondWitnessBank": "169 exact witnesses from the completed double-replacement replay",
+  "screen": "Check the two frozen banks, then up to 192 adaptive witnesses. Fully check survivors in increasing binary-input order, and add the least counterexample when room remains. Save a candidate only if every binary input passes.",
+  "scheduledEvaluations": 114307200000,
+  "limits": { "seconds": 3600, "memoryBytes": 1073741824, "cpus": 2, "pids": 64 }
+}

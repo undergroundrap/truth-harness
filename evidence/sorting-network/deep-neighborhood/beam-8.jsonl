@@ -1,0 +1,10 @@
+{"phase":"seeds","bestFailures":6,"unique":51}
+{"phase":"neighbors","depth":1,"evaluated":35895,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":2,"evaluated":71173,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":3,"evaluated":106353,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":4,"evaluated":141519,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":5,"evaluated":176334,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":6,"evaluated":211234,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":7,"evaluated":246129,"bestFailures":6,"retained":8}
+{"phase":"neighbors","depth":8,"evaluated":250000,"bestFailures":6,"retained":8}
+{"status":"unresolved","evaluated":250000,"bestFailures":6,"network":[[0,1],[2,3],[4,5],[6,7],[8,9],[10,11],[12,13],[0,2],[1,3],[4,8],[5,9],[10,12],[11,13],[0,4],[1,2],[3,7],[5,8],[6,10],[9,13],[11,12],[0,6],[1,5],[3,9],[4,10],[7,13],[8,12],[2,10],[3,11],[4,6],[7,9],[1,3],[2,8],[5,11],[10,12],[1,4],[2,6],[3,5],[7,11],[8,10],[9,12],[2,4],[3,6],[5,8],[7,10],[9,11],[3,4],[5,6],[7,8],[9,10],[6,7]]}

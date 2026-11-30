@@ -1,0 +1,18 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/open-14-size-50",
+  "input": "Published 51-comparator network and the earlier 64 exact witnesses.",
+  "arms": [
+    1,
+    8
+  ],
+  "selection": "Begin from every distinct one-deletion schedule. For each retained candidate enumerate all single-position replacements in lexicographic order. Keep the specified number of best schedules using the exact number of failing binary inputs with a deterministic schedule-order tiebreaker. Never revisit a schedule.",
+  "cutoff": "A partial binary check may stop only after its failures exceed the current worst score. Final survivors are eligible only with exact counts.",
+  "limits": {
+    "editEvaluations": 250000,
+    "seconds": 900,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}
