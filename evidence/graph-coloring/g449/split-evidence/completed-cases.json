@@ -1,0 +1,148 @@
+{
+  "status": "all-cases-replayed",
+  "upstreamCommit": "125bfda97ed1d336f84694de04dedcfb349c5164",
+  "image": "sha256:53bf1124194f0aa766164426fb26ab09daa7d535d9e720579a78e18e8f30f0f6",
+  "checkerBinarySha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
+  "previousReceipts": {
+    "case1AndCoverage": "../short-branches.json",
+    "case4And5AndEarlierLeaves": "component-replay.json"
+  },
+  "checkedCases": [
+    "case1",
+    "case2",
+    "case3",
+    "case4",
+    "case5",
+    "case6"
+  ],
+  "coverageChecked": true,
+  "additionalCheckedLeaf": {
+    "parent": "case2",
+    "leaf": "split11",
+    "cube": [
+      -245,
+      -247
+    ],
+    "formulaSha256": "0fbf5c5d3cd4796f6168a888829133893cf4b7a59424e0f572b9e2df7ed2357e",
+    "compressedProofSha256": "83b12c79431883eb274c1f053a484f3a81dd3fa1a1c40f0a2262b4d0f73305a7",
+    "compressedProofBytes": 3365876164,
+    "generationSeconds": 7058,
+    "solverExit": 20,
+    "compressionExit": 0,
+    "checkerExit": 0,
+    "decompressionExit": 0,
+    "status": "VERIFIED UNSAT",
+    "checkerSeconds": 228.211,
+    "wallSeconds": 283,
+    "containerPeakBytes": 1399922688
+  },
+  "firstCase2ParentAttempt": {
+    "status": "checker-exit-at-memory-cap",
+    "memoryMiB": 2560,
+    "cpus": 3,
+    "pids": 96,
+    "budgetSeconds": 2100,
+    "wallSeconds": 547,
+    "containerPeakBytes": 2684354560,
+    "pipelineExits": {
+      "assembly": 141,
+      "tee": 1,
+      "hash": 0,
+      "checker": 137,
+      "archive": 0,
+      "unpack": 141
+    }
+  },
+  "verifiedParents": [
+    {
+      "case": "case2",
+      "status": "VERIFIED UNSAT",
+      "formulaSha256": "f4e4677bd72e0e78942e0948b7e491dee41bbb122608faf765dc957ee54ff0b3",
+      "rawProofSha256": "d680e79fcb4e5bb98c25835661a66fb2b6cfa7c0dc51531a321c1ab8b2024238",
+      "segmentManifestSha256": "f7bff1d942024d96e62b30b80eadb895dbb1259569d4ac240e75afa4f7ec10e1",
+      "compressedSegments": 50,
+      "compressedBytes": 6591001541,
+      "checkerSeconds": 574.32,
+      "wallSeconds": 574,
+      "memoryMiB": 4096,
+      "cpus": 4,
+      "pids": 96,
+      "budgetSeconds": 2100,
+      "containerPeakBytes": 2902175744,
+      "pipelineExits": {
+        "assembly": 0,
+        "tee": 0,
+        "hash": 0,
+        "checker": 0,
+        "archive": 0,
+        "unpack": 0
+      },
+      "memoryEvents": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    {
+      "case": "case3",
+      "status": "VERIFIED UNSAT",
+      "formulaSha256": "1215853169c7ae568c413385842ab7f8c03016d97a5afcb4f70d9278f19e93ad",
+      "rawProofSha256": "02ebb8bba859177db96e333626a5f671e57291fbcc9b5324c4e04353b2e41de7",
+      "segmentManifestSha256": "d80acf4e1f6620beae0a6241d7c05f208a026bd3c124ab34e59d053f61ed025c",
+      "compressedSegments": 36,
+      "compressedBytes": 4798949078,
+      "checkerSeconds": 495.623,
+      "wallSeconds": 496,
+      "memoryMiB": 2560,
+      "cpus": 3,
+      "pids": 96,
+      "budgetSeconds": 2100,
+      "containerPeakBytes": 2167005184,
+      "pipelineExits": {
+        "assembly": 0,
+        "tee": 0,
+        "hash": 0,
+        "checker": 0,
+        "archive": 0,
+        "unpack": 0
+      }
+    }
+  ],
+  "firstCase6CacheAttempt": {
+    "status": "timeout",
+    "producerBudgetSeconds": 9300,
+    "producerWallSeconds": 9300,
+    "memoryMiB": 2048,
+    "cpus": 6,
+    "pids": 96,
+    "exit": 124,
+    "interruptedConflicts": 8127054,
+    "partialCompressedBytes": 1959526400,
+    "containerPeakBytes": 199671808,
+    "checkerVerdict": null
+  },
+  "verifiedCase6": {
+    "case": "case6",
+    "status": "VERIFIED UNSAT",
+    "formulaSha256": "672db7b774c9728df4d7bd0d3268624b0585b91838a52ae8382a29d65e751620",
+    "segmentManifestSha256": "d4835e9aed270bc00afb329a46ed1b5aab4da9631a825a4b733c53ed39ccc5b8",
+    "compressedSegments": 16,
+    "compressedBytes": 2017073513,
+    "generationSeconds": 1782,
+    "generationPeakBytes": 55820288,
+    "solveLimitSeconds": 5400,
+    "solverExit": 20,
+    "archiveExit": 0,
+    "checkerExit": 0,
+    "checkerSeconds": 103.645,
+    "checkerWallSeconds": 103,
+    "checkerLimitSeconds": 1800,
+    "memoryMiB": 1536,
+    "cpus": 2,
+    "pids": 64,
+    "containerPeakBytes": 824623104
+  }
+}

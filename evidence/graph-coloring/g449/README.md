@@ -4,6 +4,10 @@ Heule and Przybocki's G449 has 449 vertices and 2,198 edges. The exact coordinat
 
 Both kernels parse the original coordinate file and bind it to the coefficient list. The unit-edge proof checks every listed edge through polynomial identities and excludes every missing edge through a modular filter. Its component and closing replays establish the correspondence in the coefficient model. [Coordinate proof and replay](coordinate-proof.md)
 
+## Checked chromatic number
+
+The staged replay establishes **chromatic number five** for the pinned labeled graph. Lean and NanoDa check the four-color formula binding and the five-color witness. The pinned LSR checker accepts the symmetry prefix, each of the six original case contradictions, and the coverage contradiction. The exact live-clause binding supplies the inputs to the closing implication checked in both kernels. [Chromatic replay receipt](chromatic-replay.json) · [Staged proof and full-stream attempts](streamed-components.md)
+
 ## Formal formula binding
 
 Lean and NanoDa replay equality between all **9,241 ordered clauses** in the author's base CNF and the abstract graph-coloring encoding. The theorem links the formula to the independently reconstructed labeled edge list. The generic [graph-to-CNF correspondence](../README.md#from-a-graph-to-the-solver-formula) then gives the condition needed to turn a checked base-formula contradiction into a lower bound.
@@ -20,7 +24,7 @@ The first joined replay reached the 60-second watchdog in both kernels after exp
 
 Both kernels also check the author's exact assigned colors against all 2,198 labeled edges. The proof checks 35 edge ranges and composes them into one 2,182,589-byte packet. An earlier array lookup version reached the Lean stage limit with a peak of 958,337,024 bytes. The balanced lookup checks the same colors in 2.408 seconds in Lean and 2.886 seconds in NanoDa, and the comparator binds the statement to the specific witness. Making the first edge monochromatic fails Lean reduction. [Accepted proof and control](witness-receipt.json) · [Array lookup limit](witness-array-limit.json)
 
-The kernel receipts cover the coefficient input, the edge correspondence in that model, the original formula, and the specific upper-bound witness. The interpretation of the coefficient model in the complex plane uses the primitive-root facts described in the coordinate proof. The original four-color UNSAT proof uses the upstream streamed LSR checker.
+The kernel receipts cover the coefficient input, the edge correspondence in that model, the original formula, and the specific upper-bound witness. The interpretation of the coefficient model in the complex plane uses the primitive-root facts described in the coordinate proof. The staged four-color refutation uses the pinned LSR checker and the separate kernel composition theorem.
 
 ## Offline replay
 
@@ -65,7 +69,7 @@ The component route independently checks the symmetry-breaking prefix, binds its
 
 ### Independent checks of the shortest branches
 
-The pinned `lsr-check` accepted fresh CaDiCaL proof logs for `case1.cnf` and `coverage.cnf` in separate invocations. The first refutes the specific first cube. The coverage formula assumes that all six cubes have been refuted. These checks leave the other five cube refutations and the complete base-formula contradiction outside their scope. [Exact formulas, proof digests and replay limits](short-branches.json)
+The pinned `lsr-check` accepted fresh CaDiCaL proof logs for `case1.cnf` and `coverage.cnf` in separate invocations. The first refutes the specific first cube. The coverage formula assumes that all six cubes have been refuted. These two checks make up part of the full staged replay. [Exact formulas, proof digests and replay limits](short-branches.json)
 
 Use the author-built `WORK/bin/cadical` and `WORK/bin/lsr-check`, and the `WORK` directory containing the formulas produced by `build.py`. Run from that directory in the offline C++ image, with a fresh writable evidence directory. The recorded container uses 1 GiB, two CPUs and 64 PIDs.
 

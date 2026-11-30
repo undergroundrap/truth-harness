@@ -1,0 +1,49 @@
+{
+  "status": "replayed-in-parts",
+  "key": "graph-coloring/g449",
+  "scope": "Heule and Przybocki's pinned labeled graph",
+  "upstreamCommit": "125bfda97ed1d336f84694de04dedcfb349c5164",
+  "vertices": 449,
+  "edges": 2198,
+  "chromaticNumber": 5,
+  "geometry": {
+    "mode": "exact-coefficient-replay",
+    "coordinateSha256": "58a45c4e653ff63e0218e1dec988e0a532905969dda3fc7bf84a3c83874a3848",
+    "evidence": "coordinate-proof.md",
+    "euclideanBridge": "euclidean-proof.md"
+  },
+  "upperBound": {
+    "colors": 5,
+    "kernels": [
+      "lean",
+      "nanoda"
+    ],
+    "evidence": "witness-receipt.json"
+  },
+  "lowerBound": {
+    "excludesColors": 4,
+    "formulaSha256": "289d6b5d6922264a38075fc39ea42eab19044ff4b006a5c1b6fe475363bc2e62",
+    "formulaBinding": "raw-dimacs-receipt.json",
+    "checker": "lsr-check",
+    "checkerBinarySha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
+    "symmetryPrefix": {
+      "verdict": "VALID",
+      "proofSha256": "67d81e52321931f4c67d7b2433b8222e6172228c601f092914df442972310c73",
+      "containsEmptyClause": false,
+      "evidence": "split-evidence/component-replay.json"
+    },
+    "liveClauseBinding": "split-evidence/prefix-binding.json",
+    "verifiedCaseRefutations": 6,
+    "coverageRefutationVerified": true,
+    "checkerEvidence": "split-evidence/completed-cases.json",
+    "closingImplication": {
+      "theorem": "streamed_case_coverage",
+      "kernels": [
+        "lean",
+        "nanoda"
+      ],
+      "evidence": "split-evidence/streamed-coverage-receipt.json"
+    }
+  },
+  "directReplayAttempts": "split-evidence/root-replay-attempts.json"
+}

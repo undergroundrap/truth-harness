@@ -359,7 +359,8 @@
         },
         "g449": {
           "family": "cs.graph.coloring",
-          "outcome": "Both kernels check the exact coefficient graph, the original 9,241-clause formula in ranges, and a five-color witness. The LSR checker verifies the symmetry prefix and separate branch refutations. Both kernels check the conditional case composition"
+          "outcome": "Staged replay establishes chromatic number five for the pinned graph. The LSR checker accepts the symmetry prefix, all six case contradictions, and coverage. Both kernels check the original formula binding, the five-color witness, and the conditional case composition",
+          "tally": { "source": "evidence/graph-coloring/g449/chromatic-replay.json", "checks": { "/status": "replayed-in-parts", "/key": "graph-coloring/g449", "/chromaticNumber": 5, "/lowerBound/excludesColors": 4, "/lowerBound/verifiedCaseRefutations": 6, "/lowerBound/coverageRefutationVerified": true } }
         },
         "open-unit-distance-447": {
           "family": "cs.graph.coloring",

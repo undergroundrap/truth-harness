@@ -7,7 +7,7 @@ This page is generated from [coverage.json](coverage.json). To update it, run `n
 
 ## Solved-problem tally
 
-**Ocean Bennett / Truth Harness · 79 distinct published problems solved**
+**Ocean Bennett / Truth Harness · 80 distinct published problems solved**
 
 The tally credits work in Ocean Bennett’s Truth Harness project, including agent-produced evidence.
 Each counted problem has a checked answer or refutation. Follow-up replays and variants within the same registered problem share its key.
@@ -16,7 +16,7 @@ Each counted problem has a checked answer or refutation. Follow-up replays and v
 | --- | ---: |
 | In-house synthetic experiment cases | 56 |
 | Known public math probes | 7 |
-| Externally published benchmark instances | 16 |
+| Externally published benchmark instances | 17 |
 | Publicly open research problems with a checked resolution | 0 |
 
 The research watchlist tracks 8 problems that were publicly open at intake. A tracked problem contributes to the resolved count when a checked answer addresses the full original statement.
@@ -87,7 +87,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `graph-coloring/moser-spindle` | `cs.graph.coloring` | The unchanged proof generator verifies chromatic number four for the held-out seven-vertex graph against the exact 40-clause CNF and 30 RUP additions | [Counted](../evidence/graph-coloring/scored.json) |
 | `graph-coloring/changed-edge` | `cs.graph.coloring` | A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding | — |
 | `graph-coloring/corrupted-proof` | `cs.graph.coloring` | LRAT import and Lean reject the empty clause's forward reference | — |
-| `graph-coloring/g449` | `cs.graph.coloring` | Both kernels check the exact coefficient graph, the original 9,241-clause formula in ranges, and a five-color witness. The LSR checker verifies the symmetry prefix and separate branch refutations. Both kernels check the conditional case composition | — |
+| `graph-coloring/g449` | `cs.graph.coloring` | Staged replay establishes chromatic number five for the pinned graph. The LSR checker accepts the symmetry prefix, all six case contradictions, and coverage. Both kernels check the original formula binding, the five-color witness, and the conditional case composition | [Counted](../evidence/graph-coloring/g449/chromatic-replay.json) |
 | `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | All 672 frozen G449 edits have checked proper four-colorings. The shared 447-vertex core of the reported 448A and 448B graphs differs from every frozen edit and remains unresolved under the recorded budgets | — |
 
 ### Frozen unit-distance edit neighborhood
