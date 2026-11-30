@@ -1,0 +1,11 @@
+{
+  "cases": 672,
+  "paddedVertices": 450,
+  "packedEdges": 2299,
+  "checkedEdges": 1469477,
+  "distinctEdgeMasks": 120,
+  "proofBytes": 626082,
+  "sourceSha256": "50eba66b83b941e667077a300b9be81172f36af117d902e50a3cd37689185fc6",
+  "casesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "witnessesSha256": "30a0a2cea3731372b3a113816ec495e959038e5a4ef6366822bf192813222015"
+}

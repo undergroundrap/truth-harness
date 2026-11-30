@@ -12,6 +12,8 @@ The insertion rule forms points by adding one of the 98 oriented G449 edge diffe
 
 The certificate gives the 447 assigned colors for each edit in frozen order. The Node replay reconstructs the instance from the pinned coordinates and checks each assignment. A second replay uses the authors’ pinned Python arithmetic to reconstruct the 100,576 original point pairs and 5,388 insertion-to-original pairs, reproduce the ordered edit list, and check 1,469,477 edges across the 672 assignments. Both reject a control that gives the same color to the endpoints of a retained edge. [Certificate](witness-reuse/complete/witnesses.json) · [Node receipt](witness-reuse/complete/receipt.json) · [Independent receipt](witness-reuse/complete/independent-receipt.json)
 
+Lean and NanoDa also check the whole witness batch in a single proof. They verify the colors of the packed graphs. The independent executable replays establish that those graphs match the exact coordinate scope. [Packed proof and replay](packed-neighborhood-proof.md)
+
 Exact rotation reduced the search to 372 classes. A verified 447-vertex witness supplied colors for a 448-vertex deletion subgraph, whose witness both Lean and NanoDa accepted. Restriction, rotation, and bounded recoloring then supplied witnesses for the full edit family. The method and failed comparisons are recorded separately from the direct proof. [Search and witness reuse](witness-reuse.md)
 
 The statement concerns the listed edits. The existence of a five-chromatic unit-distance graph with at most 447 vertices remains open in the coverage catalog. [Coverage](../COVERAGE.md)
