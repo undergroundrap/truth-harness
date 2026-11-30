@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "key": "graph-coloring/g448-donor-extension",
+  "pairedCasesSha256": "80f268460d6fdd6ce8313bbfa36afbd726c652e96b99dcf550f1a5125da7aec2",
+  "pairedReplaySha256": "eacd454cb18c0310148ac3af306a3cc7fb6a5013c0a856dc2165a58764dcab6e",
+  "targets": "All 367 unresolved cases in the pinned replay, in increasing case order. Record cases without a donor.",
+  "donors": "Use only checked witnesses from both arms of the pinned paired runs, with the same seed and exact insertion pair. Sort by missing vertex count, donor case index, then baseline before reuse. Remove identical projections up to a global renaming of colors. Do not feed new witnesses back into the bank.",
+  "extension": "Keep every projected color fixed and exhaust its remaining color assignments. The closest donor has at most two missing vertices in each of the 317 eligible cases. Other donors can have up to three.",
+  "repair": {
+    "cases": 12,
+    "radius": 1,
+    "nodesPerDonor": 4096,
+    "minimumRepeats": 2,
+    "selection": "For an unextended case, count distinct projections with an empty color domain at each missing vertex. Choose the maximum count, then the lowest vertex index. Rank cases by descending count and increasing case index. Retain only cases meeting the minimum. Try each projection contributing to the selected vertex in donor order."
+  },
+  "limits": { "cpus": 1, "memoryMiB": 1024, "pids": 64, "seconds": 120, "network": "none" },
+  "success": "Independently check the full four-coloring against the exact geometry. Reproduce the deterministic receipt and reject a monochromatic-edge control. A failed extension or bounded repair leaves the graph unresolved.",
+  "frontier": "Erik deNeve reported G440 before this run. Treat this 447-vertex transfer as a benchmark. Reserve larger SAT searches for a target that could improve the public bound."
+}
