@@ -15,12 +15,16 @@ def main():
     input_path, proof_path, checker_path = map(pathlib.Path, sys.argv[1:4])
     arm = sys.argv[4]
     local = pathlib.Path(__file__).parent
-    plan = json.loads((local / "certificate-plan.json").read_bytes())
-    frozen = json.loads((local / "certificate-inputs.json").read_bytes())
+    protocol = sys.argv[5] if len(sys.argv) == 6 else "certificate"
+    assert protocol in ("certificate", "normalized")
+    plan_path = local / f"{protocol}-plan.json"
+    plan = json.loads(plan_path.read_bytes())
+    frozen = json.loads((local / f"{protocol}-inputs.json").read_bytes())
+    assert sha(plan_path) == frozen["planSha256"]
     assert arm in plan["arms"]
     assert sha(checker_path) == plan["checkerSha256"]
     formula = input_path / f"{arm}.cnf"
-    branch_hashes = {row["name"]: row["sha256"] for row in frozen["split"]["branches"]}
+    branch_hashes = {row["name"]: row["sha256"] for row in frozen.get("split", {}).get("branches", [])}
     expected = frozen["artifacts"].get(formula.name, branch_hashes.get(arm))
     assert sha(formula) == expected
     file = proof_path / "limits.txt"
@@ -31,7 +35,9 @@ def main():
     assert measured["arm"] == arm and measured["formula_sha256"] == expected
     proof = proof_path / "proof.lrat"
     proof_bytes = int(measured["proof_bytes"])
-    assert 0 <= proof_bytes <= plan["limits"]["proofBytesPerArm"]
+    budget = plan.get("budgets", {}).get(arm)
+    proof_limit = budget["proofBytes"] if budget else plan["limits"]["proofBytesPerArm"]
+    assert 0 <= proof_bytes <= proof_limit
     if proof.is_file():
         assert proof.stat().st_size == proof_bytes and sha(proof) == measured["proof_sha256"]
     else:
@@ -42,6 +48,10 @@ def main():
               "solverCpuMicroseconds": int(measured["cpu_microseconds"]),
               "solverPeakBytes": int(measured["peak_bytes"]),
               "proofBytes": proof_bytes, "proofSha256": measured["proof_sha256"], "status": "unresolved"}
+    if budget:
+        assert int(measured["cpu_budget_seconds"]) == budget["cpuSeconds"]
+        assert 0 <= output["solverCpuMicroseconds"] <= (budget["cpuSeconds"] * 1_000_000 + 100_000)
+        output["cpuBudgetSeconds"] = budget["cpuSeconds"]
     log = (proof_path / "solver.log").read_bytes().splitlines()
     if solver_exit == 20:
         assert b"s UNSATISFIABLE" in log and proof_bytes > 0
@@ -65,6 +75,8 @@ def main():
         output["solverLimit"] = "wall-time"
     elif solver_exit == 153:
         output["solverLimit"] = "proof-file-size"
+    elif budget and solver_exit in (137, 152) and output["solverCpuMicroseconds"] >= (budget["cpuSeconds"] - 2) * 1_000_000:
+        output["solverLimit"] = "cpu-time"
     else:
         output["solverLimit"] = "other-exit"
     output["checkerPeakBytes"] = int(pathlib.Path("/sys/fs/cgroup/memory.peak").read_text())

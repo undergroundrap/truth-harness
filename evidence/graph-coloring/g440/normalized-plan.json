@@ -1,0 +1,20 @@
+{
+  "key": "graph-coloring/g440-normalized",
+  "baseSha256": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae",
+  "solverSha256": "a5770e4279edc02c212abb6cfb185ed8f789400effb655bf72c6afecc6afb7d5",
+  "checkerSha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
+  "normalize": "Keep the exact original rows and triangle anchors. Append six pairwise exclusions per vertex in vertex and color order. If the first literal would pivot on an anchored color, reverse the pair. The only live clause containing the positive pivot is then the vertex's at-least-one row. The resolvent is tautological.",
+  "select": "Consider only unanchored vertices with all four colors unassigned at the root and all four color assumptions live under unit propagation. Maximize the minimum additional assigned Boolean variables across the four choices, then their sum, then prefer the smallest vertex index. Freeze the four single-literal cubes before solving.",
+  "arms": ["unsplit", "color0", "color1", "color2", "color3"],
+  "budgets": {
+    "unsplit": { "cpuSeconds": 900, "wallSeconds": 1830, "proofBytes": 6442450944 },
+    "color0": { "cpuSeconds": 225, "wallSeconds": 480, "proofBytes": 1610612736 },
+    "color1": { "cpuSeconds": 225, "wallSeconds": 480, "proofBytes": 1610612736 },
+    "color2": { "cpuSeconds": 225, "wallSeconds": 480, "proofBytes": 1610612736 },
+    "color3": { "cpuSeconds": 225, "wallSeconds": 480, "proofBytes": 1610612736 }
+  },
+  "solverArgs": ["--unsat", "--lrat", "--binary=false"],
+  "limits": { "solverCPUsPerArm": 1, "solverMemoryMiBPerArm": 1024, "checkerMemoryMiBPerArm": 2560,
+    "checkerSecondsPerArm": 600, "pidsPerArm": 64, "network": "none" },
+  "acceptance": "Check normalization and coverage separately. Accept a lower bound with the checked normalization and an independent refutation of the normalized parent, or with independent refutations of all four exact branches plus checked coverage. One currency is solver process CPU time. Track wall time and proof size separately."
+}
