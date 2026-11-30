@@ -1,0 +1,17 @@
+{
+  "method": "array-index-lookup",
+  "exportBytes": 2067407,
+  "componentCount": 35,
+  "sourceSha256": "4e79fb4b3995dcfa1e5e1a98db5bd5382fcf0816f1cdcb905ad6b9cec0f7fcbe",
+  "referenceSha256": "33b6517b9334e4176cedcf493db3a906517bc46e1a52dc19e3ebed9884a8901b",
+  "lean": {
+    "exit": 124,
+    "milliseconds": 60469,
+    "peakBytes": 958337024
+  },
+  "nanoda": {
+    "exit": 0,
+    "milliseconds": 40311,
+    "peakBytes": 358150144
+  }
+}

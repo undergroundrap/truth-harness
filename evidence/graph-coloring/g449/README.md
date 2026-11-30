@@ -8,7 +8,11 @@ Lean and NanoDa replay equality between all **9,241 ordered clauses** in the aut
 
 The direct equality attempt reached the **1 GiB** memory limit. Checking the raw clauses in named ranges and proving the assembly step brings the joined export to **4,256,257 bytes**. Both kernels replay all 28 component statements and the joined proof. Flipping one literal in the first vertex block fails Lean reduction. [Dense attempt](dense-limit.json) · [Component and combined receipts](formula-receipt.json)
 
-The kernel receipt covers abstract graph formula equality. The exact cyclotomic calculation and five-color witness check are executable replays. The original four-color UNSAT proof uses the upstream streamed LSR checker.
+## Five-color witness
+
+Both kernels also check the author's exact assigned colors against all 2,198 labeled edges. The proof checks 35 edge ranges and composes them into one 2,182,589-byte packet. An earlier array lookup version reached the Lean stage limit with a peak of 958,337,024 bytes. The balanced lookup checks the same colors in 2.408 seconds in Lean and 2.886 seconds in NanoDa, and the comparator binds the statement to the specific witness. Making the first edge monochromatic fails Lean reduction. [Accepted proof and control](witness-receipt.json) · [Array lookup limit](witness-array-limit.json)
+
+The two kernel receipts cover the labeled graph, its original formula, and the specific upper-bound witness. The exact coordinate bridge uses executable integer arithmetic, and the original four-color UNSAT proof uses the upstream streamed LSR checker.
 
 ## Offline replay
 
@@ -33,3 +37,16 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 ```
 
 Run `geometry.mjs /inputs/G449.k21 /evidence` in the same Node image and a fresh output directory to generate the exact graph and base CNF independently.
+
+For the upper-bound replay, use `/source/evidence/graph-coloring/witness-sources.mjs --g449 /inputs/G449.k21 /evidence` with a fresh output directory and the same proof command. The `--g449-array` mode regenerates the recorded array lookup version.
+
+## Upstream LSR command
+
+The launcher checks all pinned artifacts, runs the author's stock script, and saves the exit status of each side of the proof stream. Its output includes the exact base formula, checker diagnostics, per-case solver logs, and resource limits.
+
+```powershell
+$out = (New-Item -ItemType Directory .truth-harness/G449-upstream-replay).FullName
+docker run --pull=never --rm --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 3g --memory-swap 3g --cpus 3 --pids-limit 96 --tmpfs /work:rw,exec,nosuid,nodev,size=1400m,mode=1777 --tmpfs /tmp:rw,exec,nosuid,nodev,size=128m,mode=1777 --mount "type=bind,src=$root,dst=/source,readonly" --mount "type=bind,src=$src,dst=/upstream,readonly" --mount "type=bind,src=$out,dst=/evidence" --entrypoint /bin/bash truth-harness:sortnet-deep /source/evidence/graph-coloring/g449/replay-upstream.sh /upstream /source/evidence/graph-coloring/g449/upstream.json /evidence 10800
+```
+
+The proof stream is checked against `base.cnf` as it is generated. Use `45` seconds with a fresh directory to reproduce the watchdog control. It preserves the timeout and memory measurement. [Watchdog control](watchdog-control.json)

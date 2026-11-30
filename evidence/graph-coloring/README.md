@@ -17,6 +17,12 @@ Removing edge `(1,2)` from the spindle gives a proper three-coloring. Reusing th
 
 The same graph encoding binds the full 9,241-clause G449 formula in both kernels. The exact geometry checker reconstructs the graph and checks the published five-color witness. A separate theorem verifies color exclusivity and triangle anchors, which can be applied to a four-color search under explicit hypotheses. [G449](g449/README.md) · [Palette normalization](normalization.md) · [Frozen 447-vertex search](research-plan.json)
 
+## Check the original DIMACS bytes
+
+For each small graph, a second proof runs the ASCII DIMACS parser in the kernel and equates its exact ordered output with the graph encoding. The statement also carries the original RUP lower bound and the matching four-color witness. The parser checks the header counts, signed literal bounds, and a terminating zero on each clause. LRAT import supplies the proof records for the existing chronological RUP checker. [Parser](../../docs/examples/lean-graph-coloring/DimacsAscii.lean)
+
+The complete four-vertex graph exports **3,694,555 bytes**, and the Moser spindle exports **3,724,624 bytes**. Changing a single digit in the first vertex clause of the former causes the exact parser equality to fail in Lean. [Four-vertex receipt](dimacs/complete-four/receipt.json) · [Moser receipt](dimacs/moser-spindle/receipt.json) · [Changed byte](dimacs/control.json)
+
 ## Offline replay
 
 Prepare the [pinned SAT and kernel images](../sorting-network/raw-sat/README.md#offline-replay). Run the source generator from the repository root. The proof command compares the generated theorem to the trusted statement and checks its export in fresh Lean and NanoDa containers.
@@ -32,3 +38,5 @@ $packet = '.truth-harness/coloring-replay-packet'
 ```
 
 Use `complete-four` with fresh paths for the development graph. Use `changed-edge` or `corrupted-proof` with fresh paths for the rejection controls. Generate the original solver files with `--solve` in a fresh output directory and compare `query.cnf` and `proof.lrat` to the published files. Running `replay.mjs` with no arguments reproduces the source and recorded receipt comparison.
+
+For the raw byte proof, generate fresh sources with `dimacs-proof.mjs` followed by the case name and output directory, then use theorem `raw_chromatic_exact`. The `changed-byte` case tests the parser binding. [Witness reuse in the 447-vertex neighborhood](research-447.md)

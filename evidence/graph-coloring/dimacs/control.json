@@ -1,0 +1,8 @@
+{
+  "status": "rejected",
+  "stage": "lean-kernel-reduction",
+  "exit": 1,
+  "peakBytes": 115597312,
+  "challengeSha256": "a60694e28848efa75191a97958967119bb0a5cac637105ded32a283a0147627b",
+  "solutionSha256": "33cce22dec639d254bab66a56bcfe2cfc7b4effb97ecab38512e44b9f70de1eb"
+}
