@@ -1,0 +1,15 @@
+{
+  "name": "solution",
+  "theorem": "subset_bound",
+  "accepted": false,
+  "exportBytes": 16978636,
+  "referenceSha256": null,
+  "exportSha256": null,
+  "checks": {
+    "export": {
+      "exit": 1,
+      "milliseconds": 9797,
+      "peakBytes": 437952512
+    }
+  }
+}

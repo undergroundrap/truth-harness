@@ -90,7 +90,7 @@ private theorem initial_members : contained initial (binaryTests.map (runWords c
   exact SubsetReachability.lower_bound claimedPrefix binaryTests layer0 levels init closed unpassable tail within
 `;
   const references = rows.flat().reduce((n, row) => n + row.refs.length, 0);
-  return { wires, slots, context, goal, levelList, layers, initialChecks, terminalCheck, application,
+  return { wires, slots, context, goal, levelList, layers, rows, initialChecks, terminalCheck, application,
     references, layerSizes: levels.map(layer => layer.length) };
 }
 

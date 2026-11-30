@@ -1,0 +1,27 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50-prefix-36",
+  "targets": [
+    36
+  ],
+  "starts": [
+    "cold",
+    "previous-prefix"
+  ],
+  "budget": 50,
+  "selection": {
+    "cold": "No seed words",
+    "previousPrefix": "Seventeen words from the minimized fixed prefix 38 sample refutation"
+  },
+  "policy": "Use exact projected antichain closure and record the least failed binary input for each rejected completion.",
+  "limits": {
+    "rounds": 24,
+    "transitions": 32000000,
+    "subsetChecks": 120000000,
+    "statesPerRound": 200000,
+    "seconds": 300,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50-prefix-38",
+  "source": "The exact twenty-six-word sample refutation from the earlier projected trie continuation.",
+  "arms": ["forward", "reverse"],
+  "method": "Try removing each witness once in the displayed order. Preserve a deletion only after fully refuting the smaller sample. Regenerate all final layers.",
+  "limits": {
+    "transitions": 4000000,
+    "subsetChecks": 16000000,
+    "statesPerRound": 200000,
+    "seconds": 480,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

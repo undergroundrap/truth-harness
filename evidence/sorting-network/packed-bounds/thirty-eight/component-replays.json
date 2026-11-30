@@ -1,0 +1,4572 @@
+{
+  "target": "sorting-network/open-14-size-50-prefix-38",
+  "sourceSha256": "5952e52b57980a180e99e68437d6900578321fd40614a29464d771723da6b09d",
+  "sourceBytes": 826570,
+  "components": [
+    {
+      "name": "Fragment0",
+      "theorem": "Fragment0.covered",
+      "accepted": true,
+      "exportBytes": 1867319,
+      "referenceSha256": "4c7f4d19649398f041cd485e6ebaaa15169a76fe3179c005c0f0c8dbf8661a07",
+      "exportSha256": "abb9ec019c9c49cac39a187c1fdf7799de399c2fbfddab6d0a7437a298726393",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6290,
+          "peakBytes": 374747136
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3527,
+          "peakBytes": 86188032
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 1884,
+          "peakBytes": 79695872
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1635,
+          "peakBytes": 40837120
+        }
+      }
+    },
+    {
+      "name": "Fragment1",
+      "theorem": "Fragment1.covered",
+      "accepted": true,
+      "exportBytes": 2053537,
+      "referenceSha256": "3d8c45f02855bbb9555a2d77fb0564025187d7f62c2fda89c7bbbfb64b28da86",
+      "exportSha256": "90631a6fcf7c2cf5628a5a6b508191ccc6803c13e9c11535460ce5f31e15d85f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7168,
+          "peakBytes": 376274944
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4206,
+          "peakBytes": 86093824
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7289,
+          "peakBytes": 467935232
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6441,
+          "peakBytes": 205885440
+        }
+      }
+    },
+    {
+      "name": "Fragment2",
+      "theorem": "Fragment2.covered",
+      "accepted": true,
+      "exportBytes": 2615331,
+      "referenceSha256": "329372a491af58e080a779a8e50fcfea07cf2c917271de1ef655723a08f7375c",
+      "exportSha256": "91f6291e08d70dbd02225590f1697d8bb693071dc5a8cc078bef6470db4dba78",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3149,
+          "peakBytes": 379670528
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1905,
+          "peakBytes": 85856256
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 14602,
+          "peakBytes": 653496320
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6786,
+          "peakBytes": 442220544
+        }
+      }
+    },
+    {
+      "name": "Segment0",
+      "theorem": "Segment0.Segment0Coverage",
+      "accepted": true,
+      "exportBytes": 3642332,
+      "referenceSha256": "02b3594f40b4b3c125ea503898f44be315a485ec950017fd91268ccd38fd390b",
+      "exportSha256": "6dc548369a401f7fc36da7a95c94f0a9279460ec3514e3fea79edfddb0d607d9",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8809,
+          "peakBytes": 378216448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5655,
+          "peakBytes": 91791360
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2245,
+          "peakBytes": 27770880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1038,
+          "peakBytes": 8642560
+        }
+      }
+    },
+    {
+      "name": "Fragment3LL",
+      "theorem": "Fragment3LL.covered",
+      "accepted": true,
+      "exportBytes": 3353521,
+      "referenceSha256": "d51addf9b795e9eb5fede8772e04b90898c6c1227cdafc27ed5a38fb47181b87",
+      "exportSha256": "e6a33f72655531b56b705a70d0d2aee910411cfe1cbe8c742735ee19ed67550d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8729,
+          "peakBytes": 382926848
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5997,
+          "peakBytes": 89108480
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 20699,
+          "peakBytes": 482140160
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 10785,
+          "peakBytes": 399544320
+        }
+      }
+    },
+    {
+      "name": "Fragment3LH",
+      "theorem": "Fragment3LH.covered",
+      "accepted": true,
+      "exportBytes": 3352689,
+      "referenceSha256": "f4de114732da41d34f7581a2f86b031736bf44be548aeb82037ba72931fb9905",
+      "exportSha256": "a9ce7a8e4cea36521ca0be5c9fabe256410d5b947ce4795ccb9893d6e9be8f10",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7889,
+          "peakBytes": 384532480
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5470,
+          "peakBytes": 89001984
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 22136,
+          "peakBytes": 494231552
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 11695,
+          "peakBytes": 411447296
+        }
+      }
+    },
+    {
+      "name": "Fragment3HL",
+      "theorem": "Fragment3HL.covered",
+      "accepted": true,
+      "exportBytes": 3362893,
+      "referenceSha256": "17a917e72ec520c54216842fb52db0a34a0cc068c2a3fabc098507f8a60719f7",
+      "exportSha256": "e02a2d3a1a3fa77d1b12712c665c8451b51085908e65ea53bdca469835355caa",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7607,
+          "peakBytes": 385748992
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 6312,
+          "peakBytes": 89812992
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 26375,
+          "peakBytes": 568090624
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 13621,
+          "peakBytes": 581918720
+        }
+      }
+    },
+    {
+      "name": "Fragment3HH",
+      "theorem": "Fragment3HH.covered",
+      "accepted": true,
+      "exportBytes": 3355329,
+      "referenceSha256": "53d462423a8b3ed3943d488deb2bbebed6f12075d4106a4b89f219aac07add33",
+      "exportSha256": "70f345ff2725f4b262e06ae29e7a650fb28b115c87084cb93621cfd9286b587f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7456,
+          "peakBytes": 377630720
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5942,
+          "peakBytes": 89329664
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 24399,
+          "peakBytes": 561106944
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 12376,
+          "peakBytes": 460812288
+        }
+      }
+    },
+    {
+      "name": "Fragment4LLLL",
+      "theorem": "Fragment4LLLL.covered",
+      "accepted": true,
+      "exportBytes": 4007903,
+      "referenceSha256": "2e7ca383a165a38abb2eb9423572717684b496022c2603dc7f7bd4b55cc07543",
+      "exportSha256": "714291a4d10f6359f1a8b11abedf5268a01671d7cf10ea3ea83cb132e9247cff",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8529,
+          "peakBytes": 390586368
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 6251,
+          "peakBytes": 90820608
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 10362,
+          "peakBytes": 443006976
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5921,
+          "peakBytes": 317509632
+        }
+      }
+    },
+    {
+      "name": "Fragment4LLLH",
+      "theorem": "Fragment4LLLH.covered",
+      "accepted": true,
+      "exportBytes": 4007995,
+      "referenceSha256": "6d03f79d4b4f7b29b73e0c6159d2d2976fd73b0684ff0a17617a521a30f79c88",
+      "exportSha256": "8e5126cad5e9648749ab8bf4cf22567ad14b56847edc00ad5c113b8ae56f7160",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7930,
+          "peakBytes": 377864192
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 6711,
+          "peakBytes": 90152960
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 11021,
+          "peakBytes": 427225088
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6042,
+          "peakBytes": 354250752
+        }
+      }
+    },
+    {
+      "name": "Fragment4LLHL",
+      "theorem": "Fragment4LLHL.covered",
+      "accepted": true,
+      "exportBytes": 4006983,
+      "referenceSha256": "c45f7da7fd9dcf2c6f4ebb412ba927eb6bf2d1f9f16e7eb25bf82b1319b2ced9",
+      "exportSha256": "07c53a8fca902d8cd68d13cb480c3cccbd3d10fae916600b3eba0449551fb563",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7889,
+          "peakBytes": 377487360
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5676,
+          "peakBytes": 90730496
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 11330,
+          "peakBytes": 418742272
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5622,
+          "peakBytes": 354168832
+        }
+      }
+    },
+    {
+      "name": "Fragment4LLHH",
+      "theorem": "Fragment4LLHH.covered",
+      "accepted": true,
+      "exportBytes": 4005751,
+      "referenceSha256": "a7dea45a6a203edf417c572b8b789e3ed5b846ac41808bc540bb55dda448f97e",
+      "exportSha256": "2fe17badab2a238cf8ea781522e2e8ce07111aa476a5839c2b094c8d38d57dda",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7640,
+          "peakBytes": 390791168
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 7056,
+          "peakBytes": 89800704
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9998,
+          "peakBytes": 404140032
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5096,
+          "peakBytes": 359215104
+        }
+      }
+    },
+    {
+      "name": "Fragment4LHLL",
+      "theorem": "Fragment4LHLL.covered",
+      "accepted": true,
+      "exportBytes": 4005307,
+      "referenceSha256": "aefa485e38035bb5bceacd5d6788630a343c11dba94c46f8094a1abd0b432d5a",
+      "exportSha256": "78137159e389d67f29ff642b6c5ad1dedc77402a3817abba7fd3dd793177e2ae",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7150,
+          "peakBytes": 377950208
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4976,
+          "peakBytes": 88702976
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8235,
+          "peakBytes": 428154880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4430,
+          "peakBytes": 353542144
+        }
+      }
+    },
+    {
+      "name": "Fragment4LHLH",
+      "theorem": "Fragment4LHLH.covered",
+      "accepted": true,
+      "exportBytes": 4006543,
+      "referenceSha256": "1f230ac587ed6d79cdbc82a15e31677963ff02f042e53b8cca0f9cdf89dc67f1",
+      "exportSha256": "c118b29d3b69139b05d7bf141d31d769c7fe0bc3e92d14d3506da3d2191082bd",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8053,
+          "peakBytes": 391065600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4935,
+          "peakBytes": 90046464
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8890,
+          "peakBytes": 479121408
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4730,
+          "peakBytes": 369164288
+        }
+      }
+    },
+    {
+      "name": "Fragment4LHHL",
+      "theorem": "Fragment4LHHL.covered",
+      "accepted": true,
+      "exportBytes": 4011031,
+      "referenceSha256": "0288bebfe6da9b88b54a546764b02278422a2612b4c92091c1a63252eb74b9aa",
+      "exportSha256": "053523b03b7ae689071b4c1b04cf8180ec4d7df3df140f6989761d8aa9ffc0ef",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 9321,
+          "peakBytes": 391827456
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5673,
+          "peakBytes": 89812992
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 12827,
+          "peakBytes": 512360448
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6183,
+          "peakBytes": 417677312
+        }
+      }
+    },
+    {
+      "name": "Fragment4LHHH",
+      "theorem": "Fragment4LHHH.covered",
+      "accepted": true,
+      "exportBytes": 4009931,
+      "referenceSha256": "0948b132786f8b7f59173dd4632ebf2a32fd0899f7d38bb176fd196c4ac983bd",
+      "exportSha256": "ae66d7926b5ecd007d9e41d806379715c0c632c21b6c9f157c21afed17e42036",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7973,
+          "peakBytes": 377896960
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5589,
+          "peakBytes": 92200960
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 12475,
+          "peakBytes": 495902720
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5815,
+          "peakBytes": 407515136
+        }
+      }
+    },
+    {
+      "name": "Fragment4HLLL",
+      "theorem": "Fragment4HLLL.covered",
+      "accepted": true,
+      "exportBytes": 4009795,
+      "referenceSha256": "93ef2fc5056c0fc817cf6208d5046277dfbc7a531876a9221b639d12f3387262",
+      "exportSha256": "c041cedaabbef28d72af50c3361901273bd3ce1507b6bb4410c516cdae364d38",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6395,
+          "peakBytes": 377401344
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4857,
+          "peakBytes": 90976256
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9584,
+          "peakBytes": 520593408
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5014,
+          "peakBytes": 413265920
+        }
+      }
+    },
+    {
+      "name": "Fragment4HLLH",
+      "theorem": "Fragment4HLLH.covered",
+      "accepted": true,
+      "exportBytes": 4008347,
+      "referenceSha256": "79d7a15b67049d7d96b25803ba06c23a1294859841705ea9bc3bc8ef557001d4",
+      "exportSha256": "d1cfe16ee3b07e54a45526a9cf8b630bd99b49c9b636586f3a3d4f1ff2974a81",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5966,
+          "peakBytes": 387915776
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4175,
+          "peakBytes": 91590656
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8834,
+          "peakBytes": 471023616
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4786,
+          "peakBytes": 402681856
+        }
+      }
+    },
+    {
+      "name": "Fragment4HLHL",
+      "theorem": "Fragment4HLHL.covered",
+      "accepted": true,
+      "exportBytes": 4005839,
+      "referenceSha256": "b6169bd99e3d1fea5a22bf8eb50ece8f617bdffbd88d3d36d0e58791f9b52d63",
+      "exportSha256": "9b4f804a43142a9ba16a3118f3ab805c4c1924ccb6c672fab987ec990eeb9bf1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6135,
+          "peakBytes": 390340608
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3731,
+          "peakBytes": 91635712
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8424,
+          "peakBytes": 525492224
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3861,
+          "peakBytes": 400281600
+        }
+      }
+    },
+    {
+      "name": "Fragment4HLHH",
+      "theorem": "Fragment4HLHH.covered",
+      "accepted": true,
+      "exportBytes": 4014023,
+      "referenceSha256": "c1195c66eb933539ab6cbee85af57f3607c6da81d983972843982fe459683987",
+      "exportSha256": "5cadfd8ea9ba0c307c6de522d2b1fe88cd705c4c0eac6c9416502515f303b719",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5727,
+          "peakBytes": 379179008
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3753,
+          "peakBytes": 90046464
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 10397,
+          "peakBytes": 605749248
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5478,
+          "peakBytes": 565485568
+        }
+      }
+    },
+    {
+      "name": "Fragment4HHLL",
+      "theorem": "Fragment4HHLL.covered",
+      "accepted": true,
+      "exportBytes": 4015603,
+      "referenceSha256": "11ef5c0ec228c712c4aba28f937373cc3447954cff24219e2ca9d08128c34c79",
+      "exportSha256": "ffe493ca7f937b4435511ff1b6f4b45c1f1fa7088c1541870be0c4314e40f157",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6169,
+          "peakBytes": 377577472
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4833,
+          "peakBytes": 90071040
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 11496,
+          "peakBytes": 607305728
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6094,
+          "peakBytes": 568532992
+        }
+      }
+    },
+    {
+      "name": "Fragment4HHLH",
+      "theorem": "Fragment4HHLH.covered",
+      "accepted": true,
+      "exportBytes": 4014375,
+      "referenceSha256": "324a3de980e2e58d65ab258d2356f09064b0ec029604317876829837a872f9a0",
+      "exportSha256": "8c5ab4ce4efeed2ec7149cfcfeeb35a9657c98c3423fbf45319de973c82f9fad",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6404,
+          "peakBytes": 377679872
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4658,
+          "peakBytes": 90124288
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 11305,
+          "peakBytes": 629592064
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6279,
+          "peakBytes": 568832000
+        }
+      }
+    },
+    {
+      "name": "Fragment4HHHL",
+      "theorem": "Fragment4HHHL.covered",
+      "accepted": true,
+      "exportBytes": 4009535,
+      "referenceSha256": "74f7ad3fcb5f3170d2dc613f65cc76a9f2f8bfc76d7130830b53374615104893",
+      "exportSha256": "c57fbec638e47001e340289314e3595efabe03ffbd6fdd18ffb82cc130f8d84a",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5302,
+          "peakBytes": 390033408
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3830,
+          "peakBytes": 91160576
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8327,
+          "peakBytes": 530509824
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4582,
+          "peakBytes": 397053952
+        }
+      }
+    },
+    {
+      "name": "Fragment4HHHH",
+      "theorem": "Fragment4HHHH.covered",
+      "accepted": true,
+      "exportBytes": 4010107,
+      "referenceSha256": "ed74944ba567063d7a080af6cba0b8c7b4ef143031bd2e12fb10db7ec866a0e7",
+      "exportSha256": "b581ad8d2fa71e10dd14a3515d4f40b45c2d2c833f786851b31b34c6f65ba6f8",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4684,
+          "peakBytes": 381517824
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3973,
+          "peakBytes": 90460160
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9741,
+          "peakBytes": 600039424
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5328,
+          "peakBytes": 432181248
+        }
+      }
+    },
+    {
+      "name": "Segment1",
+      "theorem": "Segment1.Segment1Coverage",
+      "accepted": true,
+      "exportBytes": 6376556,
+      "referenceSha256": "5da0673ab1d81ce8ab58c8815e14404e8ca67d5f0034937c7749c0f8f460fc1c",
+      "exportSha256": "24d99dd6941c8afa941639dc236f7afba477e77762cc77bb7fd23b7cf1bac971",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6140,
+          "peakBytes": 391626752
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5025,
+          "peakBytes": 95166464
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5262,
+          "peakBytes": 77860864
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2897,
+          "peakBytes": 72093696
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLLLL",
+      "theorem": "Fragment5LLLLL.covered",
+      "accepted": true,
+      "exportBytes": 4199535,
+      "referenceSha256": "58295058d37fe05dcc94286cd71e87b3ca089d997f3888c03cdcc71ab2595787",
+      "exportSha256": "e3deefdaafd4b409c6b5fbd5e83ab2fb6a6bf297663d5eebe838d1962db50151",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4973,
+          "peakBytes": 382058496
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3909,
+          "peakBytes": 93233152
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4435,
+          "peakBytes": 278421504
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3005,
+          "peakBytes": 214122496
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLLLH",
+      "theorem": "Fragment5LLLLH.covered",
+      "accepted": true,
+      "exportBytes": 4198171,
+      "referenceSha256": "a78a5e49aae104d22b5c3b419bf53f47b67982e74690e83d751ad0c077848fba",
+      "exportSha256": "14c63cdc4d08d97990b9a4a51bc80b8257cefbbc4c28116f3b6eb5cafdb63b2a",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4903,
+          "peakBytes": 385064960
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4194,
+          "peakBytes": 91156480
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4606,
+          "peakBytes": 286654464
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2560,
+          "peakBytes": 244125696
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLLHL",
+      "theorem": "Fragment5LLLHL.covered",
+      "accepted": true,
+      "exportBytes": 4197291,
+      "referenceSha256": "a499882639590a4a03ae9d367a8689352599a9b944a0775e9b3c8a2f0b7f5154",
+      "exportSha256": "4e2034067b9bc8320012742df4434dd1338f414221b721e73ba4b42b315de70e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4896,
+          "peakBytes": 377561088
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4032,
+          "peakBytes": 91602944
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4592,
+          "peakBytes": 312705024
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3012,
+          "peakBytes": 219332608
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLLHH",
+      "theorem": "Fragment5LLLHH.covered",
+      "accepted": true,
+      "exportBytes": 4196719,
+      "referenceSha256": "43746ff4257aa5f2bbb05e27027f7bc04b4b8d48c8dbb399e7d520cad2d6e54b",
+      "exportSha256": "986b198d5981da4e6ea7cd44a45407be9ae70d6793b95539474290adb9a8bc79",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5134,
+          "peakBytes": 388222976
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3978,
+          "peakBytes": 90329088
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4348,
+          "peakBytes": 272584704
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2992,
+          "peakBytes": 213352448
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLHLL",
+      "theorem": "Fragment5LLHLL.covered",
+      "accepted": true,
+      "exportBytes": 4202835,
+      "referenceSha256": "77cfd766bfa6bde70370dbec7b34025ffea3296cf9abe2335d334a1a5d10879a",
+      "exportSha256": "6f62decdb9416f4d1629d54d306a3f552961c647b00a383f44e8e485d1fc4e54",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5892,
+          "peakBytes": 394465280
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3399,
+          "peakBytes": 89882624
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6063,
+          "peakBytes": 350941184
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2908,
+          "peakBytes": 314777600
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLHLH",
+      "theorem": "Fragment5LLHLH.covered",
+      "accepted": true,
+      "exportBytes": 4202923,
+      "referenceSha256": "33528545db9211353373ebe96b28ff8b2c6223cef5ced01fb9e827a37dd386d1",
+      "exportSha256": "7bac6399de76ef2d2e0007b2f5d325ec94e0269769441bda302b38823010fd04",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4772,
+          "peakBytes": 377368576
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3517,
+          "peakBytes": 88592384
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4784,
+          "peakBytes": 323686400
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2983,
+          "peakBytes": 288055296
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLHHL",
+      "theorem": "Fragment5LLHHL.covered",
+      "accepted": true,
+      "exportBytes": 4200327,
+      "referenceSha256": "9d530259d4b220c09d4ebec97ae2ddbddbc822c416927ec6bfe6a56e8b81b96f",
+      "exportSha256": "ba67684cc5629533b66c0d83ea4e114c289c790baa67c57c83c5149261efdc3c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4734,
+          "peakBytes": 377028608
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3614,
+          "peakBytes": 88907776
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4928,
+          "peakBytes": 314363904
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3103,
+          "peakBytes": 294985728
+        }
+      }
+    },
+    {
+      "name": "Fragment5LLHHH",
+      "theorem": "Fragment5LLHHH.covered",
+      "accepted": true,
+      "exportBytes": 4200283,
+      "referenceSha256": "5e337cfa93fdae9aab11c42565f5aa20016d2c9159ba25b9d1381cf8a5b5e2d9",
+      "exportSha256": "6b8f0f3bfa077806d9350c32cfa8c4a15fbec7acb2b2b38f6df0522a43312867",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5393,
+          "peakBytes": 389550080
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3998,
+          "peakBytes": 90923008
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5521,
+          "peakBytes": 320348160
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2690,
+          "peakBytes": 234176512
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHLLL",
+      "theorem": "Fragment5LHLLL.covered",
+      "accepted": true,
+      "exportBytes": 4201603,
+      "referenceSha256": "fada468ceef766ac2fcc6b483b10292f736a6b4fb62718899a35476d335cf077",
+      "exportSha256": "3aa37747ad38fa9d74f6cf0ca697ec661efc09491e297f871c766c74d401646d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4914,
+          "peakBytes": 376786944
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3943,
+          "peakBytes": 91226112
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5745,
+          "peakBytes": 343670784
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3366,
+          "peakBytes": 299659264
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHLLH",
+      "theorem": "Fragment5LHLLH.covered",
+      "accepted": true,
+      "exportBytes": 4202175,
+      "referenceSha256": "efc7f9e7360b26a98f2e1ebc753cfe202550fd278fc42efda41dc5fdc90c8dbc",
+      "exportSha256": "3752261406ae896a7d25eebdc08a672464e83bb2f04ace7c519e9a3a78ebca83",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4684,
+          "peakBytes": 376688640
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3498,
+          "peakBytes": 88903680
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4969,
+          "peakBytes": 318849024
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3180,
+          "peakBytes": 295972864
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHLHL",
+      "theorem": "Fragment5LHLHL.covered",
+      "accepted": true,
+      "exportBytes": 4200679,
+      "referenceSha256": "509b413d8ea8c5a94012d1fad06626ff74eaf539a9b02834435409e961f291d0",
+      "exportSha256": "49d630b367fbec4f0e15e9a0e04f9a913b62c2bebc042f3171caa5cba549557c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4967,
+          "peakBytes": 394457088
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3872,
+          "peakBytes": 92147712
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6326,
+          "peakBytes": 349962240
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2959,
+          "peakBytes": 303554560
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHLHH",
+      "theorem": "Fragment5LHLHH.covered",
+      "accepted": true,
+      "exportBytes": 4201339,
+      "referenceSha256": "60fd3039dc33f78d6762f9d3c13d03687b597e27a12c42d49ccdc6723b2e80af",
+      "exportSha256": "b47138be18f2634418887cfaa2c2b37269406188909cce428bd2708bfd50b00f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5264,
+          "peakBytes": 376573952
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3867,
+          "peakBytes": 93310976
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5715,
+          "peakBytes": 344059904
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3330,
+          "peakBytes": 290246656
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHHLL",
+      "theorem": "Fragment5LHHLL.covered",
+      "accepted": true,
+      "exportBytes": 4200899,
+      "referenceSha256": "b043b18ed8fb7d0a8fb343e70319deb787dc00bcc6445bf9f9eb95b5d8ae13df",
+      "exportSha256": "4fa74a97725be8b845ddb3fedd55c0d5d36a8c7541ef1d63cb8fedba68b6c3d4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5321,
+          "peakBytes": 377049088
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3739,
+          "peakBytes": 92237824
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5314,
+          "peakBytes": 318910464
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3302,
+          "peakBytes": 286085120
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHHLH",
+      "theorem": "Fragment5LHHLH.covered",
+      "accepted": true,
+      "exportBytes": 4199491,
+      "referenceSha256": "1427a64c9773d95a650c3f17a9f7f107bf5bb5bcbd502fdc19605825a52bf4af",
+      "exportSha256": "e86f3f2305be1f1f6a22d043da6458aca5dbde60ca330145f9a8545b4942b517",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5515,
+          "peakBytes": 394907648
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3606,
+          "peakBytes": 91684864
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5243,
+          "peakBytes": 355201024
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3024,
+          "peakBytes": 287776768
+        }
+      }
+    },
+    {
+      "name": "Fragment5LHHH",
+      "theorem": "Fragment5LHHH.covered",
+      "accepted": true,
+      "exportBytes": 4249779,
+      "referenceSha256": "03edaae479860cd546a9e84a6a2affb2804a90f678bfaea988c1ef06a431f33e",
+      "exportSha256": "cf3ca47af33dda374a716cf64856349d788a085105ef2579f01bd34aa0a6660e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4744,
+          "peakBytes": 376950784
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3492,
+          "peakBytes": 90095616
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9547,
+          "peakBytes": 349044736
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5439,
+          "peakBytes": 313843712
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLLLL",
+      "theorem": "Fragment5HLLLL.covered",
+      "accepted": true,
+      "exportBytes": 4199447,
+      "referenceSha256": "0a004fc38e3cf15c2c4d8b99fb85e881c0a785a05c6e7f5b4975b00e13e830be",
+      "exportSha256": "87873038c2602435f96933c9e8f9f29fe78ffc719ec1f7381e6c3a4f04db382e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5329,
+          "peakBytes": 377212928
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3804,
+          "peakBytes": 89391104
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5826,
+          "peakBytes": 348360704
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3216,
+          "peakBytes": 298405888
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLLLH",
+      "theorem": "Fragment5HLLLH.covered",
+      "accepted": true,
+      "exportBytes": 4197907,
+      "referenceSha256": "fdc0e96463e61da03493a461ff1b6da73e2536230f307abd92ee034550c44b32",
+      "exportSha256": "f55af81bdf6a92273865314006b917630aaaccad3f9657aaa40f3358b845343f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4868,
+          "peakBytes": 376729600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4184,
+          "peakBytes": 89894912
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5906,
+          "peakBytes": 354099200
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2927,
+          "peakBytes": 298741760
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLLHL",
+      "theorem": "Fragment5HLLHL.covered",
+      "accepted": true,
+      "exportBytes": 4203011,
+      "referenceSha256": "292388513e967473ab0e4cea1efaa1053270913095175401173404f3da481b64",
+      "exportSha256": "62de4adcf6c43f3fe6818bc490855704e9066acea559e43a30de54f8b9468753",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5012,
+          "peakBytes": 395079680
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3970,
+          "peakBytes": 91054080
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6004,
+          "peakBytes": 419807232
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4162,
+          "peakBytes": 323080192
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLLHH",
+      "theorem": "Fragment5HLLHH.covered",
+      "accepted": true,
+      "exportBytes": 4203627,
+      "referenceSha256": "ad3597e89d429d061e9b6d74b170aeb5e9ece8121fa92b40a5c3c0c71d755e0b",
+      "exportSha256": "8d104f7c3ce8700dea56b10f267c3e9de6c7c90a33b3f19053810fe123752857",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4872,
+          "peakBytes": 376647680
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3934,
+          "peakBytes": 89202688
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5801,
+          "peakBytes": 360955904
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3930,
+          "peakBytes": 329711616
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLHLL",
+      "theorem": "Fragment5HLHLL.covered",
+      "accepted": true,
+      "exportBytes": 4205475,
+      "referenceSha256": "015394cb89a42c35d54e529bb81f303c8fb5335b067f87c55f495a32d624dc6d",
+      "exportSha256": "9314b6940d75b276b763a2971eb6b1ade4d422db8e230ce7975b0c50940fae29",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5566,
+          "peakBytes": 394326016
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3878,
+          "peakBytes": 89714688
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6375,
+          "peakBytes": 388755456
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3662,
+          "peakBytes": 331243520
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLHLH",
+      "theorem": "Fragment5HLHLH.covered",
+      "accepted": true,
+      "exportBytes": 4203011,
+      "referenceSha256": "7885e7e7552971107ad7d1ea50a07d030f063abe83234514322444b598806b52",
+      "exportSha256": "99ef1330db6c085fbcaca2b51c176cbb4a2afb4974b0a098c9bac0cbbe1f0e0f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5191,
+          "peakBytes": 395038720
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3816,
+          "peakBytes": 88510464
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5956,
+          "peakBytes": 345718784
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3151,
+          "peakBytes": 304365568
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLHHL",
+      "theorem": "Fragment5HLHHL.covered",
+      "accepted": true,
+      "exportBytes": 4202351,
+      "referenceSha256": "8b750c6598b8fbc824f696b6f47afb54b68b7675099596febe5347c19e8695a7",
+      "exportSha256": "9589567f40c3df3b0e018d8e9d00824e1b9e84fa965e24f2babdb6056ecbe041",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4856,
+          "peakBytes": 377192448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3893,
+          "peakBytes": 91090944
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6168,
+          "peakBytes": 393179136
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4074,
+          "peakBytes": 340832256
+        }
+      }
+    },
+    {
+      "name": "Fragment5HLHHH",
+      "theorem": "Fragment5HLHHH.covered",
+      "accepted": true,
+      "exportBytes": 4202131,
+      "referenceSha256": "d74b08f04fc1f006fc7704e731ccd5f7dc554ea8eaeb77acf80851b0683ac4ed",
+      "exportSha256": "672176f02d48bc2b7e67561b85346432839988e0743a2c0b90f19968123baba1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4745,
+          "peakBytes": 376631296
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4327,
+          "peakBytes": 91197440
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7394,
+          "peakBytes": 408657920
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3669,
+          "peakBytes": 308129792
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHLLL",
+      "theorem": "Fragment5HHLLL.covered",
+      "accepted": true,
+      "exportBytes": 4201427,
+      "referenceSha256": "92a99542f3edcf2b214ca84fa1fbb680b92b08bd5ed30fc45f2545dbc5a32789",
+      "exportSha256": "04eca6fb9499044391e582aec99ed83128ff749ebfad0c774e9c2ee72e50df5d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5866,
+          "peakBytes": 382414848
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4438,
+          "peakBytes": 90021888
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7414,
+          "peakBytes": 357380096
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4885,
+          "peakBytes": 311574528
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHLLH",
+      "theorem": "Fragment5HHLLH.covered",
+      "accepted": true,
+      "exportBytes": 4199975,
+      "referenceSha256": "6def6f266e39be6d1e855dbb1df13d89a702d9c0dc6c06abc12290e81f3a114d",
+      "exportSha256": "c5edd85fa2a760e06cba1599b9c5e0b5a682028abc7f49c7426cb8d8d7e40fe1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6062,
+          "peakBytes": 389353472
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4458,
+          "peakBytes": 90730496
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8054,
+          "peakBytes": 402866176
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5167,
+          "peakBytes": 351096832
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHLHL",
+      "theorem": "Fragment5HHLHL.covered",
+      "accepted": true,
+      "exportBytes": 4206487,
+      "referenceSha256": "be9793748cb5e6c7ed79a8fe93b96d98f9c9e5df62fa47b6e717f76a6d5b33e0",
+      "exportSha256": "c78b96c543d97da101cac6ce4fda40b65d75d23a75adc523862628781041dec6",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4888,
+          "peakBytes": 376860672
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3932,
+          "peakBytes": 90771456
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6635,
+          "peakBytes": 458096640
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4653,
+          "peakBytes": 326955008
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHLHH",
+      "theorem": "Fragment5HHLHH.covered",
+      "accepted": true,
+      "exportBytes": 4212383,
+      "referenceSha256": "407ffd7ed2d8443cef439640d68181d4f5ae6eb9a090928d6f18eb752beab0c9",
+      "exportSha256": "b241d7526e7f8b37dacc2392c897bfdabaa8a6a0803f29a9484fbd19869e9c9f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5287,
+          "peakBytes": 394649600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3735,
+          "peakBytes": 90624000
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9248,
+          "peakBytes": 478720000
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4279,
+          "peakBytes": 391745536
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHHLL",
+      "theorem": "Fragment5HHHLL.covered",
+      "accepted": true,
+      "exportBytes": 4211459,
+      "referenceSha256": "7f426bb06e66ac4502ebaf2d4f261f544886f8a141ad3ee1efbb636580139159",
+      "exportSha256": "8f65daa84132b781bcca6c63892bb498b44dc999b4359676f3b474f6221fc83c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5831,
+          "peakBytes": 376508416
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4403,
+          "peakBytes": 91660288
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 9355,
+          "peakBytes": 457158656
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6074,
+          "peakBytes": 378290176
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHHLH",
+      "theorem": "Fragment5HHHLH.covered",
+      "accepted": true,
+      "exportBytes": 4211635,
+      "referenceSha256": "4a426cf74bae721efeac7fadd1d17294f03969d8cd84628c287521c7fc708d99",
+      "exportSha256": "2ab0e3942673e5c2d563defa2958b2d46b7a1fbb4c3b731969c84825da64331b",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6565,
+          "peakBytes": 399228928
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 7003,
+          "peakBytes": 90783744
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 11968,
+          "peakBytes": 466522112
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5327,
+          "peakBytes": 400867328
+        }
+      }
+    },
+    {
+      "name": "Fragment5HHHH",
+      "theorem": "Fragment5HHHH.covered",
+      "accepted": true,
+      "exportBytes": 4266587,
+      "referenceSha256": "a577e430937e4909059077fb6cc422f99ac965fb197c3fd5d418e3b83cc6a5a0",
+      "exportSha256": "5e37a885d5905b166adf5620e2a2ec19b19600d116b97b084aefa448ff4ab6fd",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 9410,
+          "peakBytes": 393932800
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5564,
+          "peakBytes": 90996736
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 16466,
+          "peakBytes": 453799936
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 10055,
+          "peakBytes": 342110208
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLLLL",
+      "theorem": "Fragment6LLLLL.covered",
+      "accepted": true,
+      "exportBytes": 3751885,
+      "referenceSha256": "928b1949f22503fc3eed5cd17907013cb9cbfb3eaa85f3e67bc9b1329a5990c4",
+      "exportSha256": "91c496f348c92a42c133a45cf176405d4ee1aaaedeaddbc8535ca36681c0d95d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3895,
+          "peakBytes": 377290752
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3207,
+          "peakBytes": 89440256
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3580,
+          "peakBytes": 464195584
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3314,
+          "peakBytes": 208265216
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLLLH",
+      "theorem": "Fragment6LLLLH.covered",
+      "accepted": true,
+      "exportBytes": 3749073,
+      "referenceSha256": "73e894ee8a0b98ec6fff72b5b65d82b9b909318f6d8c33e8cda85226ab26d673",
+      "exportSha256": "ba907e6c1fb880a5caf8ced640f7347bb094dd87dcc6bee0feb2e627e19b682d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8657,
+          "peakBytes": 377581568
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5001,
+          "peakBytes": 87576576
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5659,
+          "peakBytes": 456073216
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5685,
+          "peakBytes": 204693504
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLLHL",
+      "theorem": "Fragment6LLLHL.covered",
+      "accepted": true,
+      "exportBytes": 3749601,
+      "referenceSha256": "bfe6dff1d0d545ea1c0473c448d587a66131d700502b9d722ad9846eb15acf3d",
+      "exportSha256": "df903f1fa863f378baf1abee29f7d169fcea2de7227764e86d9d1fc4d2df1d07",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5535,
+          "peakBytes": 384712704
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4087,
+          "peakBytes": 87986176
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5323,
+          "peakBytes": 469086208
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6263,
+          "peakBytes": 211460096
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLLHH",
+      "theorem": "Fragment6LLLHH.covered",
+      "accepted": true,
+      "exportBytes": 3749557,
+      "referenceSha256": "b660c0c82df7b27844ae819c6123258eb6e62c17c5cc822a7fbb4cf0d5f8352d",
+      "exportSha256": "67951ffdc16f050efc66801ebaf48ccbf4ef6cb80fa14958127177a54fdad43b",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5868,
+          "peakBytes": 383102976
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 6488,
+          "peakBytes": 90828800
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8773,
+          "peakBytes": 485826560
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5845,
+          "peakBytes": 216649728
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLHLL",
+      "theorem": "Fragment6LLHLL.covered",
+      "accepted": true,
+      "exportBytes": 3748677,
+      "referenceSha256": "7f652766506e4d9d613ff693f5617edbd813f5b6f621f3fc1c64f89ca1a61131",
+      "exportSha256": "e60d154f14869be6f805ee2bd1663020684eaf664d3f6904dbd220e2de1c2204",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7879,
+          "peakBytes": 377294848
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4953,
+          "peakBytes": 88657920
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6539,
+          "peakBytes": 524603392
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5582,
+          "peakBytes": 221622272
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLHLH",
+      "theorem": "Fragment6LLHLH.covered",
+      "accepted": true,
+      "exportBytes": 3747929,
+      "referenceSha256": "68c5ca8ffc36751fe3ed7ab0a22d978a256a73cd88086a22b388c21d274a043c",
+      "exportSha256": "bfa3348eb87d1e812e33d1a6f110557a48eb8b97e9bca437af47a5ad6ffad9ea",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7014,
+          "peakBytes": 392245248
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4660,
+          "peakBytes": 90017792
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6337,
+          "peakBytes": 441327616
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5349,
+          "peakBytes": 184889344
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLHHL",
+      "theorem": "Fragment6LLHHL.covered",
+      "accepted": true,
+      "exportBytes": 3747753,
+      "referenceSha256": "9c4992b7a3e14941927d6f7bc2fe948555a3e0ca2b1704a8987107a0894180af",
+      "exportSha256": "881d24e7f42c3ecf7b47a915b1e84a0829342bc9a16b747f2b23e8c4eecce6dc",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5452,
+          "peakBytes": 384446464
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3630,
+          "peakBytes": 90214400
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5267,
+          "peakBytes": 507191296
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4573,
+          "peakBytes": 221696000
+        }
+      }
+    },
+    {
+      "name": "Fragment6LLHHH",
+      "theorem": "Fragment6LLHHH.covered",
+      "accepted": true,
+      "exportBytes": 3748633,
+      "referenceSha256": "cc9322d5bfa1e230981fde9a7a2a17e285898d30027820dee8fb666373addb82",
+      "exportSha256": "2f2ffbc481b5a38a073ebcdab83034bb3ee1a11382cfe1524d290aae70165b3d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6372,
+          "peakBytes": 393736192
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 6192,
+          "peakBytes": 88702976
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5741,
+          "peakBytes": 485208064
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4639,
+          "peakBytes": 214441984
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHLLL",
+      "theorem": "Fragment6LHLLL.covered",
+      "accepted": true,
+      "exportBytes": 3748453,
+      "referenceSha256": "0fcead7658ab729d4047573e3ff7c737067fa168ac0b53613ec80b9712cebb45",
+      "exportSha256": "0e4fc9912e27c7f262a451678052e9d8677d229587dd5c0b1dcfca6a4e82006b",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 8570,
+          "peakBytes": 383586304
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5207,
+          "peakBytes": 89841664
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6430,
+          "peakBytes": 509300736
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6082,
+          "peakBytes": 221691904
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHLLH",
+      "theorem": "Fragment6LHLLH.covered",
+      "accepted": true,
+      "exportBytes": 3756289,
+      "referenceSha256": "4d909b7c61b979fbf66d3958f3ce4e81082f8a6b52ce38b0f7f7f75b1d950673",
+      "exportSha256": "5b555753a416e02d69fe837c8a172257374cd72ad2817aa310a6fd64b06f50cb",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7043,
+          "peakBytes": 392523776
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5032,
+          "peakBytes": 90935296
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8091,
+          "peakBytes": 644370432
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 7430,
+          "peakBytes": 304734208
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHLHL",
+      "theorem": "Fragment6LHLHL.covered",
+      "accepted": true,
+      "exportBytes": 3755101,
+      "referenceSha256": "dd84f3e0bbca3d03c56e5ebd9262c638cf15687bf944f1aa62d8df67fe8ac123",
+      "exportSha256": "25695e4e32d20a9c41e25d845dba863f94478d79b7d93f06800eb073fa1f99af",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7571,
+          "peakBytes": 388247552
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4930,
+          "peakBytes": 92803072
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6163,
+          "peakBytes": 595918848
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5113,
+          "peakBytes": 304701440
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHLHH",
+      "theorem": "Fragment6LHLHH.covered",
+      "accepted": true,
+      "exportBytes": 3753825,
+      "referenceSha256": "0bdb2dc7603a56157d9c32f67396409357593265cb0903c43cb5a3994c96d189",
+      "exportSha256": "698da0434a3e7669b9611916b1a4a63a3053366a8dbf910bad5ae3a333401379",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5338,
+          "peakBytes": 386699264
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3727,
+          "peakBytes": 89919488
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5513,
+          "peakBytes": 517480448
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4761,
+          "peakBytes": 223903744
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHHLL",
+      "theorem": "Fragment6LHHLL.covered",
+      "accepted": true,
+      "exportBytes": 3752065,
+      "referenceSha256": "97f9962cee4c064f29a253463a5f7e0e65037c1a7e7a98da6f88214e502fb5cb",
+      "exportSha256": "5f59052fd8d452c5c94af051f1222120a1aafe6ef7f395b0fc126ae82405e58e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5466,
+          "peakBytes": 393080832
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3929,
+          "peakBytes": 90411008
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5833,
+          "peakBytes": 574554112
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5228,
+          "peakBytes": 304783360
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHHLH",
+      "theorem": "Fragment6LHHLH.covered",
+      "accepted": true,
+      "exportBytes": 3751273,
+      "referenceSha256": "227ce55cd246abf7fd729c5407e6d1730c62f17921eba45e03e06c1f2f1f28dc",
+      "exportSha256": "9fb18c46b9cd1ef4839eddce2804e2411c42b400680f63316796d28c705d35bd",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5124,
+          "peakBytes": 392994816
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3933,
+          "peakBytes": 92602368
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5576,
+          "peakBytes": 540131328
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5772,
+          "peakBytes": 304680960
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHHHL",
+      "theorem": "Fragment6LHHHL.covered",
+      "accepted": true,
+      "exportBytes": 3753077,
+      "referenceSha256": "5cb2fb95a9ba0e202e3298343a138f387120fce7b862b1829cb8ebe9c7b69cfa",
+      "exportSha256": "40740eaba7a33f26d06b418d3cc8d32ebdefabbca30cda608c033817e61458b5",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6711,
+          "peakBytes": 377540608
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5949,
+          "peakBytes": 91463680
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6337,
+          "peakBytes": 592928768
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5239,
+          "peakBytes": 304726016
+        }
+      }
+    },
+    {
+      "name": "Fragment6LHHHH",
+      "theorem": "Fragment6LHHHH.covered",
+      "accepted": true,
+      "exportBytes": 3758005,
+      "referenceSha256": "90bdbcd6bf34bd9d8ecdd06837157afe983d51f1b04d5089d6d13b698d8cf10f",
+      "exportSha256": "7399b79a1e19375710e108293d464230c0026ad0b4b472155ced73528a93070e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5050,
+          "peakBytes": 377532416
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3579,
+          "peakBytes": 88129536
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5770,
+          "peakBytes": 552996864
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5298,
+          "peakBytes": 304709632
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLLLL",
+      "theorem": "Fragment6HLLLL.covered",
+      "accepted": true,
+      "exportBytes": 3756373,
+      "referenceSha256": "f915818ba087370cf46a46057b1c738e26995f2354221c4119b7504d7df2351a",
+      "exportSha256": "8817af38fcb0e5ae2900209fc5734a4c124aa5f8c3392c866e39638f14cc4533",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5020,
+          "peakBytes": 377815040
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3773,
+          "peakBytes": 90001408
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6674,
+          "peakBytes": 598962176
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5820,
+          "peakBytes": 304799744
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLLLH",
+      "theorem": "Fragment6HLLLH.covered",
+      "accepted": true,
+      "exportBytes": 3756993,
+      "referenceSha256": "ccae959f401759dd5106c20691470828f8af57b99a8b751afe390f9d7a09db4b",
+      "exportSha256": "e04422d2748f28f501ab3a0bb53a8470dd34f3d53052889e68ed7cb8f60e4e53",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5876,
+          "peakBytes": 377753600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3832,
+          "peakBytes": 89960448
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6288,
+          "peakBytes": 622448640
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5252,
+          "peakBytes": 304873472
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLLHL",
+      "theorem": "Fragment6HLLHL.covered",
+      "accepted": true,
+      "exportBytes": 3759413,
+      "referenceSha256": "d49c4fbcc078e37c70a395fdcbdfa07f93ac63be3169d59b191567b5c5a5d190",
+      "exportSha256": "e001bc2fbbca96fdf583f62faac995fb1c9a090311e2a38594392d54737847ff",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5242,
+          "peakBytes": 392904704
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3839,
+          "peakBytes": 89702400
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6057,
+          "peakBytes": 607109120
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5981,
+          "peakBytes": 304713728
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLLHH",
+      "theorem": "Fragment6HLLHH.covered",
+      "accepted": true,
+      "exportBytes": 3758049,
+      "referenceSha256": "ed10fb92e49b9a5f8fca1d0e534b3e49aaced7dfc203f72bf7a8e2c289d0c58a",
+      "exportSha256": "b3b0486911259de05ba46da4162a7fb4fe3559be46a14894230bd246525ca4b8",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5316,
+          "peakBytes": 393703424
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3821,
+          "peakBytes": 89104384
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5651,
+          "peakBytes": 611704832
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5920,
+          "peakBytes": 304631808
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLHLL",
+      "theorem": "Fragment6HLHLL.covered",
+      "accepted": true,
+      "exportBytes": 3754001,
+      "referenceSha256": "b5917040063d003eed296b9bc7db39e05d29b9afe728cacf2ebdbedddb5c33b5",
+      "exportSha256": "b0306047640e7af3113d94ca8dcb291e448f7dba6005ce24631ccb4ddb42fbee",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5236,
+          "peakBytes": 386101248
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3843,
+          "peakBytes": 91938816
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5998,
+          "peakBytes": 536166400
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5044,
+          "peakBytes": 304623616
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLHLH",
+      "theorem": "Fragment6HLHLH.covered",
+      "accepted": true,
+      "exportBytes": 3756685,
+      "referenceSha256": "9250a97ea82ca844f6b8abbc013d2a0863888638e6c9187415eb5bb027927d9c",
+      "exportSha256": "aeef853bd303053260c904fb5a5b02cfc615d6c5a7f5dea3059b2aa3cfe10b44",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5150,
+          "peakBytes": 376758272
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3918,
+          "peakBytes": 89755648
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6161,
+          "peakBytes": 620736512
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4969,
+          "peakBytes": 304599040
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLHHL",
+      "theorem": "Fragment6HLHHL.covered",
+      "accepted": true,
+      "exportBytes": 3756949,
+      "referenceSha256": "6b4a38e7ce467ab0a3f995a1a8d600c8666eb6a42d829348f4d8a932edbb073b",
+      "exportSha256": "da17d7275cc2676db238bdb15d45c14d7964f01305c9da9fd7d92bce9e2bf584",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5126,
+          "peakBytes": 392937472
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3610,
+          "peakBytes": 89645056
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6183,
+          "peakBytes": 626941952
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5942,
+          "peakBytes": 304640000
+        }
+      }
+    },
+    {
+      "name": "Fragment6HLHHH",
+      "theorem": "Fragment6HLHHH.covered",
+      "accepted": true,
+      "exportBytes": 3758533,
+      "referenceSha256": "7d7490f5351feb7d282abb05e7b3e570570c55f9e136dac007ec94841e0441f0",
+      "exportSha256": "5b486a93bbdc15b85f649e81981bcaff01d4b357862597dd71370f9e18afc3d0",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5169,
+          "peakBytes": 376954880
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3621,
+          "peakBytes": 90193920
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6480,
+          "peakBytes": 631382016
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5862,
+          "peakBytes": 304947200
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHLLL",
+      "theorem": "Fragment6HHLLL.covered",
+      "accepted": true,
+      "exportBytes": 3762713,
+      "referenceSha256": "2abe6dc677545c170872ef3793e19f153d9273f3dcd13cc3aa05ad5695671dbf",
+      "exportSha256": "143021d5b05bbca871689164035248bd727900f0c03dd20ced014840de26fe31",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5506,
+          "peakBytes": 394240000
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3606,
+          "peakBytes": 89223168
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6051,
+          "peakBytes": 705900544
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5471,
+          "peakBytes": 315002880
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHLLH",
+      "theorem": "Fragment6HHLLH.covered",
+      "accepted": true,
+      "exportBytes": 3766497,
+      "referenceSha256": "c70ddc18eaeff910fd31e55966c71ef84e5fedf18968b7d2d81ffdf59af6dcca",
+      "exportSha256": "d0f8523e23100ba60d10b30a8387eb1f4f300dbd5f94fe59ff2a73fd094639ff",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5901,
+          "peakBytes": 394223616
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3933,
+          "peakBytes": 88965120
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7307,
+          "peakBytes": 713867264
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6138,
+          "peakBytes": 318451712
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHLHL",
+      "theorem": "Fragment6HHLHL.covered",
+      "accepted": true,
+      "exportBytes": 3765309,
+      "referenceSha256": "4b2a226906e06f34dc8f3e060d9d5ba1d407b37f25b5e31b6ae9bc716d635961",
+      "exportSha256": "add8751daeeb433261ebfc4279b11ab1d9885613c360494134fefddf8e8f15c1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5636,
+          "peakBytes": 390201344
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3540,
+          "peakBytes": 93102080
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6558,
+          "peakBytes": 664965120
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5955,
+          "peakBytes": 304717824
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHLHH",
+      "theorem": "Fragment6HHLHH.covered",
+      "accepted": true,
+      "exportBytes": 3762669,
+      "referenceSha256": "7b7a92739b24044a51d251d44d888258780168bb77847238fbbd1369f474d0c6",
+      "exportSha256": "630d3115a4319f7c78dcf35ae4a7ec8d3bd2e52baa7b6aa696c12262fb16ccf4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5224,
+          "peakBytes": 376770560
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3668,
+          "peakBytes": 92688384
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6948,
+          "peakBytes": 710418432
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6563,
+          "peakBytes": 319287296
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHHLL",
+      "theorem": "Fragment6HHHLL.covered",
+      "accepted": true,
+      "exportBytes": 3762845,
+      "referenceSha256": "941f78a70907cce73e7d9ab7de80291240c6c260fa87bcd3180c2aa3527098d9",
+      "exportSha256": "c85cee3b0bcaf87f5934b749e61f59a02c7837180db9f047d9d51f3bf96df475",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5127,
+          "peakBytes": 393043968
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3587,
+          "peakBytes": 89554944
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7561,
+          "peakBytes": 715448320
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5636,
+          "peakBytes": 317550592
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHHLH",
+      "theorem": "Fragment6HHHLH.covered",
+      "accepted": true,
+      "exportBytes": 3782382,
+      "referenceSha256": "e0c9b36f026a398ea4d5b2f21fc4b2e40b7dbe5d2440e1fb3cd602f1f30d5567",
+      "exportSha256": "063ca87579cca64d14a055b6825c1a8f7afdb3a1203c2783af9dca515cb1f5ad",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5298,
+          "peakBytes": 378540032
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3417,
+          "peakBytes": 92037120
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6568,
+          "peakBytes": 830590976
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6322,
+          "peakBytes": 344219648
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHHHL",
+      "theorem": "Fragment6HHHHL.covered",
+      "accepted": true,
+      "exportBytes": 3786614,
+      "referenceSha256": "a15c141a501c78f20bfbc4d1d9447c3092bf70ac5f6619f949a9928a78eecdee",
+      "exportSha256": "5c2567ac05ccadcb7cf5ae563f0388dd60becb6504747500f242dea91db2b9ce",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6692,
+          "peakBytes": 385949696
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5327,
+          "peakBytes": 89948160
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 10595,
+          "peakBytes": 903585792
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 9806,
+          "peakBytes": 398594048
+        }
+      }
+    },
+    {
+      "name": "Fragment6HHHHH",
+      "theorem": "Fragment6HHHHH.covered",
+      "accepted": true,
+      "exportBytes": 3784590,
+      "referenceSha256": "f2048b33ecd06b900b8ab9ba74b3273c225f8cc06db025f1c128707956f8d5d0",
+      "exportSha256": "7c1c8a0259933d099e4bf6b502a33d47f9bd64bf724e012335005ad16c6647fa",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4656,
+          "peakBytes": 393662464
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3244,
+          "peakBytes": 88805376
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 7829,
+          "peakBytes": 750047232
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 9426,
+          "peakBytes": 328306688
+        }
+      }
+    },
+    {
+      "name": "Segment2",
+      "theorem": "Segment2.Segment2Coverage",
+      "accepted": true,
+      "exportBytes": 8292225,
+      "referenceSha256": "5d7a7f00036b152026c2b1b1e45ab1425b227d5d752921e32dac5d1ed6a4d779",
+      "exportSha256": "0290622d81968f96d1dc61cfac995e4c52a9f51ae37dd48b674faaf650da6d45",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6559,
+          "peakBytes": 407797760
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4794,
+          "peakBytes": 104423424
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8204,
+          "peakBytes": 71663616
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2964,
+          "peakBytes": 59375616
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLLLL",
+      "theorem": "Fragment7LLLLL.covered",
+      "accepted": true,
+      "exportBytes": 3005947,
+      "referenceSha256": "52e5183ba984af24b3e92d30cfb70f20c6bef5ba634563adf4a8c01a98a75603",
+      "exportSha256": "231836a839644e6426ba32a8692acbd7de7472e4cc7f4fc32d2149f49ea1dcf4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5058,
+          "peakBytes": 380313600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3318,
+          "peakBytes": 90587136
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3657,
+          "peakBytes": 356986880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3807,
+          "peakBytes": 157782016
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLLLH",
+      "theorem": "Fragment7LLLLH.covered",
+      "accepted": true,
+      "exportBytes": 3005243,
+      "referenceSha256": "91de7eec4ecffea26954a54f59b691aac96d39322f0ff992300df38205fe539b",
+      "exportSha256": "0dd9180e30f39fa9ca56660ceeccae56fef145096f28c5b560bdbf57f71a64f7",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4757,
+          "peakBytes": 379879424
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2855,
+          "peakBytes": 87601152
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3205,
+          "peakBytes": 343109632
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3151,
+          "peakBytes": 156024832
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLLHL",
+      "theorem": "Fragment7LLLHL.covered",
+      "accepted": true,
+      "exportBytes": 3003835,
+      "referenceSha256": "96f7850e00efb16689a0b88f622e9115723ce61342d880698b153f5075e77cc8",
+      "exportSha256": "06dca025c8c9459e91c98a5379e88746b4ef1416b6c279b766933d5d90376a96",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4048,
+          "peakBytes": 388227072
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3172,
+          "peakBytes": 85647360
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4109,
+          "peakBytes": 317243392
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4840,
+          "peakBytes": 154386432
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLLHH",
+      "theorem": "Fragment7LLLHH.covered",
+      "accepted": true,
+      "exportBytes": 3004499,
+      "referenceSha256": "7b16f452a40eb307e2afe59bd9f348774f9eed06c0ee5247d5380b4337a5b7be",
+      "exportSha256": "c696fbcdc1d1aa9be1660327ae8b7298835d957209b754603ae843a7f3007fcd",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6247,
+          "peakBytes": 380715008
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4580,
+          "peakBytes": 85848064
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4586,
+          "peakBytes": 331169792
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4463,
+          "peakBytes": 154271744
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLHLL",
+      "theorem": "Fragment7LLHLL.covered",
+      "accepted": true,
+      "exportBytes": 3004847,
+      "referenceSha256": "525ff5d31056b38fb02e91f5093c6d254134292fc5b7481b1b46ac6b0c80f4cb",
+      "exportSha256": "6572cdf2d751b4781fdb00281213b0546887c779ebd129f1e390c74204e02cd5",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6056,
+          "peakBytes": 386539520
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3928,
+          "peakBytes": 85905408
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4043,
+          "peakBytes": 341213184
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3851,
+          "peakBytes": 157052928
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLHLH",
+      "theorem": "Fragment7LLHLH.covered",
+      "accepted": true,
+      "exportBytes": 3005071,
+      "referenceSha256": "99fc57f7f3c55ca4c848febf8fb0cbcb6f1dcd1d8bf9131eaa801122bac41f52",
+      "exportSha256": "bb619f7c8c1c06f6c4c5fd60be8c21585ec779a8501e24615f86c58cbd2f62e6",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6321,
+          "peakBytes": 378241024
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4194,
+          "peakBytes": 86302720
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4263,
+          "peakBytes": 360386560
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4891,
+          "peakBytes": 160800768
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLHHL",
+      "theorem": "Fragment7LLHHL.covered",
+      "accepted": true,
+      "exportBytes": 3003835,
+      "referenceSha256": "4daaa9860c01e2d3de25fb4c8e351e36a312d65ea43a681182c290208df07d3e",
+      "exportSha256": "4dd4b462544ae8ba7415dbb6f76859a0af123e481e5a366bc2b5aa8e02cb9f34",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4451,
+          "peakBytes": 387768320
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2825,
+          "peakBytes": 88211456
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3275,
+          "peakBytes": 371683328
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2828,
+          "peakBytes": 162668544
+        }
+      }
+    },
+    {
+      "name": "Fragment7LLHHH",
+      "theorem": "Fragment7LLHHH.covered",
+      "accepted": true,
+      "exportBytes": 3006259,
+      "referenceSha256": "0631e362929c68fb906c715315076d4e4aaf8ec6f43d23c58e818adf070921c5",
+      "exportSha256": "f5fb53f6787bef6eb8eafac423081db8903a659603677c3168040445d24e324f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4264,
+          "peakBytes": 387780608
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3288,
+          "peakBytes": 85622784
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5431,
+          "peakBytes": 401240064
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4960,
+          "peakBytes": 172789760
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHLLL",
+      "theorem": "Fragment7LHLLL.covered",
+      "accepted": true,
+      "exportBytes": 3003043,
+      "referenceSha256": "f9a2df037a124e40f1ccf6976b89c01da39dbfe500efc31a3edddedfb6e985ea",
+      "exportSha256": "aea8627c698c68137994f9577c458d34086ce56dc4a700d8b5731289b462d4df",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6629,
+          "peakBytes": 388206592
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4596,
+          "peakBytes": 88182784
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4664,
+          "peakBytes": 362340352
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3957,
+          "peakBytes": 162418688
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHLLH",
+      "theorem": "Fragment7LHLLH.covered",
+      "accepted": true,
+      "exportBytes": 3007311,
+      "referenceSha256": "0e640eee25d8b1ef935ee965701d7f58ece4c25635cf51dcaf503f71a3fb0b0d",
+      "exportSha256": "653f986c6965324131bc3a28cdfc1fa0fd732e38a1b1db811da52e2f1c65471f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5937,
+          "peakBytes": 388038656
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4580,
+          "peakBytes": 87359488
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5267,
+          "peakBytes": 401399808
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4315,
+          "peakBytes": 172412928
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHLHL",
+      "theorem": "Fragment7LHLHL.covered",
+      "accepted": true,
+      "exportBytes": 3007619,
+      "referenceSha256": "31853631d7c75f7d923964f472a3b72cc59c31f596ceb177693798be22616558",
+      "exportSha256": "b20e5e41095810b742c1cbb263a0b1a4633472303ef62b6e2c72aee4b84a3abb",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5368,
+          "peakBytes": 376922112
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3641,
+          "peakBytes": 89292800
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4601,
+          "peakBytes": 349855744
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4335,
+          "peakBytes": 157364224
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHLHH",
+      "theorem": "Fragment7LHLHH.covered",
+      "accepted": true,
+      "exportBytes": 3006787,
+      "referenceSha256": "1cb0c2328887c7acee56df18b7a27ad2e8063b60029148ab6b8965f7e394c214",
+      "exportSha256": "4fadb502d6d9b8bc0d93b718419b9a21bef6554540bb66d4d2d520ccdcd2622a",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5355,
+          "peakBytes": 377819136
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3835,
+          "peakBytes": 89395200
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3775,
+          "peakBytes": 356986880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4199,
+          "peakBytes": 161427456
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHHLL",
+      "theorem": "Fragment7LHHLL.covered",
+      "accepted": true,
+      "exportBytes": 3007267,
+      "referenceSha256": "9f691e911f14ee737dc3bb86b2a4fef8c0209bce3316023405723b8abe7aff77",
+      "exportSha256": "49de103d8ca586a3a27388dc10d5d03ef154a40351cd616529a125c187f7d6f4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5278,
+          "peakBytes": 388472832
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4916,
+          "peakBytes": 88342528
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5190,
+          "peakBytes": 392949760
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5076,
+          "peakBytes": 172302336
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHHLH",
+      "theorem": "Fragment7LHHLH.covered",
+      "accepted": true,
+      "exportBytes": 3007975,
+      "referenceSha256": "be6fa4e825ae1730079bc499550d6917c67d52bbe52f63675275846b631d6eb1",
+      "exportSha256": "9dabd173973be6a3e6dd3bb45a62acd152ecd680663fc2b7bd02f5d3469a4d0d",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6212,
+          "peakBytes": 377208832
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4385,
+          "peakBytes": 88948736
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4268,
+          "peakBytes": 368668672
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4927,
+          "peakBytes": 163807232
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHHHL",
+      "theorem": "Fragment7LHHHL.covered",
+      "accepted": true,
+      "exportBytes": 3012899,
+      "referenceSha256": "c62861b07ff147c2584849554df916a452f1881b3c22a76a77eaf5c82e0fc3ec",
+      "exportSha256": "40c537cac1d88009d741f68e45fc4557f65dd3e52b9e3fa123a2644a934e75b6",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6497,
+          "peakBytes": 388489216
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4015,
+          "peakBytes": 89579520
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4564,
+          "peakBytes": 387465216
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3945,
+          "peakBytes": 169488384
+        }
+      }
+    },
+    {
+      "name": "Fragment7LHHHH",
+      "theorem": "Fragment7LHHHH.covered",
+      "accepted": true,
+      "exportBytes": 3012402,
+      "referenceSha256": "6fe9d486946bec642ad0f70ab3782ed74efa9b2d9ec66bb23f8fc76731bca60e",
+      "exportSha256": "ec500af4811f8c4a0c0b9fc87fd37717b6955017d08504deee79080d96637387",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4943,
+          "peakBytes": 377565184
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3659,
+          "peakBytes": 88010752
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5141,
+          "peakBytes": 444174336
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4692,
+          "peakBytes": 205271040
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLLLL",
+      "theorem": "Fragment7HLLLL.covered",
+      "accepted": true,
+      "exportBytes": 3014571,
+      "referenceSha256": "c496265054bbcae83b8c9a4b454f7360948a07de1b7ae990d1dde5b092722fbe",
+      "exportSha256": "55fdf261aee5fbc042629ea74b4abba3abb0bb54af9afcdbb943c7a6c84ebc74",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5199,
+          "peakBytes": 388767744
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3736,
+          "peakBytes": 88637440
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4752,
+          "peakBytes": 466628608
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4191,
+          "peakBytes": 211996672
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLLLH",
+      "theorem": "Fragment7HLLLH.covered",
+      "accepted": true,
+      "exportBytes": 3016111,
+      "referenceSha256": "5073cb14bfddc73628064ec88fdfa2450d8d31b4ad41337054150fd224628b1a",
+      "exportSha256": "6a747c0fdeee74e18b397895c706164b9a229d50a6d140f32faf82bc5cd35cd2",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5258,
+          "peakBytes": 377143296
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4104,
+          "peakBytes": 88616960
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5410,
+          "peakBytes": 451035136
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4756,
+          "peakBytes": 206811136
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLLHL",
+      "theorem": "Fragment7HLLHL.covered",
+      "accepted": true,
+      "exportBytes": 3013647,
+      "referenceSha256": "1fbde740a310fec59ee3195130af6a9702864a46c1095ffddf2e01fb47643067",
+      "exportSha256": "88bedbd595525aa599111f130cdc2f13947edae5626a9ee1a7373ae0cee97cf5",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5833,
+          "peakBytes": 377049088
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4034,
+          "peakBytes": 89718784
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5630,
+          "peakBytes": 417947648
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5041,
+          "peakBytes": 179580928
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLLHH",
+      "theorem": "Fragment7HLLHH.covered",
+      "accepted": true,
+      "exportBytes": 3010087,
+      "referenceSha256": "61478a1823ea22516416da81665627514b8caa515d528e5cc0377e9fe0d3f173",
+      "exportSha256": "0dc1f3113f8262bf72895a33b1923da443d455fc11a81015a97031fafd4be764",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5575,
+          "peakBytes": 376528896
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3776,
+          "peakBytes": 85962752
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4134,
+          "peakBytes": 382705664
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4027,
+          "peakBytes": 167747584
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLHLL",
+      "theorem": "Fragment7HLHLL.covered",
+      "accepted": true,
+      "exportBytes": 3014043,
+      "referenceSha256": "83b328d47b27f31d5bff07f03ea459d3d2f657b98fd9bc7b9d2d18e576bd42b2",
+      "exportSha256": "d6e22ebec8b418a18ee62b869a284876e19c66a5c9bcf092d1483e2a2ede1b6e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5812,
+          "peakBytes": 389009408
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3746,
+          "peakBytes": 88162304
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5636,
+          "peakBytes": 451858432
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5178,
+          "peakBytes": 208027648
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLHLH",
+      "theorem": "Fragment7HLHLH.covered",
+      "accepted": true,
+      "exportBytes": 3023791,
+      "referenceSha256": "739008b8d6f81f6e8026a27e14829fd4e2491b4f6aa167955593f475e49305c4",
+      "exportSha256": "9eff3854480b6dd85732b381d8f376e203e043296009092aec022aebb12b9f69",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6083,
+          "peakBytes": 377196544
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3817,
+          "peakBytes": 87572480
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4709,
+          "peakBytes": 439123968
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4477,
+          "peakBytes": 184475648
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLHHL",
+      "theorem": "Fragment7HLHHL.covered",
+      "accepted": true,
+      "exportBytes": 3030446,
+      "referenceSha256": "f85cdc686c3e336f64fa2d176da4ed039a9427eb5117afaaf9b8404de3ac9e54",
+      "exportSha256": "0248d89f3c8e85d4d46691d321928a85e1887461c409e69d29b8170c69d87ced",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4708,
+          "peakBytes": 387907584
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3488,
+          "peakBytes": 89038848
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4646,
+          "peakBytes": 462618624
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4464,
+          "peakBytes": 213311488
+        }
+      }
+    },
+    {
+      "name": "Fragment7HLHHH",
+      "theorem": "Fragment7HLHHH.covered",
+      "accepted": true,
+      "exportBytes": 3026333,
+      "referenceSha256": "18ed5b0381d068591422f6f00269d18b61d2abecbeb68826e0357b3b24326239",
+      "exportSha256": "246880a194907dd7c7b74517d44f84d26d0bb9927ca7f69c329c44488e9fbe27",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5067,
+          "peakBytes": 377421824
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3646,
+          "peakBytes": 86851584
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4490,
+          "peakBytes": 462188544
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4305,
+          "peakBytes": 208367616
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHLLL",
+      "theorem": "Fragment7HHLLL.covered",
+      "accepted": true,
+      "exportBytes": 3030666,
+      "referenceSha256": "61f9489b3be41684c18d978838ae14243af5800bbf398f0c0fe3186b296c6865",
+      "exportSha256": "45b18894e4595a63fc495da7dc01263f93ef3ddddfadabeb1507fb97bb556ea5",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5516,
+          "peakBytes": 388780032
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3793,
+          "peakBytes": 89997312
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5266,
+          "peakBytes": 463233024
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4840,
+          "peakBytes": 210739200
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHLLH",
+      "theorem": "Fragment7HHLLH.covered",
+      "accepted": true,
+      "exportBytes": 3025717,
+      "referenceSha256": "0206c0a662d19349e7f623e72727c1857de905d9e267abe21f6379c9d309e413",
+      "exportSha256": "316340ff032573558e50cdc7e14130de77c1169aa1793df0693a2aa9c3c11bb9",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5439,
+          "peakBytes": 377102336
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4014,
+          "peakBytes": 88494080
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5085,
+          "peakBytes": 416272384
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4728,
+          "peakBytes": 178036736
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHLHL",
+      "theorem": "Fragment7HHLHL.covered",
+      "accepted": true,
+      "exportBytes": 3028114,
+      "referenceSha256": "d97b0dd6ec4cb6aac07277b459caadb7d68118cc8159c3e0edd5233a57d85bac",
+      "exportSha256": "0e7b28bf109391b58e319149d8a5765b57e8c637e9548d141a87abcd7734b84e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5128,
+          "peakBytes": 376741888
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3933,
+          "peakBytes": 87048192
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4700,
+          "peakBytes": 474697728
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3967,
+          "peakBytes": 210735104
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHLHH",
+      "theorem": "Fragment7HHLHH.covered",
+      "accepted": true,
+      "exportBytes": 3026993,
+      "referenceSha256": "7c12905af3486997bb76e86d0fb3b395cdd3fecef4b193e6d099893ef7a4e0e5",
+      "exportSha256": "78c7a6ffcf4b8ad3265341bac8583097a2a40ba7740ab78c1d7df7c1e596a32e",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4922,
+          "peakBytes": 387624960
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3295,
+          "peakBytes": 90050560
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4645,
+          "peakBytes": 479178752
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4508,
+          "peakBytes": 210620416
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHHLL",
+      "theorem": "Fragment7HHHLL.covered",
+      "accepted": true,
+      "exportBytes": 3033482,
+      "referenceSha256": "dbe35bbe89cf0f59318cb7fa06333fbd37a3197f815f60250ec0b4f4fbbc8783",
+      "exportSha256": "5933a9d1b4c35c50c92b7cfc809b3bc2942d3a11f583d3bc15312cfbf3f951ec",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4759,
+          "peakBytes": 387944448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3422,
+          "peakBytes": 86978560
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6404,
+          "peakBytes": 538796032
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6006,
+          "peakBytes": 303501312
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHHLH",
+      "theorem": "Fragment7HHHLH.covered",
+      "accepted": true,
+      "exportBytes": 3033593,
+      "referenceSha256": "d8a33c9319b127e5daa159423d49a8259b619de58d3d69edc05adecdfd8c0ad3",
+      "exportSha256": "d6ee461ecf2999e88e6df3d3015a9db94ed9e15cb35334643dbf8ca3067316ff",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5225,
+          "peakBytes": 383344640
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3404,
+          "peakBytes": 88723456
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5267,
+          "peakBytes": 533975040
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4946,
+          "peakBytes": 227028992
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHHHL",
+      "theorem": "Fragment7HHHHL.covered",
+      "accepted": true,
+      "exportBytes": 3033526,
+      "referenceSha256": "ffde65c92caf020c74d45e5149a5ad7cd1fb3ac7b7cf718b6867e026876dc0ca",
+      "exportSha256": "2ae0f449d8ebb78f6172d62061070d854dc530d6623eb7caa3bfca5b290044f2",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6118,
+          "peakBytes": 387727360
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4065,
+          "peakBytes": 87146496
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5877,
+          "peakBytes": 551419904
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5828,
+          "peakBytes": 303423488
+        }
+      }
+    },
+    {
+      "name": "Fragment7HHHHH",
+      "theorem": "Fragment7HHHHH.covered",
+      "accepted": true,
+      "exportBytes": 3037905,
+      "referenceSha256": "20f366f41f09e620fe94ceecb47e2ef94e60e60095a32a3c3210a75183873627",
+      "exportSha256": "8f5621d6ebf9946ad3d23455e7c11143b9f86fe8ca19941c7375b1ad5934e6a4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5081,
+          "peakBytes": 376864768
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3641,
+          "peakBytes": 88682496
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6183,
+          "peakBytes": 649371648
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 6106,
+          "peakBytes": 303329280
+        }
+      }
+    },
+    {
+      "name": "Fragment8LLLL",
+      "theorem": "Fragment8LLLL.covered",
+      "accepted": true,
+      "exportBytes": 2388706,
+      "referenceSha256": "1c3fc04de588dfba733f0c3a683b90ae9d118b52616d8a34df7e3dc92aa90249",
+      "exportSha256": "afc9456face67499f2795021687eaef5e71932b3369b225294143cc532956126",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3321,
+          "peakBytes": 379330560
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2403,
+          "peakBytes": 84553728
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2973,
+          "peakBytes": 369786880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2612,
+          "peakBytes": 160833536
+        }
+      }
+    },
+    {
+      "name": "Fragment8LLLH",
+      "theorem": "Fragment8LLLH.covered",
+      "accepted": true,
+      "exportBytes": 2389018,
+      "referenceSha256": "db408d1cc767f85ef68f84b29dc4fe3481c36586077e1fe681a33442860c34b2",
+      "exportSha256": "2ab15e682577ccc44a2ae400b59e0b981c5e364253ccb8d1f3eb16b13e458ae6",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4491,
+          "peakBytes": 375730176
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2980,
+          "peakBytes": 88129536
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3728,
+          "peakBytes": 357392384
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3737,
+          "peakBytes": 159162368
+        }
+      }
+    },
+    {
+      "name": "Fragment8LLHL",
+      "theorem": "Fragment8LLHL.covered",
+      "accepted": true,
+      "exportBytes": 2389898,
+      "referenceSha256": "b5b3ffc7ac5ccd7e800e1becbb56b5132cb5c7861149b1376c614ea31121426c",
+      "exportSha256": "e2fb737b7c5bff34a4c3deee3545db3200a78a1ed9c86f681ae3107bbce84cca",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4334,
+          "peakBytes": 374788096
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2680,
+          "peakBytes": 88838144
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3408,
+          "peakBytes": 342253568
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3460,
+          "peakBytes": 153862144
+        }
+      }
+    },
+    {
+      "name": "Fragment8LLHH",
+      "theorem": "Fragment8LLHH.covered",
+      "accepted": true,
+      "exportBytes": 2390734,
+      "referenceSha256": "c2796962bb474b2750de32b90d23288fd821326d3102d6f87dd4ba70d7f4cddc",
+      "exportSha256": "1b6c1e45c09afc0408cb5e9c77b3806900c0ae4f80aab4ac9da80a9c10b4b21c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4675,
+          "peakBytes": 377434112
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3751,
+          "peakBytes": 86106112
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4083,
+          "peakBytes": 341291008
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3616,
+          "peakBytes": 153829376
+        }
+      }
+    },
+    {
+      "name": "Fragment8LHLL",
+      "theorem": "Fragment8LHLL.covered",
+      "accepted": true,
+      "exportBytes": 2393458,
+      "referenceSha256": "dad32b338e28e54b1c0ba23f3f6fd0f92f930fac383917673dc2fd6e6e8b7811",
+      "exportSha256": "fd8329df4d84f9ea0a0e5f618e35d315669939cea4e646ec8ec6e78ae9bfc940",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4333,
+          "peakBytes": 374439936
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3065,
+          "peakBytes": 84922368
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4358,
+          "peakBytes": 365965312
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3653,
+          "peakBytes": 162398208
+        }
+      }
+    },
+    {
+      "name": "Fragment8LHLH",
+      "theorem": "Fragment8LHLH.covered",
+      "accepted": true,
+      "exportBytes": 2393022,
+      "referenceSha256": "b65bad241b8ea58b4ecfc0144305cc33e824d2d5c534fe65c7275872fafcf976",
+      "exportSha256": "c71958dc09aa3c86e756538172ce634b83cb5ee49d571b4e819e64f36ef72d84",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4391,
+          "peakBytes": 381493248
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2712,
+          "peakBytes": 86507520
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4090,
+          "peakBytes": 395145216
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3811,
+          "peakBytes": 168112128
+        }
+      }
+    },
+    {
+      "name": "Fragment8LHHL",
+      "theorem": "Fragment8LHHL.covered",
+      "accepted": true,
+      "exportBytes": 2396454,
+      "referenceSha256": "66e8dded5fbc2418d6d1591af1fa8f838dedc197595bf5146b6a19d88863c70f",
+      "exportSha256": "4b418c15f62b8e660b6cf10642d634d5f27bc9b3e17d0a60a8addcc2e6d149b7",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4398,
+          "peakBytes": 381075456
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3081,
+          "peakBytes": 86736896
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3932,
+          "peakBytes": 407490560
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3930,
+          "peakBytes": 174501888
+        }
+      }
+    },
+    {
+      "name": "Fragment8LHHH",
+      "theorem": "Fragment8LHHH.covered",
+      "accepted": true,
+      "exportBytes": 2392786,
+      "referenceSha256": "84c400a64b15646ed230b2d9a1c8a200883ecf8a2973897e8cfb47bacd8455ad",
+      "exportSha256": "be3588a039c94784e53bb1d015c2c2eb145a22271cdcc2b6b71d670b2967c100",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4167,
+          "peakBytes": 382013440
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2810,
+          "peakBytes": 85536768
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4521,
+          "peakBytes": 395087872
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4216,
+          "peakBytes": 169619456
+        }
+      }
+    },
+    {
+      "name": "Fragment8HLLL",
+      "theorem": "Fragment8HLLL.covered",
+      "accepted": true,
+      "exportBytes": 2410934,
+      "referenceSha256": "6aaca3549689edb66e8a6946a837d04666d165bf116cf1e38de0576b2cac2242",
+      "exportSha256": "e8441c88e01e6ee2c6305b8db7297cde2289861f117d746db6b873562b3cd87f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5563,
+          "peakBytes": 380534784
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3489,
+          "peakBytes": 86224896
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4392,
+          "peakBytes": 407031808
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4560,
+          "peakBytes": 173166592
+        }
+      }
+    },
+    {
+      "name": "Fragment8HLLH",
+      "theorem": "Fragment8HLLH.covered",
+      "accepted": true,
+      "exportBytes": 2413562,
+      "referenceSha256": "83801d917f9a9ecad07eec530351f482031ccc3c1b6ae52e5ffe4f1c691f6c2b",
+      "exportSha256": "20becd07f96e9563e484c5a115189d4b5cb2b2db6acd03702018f239ac628880",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4576,
+          "peakBytes": 378683392
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3262,
+          "peakBytes": 85032960
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4854,
+          "peakBytes": 401276928
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4690,
+          "peakBytes": 172204032
+        }
+      }
+    },
+    {
+      "name": "Fragment8HLHL",
+      "theorem": "Fragment8HLHL.covered",
+      "accepted": true,
+      "exportBytes": 2414706,
+      "referenceSha256": "d2d75886952a0e0ea4af1fc27d65273f9d6a69f8af5ac86673cf3b2e1e431989",
+      "exportSha256": "d8d5850c47305dc91a480ee99306e1a5bf2463ffb6d3ee239b25adf232d17088",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4771,
+          "peakBytes": 379752448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3870,
+          "peakBytes": 85598208
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4448,
+          "peakBytes": 396713984
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3829,
+          "peakBytes": 170594304
+        }
+      }
+    },
+    {
+      "name": "Fragment8HLHH",
+      "theorem": "Fragment8HLHH.covered",
+      "accepted": true,
+      "exportBytes": 2420634,
+      "referenceSha256": "6d4cf348661edcd677b1d447c962dd1d5f40893564fa96349c50e5bb470c175a",
+      "exportSha256": "7838fc9aeb934573ab95247d0251e2a27701d3f22714d69cd436a265d5d10929",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4577,
+          "peakBytes": 382201856
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2742,
+          "peakBytes": 86269952
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4711,
+          "peakBytes": 502394880
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5471,
+          "peakBytes": 217223168
+        }
+      }
+    },
+    {
+      "name": "Fragment8HHLL",
+      "theorem": "Fragment8HHLL.covered",
+      "accepted": true,
+      "exportBytes": 2418243,
+      "referenceSha256": "9d7b1a01cb9c6386456b16c989bfddab997d57115e8358de95af528e23190a2e",
+      "exportSha256": "570c2edbc17f1868d3ae3b0bd003051d887ad133c3b2bd0221971a209e63718c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4358,
+          "peakBytes": 381292544
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3282,
+          "peakBytes": 88850432
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4951,
+          "peakBytes": 438091776
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4297,
+          "peakBytes": 203685888
+        }
+      }
+    },
+    {
+      "name": "Fragment8HHLH",
+      "theorem": "Fragment8HHLH.covered",
+      "accepted": true,
+      "exportBytes": 2422182,
+      "referenceSha256": "0dbf930d079ff58e028672171f0639a828579545d6f31657c8b8e4c0cfc1f69b",
+      "exportSha256": "745fbd232252e051da1fd7fce95dd9876bd8804bdfecc89dd3d760c3480c2292",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5477,
+          "peakBytes": 381190144
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3113,
+          "peakBytes": 87076864
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 6212,
+          "peakBytes": 491139072
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4956,
+          "peakBytes": 215207936
+        }
+      }
+    },
+    {
+      "name": "Fragment8HHHL",
+      "theorem": "Fragment8HHHL.covered",
+      "accepted": true,
+      "exportBytes": 2415582,
+      "referenceSha256": "bda65eb5c3ab77511965e748b043bebbf5f8b1a90cf1f45e7017fbae050f421a",
+      "exportSha256": "f53ccbb99be3c9ffdcb284ea5ccef9c04dc2cc400bce4a5e44d6156eb2b307f1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5421,
+          "peakBytes": 377790464
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2935,
+          "peakBytes": 85417984
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4700,
+          "peakBytes": 432685056
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4524,
+          "peakBytes": 180527104
+        }
+      }
+    },
+    {
+      "name": "Fragment8HHHH",
+      "theorem": "Fragment8HHHH.covered",
+      "accepted": true,
+      "exportBytes": 2421170,
+      "referenceSha256": "704f7065a531ee394fd682adf4ec058e2719bf3db4135c858c067e7509bdd7dd",
+      "exportSha256": "db09b1853e51bf4ddaff11552f17ad5f3a8746677edde0339c3e21ada829ca96",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4945,
+          "peakBytes": 380751872
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3662,
+          "peakBytes": 86700032
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 5661,
+          "peakBytes": 522149888
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4181,
+          "peakBytes": 220741632
+        }
+      }
+    },
+    {
+      "name": "Segment3",
+      "theorem": "Segment3.Segment3Coverage",
+      "accepted": true,
+      "exportBytes": 6046522,
+      "referenceSha256": "dd43f82bb05ddac90d02000b1e9ea4597da0f5c8b86fcafcb9c5809872a34b81",
+      "exportSha256": "15a75bcaff3371d85878dc52da505e0ed73a5b85ec94317240790f8f50be71d1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 7493,
+          "peakBytes": 391589888
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 7111,
+          "peakBytes": 95531008
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 8469,
+          "peakBytes": 56303616
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4017,
+          "peakBytes": 36364288
+        }
+      }
+    },
+    {
+      "name": "Fragment9LLL",
+      "theorem": "Fragment9LLL.covered",
+      "accepted": true,
+      "exportBytes": 2039963,
+      "referenceSha256": "ab706365564bc06e17dab2802ca5d92b314eedf2de19bd3c777377db391b0fb4",
+      "exportSha256": "d61c755ca95f3972e78172eeecedd0c26bbe0df3c9472268ee48bf395144c389",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4715,
+          "peakBytes": 377466880
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2934,
+          "peakBytes": 86130688
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3422,
+          "peakBytes": 302411776
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3471,
+          "peakBytes": 153366528
+        }
+      }
+    },
+    {
+      "name": "Fragment9LLH",
+      "theorem": "Fragment9LLH.covered",
+      "accepted": true,
+      "exportBytes": 2046331,
+      "referenceSha256": "31ac7fda57a3cd3cfbce032f883358fe6e311f90ec5a1dfb0f311ee18fcaac9a",
+      "exportSha256": "679c5e72895a4c23f907fde56f4047a94123e3f191e90ce2ba009cdb4e22f7a1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4406,
+          "peakBytes": 376500224
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3324,
+          "peakBytes": 85749760
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3852,
+          "peakBytes": 300605440
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3035,
+          "peakBytes": 153513984
+        }
+      }
+    },
+    {
+      "name": "Fragment9LHL",
+      "theorem": "Fragment9LHL.covered",
+      "accepted": true,
+      "exportBytes": 2045715,
+      "referenceSha256": "893421a5e6559a6099a3601b8c1b95624faedb826441780928126944bc793335",
+      "exportSha256": "45f1361085b0cf08ecad84f7317e3ea9af2065a58472993efd95df95615567d1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4643,
+          "peakBytes": 377208832
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2916,
+          "peakBytes": 85012480
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3930,
+          "peakBytes": 289460224
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3511,
+          "peakBytes": 153505792
+        }
+      }
+    },
+    {
+      "name": "Fragment9LHH",
+      "theorem": "Fragment9LHH.covered",
+      "accepted": true,
+      "exportBytes": 2062999,
+      "referenceSha256": "1974fd0f465ad02eeeae8560e9dc8139e273f1a90c93eb8c47a5baea1b83c6d8",
+      "exportSha256": "31f332906a173be3abf0817f0f4b3bf065129696ad88a2ad1ee0fc85eb63d04c",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5228,
+          "peakBytes": 378654720
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3757,
+          "peakBytes": 86159360
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3839,
+          "peakBytes": 302555136
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3395,
+          "peakBytes": 153395200
+        }
+      }
+    },
+    {
+      "name": "Fragment9HLL",
+      "theorem": "Fragment9HLL.covered",
+      "accepted": true,
+      "exportBytes": 2064123,
+      "referenceSha256": "18f9767dee206a0219dd43bfccb58796ff1c665a47ec6540640cae744bcc76a8",
+      "exportSha256": "319e4e6736ff933f87fbd09be53a9a077b6952afef39b6c3c330a11b16cef226",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3960,
+          "peakBytes": 377778176
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2290,
+          "peakBytes": 86343680
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3146,
+          "peakBytes": 330326016
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2666,
+          "peakBytes": 153567232
+        }
+      }
+    },
+    {
+      "name": "Fragment9HLH",
+      "theorem": "Fragment9HLH.covered",
+      "accepted": true,
+      "exportBytes": 2062727,
+      "referenceSha256": "a3d65199708d6c6f0bcaec088f45490f98dbbf1b740db7a2be447bce0d4d989f",
+      "exportSha256": "5912918c945e2d70c33441b2deecfcef30250ba6a372bfd4554a2917451dd508",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4501,
+          "peakBytes": 377245696
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2494,
+          "peakBytes": 85151744
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3046,
+          "peakBytes": 335855616
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3072,
+          "peakBytes": 153419776
+        }
+      }
+    },
+    {
+      "name": "Fragment9HHL",
+      "theorem": "Fragment9HHL.covered",
+      "accepted": true,
+      "exportBytes": 2065207,
+      "referenceSha256": "01b4bb4b5e411b064c0e336ce1df8ada52f1708f19a36f328acd90de0a97e5f4",
+      "exportSha256": "36b61bd84ad47512a1adf2d921319fada6d7b823648a2a78b0305e6fdb010ccc",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5297,
+          "peakBytes": 377176064
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2608,
+          "peakBytes": 86556672
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 3674,
+          "peakBytes": 327368704
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 3629,
+          "peakBytes": 153407488
+        }
+      }
+    },
+    {
+      "name": "Fragment9HHH",
+      "theorem": "Fragment9HHH.covered",
+      "accepted": true,
+      "exportBytes": 2068734,
+      "referenceSha256": "a241eddb6a8d245f23984830d7e3de56b247ae047693bdcd5084d96e2858e28c",
+      "exportSha256": "8898630594aa625065b5aa86303496a6da8366693e7fc6054a3eaaf31ba87803",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4384,
+          "peakBytes": 375050240
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2992,
+          "peakBytes": 84537344
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 4918,
+          "peakBytes": 383606784
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 4650,
+          "peakBytes": 164405248
+        }
+      }
+    },
+    {
+      "name": "Fragment10LL",
+      "theorem": "Fragment10LL.covered",
+      "accepted": true,
+      "exportBytes": 1893524,
+      "referenceSha256": "05c83237c7af27c85aa0a9aed1cc95f965d7fe3cde708eb32bd5b0ac6c3c21f3",
+      "exportSha256": "6a706de9a8fb2bb3b95256bf36907d7ca3acf0eeecd783ce43ff7893788333d2",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5140,
+          "peakBytes": 376406016
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2709,
+          "peakBytes": 85319680
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2328,
+          "peakBytes": 195297280
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2506,
+          "peakBytes": 82251776
+        }
+      }
+    },
+    {
+      "name": "Fragment10LH",
+      "theorem": "Fragment10LH.covered",
+      "accepted": true,
+      "exportBytes": 1906830,
+      "referenceSha256": "a4fff3eef31bcf057a344b061382fde3230b2eb3e455507249977565dead03c1",
+      "exportSha256": "fc4d8c354e6970b678b513cfcbca35af034bab415470a9e8e9ea1a61166da7f5",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5187,
+          "peakBytes": 376320000
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2570,
+          "peakBytes": 84467712
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2294,
+          "peakBytes": 200118272
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1826,
+          "peakBytes": 83664896
+        }
+      }
+    },
+    {
+      "name": "Fragment10HL",
+      "theorem": "Fragment10HL.covered",
+      "accepted": true,
+      "exportBytes": 1907198,
+      "referenceSha256": "f08f6c61214b3ba7392547a113b47458ba8634904d4ece03f182c9d0f88dacf4",
+      "exportSha256": "5822700f8b52d37a85b6c7b2238bc0d9e8ffd093955b73c6b6425cd480eac8c6",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3641,
+          "peakBytes": 377171968
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2313,
+          "peakBytes": 87797760
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2438,
+          "peakBytes": 201310208
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1642,
+          "peakBytes": 84926464
+        }
+      }
+    },
+    {
+      "name": "Fragment10HH",
+      "theorem": "Fragment10HH.covered",
+      "accepted": true,
+      "exportBytes": 1909187,
+      "referenceSha256": "5c605f9b4cab2ab1a7804ca241ecd280d73ab6ad72d6b2c86fbab9e9272996ec",
+      "exportSha256": "566267730b81cd30762f91353dcb20d9bb19e1b97270f8fc43131c968f300ae4",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3838,
+          "peakBytes": 376922112
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2121,
+          "peakBytes": 84099072
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2124,
+          "peakBytes": 220561408
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1859,
+          "peakBytes": 101494784
+        }
+      }
+    },
+    {
+      "name": "Fragment11",
+      "theorem": "Fragment11.covered",
+      "accepted": true,
+      "exportBytes": 1865602,
+      "referenceSha256": "d317ed399798bb41a561640d60e33ce7cba9b27c610cef6794a73fc1a8fde862",
+      "exportSha256": "f26e351903c05a8a74a047f3fd3fc1a7970f8587795e6a807564a01433f7a47f",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4754,
+          "peakBytes": 372551680
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3301,
+          "peakBytes": 84652032
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2989,
+          "peakBytes": 183787520
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 2088,
+          "peakBytes": 78389248
+        }
+      }
+    },
+    {
+      "name": "Segment4",
+      "theorem": "Segment4.Segment4Coverage",
+      "accepted": true,
+      "exportBytes": 3545593,
+      "referenceSha256": "6fcc64bb3bf34c77e23ce86625cdcc96068871c4dfd0d8d53dcda5b32050dad6",
+      "exportSha256": "da18ec741325695392a78d739ac91065fc1c4cd18830c83cee00ae1f0f1af8f1",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5570,
+          "peakBytes": 375754752
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 3966,
+          "peakBytes": 87343104
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 2449,
+          "peakBytes": 36978688
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 1151,
+          "peakBytes": 27996160
+        }
+      }
+    },
+    {
+      "name": "Bridge",
+      "theorem": "close_segments",
+      "accepted": true,
+      "exportBytes": 11652075,
+      "referenceSha256": "901dd5c1671cf98a188acad8e61f5b1faa098066232283c59d4cf5a857dcb839",
+      "exportSha256": "e16dc1678f9e8bd2345f7e57de1328e0725af72400c6df387b5e3ef1080c8d82",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 6340,
+          "peakBytes": 403501056
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 5628,
+          "peakBytes": 108609536
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 1937,
+          "peakBytes": 53452800
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 989,
+          "peakBytes": 28831744
+        }
+      }
+    }
+  ],
+  "invalidControl": {
+    "exit": 1,
+    "milliseconds": 947,
+    "peakBytes": 93597696
+  }
+}
