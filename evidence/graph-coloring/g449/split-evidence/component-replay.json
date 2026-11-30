@@ -1,0 +1,220 @@
+{
+  "status": "partial-lower-bound-replay",
+  "image": "sha256:53bf1124194f0aa766164426fb26ab09daa7d535d9e720579a78e18e8f30f0f6",
+  "originalStream": {
+    "status": "timeout",
+    "budgetSeconds": 10800,
+    "memoryMiB": 3072,
+    "cpus": 3,
+    "pids": 96,
+    "exit": 124,
+    "wallSeconds": 10801,
+    "containerPeakBytes": 2933350400,
+    "streamLogSha256": "c272c8ea504c9d8d439deb15c021b2e7cd8b8dd6a1f6ee4bd855be8df1f4bc79",
+    "checkerVerdict": null,
+    "completedCases": [
+      "case1"
+    ],
+    "interruptedCase": "case2",
+    "interruptedConflicts": 21371088,
+    "interruptedSolverLogSha256": "6b06b4a8b1a77ef2ee8ff310ec6f84d5bb4acf7fc001a8629486f0c53705d70f"
+  },
+  "prefix": {
+    "status": "VALID",
+    "emptyClause": false,
+    "rawProofSha256": "67d81e52321931f4c67d7b2433b8222e6172228c601f092914df442972310c73",
+    "rawProofBytes": 377803241,
+    "liveClauses": 16970,
+    "dsrTrimExit": 0,
+    "dsrTrimSeconds": 91.428,
+    "lsrCheckerExit": 0,
+    "lsrCheckerSeconds": 41.56,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64,
+    "budgetSecondsPerStage": 240,
+    "containerPeakBytes": 6488064,
+    "dsrLogSha256": "9ccbf4dc8fc4d06aea98c340b691d8c37a094fbb6f20a211829a83cc7c7c53ae",
+    "lsrLogSha256": "790b781da4803f0af3438b2b1e19c53cf993cc3d6a8bba13708163cee9b5c899"
+  },
+  "case1Assembly": {
+    "status": "VERIFIED UNSAT",
+    "rawProofSha256": "a475b06fe5f01b7ab43ea9d33c74d041c82124bbaf218bff0ef2da3cef744684",
+    "rawProofBytes": 174180731,
+    "segmentSha256": "5fa7a87d60e1140ade3a34093b334f2091a26ee1adfdead950958c0e6830faa4",
+    "checkerSeconds": 7.347,
+    "wallSeconds": 7,
+    "containerPeakBytes": 162390016,
+    "matchedPipelineNanoseconds": {
+      "python": 24291758943,
+      "native": 2460082608
+    },
+    "matchedLimits": {
+      "memoryMiB": 1024,
+      "cpus": 2,
+      "pids": 64
+    },
+    "exactSameProofBytes": true
+  },
+  "acceptedCachedCases": [
+    {
+      "case": "case4",
+      "formulaSha256": "bb8848200f390aed5b6d9baa23ccc507eddaf841643896a93d0768cd840f92a1",
+      "compressedProofSha256": "71c63b764553472a19eec0db0732451c866041daddaf4c133a87c539d135d5b5",
+      "compressedProofBytes": 1943679348,
+      "solverExit": 20,
+      "compressionExit": 0,
+      "generationSeconds": 5596,
+      "checkerExit": 0,
+      "decompressionExit": 0,
+      "status": "VERIFIED UNSAT",
+      "checkSeconds": 214.142,
+      "wallSeconds": 270,
+      "containerPeakBytes": 791658496
+    },
+    {
+      "case": "case5",
+      "formulaSha256": "5c77c271acfe7ec09138887ac4ec91efd45dc7859d8bc05fddadea2e667c330d",
+      "compressedProofSha256": "7575df3bc8a66ff097277fd07352d5617d734e6d68f8d1ebd9aabc2309e91de8",
+      "compressedProofBytes": 2153035104,
+      "solverExit": 20,
+      "compressionExit": 0,
+      "generationSeconds": 6281,
+      "checkerExit": 0,
+      "decompressionExit": 0,
+      "status": "VERIFIED UNSAT",
+      "checkSeconds": 222.585,
+      "wallSeconds": 282,
+      "containerPeakBytes": 896647168
+    }
+  ],
+  "cacheProducerLimits": {
+    "memoryMiB": 2048,
+    "cpus": 6,
+    "pids": 96,
+    "budgetSeconds": 9300
+  },
+  "cacheCheckerLimits": {
+    "memoryMiB": 1536,
+    "cpus": 2,
+    "pids": 64,
+    "budgetSecondsPerCase": 1500
+  },
+  "partialCacheFailure": {
+    "case": "case2",
+    "solverExit": 141,
+    "compressorExit": 1,
+    "generationSeconds": 5546,
+    "partialCompressedBytes": 2159017984,
+    "compressorDiagnostic": "gzip: stdout: Cannot allocate memory"
+  },
+  "controls": {
+    "changedCoverageLiteralExit": 1,
+    "interruptedBranchExit": 1
+  },
+  "originalStreamRetry": {
+    "status": "timeout",
+    "budgetSeconds": 10800,
+    "memoryMiB": 3072,
+    "cpus": 3,
+    "pids": 96,
+    "exit": 124,
+    "logExit": 0,
+    "wallSeconds": 10801,
+    "containerPeakBytes": 2342424576,
+    "streamLogSha256": "7f29df1cbe71eb3b2c42db3f7e95af458948492c43a0dda612825c977da758ae",
+    "checkerVerdict": null,
+    "completedCases": [
+      "case1"
+    ],
+    "interruptedCase": "case2",
+    "interruptedConflicts": 16656418,
+    "interruptedSolverLogSha256": "54fc805701b665036312ed6411d2da1bdb60443352fa7d87d6439190d4fbaecb"
+  },
+  "acceptedSplitLeaves": [
+    {
+      "case": "case2",
+      "branch": "split00",
+      "formulaSha256": "4195c3f4e433916f3da981040cb8bccbaca93d3ce935cd86aca3d3938ea4395e",
+      "compressedProofSha256": "04377ae14071262accf70fba023dcca9eb5d36921b120393cbd81f412eb92f90",
+      "generationSeconds": 453,
+      "checkerSeconds": 51.606,
+      "containerPeakBytes": 158167040,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case2",
+      "branch": "split01",
+      "formulaSha256": "e1dfe0d49d31bc78ab35cd8f2e064b5c3ec4d623b863895bbc03a61139b1ee4a",
+      "compressedProofSha256": "5c34d0dd04f42a4380a2ebdf8064bbd5543308156e663b291a557279ec5a0e73",
+      "generationSeconds": 3019,
+      "checkerSeconds": 125.17,
+      "containerPeakBytes": 539656192,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case2",
+      "branch": "split10",
+      "formulaSha256": "875efa545dce1b1ae21f2397620f1a9644437b966feaea1cebd07ea13b13205c",
+      "compressedProofSha256": "35c263ec56928bb08936f0b3816957206460d94c4cea3a8d2780e5ee10a032ec",
+      "generationSeconds": 3817,
+      "checkerSeconds": 148.952,
+      "containerPeakBytes": 644964352,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case3",
+      "branch": "split00",
+      "formulaSha256": "e8cd51cfa8d9c8cbee9b7d2f7d42096d145eb5dd0d1905f478cd888bf50f62c3",
+      "compressedProofSha256": "7da85da41aad88689a5047213ea12db134a901674f891fc3d3fb3ebb07cb92fa",
+      "generationSeconds": 1318,
+      "checkerSeconds": 48.627,
+      "containerPeakBytes": 644964352,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case3",
+      "branch": "split01",
+      "formulaSha256": "c68fd8e5e8c8b4bca68d50328687e7191363039cc77bd569f53a452799d6272a",
+      "compressedProofSha256": "fb9c788e95539adc66485302b4bead631d2a63708c44b94282353a003c01722f",
+      "generationSeconds": 4386,
+      "checkerSeconds": 152.245,
+      "containerPeakBytes": 823488512,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case3",
+      "branch": "split10",
+      "formulaSha256": "c61700e09fbe1a2e8f5837e9961271b16eb788d1dc9d6e187fddda2b3061d13d",
+      "compressedProofSha256": "695cbd24fdb9ec3c78e3afee50c5a4181eda171f222b58e8c7ffb6e33f43d39e",
+      "generationSeconds": 1110,
+      "checkerSeconds": 48.931,
+      "containerPeakBytes": 644964352,
+      "status": "VERIFIED UNSAT"
+    },
+    {
+      "case": "case3",
+      "branch": "split11",
+      "formulaSha256": "93e848fc0f81edc23f3f8618eced95d08899b706d6e1a2c8ead7a8ca17e9fe0d",
+      "compressedProofSha256": "9f1565b154c759cbe50d172ca27cbd22f3b90ff4d579a6b0fed383b38c451edb",
+      "generationSeconds": 3894,
+      "checkerSeconds": 145.184,
+      "containerPeakBytes": 744501248,
+      "status": "VERIFIED UNSAT"
+    }
+  ],
+  "splitCheckerLimits": {
+    "memoryMiB": 1792,
+    "cpus": 2,
+    "pids": 64,
+    "budgetSecondsPerLeaf": 1500,
+    "scope": "queued independent replay, except the earlier split00 pilot"
+  },
+  "nativeRootPilot": {
+    "smokeVerdict": "VERIFIED UNSAT",
+    "actualPrefixWithCase1": "VALID",
+    "actualBaseProofIncomplete": true,
+    "wallSeconds": 21,
+    "containerPeakBytes": 133136384
+  }
+}

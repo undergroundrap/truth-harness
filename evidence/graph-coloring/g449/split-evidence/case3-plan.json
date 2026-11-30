@@ -1,0 +1,66 @@
+{
+  "case": "case3",
+  "baseSha256": "1215853169c7ae568c413385842ab7f8c03016d97a5afcb4f70d9278f19e93ad",
+  "baseClauses": 12149,
+  "firstSplit": 1644,
+  "firstPropagated": [
+    18,
+    18
+  ],
+  "children": [
+    {
+      "firstLiteral": 1644,
+      "split": 245,
+      "propagated": [
+        26,
+        1
+      ]
+    },
+    {
+      "firstLiteral": -1644,
+      "split": 245,
+      "propagated": [
+        26,
+        1
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "name": "split00",
+      "cube": [
+        1644,
+        245
+      ],
+      "sha256": "e8cd51cfa8d9c8cbee9b7d2f7d42096d145eb5dd0d1905f478cd888bf50f62c3"
+    },
+    {
+      "name": "split01",
+      "cube": [
+        1644,
+        -245
+      ],
+      "sha256": "c68fd8e5e8c8b4bca68d50328687e7191363039cc77bd569f53a452799d6272a"
+    },
+    {
+      "name": "split10",
+      "cube": [
+        -1644,
+        245
+      ],
+      "sha256": "c61700e09fbe1a2e8f5837e9961271b16eb788d1dc9d6e187fddda2b3061d13d"
+    },
+    {
+      "name": "split11",
+      "cube": [
+        -1644,
+        -245
+      ],
+      "sha256": "93e848fc0f81edc23f3f8618eced95d08899b706d6e1a2c8ead7a8ca17e9fe0d"
+    }
+  ],
+  "budgetSeconds": 9300,
+  "memoryMiB": 2048,
+  "cpus": 4,
+  "pids": 96
+}

@@ -61,6 +61,8 @@ docker run --pull=never --rm --init --network none --read-only --cap-drop ALL --
 
 The proof stream is checked against `base.cnf` as it is generated. Use `45` seconds with a fresh directory to reproduce the watchdog control. It preserves the timeout and memory measurement. [Watchdog control](watchdog-control.json)
 
+The component route independently checks the symmetry-breaking prefix, binds its live clauses to the case and coverage formulas, and checks the mathematical rule for composing those contradictions in both kernels. It also records the fixed-budget full-stream attempts and exact completed subproofs. [Streamed component replay](streamed-components.md)
+
 ### Independent checks of the shortest branches
 
 The pinned `lsr-check` accepted fresh CaDiCaL proof logs for `case1.cnf` and `coverage.cnf` in separate invocations. The first refutes the specific first cube. The coverage formula assumes that all six cubes have been refuted. These checks leave the other five cube refutations and the complete base-formula contradiction outside their scope. [Exact formulas, proof digests and replay limits](short-branches.json)
