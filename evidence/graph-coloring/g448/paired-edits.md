@@ -19,3 +19,41 @@ node /source/evidence/graph-coloring/g448/paired-edits.mjs --freeze \
   /graphs /upstream/G449.k21 /out/paired-edit-scope.json
 cmp /out/paired-edit-scope.json /source/evidence/graph-coloring/g448/paired-edit-scope.json
 ```
+
+## Run the matched search
+
+Build the [comparison driver](../guarded-solver.cpp) in the pinned C++ image. Use a writable executable tmpfs at `/work`, the pinned [CaDiCaL source archive](../g449/upstream.json) at `/upstream/tools/cadical-rel-3.0.1.tar.gz`, and the solver output directory at `/out`.
+
+```bash
+bash /source/evidence/graph-coloring/build-guarded-solver.sh \
+  /upstream/tools/cadical-rel-3.0.1.tar.gz \
+  /source/evidence/graph-coloring/guarded-solver.cpp /out/paired-solver
+```
+
+Run each shard from 0 through 5 in a separate offline Node container with one CPU, 1,024 MiB of RAM and 64 PIDs. Mount the binary read-only at `/paired-solver` and give each shard a fresh `/out`. The runner checks the prior witnesses before projecting their colors onto an edited graph. It resolves ties in projected coverage by the prior edit order, followed by the order of rotated donors. It starts a new solver for each arm that uses one.
+
+```bash
+timeout --signal=TERM --kill-after=5s 5200s node \
+  /source/evidence/graph-coloring/g448/compare-paired-edits.mjs \
+  --compare /graphs /upstream/G449.k21 /paired-solver /out "$shard"
+```
+
+The arm clock includes donor selection and solver startup. A process watchdog enforces the remaining wall budget. CPU time comes from the container's cgroup and includes the solver subprocess. Formula generation and shared input setup run outside both arm clocks. Replay checks the mathematical witnesses and recomputes the recorded comparison metrics. A fresh timing run may vary.
+
+## Check the saved witnesses
+
+Mount the six shard output directories under `/attempts` in the offline Python container. The independent geometry replay uses the pinned author arithmetic to check every seed point pair and each insertion's edges, regenerates both ordered CNFs, and checks the saved colorings.
+
+```bash
+python3 -B /source/evidence/graph-coloring/g448/verify-paired-edits.py \
+  /graphs /upstream/build.py /attempts/{0,1,2,3,4,5}/attempts.jsonl
+```
+
+Add `--export /followup` with a fresh writable directory to emit unanchored four- and five-color CNFs for the frozen follow-up selection. For each selected index, mount those CNFs read-only at `/input`, the pinned author-built binaries read-only at `/tools`, and a fresh output directory at `/out`. Use the 1,024 MiB, one-CPU and 64-PID limits and the original four-color SHA-256 from the schedule.
+
+```bash
+bash /source/evidence/graph-coloring/g448/follow-up-paired-edit.sh \
+  "$index" "$four_sha256"
+```
+
+Place the follow-up outputs in `/followup/INDEX` next to the emitted CNFs. Add `--follow-up /followup --checker /tools/lsr-check` to the Python witness replay to check any resulting models and independently rerun the checker on a completed four-color proof. A five-chromatic claim requires both the checked lower bound and the checked five-color witness.
