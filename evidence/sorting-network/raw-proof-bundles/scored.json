@@ -1,0 +1,64 @@
+{
+  "status": "components-replayed",
+  "target": "sorting-network/published-5-size-9/shared-high-raw-bound",
+  "dimacsSha256": "481c12d46570ec8f4a7ef55215f8d13fe51d2afd0134c6bfcba15db12d0dbe5a",
+  "lratSha256": "16315882e3e84075a772bc0f4339a1deba43f1f7f040bd19a9aec6b1bcc8bdd7",
+  "inputClauses": 6487,
+  "variables": 1004,
+  "originalSteps": 4972,
+  "retainedSteps": 4085,
+  "retainedHints": 136298,
+  "chronologicalComponents": 129,
+  "proofBytes": 868871,
+  "formula": {
+    "name": "solution",
+    "theorem": "exact_formula",
+    "accepted": true,
+    "exportBytes": 6083059,
+    "referenceSha256": "eef9cc3fac4eb1ce77e9e7733fad92feed8f19dad1e94f337e1089167208b666",
+    "exportSha256": "42a349e0b0260348151678ddbeaa91048646a0b5a520ecb1dc8f15c83e7c745a",
+    "checks": {
+      "export": {
+        "exit": 0,
+        "milliseconds": 6312,
+        "peakBytes": 369442816
+      },
+      "compare": {
+        "exit": 0,
+        "milliseconds": 6509,
+        "peakBytes": 104738816
+      },
+      "lean": {
+        "exit": 0,
+        "milliseconds": 8969,
+        "peakBytes": 120328192
+      },
+      "nanoda": {
+        "exit": 0,
+        "milliseconds": 4834,
+        "peakBytes": 94343168
+      }
+    }
+  },
+  "combined": {
+    "name": "solution",
+    "theorem": "raw_five_lower_bound",
+    "accepted": false,
+    "exportBytes": 25976990,
+    "referenceSha256": null,
+    "exportSha256": null,
+    "checks": {
+      "export": {
+        "exit": 1,
+        "milliseconds": 10603,
+        "peakBytes": 461357056
+      }
+    }
+  },
+  "invalidControl": {
+    "exit": 1,
+    "milliseconds": 1939,
+    "peakBytes": 130551808
+  },
+  "globalFourteen": "unresolved"
+}

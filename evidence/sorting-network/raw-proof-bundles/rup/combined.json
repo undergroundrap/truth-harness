@@ -1,0 +1,15 @@
+{
+  "name": "solution",
+  "theorem": "raw_five_lower_bound",
+  "accepted": false,
+  "exportBytes": 25976990,
+  "referenceSha256": null,
+  "exportSha256": null,
+  "checks": {
+    "export": {
+      "exit": 1,
+      "milliseconds": 10603,
+      "peakBytes": 461357056
+    }
+  }
+}

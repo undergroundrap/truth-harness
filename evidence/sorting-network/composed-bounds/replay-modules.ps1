@@ -19,6 +19,10 @@ $compiled = (New-Item -ItemType Directory -Path (Join-Path $outPath 'compiled'))
 $logs = (New-Item -ItemType Directory -Path (Join-Path $outPath 'logs')).FullName
 $stageScript = Join-Path $PSScriptRoot 'proof-stage.sh'
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $sourcePath 'modules.json') | ConvertFrom-Json
+$goal = $manifest.goal
+if ($null -eq $goal) { $goal = [pscustomobject]@{module='solution';reference='challenge';theorem='subset_bound'} }
+if ($goal.module -cne 'solution' -or $goal.reference -cne 'challenge' -or
+    $goal.theorem -cnotmatch '^[A-Za-z][A-Za-z0-9_.]*$') { throw 'Invalid joined theorem reference.' }
 $compiledNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 $dockerPath = (Get-Command -CommandType Application -Name $Docker).Source
 $context = & $dockerPath context show
@@ -143,9 +147,9 @@ function Replay-Component($Component, [switch]$Complete) {
 
 $components = foreach ($component in $manifest.components) { Replay-Component $component }
 $combined = if ($ComponentsOnly) {
-  [ordered]@{ status = 'compiled'; theorem = 'subset_bound'; export = 'skipped'; compile = $compiles['solution'] }
+  [ordered]@{ status = 'compiled'; theorem = $goal.theorem; export = 'skipped'; compile = $compiles['solution'] }
 } else {
-  Replay-Component ([pscustomobject]@{module='solution';reference='challenge';theorem='subset_bound'}) -Complete
+  Replay-Component $goal -Complete
 }
 $record = [ordered]@{
   status = 'components-replayed'

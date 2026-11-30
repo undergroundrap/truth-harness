@@ -1,0 +1,21 @@
+{
+  "originalProofSourceBytes": 823747,
+  "originalComponents": 113,
+  "originalStepsPerWindow": 12,
+  "originalWindowsPerGroup": 6,
+  "originalGroupsKilledAtMemoryBytes": 1073741824,
+  "originalGroupsKilled": [15, 17, 25, 27, 29, 35, 37, 40, 42],
+  "narrowGroup27Compile": {
+    "stepsPerWindow": 3,
+    "status": "timeout",
+    "seconds": 60,
+    "peakBytes": 1005142016
+  },
+  "finalProofSourceBytes": 868871,
+  "finalComponents": 129,
+  "finalRetainedSteps": 4085,
+  "finalRetainedHints": 136298,
+  "largestComponentExportBytes": 15864998,
+  "largestComponentReplayStagePeakBytes": 984530944,
+  "slowestComponentReplayStageMilliseconds": 57280
+}
