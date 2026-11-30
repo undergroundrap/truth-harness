@@ -23,6 +23,8 @@ The [normalized SAT replay](normalized-sat/README.md) proves the pruning rules a
 
 The [output-set certificate](output-sets/README.md) verifies the full five-wire optimum in both kernels. Treating the sampled outputs as a set reduced the five-wire search to 580 states.
 
+The [subset certificate](subset-bounds/README.md) rules out a completion of length at most eight after fixing the first 42 comparators. It uses 13 terminal representatives, each containing an unsorted word.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

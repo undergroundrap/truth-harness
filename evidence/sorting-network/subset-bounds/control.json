@@ -1,0 +1,7 @@
+{
+  "frozenOn": "2026-11-29",
+  "key": "sorting-network/invalid-subset-reference-control",
+  "case": "The 42-comparator prefix with eight free slots, after projecting already sorted words.",
+  "mutation": "Set the initial identity move's successor reference to the next layer's length. The layer uses zero-based positions.",
+  "expected": "The first layer's closure test rejects the missing reference and the export lane leaves no packet."
+}

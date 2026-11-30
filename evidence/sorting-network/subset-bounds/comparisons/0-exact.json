@@ -1,0 +1,50 @@
+{
+  "key": "sorting-network/published-5-size-9-lower-bound",
+  "mode": "exact",
+  "status": "sample-refuted",
+  "counts": [
+    {
+      "depth": 1,
+      "exactImages": 11,
+      "retained": 11
+    },
+    {
+      "depth": 2,
+      "exactImages": 46,
+      "retained": 46
+    },
+    {
+      "depth": 3,
+      "exactImages": 131,
+      "retained": 131
+    },
+    {
+      "depth": 4,
+      "exactImages": 287,
+      "retained": 287
+    },
+    {
+      "depth": 5,
+      "exactImages": 460,
+      "retained": 460
+    },
+    {
+      "depth": 6,
+      "exactImages": 554,
+      "retained": 554
+    },
+    {
+      "depth": 7,
+      "exactImages": 576,
+      "retained": 576
+    },
+    {
+      "depth": 8,
+      "exactImages": 580,
+      "retained": 580
+    }
+  ],
+  "transitions": 22726,
+  "testsOfSubsets": 0,
+  "peakBytes": 16760832
+}

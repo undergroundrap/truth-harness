@@ -1,0 +1,40 @@
+{
+  "key": "sorting-network/open-14-size-50-prefix-44",
+  "mode": "subset",
+  "status": "sample-refuted",
+  "counts": [
+    {
+      "depth": 1,
+      "exactImages": 11,
+      "retained": 8
+    },
+    {
+      "depth": 2,
+      "exactImages": 49,
+      "retained": 25
+    },
+    {
+      "depth": 3,
+      "exactImages": 111,
+      "retained": 42
+    },
+    {
+      "depth": 4,
+      "exactImages": 143,
+      "retained": 43
+    },
+    {
+      "depth": 5,
+      "exactImages": 115,
+      "retained": 31
+    },
+    {
+      "depth": 6,
+      "exactImages": 68,
+      "retained": 22
+    }
+  ],
+  "transitions": 13800,
+  "testsOfSubsets": 5058,
+  "peakBytes": 13107200
+}
