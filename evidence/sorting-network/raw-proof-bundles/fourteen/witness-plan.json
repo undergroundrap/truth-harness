@@ -1,0 +1,8 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50/prefix-47-raw",
+  "method": "Try every nonempty subset of the five distinct unsorted output representatives in one normalized SAT round. Choose the least number of witnesses with an UNSAT log, then the smallest log, then the smallest subset mask.",
+  "sourceOfWords": "evidence/sorting-network/state-certificates/fourteen-47/solver-run.json",
+  "representatives": [23, 95, 223, 319, 383],
+  "limits": {"rounds": 1, "totalSeconds": 20, "solverSecondsPerRound": 15, "memoryBytes": 1073741824, "cpus": 2, "pids": 64}
+}

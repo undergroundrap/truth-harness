@@ -1,0 +1,9 @@
+{
+  "status": "resource-limited",
+  "module": "Base7",
+  "stage": "compile",
+  "exit": 137,
+  "peakBytes": 1073741824,
+  "milliseconds": 6059,
+  "detail": "The original dense base-range check did not produce an admitted raw proof."
+}
