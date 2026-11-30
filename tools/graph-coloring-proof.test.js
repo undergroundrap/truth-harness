@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+
+import { checkColoring, coloringDimacs, prepareColoringProof } from "./graph-coloring-proof.mjs";
+
+describe("graph coloring certificates", () => {
+  it("puts vertex clauses first and preserves edge and color order", () => {
+    const graph = { vertices: 3, colors: 2, edges: [[0, 2], [1, 2]] };
+    expect(coloringDimacs(graph)).toBe(
+      "p cnf 6 7\n1 2 0\n3 4 0\n5 6 0\n-1 -5 0\n-2 -6 0\n-3 -5 0\n-4 -6 0\n"
+    );
+    expect(checkColoring(graph, [1, 1, 0])).toBe(true);
+    expect(checkColoring(graph, [1, 1, 1])).toBe(false);
+    expect(checkColoring(graph, [1, , 0])).toBe(false);
+  });
+
+  it("handles empty graphs and palettes", () => {
+    expect(coloringDimacs({ vertices: 0, colors: 0, edges: [] })).toBe("p cnf 0 0\n");
+    expect(coloringDimacs({ vertices: 1, colors: 0, edges: [] })).toBe("p cnf 0 1\n0\n");
+  });
+
+  it("rejects noncanonical graphs and mismatched DIMACS dimensions", () => {
+    const graph = { vertices: 2, colors: 1, edges: [[0, 1]], upperWitness: [0, 1] };
+    expect(() => coloringDimacs({ ...graph, edges: [[0, 1], [0, 1]] })).toThrow(/unique edges/u);
+    expect(() => coloringDimacs({ ...graph, edges: [[0, 2]] })).toThrow(/distinct vertices/u);
+    expect(() => prepareColoringProof(graph, "p cnf 3 0\n", "")).toThrow(/variable count/u);
+  });
+});
