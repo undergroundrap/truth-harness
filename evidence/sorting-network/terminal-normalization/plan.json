@@ -1,0 +1,13 @@
+{
+  "frozenOn": "2026-11-30",
+  "rule": "A nonadjacent comparison in a shortest sorting suffix must share a wire with a later comparison.",
+  "arms": ["normalized", "terminal"],
+  "cases": [
+    {"key": "known-four-lower", "wires": 4, "prefix": [], "slots": 4, "expected": "unsat-log"},
+    {"key": "known-four-upper", "wires": 4, "prefix": [], "slots": 5, "expected": "candidate"},
+    {"key": "known-nine-fixed", "wires": 9, "prior": "evidence/sorting-network/state-certificates/nine-21/solver-run.json", "slots": 3, "expected": "unsat-log"},
+    {"key": "open-fourteen-disjoint-first-two", "wires": 14, "prefix": [[0,1],[2,3]], "slots": 48, "expected": "unresolved"},
+    {"key": "known-fourteen-prefix-forty", "wires": 14, "prior": "prefix-forty-output-sample", "slots": 10, "expected": "unsat-log"}
+  ],
+  "limits": {"rounds": 32, "solverSecondsPerRound": 120, "totalSeconds": 180, "memoryBytes": 1073741824, "cpus": 2, "pids": 64}
+}

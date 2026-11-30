@@ -35,6 +35,8 @@ The [exact CNF and chronological RUP proof](raw-proof-bundles/README.md) checks 
 
 The [nine-wire transfer](raw-proof-bundles/README.md#nine-wire-transfer) uses the same raw certificate path. It replays one complete packet for the first 21 comparators and all continuations with up to three more.
 
+The [terminal normalization theorem](terminal-normalization/README.md) proves a reusable pruning rule for comparators with no later shared wire. The experimental SAT constraints derived from that rule produced larger proof logs in the tested nine- and fourteen-wire scopes.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.
