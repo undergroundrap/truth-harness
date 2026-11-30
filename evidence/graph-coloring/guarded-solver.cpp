@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
   }
   int cases, assumptions, witness_variables;
   if (!(schedule >> p >> kind >> cases >> assumptions >> witness_variables) ||
-      p != "p" || kind != "cases" || cases < 1 || assumptions < 1 ||
+      p != "p" || kind != "cases" || cases < 1 || assumptions < 0 ||
       witness_variables < 4 || witness_variables > variables || witness_variables % 4) {
     return fail("Invalid assumption schedule header");
   }

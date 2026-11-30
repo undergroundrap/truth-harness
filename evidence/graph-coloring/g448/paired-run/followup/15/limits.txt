@@ -1,0 +1,14 @@
+case_index=15
+started_utc=2026-11-30T17:11:30Z
+finished_utc=2026-11-30T17:13:40Z
+solver_exit=153
+solver_wall_seconds=122
+checker_exit=not-run
+checker_wall_seconds=0
+four_refutation=unverified
+five_solver_exit=not-run
+five_solver_wall_seconds=0
+cpu_microseconds=64161554
+cgroup_peak_bytes=15405056
+proof_bytes=536870912
+proof_sha256=38b13bd1fbd408949dcb1d0ab9f9c565d6dbdcb5ff46687e9fcfd78c5c5c7dbb

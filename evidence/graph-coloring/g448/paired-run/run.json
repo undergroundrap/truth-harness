@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-30",
+  "key": "graph-coloring/g448-paired-edits",
+  "freezeCommit": "5c8a6c1c0997b90bfc68d97230fc957e501031a2",
+  "comparisonLaunchedUtc": "2026-11-30T10:50:56.7875022-05:00",
+  "comparisonImage": "sha256:71bcd231fbcb8fb2af94d46495477699baaace74fcb1c0ada877a0f0ea40c927",
+  "comparisonSolverSha256": "9ebb26b943c8679679a6df8d506397aff9c11c2332d0cbca78d445fc572d2a25",
+  "comparisonRunnerSha256": "a2ce79fd922750bf585947482a39097f6b9ae550c1eec33c14d88f76c1b74a93",
+  "scopeFileSha256": "a17ff77f633884bf63e1bf67c82fb8e66ce80f3d223b277117635f4f4ebf67f6",
+  "orderedCasesSha256": "80f268460d6fdd6ce8313bbfa36afbd726c652e96b99dcf550f1a5125da7aec2",
+  "comparisonWatchdogSeconds": 5200,
+  "shards": [
+    {
+      "shard": 0,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:57.050952664Z",
+      "finished": "2026-11-30T17:06:46.71324189Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    },
+    {
+      "shard": 1,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:57.37774518Z",
+      "finished": "2026-11-30T17:03:44.246737588Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    },
+    {
+      "shard": 2,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:57.715936198Z",
+      "finished": "2026-11-30T17:05:19.06706686Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    },
+    {
+      "shard": 3,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:58.047294212Z",
+      "finished": "2026-11-30T17:04:25.769912979Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    },
+    {
+      "shard": 4,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:58.368166544Z",
+      "finished": "2026-11-30T17:04:50.085575797Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    },
+    {
+      "shard": 5,
+      "status": "exited",
+      "exit": 0,
+      "oomKilled": false,
+      "started": "2026-11-30T15:50:58.732921714Z",
+      "finished": "2026-11-30T17:05:42.839099818Z",
+      "cpus": 1,
+      "memoryBytes": 1073741824,
+      "pids": 64,
+      "network": "none",
+      "readOnly": true
+    }
+  ]
+}

@@ -1,0 +1,1607 @@
+{
+  "status": "components-replayed",
+  "target": "graph-coloring/g448-paired-edits/357",
+  "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+  "sourceBytes": 67367,
+  "sourceSha256": "0dd66bda2d63b58ed05ca40a292aab5332cd67ff2fb569eec940de0b2f1f415d",
+  "referencedTransitions": 2186,
+  "componentCount": 35,
+  "compiles": {
+    "Model": {
+      "exit": 0,
+      "milliseconds": 3987,
+      "peakBytes": 672649216
+    },
+    "Edges0": {
+      "exit": 0,
+      "milliseconds": 884,
+      "peakBytes": 76206080
+    },
+    "Check0": {
+      "exit": 0,
+      "milliseconds": 951,
+      "peakBytes": 88780800
+    },
+    "ReferenceCheck0": {
+      "exit": 0,
+      "milliseconds": 830,
+      "peakBytes": 71770112
+    },
+    "Edges1": {
+      "exit": 0,
+      "milliseconds": 915,
+      "peakBytes": 76443648
+    },
+    "Check1": {
+      "exit": 0,
+      "milliseconds": 940,
+      "peakBytes": 86458368
+    },
+    "ReferenceCheck1": {
+      "exit": 0,
+      "milliseconds": 811,
+      "peakBytes": 71974912
+    },
+    "Edges2": {
+      "exit": 0,
+      "milliseconds": 866,
+      "peakBytes": 76480512
+    },
+    "Check2": {
+      "exit": 0,
+      "milliseconds": 829,
+      "peakBytes": 86372352
+    },
+    "ReferenceCheck2": {
+      "exit": 0,
+      "milliseconds": 781,
+      "peakBytes": 71749632
+    },
+    "Edges3": {
+      "exit": 0,
+      "milliseconds": 760,
+      "peakBytes": 76206080
+    },
+    "Check3": {
+      "exit": 0,
+      "milliseconds": 754,
+      "peakBytes": 86974464
+    },
+    "ReferenceCheck3": {
+      "exit": 0,
+      "milliseconds": 729,
+      "peakBytes": 71737344
+    },
+    "Edges4": {
+      "exit": 0,
+      "milliseconds": 799,
+      "peakBytes": 75898880
+    },
+    "Check4": {
+      "exit": 0,
+      "milliseconds": 806,
+      "peakBytes": 86700032
+    },
+    "ReferenceCheck4": {
+      "exit": 0,
+      "milliseconds": 725,
+      "peakBytes": 71499776
+    },
+    "Edges5": {
+      "exit": 0,
+      "milliseconds": 775,
+      "peakBytes": 76533760
+    },
+    "Check5": {
+      "exit": 0,
+      "milliseconds": 852,
+      "peakBytes": 88780800
+    },
+    "ReferenceCheck5": {
+      "exit": 0,
+      "milliseconds": 752,
+      "peakBytes": 71487488
+    },
+    "Edges6": {
+      "exit": 0,
+      "milliseconds": 749,
+      "peakBytes": 76472320
+    },
+    "Check6": {
+      "exit": 0,
+      "milliseconds": 823,
+      "peakBytes": 86712320
+    },
+    "ReferenceCheck6": {
+      "exit": 0,
+      "milliseconds": 716,
+      "peakBytes": 71983104
+    },
+    "Edges7": {
+      "exit": 0,
+      "milliseconds": 834,
+      "peakBytes": 76230656
+    },
+    "Check7": {
+      "exit": 0,
+      "milliseconds": 809,
+      "peakBytes": 86687744
+    },
+    "ReferenceCheck7": {
+      "exit": 0,
+      "milliseconds": 723,
+      "peakBytes": 71757824
+    },
+    "Edges8": {
+      "exit": 0,
+      "milliseconds": 868,
+      "peakBytes": 76480512
+    },
+    "Check8": {
+      "exit": 0,
+      "milliseconds": 825,
+      "peakBytes": 86159360
+    },
+    "ReferenceCheck8": {
+      "exit": 0,
+      "milliseconds": 716,
+      "peakBytes": 72261632
+    },
+    "Edges9": {
+      "exit": 0,
+      "milliseconds": 725,
+      "peakBytes": 76206080
+    },
+    "Check9": {
+      "exit": 0,
+      "milliseconds": 753,
+      "peakBytes": 86749184
+    },
+    "ReferenceCheck9": {
+      "exit": 0,
+      "milliseconds": 750,
+      "peakBytes": 72237056
+    },
+    "Edges10": {
+      "exit": 0,
+      "milliseconds": 797,
+      "peakBytes": 75915264
+    },
+    "Check10": {
+      "exit": 0,
+      "milliseconds": 785,
+      "peakBytes": 88776704
+    },
+    "ReferenceCheck10": {
+      "exit": 0,
+      "milliseconds": 742,
+      "peakBytes": 72257536
+    },
+    "Edges11": {
+      "exit": 0,
+      "milliseconds": 786,
+      "peakBytes": 76189696
+    },
+    "Check11": {
+      "exit": 0,
+      "milliseconds": 802,
+      "peakBytes": 86990848
+    },
+    "ReferenceCheck11": {
+      "exit": 0,
+      "milliseconds": 671,
+      "peakBytes": 71827456
+    },
+    "Edges12": {
+      "exit": 0,
+      "milliseconds": 747,
+      "peakBytes": 76541952
+    },
+    "Check12": {
+      "exit": 0,
+      "milliseconds": 837,
+      "peakBytes": 86929408
+    },
+    "ReferenceCheck12": {
+      "exit": 0,
+      "milliseconds": 743,
+      "peakBytes": 72065024
+    },
+    "Edges13": {
+      "exit": 0,
+      "milliseconds": 777,
+      "peakBytes": 75911168
+    },
+    "Check13": {
+      "exit": 0,
+      "milliseconds": 810,
+      "peakBytes": 86953984
+    },
+    "ReferenceCheck13": {
+      "exit": 0,
+      "milliseconds": 714,
+      "peakBytes": 71458816
+    },
+    "Edges14": {
+      "exit": 0,
+      "milliseconds": 778,
+      "peakBytes": 76185600
+    },
+    "Check14": {
+      "exit": 0,
+      "milliseconds": 819,
+      "peakBytes": 86933504
+    },
+    "ReferenceCheck14": {
+      "exit": 0,
+      "milliseconds": 679,
+      "peakBytes": 71716864
+    },
+    "Edges15": {
+      "exit": 0,
+      "milliseconds": 748,
+      "peakBytes": 75894784
+    },
+    "Check15": {
+      "exit": 0,
+      "milliseconds": 746,
+      "peakBytes": 88498176
+    },
+    "ReferenceCheck15": {
+      "exit": 0,
+      "milliseconds": 791,
+      "peakBytes": 71712768
+    },
+    "Edges16": {
+      "exit": 0,
+      "milliseconds": 743,
+      "peakBytes": 76283904
+    },
+    "Check16": {
+      "exit": 0,
+      "milliseconds": 787,
+      "peakBytes": 88760320
+    },
+    "ReferenceCheck16": {
+      "exit": 0,
+      "milliseconds": 769,
+      "peakBytes": 71680000
+    },
+    "Edges17": {
+      "exit": 0,
+      "milliseconds": 803,
+      "peakBytes": 76197888
+    },
+    "Check17": {
+      "exit": 0,
+      "milliseconds": 863,
+      "peakBytes": 87035904
+    },
+    "ReferenceCheck17": {
+      "exit": 0,
+      "milliseconds": 727,
+      "peakBytes": 71987200
+    },
+    "Edges18": {
+      "exit": 0,
+      "milliseconds": 788,
+      "peakBytes": 76247040
+    },
+    "Check18": {
+      "exit": 0,
+      "milliseconds": 823,
+      "peakBytes": 87355392
+    },
+    "ReferenceCheck18": {
+      "exit": 0,
+      "milliseconds": 724,
+      "peakBytes": 71987200
+    },
+    "Edges19": {
+      "exit": 0,
+      "milliseconds": 757,
+      "peakBytes": 76189696
+    },
+    "Check19": {
+      "exit": 0,
+      "milliseconds": 792,
+      "peakBytes": 87023616
+    },
+    "ReferenceCheck19": {
+      "exit": 0,
+      "milliseconds": 733,
+      "peakBytes": 71995392
+    },
+    "Edges20": {
+      "exit": 0,
+      "milliseconds": 796,
+      "peakBytes": 75931648
+    },
+    "Check20": {
+      "exit": 0,
+      "milliseconds": 757,
+      "peakBytes": 86704128
+    },
+    "ReferenceCheck20": {
+      "exit": 0,
+      "milliseconds": 685,
+      "peakBytes": 71479296
+    },
+    "Edges21": {
+      "exit": 0,
+      "milliseconds": 752,
+      "peakBytes": 76230656
+    },
+    "Check21": {
+      "exit": 0,
+      "milliseconds": 759,
+      "peakBytes": 86990848
+    },
+    "ReferenceCheck21": {
+      "exit": 0,
+      "milliseconds": 724,
+      "peakBytes": 71766016
+    },
+    "Edges22": {
+      "exit": 0,
+      "milliseconds": 801,
+      "peakBytes": 76779520
+    },
+    "Check22": {
+      "exit": 0,
+      "milliseconds": 778,
+      "peakBytes": 86683648
+    },
+    "ReferenceCheck22": {
+      "exit": 0,
+      "milliseconds": 708,
+      "peakBytes": 72245248
+    },
+    "Edges23": {
+      "exit": 0,
+      "milliseconds": 782,
+      "peakBytes": 75939840
+    },
+    "Check23": {
+      "exit": 0,
+      "milliseconds": 752,
+      "peakBytes": 86642688
+    },
+    "ReferenceCheck23": {
+      "exit": 0,
+      "milliseconds": 700,
+      "peakBytes": 71708672
+    },
+    "Edges24": {
+      "exit": 0,
+      "milliseconds": 729,
+      "peakBytes": 76726272
+    },
+    "Check24": {
+      "exit": 0,
+      "milliseconds": 823,
+      "peakBytes": 88752128
+    },
+    "ReferenceCheck24": {
+      "exit": 0,
+      "milliseconds": 697,
+      "peakBytes": 71983104
+    },
+    "Edges25": {
+      "exit": 0,
+      "milliseconds": 749,
+      "peakBytes": 76439552
+    },
+    "Check25": {
+      "exit": 0,
+      "milliseconds": 755,
+      "peakBytes": 86421504
+    },
+    "ReferenceCheck25": {
+      "exit": 0,
+      "milliseconds": 720,
+      "peakBytes": 72253440
+    },
+    "Edges26": {
+      "exit": 0,
+      "milliseconds": 796,
+      "peakBytes": 76451840
+    },
+    "Check26": {
+      "exit": 0,
+      "milliseconds": 748,
+      "peakBytes": 86654976
+    },
+    "ReferenceCheck26": {
+      "exit": 0,
+      "milliseconds": 726,
+      "peakBytes": 71450624
+    },
+    "Edges27": {
+      "exit": 0,
+      "milliseconds": 729,
+      "peakBytes": 76226560
+    },
+    "Check27": {
+      "exit": 0,
+      "milliseconds": 793,
+      "peakBytes": 87003136
+    },
+    "ReferenceCheck27": {
+      "exit": 0,
+      "milliseconds": 738,
+      "peakBytes": 71995392
+    },
+    "Edges28": {
+      "exit": 0,
+      "milliseconds": 710,
+      "peakBytes": 76443648
+    },
+    "Check28": {
+      "exit": 0,
+      "milliseconds": 846,
+      "peakBytes": 89088000
+    },
+    "ReferenceCheck28": {
+      "exit": 0,
+      "milliseconds": 747,
+      "peakBytes": 71741440
+    },
+    "Edges29": {
+      "exit": 0,
+      "milliseconds": 798,
+      "peakBytes": 76189696
+    },
+    "Check29": {
+      "exit": 0,
+      "milliseconds": 726,
+      "peakBytes": 88776704
+    },
+    "ReferenceCheck29": {
+      "exit": 0,
+      "milliseconds": 696,
+      "peakBytes": 72306688
+    },
+    "Edges30": {
+      "exit": 0,
+      "milliseconds": 751,
+      "peakBytes": 76697600
+    },
+    "Check30": {
+      "exit": 0,
+      "milliseconds": 791,
+      "peakBytes": 88506368
+    },
+    "ReferenceCheck30": {
+      "exit": 0,
+      "milliseconds": 686,
+      "peakBytes": 71991296
+    },
+    "Edges31": {
+      "exit": 0,
+      "milliseconds": 727,
+      "peakBytes": 76496896
+    },
+    "Check31": {
+      "exit": 0,
+      "milliseconds": 762,
+      "peakBytes": 88514560
+    },
+    "ReferenceCheck31": {
+      "exit": 0,
+      "milliseconds": 762,
+      "peakBytes": 71786496
+    },
+    "Edges32": {
+      "exit": 0,
+      "milliseconds": 795,
+      "peakBytes": 76222464
+    },
+    "Check32": {
+      "exit": 0,
+      "milliseconds": 738,
+      "peakBytes": 89079808
+    },
+    "ReferenceCheck32": {
+      "exit": 0,
+      "milliseconds": 745,
+      "peakBytes": 72495104
+    },
+    "Edges33": {
+      "exit": 0,
+      "milliseconds": 740,
+      "peakBytes": 76169216
+    },
+    "Check33": {
+      "exit": 0,
+      "milliseconds": 806,
+      "peakBytes": 89370624
+    },
+    "ReferenceCheck33": {
+      "exit": 0,
+      "milliseconds": 700,
+      "peakBytes": 72003584
+    },
+    "Edges34": {
+      "exit": 0,
+      "milliseconds": 701,
+      "peakBytes": 71745536
+    },
+    "Check34": {
+      "exit": 0,
+      "milliseconds": 830,
+      "peakBytes": 71708672
+    },
+    "ReferenceCheck34": {
+      "exit": 0,
+      "milliseconds": 702,
+      "peakBytes": 72335360
+    },
+    "Graph": {
+      "exit": 0,
+      "milliseconds": 950,
+      "peakBytes": 82243584
+    },
+    "challenge": {
+      "exit": 0,
+      "milliseconds": 788,
+      "peakBytes": 78036992
+    },
+    "solution": {
+      "exit": 0,
+      "milliseconds": 926,
+      "peakBytes": 79056896
+    }
+  },
+  "components": [
+    {
+      "name": "Check0",
+      "theorem": "Check0.proper",
+      "statementSha256": "eb43cd25dca1be99dde9512cb1075a78ddf1110f53edb7180bcefe4b0f99302f",
+      "solutionSha256": "c6bb2d0b22aa043683ee0ee252aaa54f34c234e801afa74a4d240d7724369447",
+      "exportBytes": 1524708,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2973,
+          "peakBytes": 528797696
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1451,
+          "peakBytes": 83943424
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 688,
+          "peakBytes": 53182464
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 600,
+          "peakBytes": 28172288
+        }
+      }
+    },
+    {
+      "name": "Check1",
+      "theorem": "Check1.proper",
+      "statementSha256": "705ae0a76cd1657789c8bf71d0c54884662ebc0783b134018ebc0700d388f3c3",
+      "solutionSha256": "f1c77a246f16309bfce9a3115dd287e84b75284ec34c0afe9ad028999eca76b0",
+      "exportBytes": 1524881,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2411,
+          "peakBytes": 354689024
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1405,
+          "peakBytes": 84574208
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 664,
+          "peakBytes": 36425728
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 601,
+          "peakBytes": 26615808
+        }
+      }
+    },
+    {
+      "name": "Check2",
+      "theorem": "Check2.proper",
+      "statementSha256": "9c0352b3e170e16e92a9813787f4cc2ea15e95b76cd9e9f18947fa52558ff561",
+      "solutionSha256": "d4bf6df20ae06cb4bd7ac71ab97be368c354d4ac9f0f1dd9a706934eb493dba4",
+      "exportBytes": 1524667,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2581,
+          "peakBytes": 354598912
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1457,
+          "peakBytes": 84197376
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 669,
+          "peakBytes": 36261888
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 588,
+          "peakBytes": 26836992
+        }
+      }
+    },
+    {
+      "name": "Check3",
+      "theorem": "Check3.proper",
+      "statementSha256": "eeb4b7a78a6613caf7c10d1f4360208a3325fbe278ce0667115f46b11a2786de",
+      "solutionSha256": "3fb5ff2be0712a459355555e3376f823abccc7796f7b2147b737e0b06f9c714d",
+      "exportBytes": 1524493,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2457,
+          "peakBytes": 354549760
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1541,
+          "peakBytes": 83648512
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 628,
+          "peakBytes": 36753408
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 607,
+          "peakBytes": 26812416
+        }
+      }
+    },
+    {
+      "name": "Check4",
+      "theorem": "Check4.proper",
+      "statementSha256": "ed8fa711af8846de7e807630c6797dd9ea3a375e8fd338cb2266df60aa80a0e0",
+      "solutionSha256": "de807f080a65a3b732d0bdfe7ba0da262df8920b145a05f1439aac985883a259",
+      "exportBytes": 1524579,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2435,
+          "peakBytes": 355041280
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1658,
+          "peakBytes": 84197376
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 656,
+          "peakBytes": 36241408
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 612,
+          "peakBytes": 26664960
+        }
+      }
+    },
+    {
+      "name": "Check5",
+      "theorem": "Check5.proper",
+      "statementSha256": "ddc73f62a7c0337a1dac4c3f32810649d6b0f2474572164b015b8b144bfb75de",
+      "solutionSha256": "b22b25eada0f697645a6f80d214c28288b670e6b2b17bea652056ee08ad14d3a",
+      "exportBytes": 1524483,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2631,
+          "peakBytes": 354885632
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1445,
+          "peakBytes": 84451328
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 605,
+          "peakBytes": 38531072
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 574,
+          "peakBytes": 26882048
+        }
+      }
+    },
+    {
+      "name": "Check6",
+      "theorem": "Check6.proper",
+      "statementSha256": "24f1cfa97f1a4dc45defbf5c6290ce38b7f852fc66ff3159a4941bbb235de82e",
+      "solutionSha256": "d069ade9411c80858eef0f0b80deabaabbf7d977e1fbd01f331dcdc25ff68c86",
+      "exportBytes": 1524572,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2464,
+          "peakBytes": 354435072
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1445,
+          "peakBytes": 84459520
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 709,
+          "peakBytes": 36442112
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 651,
+          "peakBytes": 27119616
+        }
+      }
+    },
+    {
+      "name": "Check7",
+      "theorem": "Check7.proper",
+      "statementSha256": "113995809dd8d97617dfd087026e1efd218d12a194d92568b1dd293c9de3abef",
+      "solutionSha256": "6a1eac9df7e5989f2dffd417dbf7a6a8758c234076baa027f5a9a2c284f2ab7f",
+      "exportBytes": 1524524,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2502,
+          "peakBytes": 354664448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1569,
+          "peakBytes": 84455424
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 654,
+          "peakBytes": 36683776
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 587,
+          "peakBytes": 26038272
+        }
+      }
+    },
+    {
+      "name": "Check8",
+      "theorem": "Check8.proper",
+      "statementSha256": "f41f8b666094ac581e28b0f4f5cc4cb2ad804b769a62b50e7d03f13f98b57930",
+      "solutionSha256": "50d67688f985c6dbe481b4b637e2c3c985cab04ccdb0bcade636794ce8d3f5dd",
+      "exportBytes": 1524477,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2510,
+          "peakBytes": 354177024
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1418,
+          "peakBytes": 83877888
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 662,
+          "peakBytes": 36167680
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 599,
+          "peakBytes": 26284032
+        }
+      }
+    },
+    {
+      "name": "Check9",
+      "theorem": "Check9.proper",
+      "statementSha256": "30a3ea1bf38ef5100bcabb6da313ef85c2cd57049647a2c953cbbb1dc4902622",
+      "solutionSha256": "5cbf691b52004127e1968e793b0c6714b216679493b4f46b9c2a5977267b0898",
+      "exportBytes": 1524179,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2511,
+          "peakBytes": 354430976
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1469,
+          "peakBytes": 83947520
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 660,
+          "peakBytes": 36413440
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 602,
+          "peakBytes": 26574848
+        }
+      }
+    },
+    {
+      "name": "Check10",
+      "theorem": "Check10.proper",
+      "statementSha256": "f0dcebcee483b534080cdc2f933ff316481b1b48374656f6f88ac2abf5a12509",
+      "solutionSha256": "14149040813c8d379e344a10c9a054ca93d7b6136b266c4516b7568b9c7ffd39",
+      "exportBytes": 1524572,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2802,
+          "peakBytes": 356499456
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1580,
+          "peakBytes": 84987904
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 691,
+          "peakBytes": 38543360
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 592,
+          "peakBytes": 26857472
+        }
+      }
+    },
+    {
+      "name": "Check11",
+      "theorem": "Check11.proper",
+      "statementSha256": "7e92ca52f22d48285e6d87540da04a5edad5775388a80406f0c3188a0350cb2b",
+      "solutionSha256": "6b6e6acb649ebb1599c50a939d2e05ffdfb1ed64dfadef2c3e9720d9f20eeb64",
+      "exportBytes": 1524569,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2579,
+          "peakBytes": 354971648
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1464,
+          "peakBytes": 83881984
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 708,
+          "peakBytes": 36220928
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 593,
+          "peakBytes": 26898432
+        }
+      }
+    },
+    {
+      "name": "Check12",
+      "theorem": "Check12.proper",
+      "statementSha256": "5a63f4102a375902d55549e0d010a6cd4a375202c16f619737ce22068f96bba3",
+      "solutionSha256": "9ecb7b2939c3caf1d2d67442c7a37b2fe9fc133dd5b011deabd9d103cf0c42f0",
+      "exportBytes": 1524265,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2426,
+          "peakBytes": 354713600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1527,
+          "peakBytes": 84201472
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 647,
+          "peakBytes": 36450304
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 611,
+          "peakBytes": 26607616
+        }
+      }
+    },
+    {
+      "name": "Check13",
+      "theorem": "Check13.proper",
+      "statementSha256": "275b00cf1389a97fcfbf9e4f9bbc91bcd46791b9fe7e164a085c4409352c77f5",
+      "solutionSha256": "fb0bc3d67403f45989d9785e8ea7665a87eaf4db5871f5cfca5f4502d30dcd87",
+      "exportBytes": 1524095,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2900,
+          "peakBytes": 354603008
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1478,
+          "peakBytes": 84459520
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 666,
+          "peakBytes": 38993920
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 647,
+          "peakBytes": 27037696
+        }
+      }
+    },
+    {
+      "name": "Check14",
+      "theorem": "Check14.proper",
+      "statementSha256": "6f4e566282cb7f943a53bc22814f2703ecffaf0171067c6839504bd472c4b320",
+      "solutionSha256": "de9be410ec1cdd5695912d1e98ed13ad2a7af59bfd57d2c88eff24829fb29487",
+      "exportBytes": 1524742,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2396,
+          "peakBytes": 354418688
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1459,
+          "peakBytes": 84193280
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 673,
+          "peakBytes": 36204544
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 684,
+          "peakBytes": 27037696
+        }
+      }
+    },
+    {
+      "name": "Check15",
+      "theorem": "Check15.proper",
+      "statementSha256": "ac12cdaf9da68deb739cdad8c935dbdda011d3fb15e8685b479bc351e4b1937c",
+      "solutionSha256": "41b023515233570ed38afe63f1be659632867f008024010fa98374cfd9b2dd30",
+      "exportBytes": 1524784,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2518,
+          "peakBytes": 354426880
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 2093,
+          "peakBytes": 84451328
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 833,
+          "peakBytes": 39059456
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 690,
+          "peakBytes": 27312128
+        }
+      }
+    },
+    {
+      "name": "Check16",
+      "theorem": "Check16.proper",
+      "statementSha256": "4f55fc0c7c4d188c3e9db6ed5b669cb3d04f79398a6e0142336ccfd90f557cbf",
+      "solutionSha256": "2f675269c4cd385f7f2d989c552b9eeeaa96cf0306607b153bc45054c0c344f6",
+      "exportBytes": 1525341,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3176,
+          "peakBytes": 354738176
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1715,
+          "peakBytes": 84566016
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 792,
+          "peakBytes": 38264832
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 728,
+          "peakBytes": 26349568
+        }
+      }
+    },
+    {
+      "name": "Check17",
+      "theorem": "Check17.proper",
+      "statementSha256": "d86c678e3bdad5cf70c95957d32a26fddea2bc65146194f1323964d3beecfd7f",
+      "solutionSha256": "239607c0da1bb22523c86a21c3e62d5426b9a256cecb23b258ea8c3beb5b2794",
+      "exportBytes": 1524435,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2752,
+          "peakBytes": 354627584
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1677,
+          "peakBytes": 84455424
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 736,
+          "peakBytes": 36691968
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 715,
+          "peakBytes": 26472448
+        }
+      }
+    },
+    {
+      "name": "Check18",
+      "theorem": "Check18.proper",
+      "statementSha256": "8a262211daab12dc2f8d574693c283a4cc325b0b6ee69959dc86eb2aa6898ac2",
+      "solutionSha256": "988f4b3870e3da9e0290ac428525df3458bc32798c58386b233e7f6ded791716",
+      "exportBytes": 1524347,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2829,
+          "peakBytes": 354918400
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1799,
+          "peakBytes": 86818816
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 779,
+          "peakBytes": 36438016
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 700,
+          "peakBytes": 26554368
+        }
+      }
+    },
+    {
+      "name": "Check19",
+      "theorem": "Check19.proper",
+      "statementSha256": "c4371f0889e373195f951d5e73f48cb249bc008c024dd24ce526d5492b74d581",
+      "solutionSha256": "d308d19cd6ae4ced1e20c69806321ac8a31e6b88a064ec7c012beb168f1e24b8",
+      "exportBytes": 1524434,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2833,
+          "peakBytes": 354582528
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1663,
+          "peakBytes": 83935232
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 758,
+          "peakBytes": 36417536
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 721,
+          "peakBytes": 26308608
+        }
+      }
+    },
+    {
+      "name": "Check20",
+      "theorem": "Check20.proper",
+      "statementSha256": "6e7dca8716daa69e99f3607a5778d23cff2dd57ef0fefc02d6b87abcab4a94e9",
+      "solutionSha256": "559d1f4b2e76060b6b6e5f2dc0ee7036f2499ebdd17250b14fc1f4c314369e5c",
+      "exportBytes": 1524390,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2908,
+          "peakBytes": 354566144
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1732,
+          "peakBytes": 84217856
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 875,
+          "peakBytes": 36388864
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 715,
+          "peakBytes": 26279936
+        }
+      }
+    },
+    {
+      "name": "Check21",
+      "theorem": "Check21.proper",
+      "statementSha256": "2f7e6a88faf06a3bdd0a82fed7018233f85d4cfc891f0804ec8c3a91f78289c8",
+      "solutionSha256": "1b13069ede2f9466f7b7225f654572ad5edcb4d134f37910bf18da9528e8181b",
+      "exportBytes": 1524174,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2938,
+          "peakBytes": 355401728
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1765,
+          "peakBytes": 84201472
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 723,
+          "peakBytes": 38518784
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 667,
+          "peakBytes": 26247168
+        }
+      }
+    },
+    {
+      "name": "Check22",
+      "theorem": "Check22.proper",
+      "statementSha256": "fe2992bd8813a65c84fbe3e61674ad6e10cd322384a82c095683c1430c83edea",
+      "solutionSha256": "f59f57c5ccc86a9eddbef09c20df91839d7b11cdc0ae57edbe278f213055b95b",
+      "exportBytes": 1524256,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2776,
+          "peakBytes": 354361344
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1651,
+          "peakBytes": 84443136
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 745,
+          "peakBytes": 36413440
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 740,
+          "peakBytes": 26537984
+        }
+      }
+    },
+    {
+      "name": "Check23",
+      "theorem": "Check23.proper",
+      "statementSha256": "14a1d2b93918645eb55eeb7b2838d7848820970b514fb6a15bffd18e60db29e6",
+      "solutionSha256": "81eed2dea2d03f6df6078fa8a338a0e0787b4484be662b0e12f4f4f560f48855",
+      "exportBytes": 1523869,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2903,
+          "peakBytes": 354766848
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1843,
+          "peakBytes": 85884928
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 736,
+          "peakBytes": 38825984
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 708,
+          "peakBytes": 26296320
+        }
+      }
+    },
+    {
+      "name": "Check24",
+      "theorem": "Check24.proper",
+      "statementSha256": "b7406ce01f13638af4ccab030f3c3dea9182ccdadb06a33c5c5123c55de936c1",
+      "solutionSha256": "ca0bd97fb5f1b6c268250739861c601e7f79b581ceb736f45022c51c6e17ed4c",
+      "exportBytes": 1524344,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 3033,
+          "peakBytes": 354713600
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1771,
+          "peakBytes": 84742144
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 748,
+          "peakBytes": 38813696
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 729,
+          "peakBytes": 26869760
+        }
+      }
+    },
+    {
+      "name": "Check25",
+      "theorem": "Check25.proper",
+      "statementSha256": "e2dbd35531efcfd849883e00b3c4ac72f6659f133e0a1021f53c8b6cab9963de",
+      "solutionSha256": "ca78710035d0913e682a8ad2e40754fd23db7a746ee00072a42a859f8ece0b4a",
+      "exportBytes": 1524209,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2935,
+          "peakBytes": 354828288
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1637,
+          "peakBytes": 83664896
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 737,
+          "peakBytes": 36409344
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 681,
+          "peakBytes": 26558464
+        }
+      }
+    },
+    {
+      "name": "Check26",
+      "theorem": "Check26.proper",
+      "statementSha256": "b59c7a219e772da387409a58d790aa191913e11e55761ae5b42b41e5d3506ff6",
+      "solutionSha256": "d85e753451a0ca95f872395fec8a133e7b6ec285efee44fd5940b3e18e7d0152",
+      "exportBytes": 1524842,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2713,
+          "peakBytes": 354611200
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1553,
+          "peakBytes": 84480000
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 706,
+          "peakBytes": 36982784
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 676,
+          "peakBytes": 26841088
+        }
+      }
+    },
+    {
+      "name": "Check27",
+      "theorem": "Check27.proper",
+      "statementSha256": "61a9f51107aa3156b6ebf576fe0c2916d845b955c95a74e5e5bb90933287bd6c",
+      "solutionSha256": "aa7e3c6a29ae347211b7f73be1f43ba8a51df50daf3cfdcc94b2812e27ac6051",
+      "exportBytes": 1524492,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2532,
+          "peakBytes": 354963456
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1570,
+          "peakBytes": 85016576
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 698,
+          "peakBytes": 36671488
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 665,
+          "peakBytes": 26038272
+        }
+      }
+    },
+    {
+      "name": "Check28",
+      "theorem": "Check28.proper",
+      "statementSha256": "dac0a9164fe59a3efe68b7680a4d4fcc13e5bcccb1f499905531d1f42193f728",
+      "solutionSha256": "b6ea4488bdf1076dbfab805ee6b4deaeba0bb2152d743b904580e670bd8e3529",
+      "exportBytes": 1524278,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2730,
+          "peakBytes": 354123776
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1610,
+          "peakBytes": 85245952
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 847,
+          "peakBytes": 35909632
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 737,
+          "peakBytes": 26222592
+        }
+      }
+    },
+    {
+      "name": "Check29",
+      "theorem": "Check29.proper",
+      "statementSha256": "d2a8e7133a9952e2ead515af97db3d65a08ba1079565bf9f1f37c82f0cbe84e7",
+      "solutionSha256": "c5f8e65c064f3ecee3a5caf121c013309784441c3fe1b93048f928c7d0359e13",
+      "exportBytes": 1523849,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2812,
+          "peakBytes": 354689024
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1651,
+          "peakBytes": 84721664
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 718,
+          "peakBytes": 36442112
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 644,
+          "peakBytes": 27054080
+        }
+      }
+    },
+    {
+      "name": "Check30",
+      "theorem": "Check30.proper",
+      "statementSha256": "74dca50d6b537cd5b0dbb93cfe4c02e2e4afffe092b712d794f767e6a625e07c",
+      "solutionSha256": "4fbcb9c08085fb8b2a9775077b288e2c0faf028c5f6c195b610ae5a6062d82f4",
+      "exportBytes": 1524194,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2664,
+          "peakBytes": 354598912
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1615,
+          "peakBytes": 84721664
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 779,
+          "peakBytes": 36167680
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 760,
+          "peakBytes": 26390528
+        }
+      }
+    },
+    {
+      "name": "Check31",
+      "theorem": "Check31.proper",
+      "statementSha256": "41f64ff0baaa9807459fc56efc45f57efb4cf8f1825481899511a3085f23d7ff",
+      "solutionSha256": "8475e0b5f5398f2132916355bcdf15df060cd77e60a70e46db2dda7a38b807cd",
+      "exportBytes": 1523722,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2546,
+          "peakBytes": 354664448
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1740,
+          "peakBytes": 84197376
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 706,
+          "peakBytes": 36159488
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 669,
+          "peakBytes": 26255360
+        }
+      }
+    },
+    {
+      "name": "Check32",
+      "theorem": "Check32.proper",
+      "statementSha256": "320f04d729eafc6744d7b0e5519636cf0f019b525f028debc16972bc9ce04331",
+      "solutionSha256": "cdfa065e3c5d60324ee5ea6b0d3857ef2d6290ee09c4d5e90c48fd60a54c927c",
+      "exportBytes": 1523464,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2638,
+          "peakBytes": 354340864
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1602,
+          "peakBytes": 84029440
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 704,
+          "peakBytes": 36192256
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 658,
+          "peakBytes": 26238976
+        }
+      }
+    },
+    {
+      "name": "Check33",
+      "theorem": "Check33.proper",
+      "statementSha256": "33eb4c5a271970977018e4f3f27722f336fe68b8c724bbb66d524b8a36ef5d0b",
+      "solutionSha256": "40103e587ca32ccc03373be67bc7740258bb750c5ab86f02acc0ecdb28895fea",
+      "exportBytes": 1522350,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2802,
+          "peakBytes": 354430976
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1548,
+          "peakBytes": 84193280
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 745,
+          "peakBytes": 36683776
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 728,
+          "peakBytes": 26738688
+        }
+      }
+    },
+    {
+      "name": "Check34",
+      "theorem": "Check34.proper",
+      "statementSha256": "e1c95f29f8e1834f4d03d33d009dbe2a5f2221a407f3d46353b637ecd4679444",
+      "solutionSha256": "193c309bd1b027b721ac23d55d13babd17e9a5e9f6a09039d39ba1cd359b62c1",
+      "exportBytes": 1509329,
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 2672,
+          "peakBytes": 354385920
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 1692,
+          "peakBytes": 84201472
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 673,
+          "peakBytes": 23891968
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 548,
+          "peakBytes": 8888320
+        }
+      }
+    }
+  ],
+  "combined": {
+    "name": "solution",
+    "theorem": "checked_coloring",
+    "statementSha256": "f835fbdf269aca89f061a7195d49f6179d8486a014fd7baba856df6b42f10ef0",
+    "solutionSha256": "65e9ba725de6b392b94ab22688e96b92400b34a0642d780a204dd097bd1051b7",
+    "exportBytes": 2178645,
+    "checks": {
+      "export": {
+        "exit": 0,
+        "milliseconds": 3426,
+        "peakBytes": 361287680
+      },
+      "compare": {
+        "exit": 0,
+        "milliseconds": 1939,
+        "peakBytes": 86822912
+      },
+      "lean": {
+        "exit": 0,
+        "milliseconds": 2282,
+        "peakBytes": 43511808
+      },
+      "nanoda": {
+        "exit": 0,
+        "milliseconds": 2771,
+        "peakBytes": 75939840
+      }
+    }
+  },
+  "invalidControl": {
+    "exit": 1,
+    "milliseconds": 710,
+    "peakBytes": 68820992
+  }
+}
