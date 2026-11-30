@@ -1,0 +1,14 @@
+{
+  "theorem": "TruthHarness.Sorting.Normalization.normalizeTerminal",
+  "exportBytes": 6371704,
+  "lean": {
+    "exit": 0,
+    "milliseconds": 1622,
+    "peakBytes": 33583104
+  },
+  "nanoda": {
+    "exit": 0,
+    "milliseconds": 868,
+    "peakBytes": 14000128
+  }
+}
