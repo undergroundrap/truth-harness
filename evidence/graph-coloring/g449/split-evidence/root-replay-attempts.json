@@ -1,0 +1,54 @@
+{
+  "status": "no-complete-direct-replay",
+  "checkerBinarySha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
+  "baseFormulaSha256": "289d6b5d6922264a38075fc39ea42eab19044ff4b006a5c1b6fe475363bc2e62",
+  "firstRecomposition": {
+    "status": "memory-cap",
+    "startedUtc": "2026-11-30T08:02:15Z",
+    "cpus": 4,
+    "memoryMiB": 6144,
+    "memoryAndSwapMiB": 6144,
+    "pids": 128,
+    "budgetSeconds": 4200,
+    "pipelineWallSeconds": 1006,
+    "cgroupPeakBytes": 6442450944,
+    "memoryEvents": {
+      "max": 24419,
+      "oom": 1,
+      "oomKill": 1
+    },
+    "watchExit": 1,
+    "pipelineExits": {
+      "producer": 141,
+      "tee": 1,
+      "checker": 137,
+      "unpack": 143,
+      "hash": 0
+    },
+    "builderCompletedCases": [
+      "case1",
+      "case2",
+      "case3"
+    ],
+    "checkerVerdict": null,
+    "partialStreamSha256": "fc28ccec9bb5e3c3a5c9e463dec61b4123255fcaf592275d11d105c434b9caa1"
+  },
+  "originalStreamAttempts": "component-replay.json",
+  "case1TrimmerControl": {
+    "tool": "CaDiCaL 3.0.1 bundled lrat-trim",
+    "pinnedSource": "../upstream.json",
+    "originalBytes": 156201642,
+    "trimmedBytes": 152566487,
+    "originalAdditions": 353763,
+    "trimmedAdditions": 324942,
+    "trimmedProofSha256": "8b65f72673dd080802cfd1790541865f19d5e98208856e44b5830af9769d4ba0",
+    "trimmerExit": 0,
+    "checkerExit": 0,
+    "checkerResult": "s VERIFIED UNSAT",
+    "containerPeakBytes": 192102400,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64,
+    "secondsPerStage": 180
+  }
+}

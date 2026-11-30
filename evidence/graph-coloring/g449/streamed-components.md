@@ -26,6 +26,14 @@ The case 1 control produced the same **174,180,731-byte** LRAT with both assembl
 
 The same compiled producer can append the case proofs and coverage contradiction to a checked prefix. A six-case smoke test derives the empty clause. On the real G449 input, appending the first case proof gave a valid prefix in 21 seconds. [Native composition pilot](split-evidence/component-replay.json)
 
+## Staged closing argument
+
+The accepted LSR prefix preserves satisfiability from the original four-color formula to its live clauses. The binder identifies those clauses and the six assignments in the checked files. For any satisfying assignment of the live clauses, the six checked case refutations force all six negated cubes. Those negations and the live clauses form the independently refuted coverage formula. The kernel composition theorem gives the contradiction. Together with the exact formula binding and the five-color witness, the staged checks establish chromatic number five for the pinned graph. [Replay receipt](chromatic-replay.json)
+
+The first attempt to stream the complete assembled proof through one invocation of the pinned checker reached the **6 GiB** cap. The kernel reported an out-of-memory kill after the producer emitted the first three case exclusions. The checker returned no base-formula verdict. The attempt's recorded hash covers the partial stream. [Full-stream measurements](split-evidence/root-replay-attempts.json)
+
+A control tested the LRAT trimmer bundled in the pinned CaDiCaL release. It reduced case 1 from 156,201,642 to 152,566,487 bytes, and the original checker accepted the trimmed proof against the same case formula. [Trimmer control](split-evidence/root-replay-attempts.json)
+
 ## Offline replay
 
 Use the [pinned source and C++ image](README.md#offline-replay), a read-only `/source` repository and an `/input` directory holding the unmodified author formulas, binaries and symmetry proof. Use fresh writable output directories. Run the prefix and binding in a network-disabled container with two CPUs, 1 GiB and 64 PIDs.
@@ -65,6 +73,8 @@ timeout --kill-after=5s 420s bash "$g/assemble-split.sh" /input case1 /parts "$g
 For an already completed branch, `gzip -dc /parts/<branch>.lrat.gz | /input/bin/lsr-check -s /parts/<branch>.cnf` replays its proof. Use `set -o pipefail` and check for `s VERIFIED UNSAT`. For an already assembled parent, concatenate its numbered gzip segments in order and decode them into the same checker against the parent formula.
 
 For cases 2 and 3, use the corresponding frozen plan and substitute its parent formula and branch budget in the procedure above. Run the four branch producers concurrently within the plan's shared watchdog. The assembler checks the precise branch CNFs and replays the assembled proof against the original parent formula. Run its case 2 and case 3 invocations with a 2,100-second cap, a fresh output directory, and a writable `/work` tmpfs. The successful case 2 replay uses four CPUs and 4 GiB. The case 3 replay uses three CPUs and 2.5 GiB. Set `TMPDIR=/work` for the C++ compiler.
+
+For the trimming control, extract `cadical-rel-3.0.1/test/cnf/lrat-trim.c` from the pinned CaDiCaL archive. Build it with `gcc -O3 -DNDEBUG` in the offline C++ image. Run `lrat-trim -a --no-check /input/case1.cnf /parts/case1.lrat /out/trimmed-case1.lrat`. Check the output with the pinned `lsr-check -s /input/case1.cnf /out/trimmed-case1.lrat`.
 
 The case 6 producer uses two CPUs, 1.5 GiB, and 64 PIDs. With the author formulas and binaries mounted at `/input`, prepare a fresh writable `/out` and a `/work` tmpfs. Run this inside the offline C++ image.
 
