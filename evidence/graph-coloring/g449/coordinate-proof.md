@@ -16,7 +16,7 @@ Every listed edge has one of **49** oriented differences in increasing vertex or
 
 Both kernels accepted the 31 row ranges, 49 direction groups and a separate closing proof that uses those groups as premises. The closing export used **7,353,631 bytes** and replayed in 2.639 seconds in Lean and 1.603 seconds in NanoDa. Both joined attempts reached the 60-second limit in both kernels. Lean rejects altering the modular projection or giving an edge an invalid coordinate-block reference. [First joined replay limit](algebraic-geometry-limit.json)
 
-The coefficient theorem uses the primitive-root polynomial model. Its interpretation in the plane uses evaluation at \(\zeta\), the minimal polynomial of that root, and complex conjugation. The whole streamed LSR refutation uses the separate checker described in the [G449 replay](README.md#upstream-lsr-command).
+The coefficient theorem uses the primitive-root polynomial model. A separate Lean compilation checks the distance and distinctness statements for its interpretation in the plane. The independent export of that bridge reaches the output limit. [Euclidean proof and limits](euclidean-proof.md) · [Streamed LSR checker](README.md#upstream-lsr-command)
 
 ## Offline replay
 
