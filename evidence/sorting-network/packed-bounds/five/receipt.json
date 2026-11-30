@@ -1,0 +1,30 @@
+{
+  "name": "solution",
+  "theorem": "subset_bound",
+  "accepted": true,
+  "exportBytes": 8152901,
+  "referenceSha256": "8093d56403090a7a3ae8a5e3f1789da60766647a80f3e6a5efc676f67c10b8a3",
+  "exportSha256": "a00d212c05a0241b98d843d9c4304059550471a00b7eca1c1ec91fe99ba7c212",
+  "checks": {
+    "export": {
+      "exit": 0,
+      "milliseconds": 5805,
+      "peakBytes": 382337024
+    },
+    "compare": {
+      "exit": 0,
+      "milliseconds": 4642,
+      "peakBytes": 94031872
+    },
+    "lean": {
+      "exit": 0,
+      "milliseconds": 12679,
+      "peakBytes": 171794432
+    },
+    "nanoda": {
+      "exit": 0,
+      "milliseconds": 5699,
+      "peakBytes": 119537664
+    }
+  }
+}

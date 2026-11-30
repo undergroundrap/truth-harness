@@ -5,10 +5,13 @@ param(
   [Parameter(Mandatory)][string]$Output,
   [string]$Docker = 'docker',
   [string]$LeanImage = 'truth-harness:lean-export-admission',
+  [ValidateSet('composition', 'kernel-reduction')][string]$ControlKind = 'composition',
+  [switch]$ComponentsOnly,
   [switch]$MeasureCombined
 )
 
 $ErrorActionPreference = 'Stop'
+if ($ComponentsOnly -and $MeasureCombined) { throw 'Choose component replay or combined measurement.' }
 $sourcePath = (Resolve-Path -LiteralPath $Sources).Path
 $outPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 if (Test-Path -LiteralPath $outPath) { throw 'Choose a new proof replay output path.' }
@@ -98,10 +101,11 @@ foreach ($module in $manifest.modules) {
 }
 
 $bad = Invoke-Stage 'compile-BridgeBad' $compilerMounts @('compile', 'BridgeBad')
+$controlPattern = if ($ControlKind -eq 'composition') { 'unsolved goals' } else { 'decide.+proposition' }
 if ($bad.exit -ne 1 -or $bad.milliseconds -gt 60000 -or
-    -not (Select-String -Quiet -LiteralPath (Join-Path $logs 'compile-BridgeBad.log') -Pattern 'unsolved goals') -or
+    -not (Select-String -Quiet -LiteralPath (Join-Path $logs 'compile-BridgeBad.log') -Pattern $controlPattern) -or
     (Test-Path -LiteralPath (Join-Path $compiled 'BridgeBad.olean'))) {
-  throw 'Substituting the wrong premise did not fail in Lean as expected.'
+  throw 'The corrupted proof control did not fail in Lean as expected.'
 }
 
 function Replay-Component($Component, [switch]$Complete) {
@@ -138,8 +142,12 @@ function Replay-Component($Component, [switch]$Complete) {
 }
 
 $components = foreach ($component in $manifest.components) { Replay-Component $component }
-$combined = Replay-Component ([pscustomobject]@{module='solution';reference='challenge';theorem='subset_bound'}) -Complete
-$receipt = [ordered]@{
+$combined = if ($ComponentsOnly) {
+  [ordered]@{ status = 'compiled'; theorem = 'subset_bound'; export = 'skipped'; compile = $compiles['solution'] }
+} else {
+  Replay-Component ([pscustomobject]@{module='solution';reference='challenge';theorem='subset_bound'}) -Complete
+}
+$record = [ordered]@{
   status = 'components-replayed'
   target = $manifest.target
   image = $imageId
@@ -150,7 +158,8 @@ $receipt = [ordered]@{
   compiles = $compiles
   components = @($components)
   combined = $combined
-  invalidComposition = $bad
-} | ConvertTo-Json -Depth 12
+}
+if ($ControlKind -eq 'composition') { $record.invalidComposition = $bad } else { $record.invalidControl = $bad }
+$receipt = $record | ConvertTo-Json -Depth 12
 [IO.File]::WriteAllText((Join-Path $outPath 'receipt.json'), "$receipt`n")
 $receipt

@@ -1,0 +1,29 @@
+{
+  "frozenOn": "2026-11-30",
+  "prefixes": [
+    38
+  ],
+  "boundaries": {
+    "38": [
+      0,
+      3,
+      5,
+      7,
+      9,
+      12
+    ]
+  },
+  "maxLiteralRows": 31,
+  "maxDataRows": 384,
+  "maxProofRows": 110,
+  "encoding": "Natural literals encode row lengths, native size-bounded witness words, and successor ordinals. A pure Lean macro expands each to the original typed table constructors. Every logical transition is checked by the original Boolean predicate.",
+  "limits": {
+    "sourceBytes": 1048576,
+    "exportBytes": 16777216,
+    "memoryBytes": 1073741824,
+    "seconds": 60,
+    "cpus": 2,
+    "pids": 64
+  },
+  "denseThrough": 5
+}

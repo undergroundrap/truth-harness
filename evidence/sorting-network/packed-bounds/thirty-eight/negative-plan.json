@@ -1,0 +1,8 @@
+{
+  "target": "sorting-network/open-14-size-50-prefix-38",
+  "model": "The original frozen prefix-38 package",
+  "changed": "Replace the first successor ordinal of layer 0 by 15, one past the last of the 15 rows in layer 1",
+  "original": 0,
+  "replacement": 15,
+  "expected": "kernel-reduction-rejects"
+}

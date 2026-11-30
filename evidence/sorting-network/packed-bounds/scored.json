@@ -1,0 +1,125 @@
+{
+  "status": "replayed",
+  "target": "sorting-network/open-14-size-50-prefix-38",
+  "kernels": [
+    "lean",
+    "nanoda"
+  ],
+  "components": 152,
+  "proofBytes": 826570,
+  "sourceSha256": "5952e52b57980a180e99e68437d6900578321fd40614a29464d771723da6b09d",
+  "references": 100983,
+  "maxBytes": 11652075,
+  "maxPeak": 903585792,
+  "maxMillis": 26375,
+  "samples": 17,
+  "wordsBefore": 125200,
+  "wordsAfter": 77384,
+  "combined": {
+    "name": "solution",
+    "theorem": "subset_bound",
+    "accepted": false,
+    "exportBytes": 16978636,
+    "referenceSha256": null,
+    "exportSha256": null,
+    "checks": {
+      "export": {
+        "exit": 1,
+        "milliseconds": 9797,
+        "peakBytes": 437952512
+      }
+    }
+  },
+  "invalidControl": {
+    "exit": 1,
+    "milliseconds": 947,
+    "peakBytes": 93597696
+  },
+  "knownFive": {
+    "sourceSha256": "4c0155e1934f4b8d17e38549496b56324ad2196c25fc44c072c5b6fa34525371",
+    "sourceBytes": 60153,
+    "receipt": {
+      "name": "solution",
+      "theorem": "subset_bound",
+      "accepted": true,
+      "exportBytes": 8152901,
+      "referenceSha256": "8093d56403090a7a3ae8a5e3f1789da60766647a80f3e6a5efc676f67c10b8a3",
+      "exportSha256": "a00d212c05a0241b98d843d9c4304059550471a00b7eca1c1ec91fe99ba7c212",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 5805,
+          "peakBytes": 382337024
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4642,
+          "peakBytes": 94031872
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 12679,
+          "peakBytes": 171794432
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 5699,
+          "peakBytes": 119537664
+        }
+      }
+    }
+  },
+  "transfer": [
+    {
+      "prefix": 36,
+      "arm": "cold",
+      "status": "unresolved",
+      "rounds": 24,
+      "tests": 24,
+      "transitions": 5248529,
+      "subsetChecks": 13929880,
+      "peakBytes": 50061312
+    },
+    {
+      "prefix": 36,
+      "arm": "previous-prefix",
+      "status": "unresolved",
+      "rounds": 11,
+      "tests": 27,
+      "transitions": 30278147,
+      "subsetChecks": 120000000,
+      "peakBytes": 106094592
+    },
+    {
+      "prefix": 38,
+      "arm": "cold",
+      "status": "unresolved",
+      "rounds": 24,
+      "tests": 24,
+      "transitions": 2593593,
+      "subsetChecks": 5412730,
+      "peakBytes": 47034368
+    },
+    {
+      "prefix": 38,
+      "arm": "previous-prefix",
+      "status": "sample-refuted",
+      "rounds": 11,
+      "tests": 21,
+      "transitions": 14556373,
+      "subsetChecks": 28838216,
+      "peakBytes": 56676352
+    },
+    {
+      "prefix": 38,
+      "arm": "near-miss",
+      "status": "sample-refuted",
+      "rounds": 24,
+      "tests": 29,
+      "transitions": 9017293,
+      "subsetChecks": 41939538,
+      "peakBytes": 68747264
+    }
+  ],
+  "globalFourteen": "unresolved"
+}

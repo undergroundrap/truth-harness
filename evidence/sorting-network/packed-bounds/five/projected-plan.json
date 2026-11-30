@@ -1,0 +1,29 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/published-5-size-9",
+  "prefixes": [
+    0
+  ],
+  "boundaries": {
+    "0": [
+      0,
+      4,
+      8
+    ]
+  },
+  "maxLiteralRows": 15,
+  "maxDataRows": 160,
+  "maxProofRows": 65,
+  "denseThrough": 4,
+  "expectation": "The same packed source generator and exact kernel predicate replay the full known five-wire lower bound. The complete joined proof should fit the original resource limits.",
+  "limits": {
+    "sourceBytes": 1048576,
+    "exportBytes": 16777216,
+    "memoryBytes": 1073741824,
+    "seconds": 60,
+    "cpus": 2,
+    "pids": 64
+  },
+  "projection": "Remove sorted words from the known five-wire stored layers before packaging. Keep the original exact query and confirm the projected states through the ordinary transition predicate.",
+  "earlierOutcome": "The unprojected initial state had 32 words, above the packed row length field."
+}

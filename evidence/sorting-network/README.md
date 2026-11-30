@@ -29,6 +29,8 @@ The [prefix symmetry proof](prefix-symmetry/README.md) gives three representativ
 
 The [composed prefix certificate](composed-bounds/README.md) fixes only the first 40 comparators and rules out every completion with at most ten more. Both kernels replay all 15 proof components independently. The combined export passed the statement comparison and reached the timeout during Lean replay.
 
+The [packed prefix certificate](packed-bounds/README.md) fixes the first 38 comparators and covers twelve more slots. Both kernels replay 152 components, including the implications connecting this proof's bounded path segments. The combined export exceeds the 16 MiB gate.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.
