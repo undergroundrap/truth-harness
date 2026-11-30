@@ -1,0 +1,15 @@
+{
+  "name": "solution",
+  "theorem": "raw_fourteen_fixed_prefix",
+  "accepted": false,
+  "exportBytes": 21282638,
+  "referenceSha256": null,
+  "exportSha256": null,
+  "checks": {
+    "export": {
+      "exit": 1,
+      "milliseconds": 9154,
+      "peakBytes": 470106112
+    }
+  }
+}

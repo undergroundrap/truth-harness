@@ -1,0 +1,5 @@
+{
+  "baseSplitGroups": [7, 8],
+  "clausesPerRange": 512,
+  "rule": "Check each contiguous named literal range of the two dense groups. Prove the offsets from the checked literal lengths and compose the range predicates in original clause order."
+}

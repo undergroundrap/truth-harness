@@ -1,0 +1,19 @@
+{
+  "individualProofs": 69,
+  "sourceBytes": 504249,
+  "base7": {
+    "module": "Base7",
+    "milliseconds": 3461,
+    "peakBytes": 222380032
+  },
+  "base8": {
+    "module": "Base8",
+    "milliseconds": 4425,
+    "peakBytes": 216731648
+  },
+  "largestComponentExportBytes": 15148789.0,
+  "mostMemoryInReplayStageBytes": 727289856.0,
+  "longestReplayStageMilliseconds": 13973.0,
+  "closingWithEntireTableExportBytes": 19085074,
+  "closingFromContradictionExportBytes": 11836025
+}
