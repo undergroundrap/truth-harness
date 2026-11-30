@@ -8,6 +8,8 @@ The proof uses 450 labels, including one for the inserted point. In each graph t
 
 There are **2,299** endpoint pairs and **120** distinct schedules. The edge proof checks **9,196** color intersections of words whose bits represent the 672 cases. The combined export is **9,185,590 bytes** from 626,082 bytes of Lean source. It replayed in 26.139 seconds in Lean and 31.745 seconds in NanoDa under a 1 GiB limit. All 46 component statements also replayed. Lean rejected changing the available color of vertex 1 to allow a monochromatic edge `(0, 1)` in case 0. [Replay receipt](witness-reuse/complete/packed-receipt.json)
 
+The [edit-rule proof](edit-neighborhood-proof.md) also checks how the original edges, deletion sets, and insertion neighbor lists produce the packed words. It replays as one theorem in both kernels and uses the same tally key.
+
 ## Offline replay
 
 Use the pinned coordinate input and [offline proof images](README.md#offline-replay). Mount the repository at `/source`, the pinned coordinates at `/inputs/G449.k21`, and a fresh writable directory at `/evidence` in the Node image. Run the source generator.
