@@ -1,0 +1,37 @@
+{
+  "wires": 14,
+  "slots": 10,
+  "beforeSizes": [
+    1,
+    13,
+    76,
+    257,
+    555,
+    804,
+    799,
+    546,
+    253,
+    77,
+    14
+  ],
+  "afterSizes": [
+    1,
+    13,
+    76,
+    257,
+    555,
+    804,
+    795,
+    538,
+    249,
+    77,
+    14
+  ],
+  "beforeWords": 19144,
+  "afterWords": 18924,
+  "touched": 543846,
+  "attempts": 19130,
+  "successes": 156,
+  "status": "completed",
+  "cgroupPeakBytes": 31371264
+}

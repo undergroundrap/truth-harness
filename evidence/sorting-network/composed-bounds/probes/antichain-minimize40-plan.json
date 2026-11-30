@@ -1,0 +1,19 @@
+{
+  "frozenOn": "2026-11-29",
+  "target": "sorting-network/open-14-size-50-prefix-40",
+  "source": "The exact nineteen-word sample refutation from the prior projected trie continuation.",
+  "arms": [
+    "forward",
+    "reverse"
+  ],
+  "method": "Try removing each saved word once in the displayed order. Preserve a deletion only when the remaining tests are fully refuted, keep all unsuccessful removals, then regenerate the final complete antichain.",
+  "limits": {
+    "transitions": 2000000,
+    "subsetChecks": 10000000,
+    "statesPerRound": 200000,
+    "seconds": 300,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "frozenOn": "2026-11-29",
+  "intent": "Test two layers of certificate compression without changing the original sorting claim.",
+  "terminal": "Greedily cover the terminal sets with single unsorted words. Count how many uncovered sets each word appears in, break ties by smaller word.",
+  "middle": "Proceed backward. Remove a word only if every legal next action, including identity, still contains a retained successor witness. Discard duplicate and dominated retained sets at each level.",
+  "maxComparedImages": 7500000,
+  "limits": {
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64,
+    "seconds": 180
+  },
+  "cases": [
+    "14-wire prefix42 projected",
+    "14-wire prefix40 minimized reverse"
+  ]
+}
