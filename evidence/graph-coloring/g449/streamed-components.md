@@ -32,6 +32,10 @@ The accepted LSR prefix preserves satisfiability from the original four-color fo
 
 The first attempt to stream the complete assembled proof through one invocation of the pinned checker reached the **6 GiB** cap. The kernel reported an out-of-memory kill after the producer emitted the first three case exclusions. The checker returned no base-formula verdict. The attempt's recorded hash covers the partial stream. [Full-stream measurements](split-evidence/root-replay-attempts.json)
 
+The retry with a 7,000 MiB resident limit and 1,840 MiB of allowed swap reached case 6. Reads from the Windows-backed mount failed on eight compressed segments. The checker returned `s VALID` for a prefix without an empty clause. The recorded container events show zero out-of-memory kills in that run.
+
+Replaying the same proof with the hash-verified final inputs on a read-only Docker volume completed all six cases and the coverage contradiction. The pinned checker returned **`s VERIFIED UNSAT`** against the original 9,241-clause DIMACS. The checker took **1,552.021 seconds**, the container's measured memory peak was **7,317,499,904 bytes**, and each pipeline stage exited zero. The receipt binds the complete raw proof stream to its SHA-256. [Original-formula replay and earlier limits](split-evidence/root-replay-attempts.json)
+
 A control tested the LRAT trimmer bundled in the pinned CaDiCaL release. It reduced case 1 from 156,201,642 to 152,566,487 bytes, and the original checker accepted the trimmed proof against the same case formula. [Trimmer control](split-evidence/root-replay-attempts.json)
 
 ## Offline replay
@@ -98,6 +102,8 @@ grep -x 's VERIFIED UNSAT' /out/case6.lsr-check.log
 ```
 
 To stream a full recomposition when all branch proofs are available, pass the binder an extra fresh path `/out/mapping.txt`. It records the original live clause IDs and the negated cube for each stage. Compile `assemble-split.cc` with the flags in `assemble-split.sh`. Mount the raw text proofs or use FIFOs named `case1.lrat` through `case6.lrat` and `coverage.lrat` in `/proofs`. The checker receives the resulting stream against the original formula.
+
+For the Docker-managed input run, copy the sixteen case 6 segments and their manifest into a local Docker volume. Verify `sha256sum --check segments.sha256` after the copy. Copy the raw case 1 and coverage proofs into the same volume and verify their hashes against the [short-branch receipt](short-branches.json). Mount the volume read-only in the checker container. Use the same four CPUs, 7,000 MiB resident limit, 1,840 MiB swap allowance, 128 PID limit, and 4,200-second watchdog as the Windows-backed retry.
 
 ```bash
 set -o pipefail

@@ -1,5 +1,5 @@
 {
-  "status": "no-complete-direct-replay",
+  "status": "direct-replay-accepted",
   "checkerBinarySha256": "4391d7029e33d3f6f6d985e2482192ddb10be8ea4f80aaeac4a00513593c53e2",
   "baseFormulaSha256": "289d6b5d6922264a38075fc39ea42eab19044ff4b006a5c1b6fe475363bc2e62",
   "firstRecomposition": {
@@ -50,5 +50,96 @@
     "cpus": 2,
     "pids": 64,
     "secondsPerStage": 180
+  },
+  "swapRecomposition": {
+    "status": "input-read-error",
+    "inputStorage": "Windows-backed read-only bind mounts",
+    "startedUtc": "2026-11-30T08:23:12Z",
+    "cpus": 4,
+    "memoryMiB": 7000,
+    "memoryAndSwapMiB": 8840,
+    "pids": 128,
+    "budgetSeconds": 4200,
+    "pipelineWallSeconds": 1415,
+    "cgroupPeakBytes": 7088177152,
+    "memoryEvents": {
+      "max": 0,
+      "oom": 0,
+      "oomKill": 0
+    },
+    "watchExit": 1,
+    "pipelineExits": {
+      "producer": 1,
+      "tee": 0,
+      "checker": 0,
+      "unpack": 143,
+      "hash": 0
+    },
+    "builderCompletedCases": [
+      "case1",
+      "case2",
+      "case3",
+      "case4",
+      "case5"
+    ],
+    "checkerResult": "s VALID",
+    "checkerVerifiedOriginalUnsat": false,
+    "checkerSeconds": 1414.02,
+    "partialStreamSha256": "ed7aa9364c1017f723351aa663ecc95d5201dc0214bef299ec77525991fd4783",
+    "inputReaderErrors": [
+      "cat: /case6/case6.lrat.gz.part-07: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-08: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-09: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-10: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-11: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-12: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-13: Cannot allocate memory",
+      "cat: /case6/case6.lrat.gz.part-14: Cannot allocate memory"
+    ]
+  },
+  "dockerVolumeRecomposition": {
+    "status": "verified-unsat",
+    "inputStorage": "Case 6, case 1 and coverage on a read-only Docker-managed volume",
+    "startedUtc": "2026-11-30T08:52:50Z",
+    "cpus": 4,
+    "memoryMiB": 7000,
+    "memoryAndSwapMiB": 8840,
+    "pids": 128,
+    "budgetSeconds": 4200,
+    "pipelineWallSeconds": 1553,
+    "cgroupPeakBytes": 7317499904,
+    "memoryEvents": {
+      "max": 0,
+      "oom": 0,
+      "oomKill": 0
+    },
+    "watchExit": 0,
+    "pipelineExits": {
+      "producer": 0,
+      "tee": 0,
+      "checker": 0,
+      "unpack": 0,
+      "hash": 0
+    },
+    "builderCompletedCases": [
+      "case1",
+      "case2",
+      "case3",
+      "case4",
+      "case5",
+      "case6"
+    ],
+    "checkerResult": "s VERIFIED UNSAT",
+    "checkerVerifiedOriginalUnsat": true,
+    "checkerSeconds": 1552.021,
+    "rawStreamSha256": "0114d997e0c032a9d4fe6a72f37153d3c09ae60d9f3b495d8e26eaa48013d0dd",
+    "exactCopiedInputs": {
+      "case6Segments": 16,
+      "case6SegmentManifestSha256": "d4835e9aed270bc00afb329a46ed1b5aab4da9631a825a4b733c53ed39ccc5b8",
+      "case1ProofSha256": "a07fe2188d3e463f66889ae2fdf41ddbfa67cc0a26ce637693de3e30d31bbd9d",
+      "coverageProofSha256": "504aa73e58dc8749b240dccdc74dbd0082154e590c0b1994caca64f727df3a10",
+      "copiedHashesVerified": true
+    },
+    "observedSwapPeakBytes": 1929379840
   }
 }

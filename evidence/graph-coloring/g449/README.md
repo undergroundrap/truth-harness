@@ -8,6 +8,8 @@ Both kernels parse the original coordinate file and bind it to the coefficient l
 
 The staged replay establishes **chromatic number five** for the pinned labeled graph. Lean and NanoDa check the four-color formula binding and the five-color witness. The pinned LSR checker accepts the symmetry prefix, each of the six original case contradictions, and the coverage contradiction. The exact live-clause binding supplies the inputs to the closing implication checked in both kernels. [Chromatic replay receipt](chromatic-replay.json) · [Staged proof and full-stream attempts](streamed-components.md)
 
+The pinned checker also returns `s VERIFIED UNSAT` for the complete assembled proof against the authors' original DIMACS. The Docker-local copies of the final proof inputs preserve the recorded hashes. [Complete-stream receipt](split-evidence/root-replay-attempts.json)
+
 ## Formal formula binding
 
 Lean and NanoDa replay equality between all **9,241 ordered clauses** in the author's base CNF and the abstract graph-coloring encoding. The theorem links the formula to the independently reconstructed labeled edge list. The generic [graph-to-CNF correspondence](../README.md#from-a-graph-to-the-solver-formula) then gives the condition needed to turn a checked base-formula contradiction into a lower bound.

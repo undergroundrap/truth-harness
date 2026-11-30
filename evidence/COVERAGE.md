@@ -87,7 +87,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `graph-coloring/moser-spindle` | `cs.graph.coloring` | The unchanged proof generator verifies chromatic number four for the held-out seven-vertex graph against the exact 40-clause CNF and 30 RUP additions | [Counted](../evidence/graph-coloring/scored.json) |
 | `graph-coloring/changed-edge` | `cs.graph.coloring` | A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding | — |
 | `graph-coloring/corrupted-proof` | `cs.graph.coloring` | LRAT import and Lean reject the empty clause's forward reference | — |
-| `graph-coloring/g449` | `cs.graph.coloring` | Staged replay establishes chromatic number five for the pinned graph. The LSR checker accepts the symmetry prefix, all six case contradictions, and coverage. Both kernels check the original formula binding, the five-color witness, and the conditional case composition | [Counted](../evidence/graph-coloring/g449/chromatic-replay.json) |
+| `graph-coloring/g449` | `cs.graph.coloring` | Staged replay establishes chromatic number five for the pinned graph. The LSR checker accepts the complete assembled contradiction against the original DIMACS. Both kernels check the original formula binding, the five-color witness, and the conditional case composition | [Counted](../evidence/graph-coloring/g449/chromatic-replay.json) |
 | `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | All 672 frozen G449 edits have checked proper four-colorings. The shared 447-vertex core of the reported 448A and 448B graphs differs from every frozen edit and remains unresolved under the recorded budgets | — |
 
 ### Frozen unit-distance edit neighborhood

@@ -45,5 +45,11 @@
       "evidence": "split-evidence/streamed-coverage-receipt.json"
     }
   },
+  "originalFormulaReplay": {
+    "status": "verified-unsat",
+    "checkerResult": "s VERIFIED UNSAT",
+    "rawStreamSha256": "0114d997e0c032a9d4fe6a72f37153d3c09ae60d9f3b495d8e26eaa48013d0dd",
+    "evidence": "split-evidence/root-replay-attempts.json"
+  },
   "directReplayAttempts": "split-evidence/root-replay-attempts.json"
 }
