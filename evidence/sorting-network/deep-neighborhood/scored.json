@@ -1,0 +1,69 @@
+{
+  "status": "replayed",
+  "target": "sorting-network/open-14-size-50",
+  "evaluations": 141758803326,
+  "triples": {
+    "completedDeletions": [
+      50,
+      49,
+      48,
+      47,
+      46,
+      45,
+      44,
+      43
+    ],
+    "completedSlices": 384,
+    "evaluations": 114307200000,
+    "frozenScreened": 114093985089,
+    "previousScreened": 213214362,
+    "adaptiveScreened": 499,
+    "exactChecks": 50,
+    "learned": 50
+  },
+  "deletion33": {
+    "completedDeletions": [
+      33
+    ],
+    "completedSlices": 48,
+    "evaluations": 14288400000,
+    "frozenScreened": 14282386099,
+    "previousScreened": 6013499,
+    "adaptiveScreened": 345,
+    "exactChecks": 57,
+    "learned": 57
+  },
+  "alternate": {
+    "completedDeletionPairs": 1326,
+    "evaluations": 13163203326,
+    "frozenScreened": 13107912586,
+    "previousScreened": 54879834,
+    "adaptiveScreened": 410781,
+    "exactChecks": 125,
+    "learned": 125
+  },
+  "beam": [
+    {
+      "width": 1,
+      "rounds": 57,
+      "evaluations": 250000,
+      "failures": 6
+    },
+    {
+      "width": 8,
+      "rounds": 8,
+      "evaluations": 250000,
+      "failures": 6
+    }
+  ],
+  "failedWords": [
+    207,
+    831,
+    1008,
+    15375,
+    15552,
+    16176
+  ],
+  "candidateFound": false,
+  "globalTarget": "unresolved"
+}
