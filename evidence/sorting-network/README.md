@@ -31,6 +31,8 @@ The [composed prefix certificate](composed-bounds/README.md) fixes only the firs
 
 The [packed prefix certificate](packed-bounds/README.md) fixes the first 38 comparators and covers twelve more slots. Both kernels replay 152 components, including the implications connecting this proof's bounded path segments. The combined export exceeds the 16 MiB gate.
 
+The [exact CNF and chronological RUP proof](raw-proof-bundles/README.md) checks equality with all 6,487 original clauses for a five-wire subcase and replays the necessary part of the solver's 950,179-byte LRAT log in 129 components. The joined lower-bound export exceeds the 16 MiB gate.
+
 ## Why the SAT proof supports a sorting claim
 
 The [zero–one theorem](../../docs/examples/lean-sorting-network/Network.lean) proves that thresholding commutes with every comparator and hence with their composition. An inverted pair in any decidable total preorder gives an inverted binary pair by thresholding at the earlier output. A separate lemma lifts Boolean words into natural inputs for the lower bounds.

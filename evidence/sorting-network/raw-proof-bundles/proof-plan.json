@@ -1,0 +1,50 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/published-5-size-9/shared-high-raw-bound",
+  "scope": "No sorter on five wires starts with (0,2),(1,2) and uses at most six more comparators",
+  "method": "Check the entire original ordered DIMACS. Retain the transitive RUP dependencies of the final empty clause, preserving every original clause and the order of retained derivations. Check chronological hint windows on the exact indexed table.",
+  "maxClauseHeight": 7,
+  "hintWidth": 12,
+  "hintWindowsPerProof": 6,
+  "control": "Replace the first retained hint with its own step ordinal. The original step requires strictly earlier premises.",
+  "limits": {
+    "sourceBytes": 1048576,
+    "exportBytes": 16777216,
+    "memoryBytes": 1073741824,
+    "stageSeconds": 60,
+    "cpus": 2,
+    "pids": 64
+  },
+  "windowOverrides": {
+    "15": 3,
+    "17": 3,
+    "25": 3,
+    "27": 3,
+    "29": 3,
+    "35": 3,
+    "37": 3,
+    "40": 3,
+    "42": 3
+  },
+  "pieceSplits": {
+    "17": 3,
+    "25": 3,
+    "27": 3,
+    "29": 3,
+    "35": 3,
+    "37": 3,
+    "40": 3,
+    "42": 3
+  },
+  "measuredDenseGroups": [
+    15,
+    17,
+    25,
+    27,
+    29,
+    35,
+    37,
+    40,
+    42
+  ]
+}
