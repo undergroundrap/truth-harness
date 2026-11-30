@@ -1,0 +1,15 @@
+{
+  "status": "unresolved",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "attemptsSha256": "4112afeaf6ddc4690983792b290af332598163302a46048ca30755d48d95a38d",
+  "candidates": 672,
+  "rejectedByColoring": 3,
+  "unresolved": 669,
+  "unattempted": 648,
+  "counts": {
+    "solver-coloring": 3,
+    "interrupted": 21,
+    "unconfirmed-unsat": 0
+  },
+  "solverMilliseconds": 630141
+}

@@ -25,6 +25,13 @@ function conjugate(point) {
 export const pointKey = point => point.join(",");
 export const subtractPoints = (end, start) => end.map((value, i) => value - start[i]);
 
+export function multiplyByZetaPower(point, power) {
+  if (!Number.isSafeInteger(power) || power < 0 || power >= 42) {
+    throw new RangeError("Expected a power in the interval 0 through 41");
+  }
+  return reduce(Array(power).fill(0n).concat(point));
+}
+
 function unitSquared(diff, conjugatedDiff, denominator) {
   const product = Array.from({ length: 2 * degree - 1 }, () => 0n);
   for (let i = 0; i < degree; i++) {

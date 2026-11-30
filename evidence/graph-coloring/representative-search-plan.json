@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "rotationReceiptSha256": "f9ee2b3b7b2f68876cf8f8793aed3b68bf40bb9c04f419a4ded9b596404aadf1",
+  "firstEligibleCase": 124,
+  "caseCount": 48,
+  "seeds": [
+    { "index": 5, "source": "matched-colorings/baseline.jsonl", "sha256": "f031c36546f2bf6133e22e85eb4444b19c6f068c577e4644ca0380dabd867fbb" },
+    { "index": 29, "source": "matched-colorings/neighbors.json", "sha256": "d9d20016c4658a8c61a570016d289fd04b39360125fe3e629d60602084aecfbd" }
+  ],
+  "limits": { "cpus": 2, "memoryMiB": 1024, "pids": 64, "secondsPerCase": 30, "watchdogSeconds": 1490 },
+  "selection": "Take the first 48 unresolved rotation representatives after the 124-case base run's prefix. Reuse the identical guarded CNF and assumptions for each original case index. Compare the default phase to the checked solver witness and the checked repaired witness in separate matched arms.",
+  "criterion": "Count only proper four-colorings replayed against the exact receiving graph. Keep solver-only UNSAT and interrupted solves unresolved. Deduplicate successful physical edits and their rotation classes."
+}

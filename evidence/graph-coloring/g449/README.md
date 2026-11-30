@@ -50,3 +50,21 @@ docker run --pull=never --rm --init --network none --read-only --cap-drop ALL --
 ```
 
 The proof stream is checked against `base.cnf` as it is generated. Use `45` seconds with a fresh directory to reproduce the watchdog control. It preserves the timeout and memory measurement. [Watchdog control](watchdog-control.json)
+
+### Independent checks of the shortest branches
+
+The pinned `lsr-check` accepted fresh CaDiCaL proof logs for `case1.cnf` and `coverage.cnf` in separate invocations. The first refutes the specific first cube. The coverage formula assumes that all six cubes have been refuted. These checks leave the other five cube refutations and the complete base-formula contradiction outside their scope. [Exact formulas, proof digests and replay limits](short-branches.json)
+
+Use the author-built `WORK/bin/cadical` and `WORK/bin/lsr-check`, and the `WORK` directory containing the formulas produced by `build.py`. Run from that directory in the offline C++ image, with a fresh writable evidence directory. The recorded container uses 1 GiB, two CPUs and 64 PIDs.
+
+```bash
+for name in case1 coverage; do
+  solver_exit=0
+  timeout --kill-after=3s 180s bin/cadical --forcephase --scorefactor=950 --sat --lrat --binary=false \
+    "$name.cnf" "/evidence/$name.lrat" > "/evidence/$name.solver.log" || solver_exit=$?
+  test "$solver_exit" -eq 20 || exit 1
+  timeout --kill-after=3s 180s bin/lsr-check -s "$name.cnf" "/evidence/$name.lrat" > "/evidence/$name.checker.log" || exit 1
+  grep -x 's VERIFIED UNSAT' "/evidence/$name.checker.log" || exit 1
+  sha256sum "$name.cnf" "/evidence/$name.lrat"
+done
+```

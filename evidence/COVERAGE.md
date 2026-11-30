@@ -88,7 +88,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 | `graph-coloring/changed-edge` | `cs.graph.coloring` | A proper three-coloring survives the bridge deletion, and Lean rejects the old formula binding | — |
 | `graph-coloring/corrupted-proof` | `cs.graph.coloring` | LRAT import and Lean reject the empty clause's forward reference | — |
 | `graph-coloring/g449` | `cs.graph.coloring` | Exact coordinate arithmetic reconstructs all edges. Both kernels bind the 9,241-clause formula and accept the specific five-color witness. The four-color lower-bound replay uses the upstream LSR checker | — |
-| `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | Three matched solver runs found five valid four-colorings on 24 edits. Reusing three witnesses with local completion rules out 57 of the 672 scheduled edits. The global question remains open | — |
+| `graph-coloring/open-unit-distance-447` | `cs.graph.coloring` | Exact rotations group the 672 edits into 372 classes. Solving, completing, and rotating checked four-color witnesses rules out 214 edits in 72 classes. Both kernels replay the named witness for edit 29. The global question remains open | — |
 
 ### Sorting-network benchmarks and research target
 

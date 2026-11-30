@@ -122,20 +122,25 @@ export function completePartialColoring(query, partial) {
   return extend(missing) && witnessMatches(query, colors, witness) ? witness : null;
 }
 
-export function completeColorNeighborhood(query, partial, nodeLimit) {
+export function completeColorNeighborhood(query, partial, nodeLimit, radius = 1) {
   validateGraph(query);
   const { vertices, edges, colors } = query;
-  if (colors !== 4 || !boundedInteger(nodeLimit, 1, Number.MAX_SAFE_INTEGER)) {
-    throw new Error("Expected four colors and a positive search node limit");
+  if (colors !== 4 || !boundedInteger(nodeLimit, 1, Number.MAX_SAFE_INTEGER) ||
+      !boundedInteger(radius, 1, Number.MAX_SAFE_INTEGER)) {
+    throw new Error("Expected four colors, a positive search node limit, and a positive radius");
   }
   if (!Array.isArray(partial) || partial.length !== vertices) return null;
   const witness = Array.from(partial);
   if (!witness.every(color => boundedInteger(color, -1, colors - 1))) return null;
-  const missing = new Set(witness.flatMap((color, vertex) => color === -1 ? [vertex] : []));
-  const released = new Set(missing);
-  for (const [u, v] of edges) {
-    if (missing.has(u)) released.add(v);
-    if (missing.has(v)) released.add(u);
+  let released = new Set(witness.flatMap((color, vertex) => color === -1 ? [vertex] : []));
+  for (let distance = 0; distance < radius; distance++) {
+    const next = new Set(released);
+    for (const [u, v] of edges) {
+      if (released.has(u)) next.add(v);
+      if (released.has(v)) next.add(u);
+    }
+    if (next.size === released.size) break;
+    released = next;
   }
   const free = [...released].sort((a, b) => a - b);
   const index = new Map(free.map((vertex, i) => [vertex, i]));

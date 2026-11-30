@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { checkColoring, normalizedColoringDimacs } from "../../tools/graph-coloring-proof.mjs";
 import { parseDimacs, sha256 } from "../../tools/rup-proof.mjs";
@@ -101,21 +102,25 @@ function preparePhaseTrial(graph, scope, output, seedLog) {
   const instance = candidate(graph, scope, scope.cases[seed.index]);
   assert.match(seed.witness, /^[0-3]+$/u);
   const witness = Array.from(seed.witness, Number);
-  assert.ok(checkColoring(instance, witness));
   const projection = prepare(graph, scope, output, plan.cases);
-  const anchorColors = projection.anchor.map(vertex => witness[instance.originals.indexOf(vertex)]);
+  const input = decisionPhases(instance, witness, projection.anchor);
+  writeFileSync(join(output, "phases.txt"), input, { flag: "wx" });
+  return { ...projection, scheduledCases: plan.cases, seedCase: seed.index,
+    phaseCount: instance.originals.length * colors, phaseSha256: sha256(input) };
+}
+
+export function decisionPhases(instance, witness, anchor) {
+  assert.ok(checkColoring(instance, witness));
+  const anchorColors = anchor.map(vertex => witness[instance.originals.indexOf(vertex)]);
   assert.equal(new Set(anchorColors).size, 3);
   assert.ok(anchorColors.every(color => Number.isSafeInteger(color) && color >= 0 && color < colors));
   const colorOrder = [...anchorColors, [0, 1, 2, 3].find(color => !anchorColors.includes(color))];
   const phases = instance.originals.flatMap((vertex, index) =>
     colorOrder.map((color, c) => (color === witness[index] ? 1 : -1) * variable(vertex, c)));
-  const input = phases.join(" ") + "\n";
-  writeFileSync(join(output, "phases.txt"), input, { flag: "wx" });
-  return { ...projection, scheduledCases: plan.cases, seedCase: seed.index, phaseCount: phases.length,
-    phaseSha256: sha256(input) };
+  return phases.join(" ") + "\n";
 }
 
-function replay(graph, scope, raw, output) {
+export function replayGuardedSearch(graph, scope, raw, output) {
   const records = raw.trim() ? raw.trim().split("\n").map(line => JSON.parse(line)) : [];
   const counts = { "solver-coloring": 0, interrupted: 0, "unconfirmed-unsat": 0 };
   const witnesses = [];
@@ -132,7 +137,7 @@ function replay(graph, scope, raw, output) {
       const witness = [...instance.originals, graph.vertices].map(vertex => Number(record.witness[vertex]));
       assert.ok(checkColoring(instance, witness));
       counts["solver-coloring"]++;
-      witnesses.push({ index, witness: witness.join("") });
+      witnesses.push({ index: scope.candidateIndices?.[index] ?? index, witness: witness.join("") });
     } else if (record.solverStatus === 0) counts.interrupted++;
     else {
       assert.equal(record.solverStatus, 20);
@@ -146,15 +151,17 @@ function replay(graph, scope, raw, output) {
     unattempted: scope.cases.length - records.length, counts, solverMilliseconds };
 }
 
-const [mode, coordinatePath, scopePath, data, witnessPath] = process.argv.slice(2);
-assert.ok(mode && coordinatePath && scopePath && data);
-const { coordinates, graph } = checkG449(readFileSync(coordinatePath, "utf8"));
-const scope = freezeScope(coordinates, graph);
-const { cases: _cases, ...descriptor } = scope;
-assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
-if (mode === "--prepare") console.log(JSON.stringify(prepare(graph, scope, data), null, 2));
-else if (mode === "--prepare-phase-trial") {
-  console.log(JSON.stringify(preparePhaseTrial(graph, scope, data, readFileSync(witnessPath, "utf8")), null, 2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode, coordinatePath, scopePath, data, witnessPath] = process.argv.slice(2);
+  assert.ok(mode && coordinatePath && scopePath && data);
+  const { coordinates, graph } = checkG449(readFileSync(coordinatePath, "utf8"));
+  const scope = freezeScope(coordinates, graph);
+  const { cases: _cases, ...descriptor } = scope;
+  assert.deepEqual(JSON.parse(readFileSync(scopePath, "utf8")), descriptor);
+  if (mode === "--prepare") console.log(JSON.stringify(prepare(graph, scope, data), null, 2));
+  else if (mode === "--prepare-phase-trial") {
+    console.log(JSON.stringify(preparePhaseTrial(graph, scope, data, readFileSync(witnessPath, "utf8")), null, 2));
+  } else if (mode === "--replay") {
+    console.log(JSON.stringify(replayGuardedSearch(graph, scope, readFileSync(data, "utf8"), witnessPath), null, 2));
+  } else throw new Error("Expected --prepare, --prepare-phase-trial or --replay for the frozen incremental SAT search");
 }
-else if (mode === "--replay") console.log(JSON.stringify(replay(graph, scope, readFileSync(data, "utf8"), witnessPath), null, 2));
-else throw new Error("Expected --prepare, --prepare-phase-trial or --replay for the frozen incremental SAT search");
