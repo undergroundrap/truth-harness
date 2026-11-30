@@ -347,7 +347,7 @@
       "cases": {
         "sha256-majority-u32": {
           "family": "cs.compiler.fixed-word-rewrites",
-          "outcome": "Both kernels verify the u32 word equality, both ELF-bound isolated bodies, and the fragment found in the matching inlined LLVM contexts. The isolated bodies tie in size. The candidate digest symbol is one byte smaller with no clear whole-digest speed difference in the initial sample.",
+          "outcome": "Both kernels verify the u32 word equality, both ELF-bound isolated bodies, and the fragment found in the matching inlined LLVM contexts. The isolated bodies tie in size. The candidate digest symbol is one byte smaller and the 90-block replication finds no repeatable whole-digest speedup.",
           "tally": { "checks": { "/status": "accepted", "/theorem": "HumMajority.rewriteAndControl", "/proof_checker_backed": true, "/kernels/0": "lean", "/kernels/1": "nanoda" } }
         }
       }

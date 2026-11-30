@@ -31,7 +31,19 @@ The study uses Rust 1.96.0 with LLVM 22.1.2, `x86_64-unknown-linux-gnu`, `x86-64
 | 4,096 | 4,096 | 49.087 | 49.042 | 1.0011 |
 | 65,536 | 256 | 48.173 | 48.910 | 1.0124 |
 
-Each input size has paired samples on both sides of parity. The measured code sizes are equal. The timing evidence leaves the original expression in place.
+Each input size has paired samples on both sides of parity. Both isolated bodies occupy 11 bytes. The timing evidence leaves the original expression in place.
+
+### Longer timing replication
+
+All 90 blocks completed on one pinned logical CPU in 2 hours 36 minutes. Each block used the same three payloads with 50 times the original number of digests per batch. The comparison alternated the first arm and rotated among three layouts. AB and BA exchange crate identities while keeping the original and candidate source roles fixed. AA compiles the original source under both identities. [Public freeze](https://github.com/undergroundrap/truth-harness/commit/e27ebe1215e609cfba26ee13d510d564d90b507b) · [Run limits and exits](timing-repeat/run.json)
+
+| Payload bytes | AB median ratio | BA median ratio | AA median ratio |
+| ---: | ---: | ---: | ---: |
+| 64 | 0.99998 | 1.00046 | 1.00243 |
+| 4,096 | 1.00419 | 1.00288 | 1.00161 |
+| 65,536 | 1.00278 | 1.00267 | 1.00114 |
+
+The table uses the median of 30 block medians per cell. Lower ratios favor the second arm. Every 10th-to-90th percentile interval spans parity, including the same-source controls. The recorded symbol tables show that exchanging crate identities preserves the two implementations’ relative text offsets. The measured ratios show no repeatable speedup on this host. [Complete timing observations](timing-repeat/observations.tar.gz) · [Recomputed scores](timing-repeat/scored.json)
 
 ## Verify the original object bytes
 
@@ -75,3 +87,5 @@ $proof = 'evidence/hum-rewrite/majority'
 To replay a saved export on the image recorded in its receipt, unpack `solution.ndjson.gz` to `solution.ndjson` in a fresh packet directory and copy in the receipt. Run the same script with `-Replay`, the trusted challenge, and the packet directory. Fresh proof submission regenerates the export from the included solution.
 
 For the inlined case, unpack `ir/inputs.tar.gz` to an `/emit` mount. To regenerate those inputs, run `bash /study/ir/emit.sh` in the Rust image once per variant. Mount the prepared variant at `/pinned`, the preparation output containing the compiler flags at `/config`, and the variant’s empty folder at `/out`. In the offline Node image run `node /study/ir/render.mjs /emit/baseline /emit/candidate /out`. The resulting `context.json` matches the saved record. The generated word and refinement inputs use the theorem names `HumMajorityIr.inlinedMajority` and `HumMajorityBitModel.refinement`.
+
+To check the longer timing summary, unpack `timing-repeat/observations.tar.gz` to a read-only `/observed` mount and run `node /study/timing-repeat.mjs --summarize /observed` in the offline Node image. To collect new timings, first run `node /study/timing-repeat.mjs --prepare /out` with a fresh writable directory, then run `bash /study/timing-repeat.sh /study /prepared /out` in the pinned Rust image. The original preparation output goes at `/prepared`. Use the [frozen resource limits](timing-repeat-plan.json), including the logical CPU pin and 10,800-second watchdog.

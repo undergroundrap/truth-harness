@@ -84,7 +84,7 @@ The source collections own the problem statements, scope and provenance. Agent v
 
 | Problem key | Type | Recorded outcome | Tally |
 | --- | --- | --- | --- |
-| `hum-rewrite/sha256-majority-u32` | `cs.compiler.fixed-word-rewrites` | Both kernels verify the u32 word equality, both ELF-bound isolated bodies, and the fragment found in the matching inlined LLVM contexts. The isolated bodies tie in size. The candidate digest symbol is one byte smaller with no clear whole-digest speed difference in the initial sample. | [Counted](../evidence/hum-rewrite/majority/receipt.json) |
+| `hum-rewrite/sha256-majority-u32` | `cs.compiler.fixed-word-rewrites` | Both kernels verify the u32 word equality, both ELF-bound isolated bodies, and the fragment found in the matching inlined LLVM contexts. The isolated bodies tie in size. The candidate digest symbol is one byte smaller and the 90-block replication finds no repeatable whole-digest speedup. | [Counted](../evidence/hum-rewrite/majority/receipt.json) |
 
 ### Graph coloring certificate transfer
 
