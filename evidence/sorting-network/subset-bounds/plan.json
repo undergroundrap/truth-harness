@@ -1,0 +1,19 @@
+{
+  "frozenOn": "2026-11-29",
+  "scopes": [
+    0,
+    1,
+    2
+  ],
+  "inputs": "Reuse three exactly refuted inputs from output-set-plan.json, with the same words and slot counts.",
+  "method": "Enumerate exact output-set images one slot at a time, including identity. In the subset arm discard an output set only when a retained output set is a subset at the same slot. A transition maps subsets to subsets. Keep a representative for each equivalence case and preserve all limits.",
+  "limits": {
+    "transitions": 5000000,
+    "subsetChecks": 30000000,
+    "nextRows": 200000,
+    "seconds": 120,
+    "memoryBytes": 1073741824,
+    "cpus": 2,
+    "pids": 64
+  }
+}

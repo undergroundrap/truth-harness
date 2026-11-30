@@ -1,0 +1,50 @@
+{
+  "key": "sorting-network/open-14-size-50-prefix-42",
+  "mode": "exact",
+  "status": "sample-refuted",
+  "counts": [
+    {
+      "depth": 1,
+      "exactImages": 13,
+      "retained": 13
+    },
+    {
+      "depth": 2,
+      "exactImages": 81,
+      "retained": 81
+    },
+    {
+      "depth": 3,
+      "exactImages": 311,
+      "retained": 311
+    },
+    {
+      "depth": 4,
+      "exactImages": 800,
+      "retained": 800
+    },
+    {
+      "depth": 5,
+      "exactImages": 1441,
+      "retained": 1441
+    },
+    {
+      "depth": 6,
+      "exactImages": 1934,
+      "retained": 1934
+    },
+    {
+      "depth": 7,
+      "exactImages": 2141,
+      "retained": 2141
+    },
+    {
+      "depth": 8,
+      "exactImages": 2183,
+      "retained": 2183
+    }
+  ],
+  "transitions": 618424,
+  "testsOfSubsets": 0,
+  "peakBytes": 25591808
+}

@@ -1,0 +1,414 @@
+{
+  "status": "replayed",
+  "comparison": [
+    {
+      "key": "sorting-network/published-5-size-9-lower-bound",
+      "mode": "exact",
+      "peakBytes": 16760832,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 11,
+          "retained": 11
+        },
+        {
+          "depth": 2,
+          "exactImages": 46,
+          "retained": 46
+        },
+        {
+          "depth": 3,
+          "exactImages": 131,
+          "retained": 131
+        },
+        {
+          "depth": 4,
+          "exactImages": 287,
+          "retained": 287
+        },
+        {
+          "depth": 5,
+          "exactImages": 460,
+          "retained": 460
+        },
+        {
+          "depth": 6,
+          "exactImages": 554,
+          "retained": 554
+        },
+        {
+          "depth": 7,
+          "exactImages": 576,
+          "retained": 576
+        },
+        {
+          "depth": 8,
+          "exactImages": 580,
+          "retained": 580
+        }
+      ],
+      "transitions": 22726,
+      "testsOfSubsets": 0
+    },
+    {
+      "key": "sorting-network/published-5-size-9-lower-bound",
+      "mode": "subset",
+      "peakBytes": 15634432,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 11,
+          "retained": 10
+        },
+        {
+          "depth": 2,
+          "exactImages": 45,
+          "retained": 35
+        },
+        {
+          "depth": 3,
+          "exactImages": 120,
+          "retained": 75
+        },
+        {
+          "depth": 4,
+          "exactImages": 229,
+          "retained": 100
+        },
+        {
+          "depth": 5,
+          "exactImages": 273,
+          "retained": 70
+        },
+        {
+          "depth": 6,
+          "exactImages": 154,
+          "retained": 27
+        },
+        {
+          "depth": 7,
+          "exactImages": 41,
+          "retained": 12
+        },
+        {
+          "depth": 8,
+          "exactImages": 16,
+          "retained": 4
+        }
+      ],
+      "transitions": 3630,
+      "testsOfSubsets": 13182
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-44",
+      "mode": "exact",
+      "peakBytes": 16441344,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 11,
+          "retained": 11
+        },
+        {
+          "depth": 2,
+          "exactImages": 53,
+          "retained": 53
+        },
+        {
+          "depth": 3,
+          "exactImages": 144,
+          "retained": 144
+        },
+        {
+          "depth": 4,
+          "exactImages": 248,
+          "retained": 248
+        },
+        {
+          "depth": 5,
+          "exactImages": 307,
+          "retained": 307
+        },
+        {
+          "depth": 6,
+          "exactImages": 321,
+          "retained": 321
+        }
+      ],
+      "transitions": 70288,
+      "testsOfSubsets": 0
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-44",
+      "mode": "subset",
+      "peakBytes": 13107200,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 11,
+          "retained": 8
+        },
+        {
+          "depth": 2,
+          "exactImages": 49,
+          "retained": 25
+        },
+        {
+          "depth": 3,
+          "exactImages": 111,
+          "retained": 42
+        },
+        {
+          "depth": 4,
+          "exactImages": 143,
+          "retained": 43
+        },
+        {
+          "depth": 5,
+          "exactImages": 115,
+          "retained": 31
+        },
+        {
+          "depth": 6,
+          "exactImages": 68,
+          "retained": 22
+        }
+      ],
+      "transitions": 13800,
+      "testsOfSubsets": 5058
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-42",
+      "mode": "exact",
+      "peakBytes": 25591808,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 13,
+          "retained": 13
+        },
+        {
+          "depth": 2,
+          "exactImages": 81,
+          "retained": 81
+        },
+        {
+          "depth": 3,
+          "exactImages": 311,
+          "retained": 311
+        },
+        {
+          "depth": 4,
+          "exactImages": 800,
+          "retained": 800
+        },
+        {
+          "depth": 5,
+          "exactImages": 1441,
+          "retained": 1441
+        },
+        {
+          "depth": 6,
+          "exactImages": 1934,
+          "retained": 1934
+        },
+        {
+          "depth": 7,
+          "exactImages": 2141,
+          "retained": 2141
+        },
+        {
+          "depth": 8,
+          "exactImages": 2183,
+          "retained": 2183
+        }
+      ],
+      "transitions": 618424,
+      "testsOfSubsets": 0
+    },
+    {
+      "key": "sorting-network/open-14-size-50-prefix-42",
+      "mode": "subset",
+      "peakBytes": 22007808,
+      "status": "sample-refuted",
+      "counts": [
+        {
+          "depth": 1,
+          "exactImages": 13,
+          "retained": 11
+        },
+        {
+          "depth": 2,
+          "exactImages": 79,
+          "retained": 56
+        },
+        {
+          "depth": 3,
+          "exactImages": 287,
+          "retained": 163
+        },
+        {
+          "depth": 4,
+          "exactImages": 652,
+          "retained": 287
+        },
+        {
+          "depth": 5,
+          "exactImages": 932,
+          "retained": 317
+        },
+        {
+          "depth": 6,
+          "exactImages": 853,
+          "retained": 234
+        },
+        {
+          "depth": 7,
+          "exactImages": 539,
+          "retained": 144
+        },
+        {
+          "depth": 8,
+          "exactImages": 308,
+          "retained": 111
+        }
+      ],
+      "transitions": 111596,
+      "testsOfSubsets": 241522
+    }
+  ],
+  "proofs": {
+    "five": {
+      "references": 2267,
+      "layerSizes": [
+        1,
+        10,
+        35,
+        75,
+        100,
+        70,
+        27,
+        12,
+        4
+      ],
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "subset_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "a2c27e4ac4a9d630948ec36b84933134d06dd77b7305d0401a3968f247c0f84b",
+        "submitted_source_sha256": "c6325b62256d6a6d243dab2a867f8fc52bd10314e825938e0197e980da04d3ed",
+        "challenge_export_sha256": "92a0e01f9bed0e4df0df7559ac257e29fda842e462bdf81464de53b464bdddf2",
+        "solution_export_sha256": "00f36c6b4ccebf234810ba0431a7cc5222a8379583ef2a091263f7f6faf663ee",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    },
+    "forty-two": {
+      "references": 6513,
+      "layerSizes": [
+        1,
+        11,
+        52,
+        137,
+        220,
+        223,
+        144,
+        58,
+        13
+      ],
+      "receipt": {
+        "schema_version": "truth-harness.lean-export-proof.v0",
+        "status": "accepted",
+        "trust": "proved",
+        "proof_checker_backed": true,
+        "scope": "trusted-formal-statement-and-accepted-export",
+        "theorem": "subset_bound",
+        "image": "sha256:fbf67476f726c42d36c8007ba242e69824bbd393fc3fdf9bdef82850119cd32a",
+        "challenge_sha256": "6c92295008fb02e0221e23bcd1c312d6637a58ad826166aad1022ce8c5ca4db6",
+        "submitted_source_sha256": "5a49aac1122a49975588124dd71a6b0d2d440f4dbc967d8a13487bfb23ed0605",
+        "challenge_export_sha256": "495c0259defc3af1c3fdb8a2c2477537bddaba5d5e5ec31276bf936ce66c13e9",
+        "solution_export_sha256": "bd50922c4a1d4f14bd45b22886fcbe5c7c790af4b1264658bfbd5181b5be4662",
+        "kernels": [
+          "lean",
+          "nanoda"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "prefix42": {
+      "proof": "projected subsets",
+      "status": "accepted",
+      "references": 6513,
+      "sourceBytes": 166484,
+      "compilePeakBytes": 378482688,
+      "compileMillis": 49064,
+      "admissionMillis": 108476,
+      "receiptExportBytes": 8530021,
+      "replayMillis": 61652,
+      "originalRetainedWords": 9252,
+      "projectedRetainedWords": 3956
+    },
+    "prefix42BeforeProjection": {
+      "status": "compile-timeout",
+      "stageLimitSeconds": 60,
+      "sourceBytes": 271769,
+      "references": 9174,
+      "compilePeakBytes": 511963136,
+      "processMillis": 60445,
+      "exit": 124
+    },
+    "prefix42OutputSets": {
+      "status": "compile-timeout",
+      "stageLimitSeconds": 60,
+      "sourceBytes": 410669,
+      "compilePeakBytes": 514625536,
+      "processMillis": 60443,
+      "exit": 124
+    },
+    "five": {
+      "status": "accepted",
+      "references": 2267,
+      "sourceBytes": 86275,
+      "compilePeakBytes": 313589760,
+      "compileMillis": 19543,
+      "admissionMillis": 61279,
+      "receiptExportBytes": 7802394,
+      "replayMillis": 33104
+    },
+    "control": {
+      "status": "rejected",
+      "failure": "kernel-reduction",
+      "packetProduced": false,
+      "check": "tabCheck 14 layer1 layer0 = true"
+    }
+  },
+  "control": {
+    "frozenOn": "2026-11-29",
+    "key": "sorting-network/invalid-subset-reference-control",
+    "case": "The 42-comparator prefix with eight free slots, after projecting already sorted words.",
+    "mutation": "Set the initial identity move's successor reference to the next layer's length. The layer uses zero-based positions.",
+    "expected": "The first layer's closure test rejects the missing reference and the export lane leaves no packet."
+  }
+}

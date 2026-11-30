@@ -1,0 +1,48 @@
+{
+  "prefix42": {
+    "proof": "projected subsets",
+    "status": "accepted",
+    "references": 6513,
+    "sourceBytes": 166484,
+    "compilePeakBytes": 378482688,
+    "compileMillis": 49064,
+    "admissionMillis": 108476,
+    "receiptExportBytes": 8530021,
+    "replayMillis": 61652,
+    "originalRetainedWords": 9252,
+    "projectedRetainedWords": 3956
+  },
+  "prefix42BeforeProjection": {
+    "status": "compile-timeout",
+    "stageLimitSeconds": 60,
+    "sourceBytes": 271769,
+    "references": 9174,
+    "compilePeakBytes": 511963136,
+    "processMillis": 60445,
+    "exit": 124
+  },
+  "prefix42OutputSets": {
+    "status": "compile-timeout",
+    "stageLimitSeconds": 60,
+    "sourceBytes": 410669,
+    "compilePeakBytes": 514625536,
+    "processMillis": 60443,
+    "exit": 124
+  },
+  "five": {
+    "status": "accepted",
+    "references": 2267,
+    "sourceBytes": 86275,
+    "compilePeakBytes": 313589760,
+    "compileMillis": 19543,
+    "admissionMillis": 61279,
+    "receiptExportBytes": 7802394,
+    "replayMillis": 33104
+  },
+  "control": {
+    "status": "rejected",
+    "failure": "kernel-reduction",
+    "packetProduced": false,
+    "check": "tabCheck 14 layer1 layer0 = true"
+  }
+}
