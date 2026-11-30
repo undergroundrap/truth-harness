@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "key": "graph-coloring/g448-shared-447",
+  "question": "Can a checked four-coloring of a G449 deletion transfer to the shared Pegg–Filho graph?",
+  "donorsSha256": "643a197c48c99b9aa18846e7955905e8a921c1933cf669642909f6b40d61b37b",
+  "selection": "Try all seven previously checked rotations of the G449 one-deletion donor in recorded order.",
+  "scope": "Match points by their exact twelve coefficients. Leave unmatched points uncolored. Verify each donor against its own graph and verify each returned witness on the shared graph.",
+  "radii": [1, 2],
+  "nodesPerAttempt": 2048,
+  "classification": "An accepted coloring is a witness. Failure to complete is an unresolved search result."
+}

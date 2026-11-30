@@ -1,0 +1,41 @@
+{
+  "status": "replayed-exact-geometry",
+  "notebookSha256": "133cadbae598ac3972d4efdf4580028e6eede70b557cf22cc26420ce48b94b2f",
+  "graphs": [
+    {
+      "label": "448A",
+      "vertices": 448,
+      "edges": 2190,
+      "pairsChecked": 100128
+    },
+    {
+      "label": "448B",
+      "vertices": 448,
+      "edges": 2191,
+      "pairsChecked": 100128
+    }
+  ],
+  "sharedGraph": {
+    "vertices": 447,
+    "edges": 2184,
+    "pairsChecked": 99681
+  },
+  "exchanges": [
+    {
+      "label": "448A",
+      "vertex": 308,
+      "neighbors": 6
+    },
+    {
+      "label": "448B",
+      "vertex": 441,
+      "neighbors": 7
+    }
+  ],
+  "comparison": {
+    "exactSharedCoordinatesWithG449": 395,
+    "frozenG449Edits": 672,
+    "matchingEdgeAndVertexDegreeAndTriangleInvariants": []
+  },
+  "missingEdgeRejected": true
+}

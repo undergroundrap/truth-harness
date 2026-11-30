@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "key": "graph-coloring/g448-shared-447",
+  "question": "Does the graph induced by the exact 447 points shared by the reported 448A and 448B admit a proper four-coloring?",
+  "order": "Retain points shared with 448B in the first notebook occurrence of 448A vertex order.",
+  "notebookSha256": "133cadbae598ac3972d4efdf4580028e6eede70b557cf22cc26420ce48b94b2f",
+  "labeledGraphSha256": "d7d70bca0496c3f0c737f1471ffc4d1a796aac18a048b062d215339471a2d388",
+  "fourColorDimacsSha256": "2fd1ff371d8d22f1a6a7a97c9d3dc89ec68d5ac8ee3695fd0823e068e49e97c3",
+  "vertices": 447,
+  "edges": 2184,
+  "variables": 1788,
+  "clauses": 9183,
+  "solver": {
+    "version": "CaDiCaL 3.0.1 from the pinned G449 source archive",
+    "args": ["--forcephase", "--scorefactor=950", "--sat", "--lrat", "--binary=false"],
+    "budgetSeconds": 90,
+    "checkerBudgetSeconds": 180,
+    "memoryMiB": 1024,
+    "cpus": 2,
+    "pids": 64,
+    "maxProofBytes": 536870912
+  },
+  "criterion": "Check a four-coloring against the exact graph or independently verify a refutation against the exact ordered CNF. Record interruptions separately."
+}
