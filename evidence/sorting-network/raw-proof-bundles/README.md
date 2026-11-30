@@ -24,6 +24,14 @@ Both kernels replay the complete lower bound as one 13,589,326-byte packet. The 
 
 The raw path covers the fixed prefix. The full nine-wire lower bound replays through the [Isabelle-extracted checker](../full-nine/README.md). The unrestricted fourteen-wire question remains unresolved. The [large raw trace study](scale/README.md) measures the remaining LRAT input and proof-size barrier on the fixed 40-comparator prefix.
 
+## Fourteen-wire formula transfer
+
+Fix the 47-comparator prefix of the published 51-comparator network and allow at most three more comparisons. Lean and NanoDa independently check the exact equality of the 15,535 ordered DIMACS clauses over 572 variables. The complete formula export is 7,538,691 bytes. A changed unit clause fails kernel reduction. With one extra slot, a 51-comparator network sorts all 16,384 binary inputs. [Frozen query](fourteen/proof-plan.json) · [Exact DIMACS](fourteen/case/query.cnf) · [Formula replay](fourteen/formula/receipt.json) · [Upper control](fourteen/case/upper-control.json)
+
+The original raw lower-bound proof contains 202,477 bytes of LRAT. The dense base-table check hits the 1 GiB compiler limit. The independently checked reachable-state proof establishes the same fixed-prefix bound. [Raw LRAT](fourteen/case/proof.lrat) · [Raw replay limit](fourteen/rup/original-base-limit.json) · [Reachable-state proof](../state-certificates/README.md)
+
+The prefix has five distinct unsorted binary outputs. Replaying every nonempty subset of their first representatives identifies a four-witness formula with an 86,520-byte LRAT log. The number of clauses is the same. The saved trial records the solver's result for every subset. [Witness plan](fourteen/witness-plan.json) · [Witness replay](fourteen/replay-witnesses.mjs) · [Solver observations](fourteen/witness-observations.json)
+
 ## Offline replay
 
 Build the dev and export-admission images once using the [sorting evidence guide](../README.md#reproduce-offline). Each replay stage uses a 1 GiB memory limit, two CPUs, 64 PIDs, and a 60-second cap. The scripts compare the theorem to a separately generated statement, restrict its axioms, and run both kernels.
@@ -37,3 +45,5 @@ docker run --pull=never --rm --network none --read-only --cap-drop ALL --securit
 For the chronology replay, choose fresh paths, use `--rup-sources`, and replace `-MeasureCombined` with `-ComponentsOnly`. That run checks each component and compiles the joined theorem. Running `replay.mjs` without options compares source bindings and recorded outcomes with [the scored receipt](scored.json).
 
 For the nine-wire case append `nine` after `/evidence` for either source generator and use `-MeasureCombined` with a fresh output directory.
+
+For the fourteen-wire formula, append `fourteen` to the `--formula-sources` command and use `-MeasureCombined`. To measure the original raw proof blocker, generate `--rup-sources /evidence fourteen` and run the same replay on a fresh directory. For the witness comparison, run `fourteen/replay-witnesses.mjs /evidence` under the same flags in the [pinned solver image](../raw-sat/README.md#offline-replay).

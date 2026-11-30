@@ -1,0 +1,14 @@
+{
+  "frozenOn": "2026-11-30",
+  "target": "sorting-network/open-14-size-50/prefix-47-raw",
+  "anchor": "sorting-network/published-14-size-51",
+  "priorSamples": "evidence/sorting-network/state-certificates/fourteen-47/solver-run.json",
+  "prefixComparators": 47,
+  "cases": [
+    {"slots": 3, "expected": "unsat-log"},
+    {"slots": 4, "expected": "candidate"}
+  ],
+  "solverLimits": {"rounds": 24, "solverSecondsPerRound": 20, "totalSeconds": 180},
+  "certificate": {"theorem": "raw_fourteen_fixed_prefix", "maxClauseHeight": 7, "hintWidth": 8, "hintWindowsPerProof": 4},
+  "limits": {"sourceBytes": 1048576, "exportBytes": 16777216, "memoryBytes": 1073741824, "stageSeconds": 60, "cpus": 2, "pids": 64}
+}

@@ -35,6 +35,8 @@ The [exact CNF and chronological RUP proof](raw-proof-bundles/README.md) checks 
 
 The [nine-wire transfer](raw-proof-bundles/README.md#nine-wire-transfer) uses the same raw certificate path. It replays one complete packet for the first 21 comparators and all continuations with up to three more.
 
+The [fourteen-wire formula transfer](raw-proof-bundles/README.md#fourteen-wire-formula-transfer) checks all 15,535 clauses for the fixed 47-comparator prefix. It reproduces the dense-base replay limit and compares all 31 subsets of the five unsorted output representatives.
+
 The [terminal normalization theorem](terminal-normalization/README.md) proves a reusable pruning rule for comparators with no later shared wire. The experimental SAT constraints derived from that rule produced larger proof logs in the tested nine- and fourteen-wire scopes.
 
 ## Why the SAT proof supports a sorting claim

@@ -8,10 +8,28 @@ import { prepareNormalizedRupBundle } from "../../../tools/sorting-network-rup-b
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
 const json = name => JSON.parse(read(name));
+const transfers = {
+  nine: {
+    wires: 9,
+    fixed: 21,
+    prior: "nine-21",
+    dimacs: "9747e7c264b934d56e586aab3329c63ae6908c6c8c00ede4525ceb711a65585a",
+    lrat: "d662efa28517e0ef18a38881faa6320414f9b202c7ea683aa297cf282ae2a9af",
+    counts: [5248, 318, 685, 3277]
+  },
+  fourteen: {
+    wires: 14,
+    fixed: 47,
+    prior: "fourteen-47",
+    dimacs: "aa65d6762a5cb51c2b6e6328e6edcc3bd570e061934e5e6d349d871aa0f37bca",
+    lrat: "25f476cf16bd3e1f5aeebb3f1ac2946206256c9ac440d77b03ca436c4d76a3c2",
+    counts: [15535, 991, 1926, 11894]
+  }
+};
 
 function caseInputs(key) {
-  assert.ok(key === "five" || key === "nine");
-  const base = key === "five" ? "" : "nine/";
+  assert.ok(key === "five" || Object.hasOwn(transfers, key));
+  const base = key === "five" ? "" : key + "/";
   const plan = json(base + "proof-plan.json");
   const query = json(base + "case/result.json");
   const dimacs = read(base + "case/query.cnf");
@@ -24,17 +42,20 @@ function caseInputs(key) {
     assert.equal(sha256(dimacs), prior.dimacsSha256);
     assert.equal(sha256(lrat), prior.lratSha256);
   } else {
-    assert.equal(plan.priorSamples, "evidence/sorting-network/state-certificates/nine-21/solver-run.json");
-    const frozen = json("../state-certificates/nine-21/solver-run.json");
+    const pin = transfers[key];
+    const prior = `state-certificates/${pin.prior}/solver-run.json`;
+    assert.equal(plan.priorSamples, `evidence/sorting-network/${prior}`);
+    const frozen = json("../" + prior);
     const { layers } = json("../frozen.json").cases.find(c => c.key === plan.anchor);
-    assert.equal(query.wires, 9);
+    assert.equal(query.wires, pin.wires);
     assert.equal(query.slots, 3);
-    assert.equal(query.prefix.length, plan.prefixComparators);
+    assert.equal(plan.prefixComparators, pin.fixed);
+    assert.equal(query.prefix.length, pin.fixed);
     assert.deepEqual(query.prefix, layers.flat().slice(0, plan.prefixComparators));
     assert.deepEqual(query.tests, frozen.tests);
     assert.equal(query.status, plan.cases[0].expected);
-    assert.equal(sha256(dimacs), "9747e7c264b934d56e586aab3329c63ae6908c6c8c00ede4525ceb711a65585a");
-    assert.equal(sha256(lrat), "d662efa28517e0ef18a38881faa6320414f9b202c7ea683aa297cf282ae2a9af");
+    assert.equal(sha256(dimacs), pin.dimacs);
+    assert.equal(sha256(lrat), pin.lrat);
   }
   return { base, query, dimacs, lrat, plan };
 }
@@ -73,17 +94,40 @@ function componentsMatch(record, manifest, limits) {
   bounded(record.invalidControl, limits, 1);
 }
 
+function replayUpperControl(inputs) {
+  const { base, plan, query } = inputs;
+  const control = json(base + "case/upper-control.json");
+  assert.equal(control.status, plan.cases[1].expected);
+  assert.equal(control.slots, 4);
+  assert.deepEqual(control.prefix, query.prefix);
+  assert.equal(control.tail.length, 4);
+  assert.deepEqual(checkSortingNetwork(query.wires, [...control.prefix, ...control.tail]), control.checked);
+  assert.equal(control.checked.sorts, true);
+  return control.checked;
+}
+
 function score(key) {
   const inputs = caseInputs(key);
   const { base, plan } = inputs;
   const formula = sources("formula", inputs).manifest;
   const rup = sources("rup", inputs).manifest;
   assert.equal(formula.dimacsSha256, rup.dimacsSha256);
-  const expected = key === "five" ? [6487, 4085, 4972, 136298] : [5248, 318, 685, 3277];
+  const expected = key === "five" ? [6487, 4085, 4972, 136298] : transfers[key].counts;
   assert.deepEqual([rup.inputClauses, rup.retainedSteps, rup.originalSteps, rup.retainedHints], expected);
   const exact = json(base + "formula/receipt.json");
   componentsMatch(exact, formula, plan.limits);
   receiptMatches(exact.combined, formula.goal, plan.limits);
+  if (key === "fourteen") {
+    const failure = json(base + "rup/original-base-limit.json");
+    assert.equal(failure.module, "Base7");
+    assert.equal(failure.stage, "compile");
+    assert.equal(failure.peakBytes, plan.limits.memoryBytes);
+    assert.equal(failure.exit, 137);
+    return { status: "formula-replayed", target: plan.target, dimacsSha256: rup.dimacsSha256,
+      lratSha256: rup.lratSha256, inputClauses: rup.inputClauses, variables: rup.variables, formula: exact.combined,
+      retainedSteps: rup.retainedSteps, retainedHints: rup.retainedHints, originalRupFailure: failure,
+      upperControl: replayUpperControl(inputs) };
+  }
   const batch = json(base + "rup/components.json");
   componentsMatch(batch, rup, plan.limits);
   const combined = json(base + "rup/combined.json");
@@ -96,13 +140,7 @@ function score(key) {
     bounded(combined.checks.export, plan.limits, 1);
   } else {
     receiptMatches(combined, rup.goal, plan.limits);
-    const control = json(base + "case/upper-control.json");
-    assert.equal(control.status, plan.cases[1].expected);
-    assert.equal(control.slots, 4);
-    assert.deepEqual(control.prefix, inputs.query.prefix);
-    assert.equal(control.tail.length, 4);
-    assert.deepEqual(checkSortingNetwork(9, [...control.prefix, ...control.tail]), control.checked);
-    assert.equal(control.checked.sorts, true);
+    replayUpperControl(inputs);
   }
   return { status: combined.accepted ? "replayed" : "components-replayed", target: plan.target,
     dimacsSha256: rup.dimacsSha256, lratSha256: rup.lratSha256, inputClauses: rup.inputClauses, variables: rup.variables,
@@ -118,7 +156,8 @@ if ((mode === "--formula-sources" || mode === "--rup-sources") && output) {
   writeFileSync(join(output, "BridgeBad.lean"), control, { flag: "wx" });
   writeFileSync(join(output, "modules.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" });
 } else if (mode === undefined) {
-  console.log(JSON.stringify({ ...score("five"), globalFourteen: "unresolved", transferNine: score("nine") }, null, 2));
+  console.log(JSON.stringify({ ...score("five"), globalFourteen: "unresolved", transferNine: score("nine"),
+    transferFourteen: score("fourteen") }, null, 2));
 } else {
   throw new Error("Choose --formula-sources or --rup-sources with an output and optional case, or omit options to compare evidence");
 }

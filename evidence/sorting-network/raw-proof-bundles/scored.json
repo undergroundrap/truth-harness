@@ -138,5 +138,59 @@
       "milliseconds": 1209,
       "peakBytes": 110714880
     }
+  },
+  "transferFourteen": {
+    "status": "formula-replayed",
+    "target": "sorting-network/open-14-size-50/prefix-47-raw",
+    "dimacsSha256": "aa65d6762a5cb51c2b6e6328e6edcc3bd570e061934e5e6d349d871aa0f37bca",
+    "lratSha256": "25f476cf16bd3e1f5aeebb3f1ac2946206256c9ac440d77b03ca436c4d76a3c2",
+    "inputClauses": 15535,
+    "variables": 572,
+    "formula": {
+      "name": "solution",
+      "theorem": "exact_formula",
+      "accepted": true,
+      "exportBytes": 7538691,
+      "referenceSha256": "db8d8826e2f288f0f5fb13bcd39aae2f744e8894f4e7849c129ee9ae40d97253",
+      "exportSha256": "42df7e49ddca2223cd4d980e0d582cafe88d23e8f3264239c74a966da5588608",
+      "checks": {
+        "export": {
+          "exit": 0,
+          "milliseconds": 4496,
+          "peakBytes": 372248576
+        },
+        "compare": {
+          "exit": 0,
+          "milliseconds": 4338,
+          "peakBytes": 103329792
+        },
+        "lean": {
+          "exit": 0,
+          "milliseconds": 16535,
+          "peakBytes": 600735744
+        },
+        "nanoda": {
+          "exit": 0,
+          "milliseconds": 8644,
+          "peakBytes": 678162432
+        }
+      }
+    },
+    "retainedSteps": 991,
+    "retainedHints": 11894,
+    "originalRupFailure": {
+      "status": "resource-limited",
+      "module": "Base7",
+      "stage": "compile",
+      "exit": 137,
+      "peakBytes": 1073741824,
+      "milliseconds": 6059,
+      "detail": "The original dense base-range check did not produce an admitted raw proof."
+    },
+    "upperControl": {
+      "sorts": true,
+      "comparators": 51,
+      "binaryInputs": 16384
+    }
   }
 }

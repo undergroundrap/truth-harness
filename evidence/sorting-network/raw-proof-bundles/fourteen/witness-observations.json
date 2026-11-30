@@ -1,0 +1,472 @@
+{
+  "winner": {
+    "mask": 27,
+    "initialTests": [
+      23,
+      95,
+      319,
+      383
+    ],
+    "status": "unsat-log",
+    "lratBytes": 86520,
+    "last": {
+      "vars": 572,
+      "clauses": 15535,
+      "solverStatus": 20
+    }
+  },
+  "attempts": [
+    {
+      "mask": 1,
+      "initialTests": [
+        23
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 10288,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 2,
+      "initialTests": [
+        95
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 10288,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 3,
+      "initialTests": [
+        23,
+        95
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 223
+      }
+    },
+    {
+      "mask": 4,
+      "initialTests": [
+        223
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 10288,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 5,
+      "initialTests": [
+        23,
+        223
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 319
+      }
+    },
+    {
+      "mask": 6,
+      "initialTests": [
+        95,
+        223
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 7,
+      "initialTests": [
+        23,
+        95,
+        223
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 319
+      }
+    },
+    {
+      "mask": 8,
+      "initialTests": [
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 10288,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 9,
+      "initialTests": [
+        23,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 10,
+      "initialTests": [
+        95,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 11,
+      "initialTests": [
+        23,
+        95,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 223
+      }
+    },
+    {
+      "mask": 12,
+      "initialTests": [
+        223,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 13,
+      "initialTests": [
+        23,
+        223,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 14,
+      "initialTests": [
+        95,
+        223,
+        319
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 15,
+      "initialTests": [
+        23,
+        95,
+        223,
+        319
+      ],
+      "status": "unsat-log",
+      "lratBytes": 202477,
+      "last": {
+        "vars": 572,
+        "clauses": 15535,
+        "solverStatus": 20
+      }
+    },
+    {
+      "mask": 16,
+      "initialTests": [
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 10288,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 17,
+      "initialTests": [
+        23,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 18,
+      "initialTests": [
+        95,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 19,
+      "initialTests": [
+        23,
+        95,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 223
+      }
+    },
+    {
+      "mask": 20,
+      "initialTests": [
+        223,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 21,
+      "initialTests": [
+        23,
+        223,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 22,
+      "initialTests": [
+        95,
+        223,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 23,
+      "initialTests": [
+        23,
+        95,
+        223,
+        383
+      ],
+      "status": "unsat-log",
+      "lratBytes": 191418,
+      "last": {
+        "vars": 572,
+        "clauses": 15535,
+        "solverStatus": 20
+      }
+    },
+    {
+      "mask": 24,
+      "initialTests": [
+        319,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 12037,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 25,
+      "initialTests": [
+        23,
+        319,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 95
+      }
+    },
+    {
+      "mask": 26,
+      "initialTests": [
+        95,
+        319,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 27,
+      "initialTests": [
+        23,
+        95,
+        319,
+        383
+      ],
+      "status": "unsat-log",
+      "lratBytes": 86520,
+      "last": {
+        "vars": 572,
+        "clauses": 15535,
+        "solverStatus": 20
+      }
+    },
+    {
+      "mask": 28,
+      "initialTests": [
+        223,
+        319,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 13786,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 29,
+      "initialTests": [
+        23,
+        223,
+        319,
+        383
+      ],
+      "status": "unsat-log",
+      "lratBytes": 162596,
+      "last": {
+        "vars": 572,
+        "clauses": 15535,
+        "solverStatus": 20
+      }
+    },
+    {
+      "mask": 30,
+      "initialTests": [
+        95,
+        223,
+        319,
+        383
+      ],
+      "status": "unresolved",
+      "last": {
+        "vars": 572,
+        "clauses": 15535,
+        "solverStatus": 10,
+        "counterexample": 23
+      }
+    },
+    {
+      "mask": 31,
+      "initialTests": [
+        23,
+        95,
+        223,
+        319,
+        383
+      ],
+      "status": "unsat-log",
+      "lratBytes": 127844,
+      "last": {
+        "vars": 581,
+        "clauses": 17284,
+        "solverStatus": 20
+      }
+    }
+  ]
+}
