@@ -1,0 +1,26 @@
+{
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "attemptsSha256": "0e924f3c7c257a1d07d8c4fe4dcb0a00b22519865a8710afa38b921855fe1775",
+  "priorities": [
+    {
+      "removed": 101,
+      "candidates": 252
+    },
+    {
+      "removed": 103,
+      "candidates": 252
+    },
+    {
+      "removed": 115,
+      "candidates": 252
+    },
+    {
+      "removed": 122,
+      "candidates": 252
+    }
+  ],
+  "solvedDonors": [],
+  "attempted": 4,
+  "verifiedCandidates": 0,
+  "witnesses": []
+}

@@ -183,8 +183,9 @@ function run(graph, scope, output, encoding = "base") {
 
 const readAttempts = raw => raw.trim() ? raw.trim().split("\n").map(line => JSON.parse(line)) : [];
 
-function replay(graph, scope, attempts, encoding = "base") {
+function replay(graph, scope, attempts, encoding = "base", output) {
   const bank = new Map();
+  const witnesses = [];
   const counts = { "solver-coloring": 0, "reused-coloring": 0, timeout: 0, "unconfirmed-unsat": 0, "solver-error": 0 };
   const records = readAttempts(attempts);
   let previous = -1;
@@ -213,6 +214,7 @@ function replay(graph, scope, attempts, encoding = "base") {
     assert.match(record.witness, /^[0-3]+$/u);
     const witness = Array.from(record.witness, Number);
     assert.ok(checkColoring(instance, witness), "Recorded witness fails the exact candidate graph");
+    if (output) witnesses.push({ index: record.index, witness: record.witness });
     if (record.status === "solver-coloring") {
       assert.equal(record.solverExit, 10);
       bank.set(record.index, retainOldColors(instance, witness, graph.vertices));
@@ -222,6 +224,7 @@ function replay(graph, scope, attempts, encoding = "base") {
       assert.deepEqual(reuse(instance, new Map([[record.source, saved]])), { source: record.source, witness });
     }
   }
+  if (output) writeFileSync(output, JSON.stringify(witnesses, null, 2) + "\n", { flag: "wx" });
   const rejectedByColoring = counts["solver-coloring"] + counts["reused-coloring"];
   return {
     status: rejectedByColoring === scope.cases.length ? "neighborhood-exhausted" : "unresolved",
@@ -231,7 +234,7 @@ function replay(graph, scope, attempts, encoding = "base") {
   };
 }
 
-function repairWithRecordedColorings(graph, scope, baseline, normalizedLog, neighbors = false) {
+function repairWithRecordedColorings(graph, scope, baseline, normalizedLog, radius = 0) {
   const known = new Set();
   const bank = new Map();
   const seen = new Set();
@@ -268,8 +271,8 @@ function repairWithRecordedColorings(graph, scope, baseline, normalizedLog, neig
         if (checks >= maximumChecks) break;
         checks++;
         const partial = [...instance.originals.map(v => original[v]), -1];
-        const colorSearch = neighbors ? completeColorNeighborhood(instance, partial, nodeLimit) : null;
-        const witness = neighbors ? colorSearch?.witness : completePartialColoring(instance, partial);
+        const colorSearch = radius ? completeColorNeighborhood(instance, partial, nodeLimit, radius) : null;
+        const witness = radius ? colorSearch?.witness : completePartialColoring(instance, partial);
         if (!witness) continue;
         assert.ok(checkColoring(instance, witness));
         const result = { index, source, restoredVertices: partial.filter(color => color === -1).length - 1,
@@ -292,8 +295,9 @@ function repairWithRecordedColorings(graph, scope, baseline, normalizedLog, neig
     status: known.size === scope.cases.length ? "neighborhood-exhausted" : "unresolved",
     orderedCasesSha256: scope.orderedCasesSha256,
     inputs: inputs.map(({ name, raw }) => ({ name, sha256: sha256(raw) })),
-    method: neighbors ? "one-hop-neighborhood" : "changed-vertices", maxChecks: maximumChecks,
-    nodeLimit: neighbors ? nodeLimit : null, candidates: scope.cases.length, seedWitnesses, checkedBefore, checks,
+    method: radius === 2 ? "two-hop-neighborhood" : radius === 1 ? "one-hop-neighborhood" : "changed-vertices",
+    maxChecks: maximumChecks, nodeLimit: radius ? nodeLimit : null,
+    candidates: scope.cases.length, seedWitnesses, checkedBefore, checks,
     additionalColorings: repairs.length, unresolved: scope.cases.length - known.size, repairs
   };
 }
@@ -325,11 +329,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (mode === "--run" || mode === "--run-normalized" || mode === "--run-triangles") run(graph, scope, output, encoding);
     else if (mode === "--replay" || mode === "--replay-normalized" || mode === "--replay-baseline-prefix" ||
         mode === "--replay-triangles") {
-      console.log(JSON.stringify(replay(graph, scope, readFileSync(output, "utf8"), encoding), null, 2));
-    } else if (mode === "--repair" || mode === "--repair-neighbors") {
+      console.log(JSON.stringify(replay(graph, scope, readFileSync(output, "utf8"), encoding, extra), null, 2));
+    } else if (mode === "--repair" || mode === "--repair-neighbors" || mode === "--repair-two-hops") {
       const extraLog = extra ? readFileSync(extra, "utf8") : undefined;
       const repaired = repairWithRecordedColorings(graph, scope, readFileSync(output, "utf8"), extraLog,
-        mode === "--repair-neighbors");
+        mode === "--repair-two-hops" ? 2 : mode === "--repair-neighbors" ? 1 : 0);
       console.log(JSON.stringify(repaired, null, 2));
     } else throw new Error("Unknown 447-vertex search or replay mode");
   }

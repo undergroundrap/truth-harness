@@ -56,6 +56,9 @@ describe("graph coloring certificates", () => {
     expect(repaired.neighborhoodVertices).toBe(5);
     expect(repaired.witness[5]).toBe(2);
     expect(checkColoring(graph, repaired.witness)).toBe(true);
+    const wider = completeColorNeighborhood(graph, partial, 128, 2);
+    expect(wider.neighborhoodVertices).toBe(6);
+    expect(checkColoring(graph, wider.witness)).toBe(true);
   });
 
   it("adds each pair of colors for the actual triangles", () => {

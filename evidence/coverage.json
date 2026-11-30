@@ -363,7 +363,7 @@
         },
         "open-unit-distance-447": {
           "family": "cs.graph.coloring",
-          "outcome": "Three matched solver runs found five valid four-colorings on 24 edits. Reusing three witnesses with local completion rules out 57 of the 672 scheduled edits. The global question remains open"
+          "outcome": "Exact rotations group the 672 edits into 372 classes. Solving, completing, and rotating checked four-color witnesses rules out 214 edits in 72 classes. Both kernels replay the named witness for edit 29. The global question remains open"
         }
       }
     },

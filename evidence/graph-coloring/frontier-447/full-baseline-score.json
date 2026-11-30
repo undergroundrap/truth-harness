@@ -1,0 +1,18 @@
+{
+  "status": "unresolved",
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "attemptsSha256": "c42950efa80984ef0ad6253a09c8737a4a732371a7f1befdd94d3ce8fb30d951",
+  "candidates": 672,
+  "rejectedByColoring": 6,
+  "unresolved": 666,
+  "unattempted": 548,
+  "counts": {
+    "solver-coloring": 6,
+    "reused-coloring": 0,
+    "timeout": 118,
+    "unconfirmed-unsat": 0,
+    "solver-error": 0
+  },
+  "solverMilliseconds": 3600006
+}

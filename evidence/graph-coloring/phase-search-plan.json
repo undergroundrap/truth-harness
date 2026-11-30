@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "graph-coloring/open-unit-distance-447",
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "cases": 24,
+  "seedCase": 5,
+  "seedLogSha256": "f031c36546f2bf6133e22e85eb4444b19c6f068c577e4644ca0380dabd867fbb",
+  "selection": "Use the first proper four-coloring produced by the matched base run. Normalize its three permanent anchor colors. Set the initial signed decision phase on each original vertex the seed retains; leave every other variable without a hint.",
+  "comparison": "Run the same guarded SAT binary, exact CNF, and first 24 schedules with and without decision phases. Each case has 30 seconds under the same offline Docker limits. Count independently checked proper four-colorings and record interruptions and solver-only UNSAT separately. The seed overlaps the sample; report results excluding it as well.",
+  "criterion": "Replay every reported witness against the original exact graph. A contradictory phase must preserve the satisfiable, unsatisfiable, satisfiable smoke status sequence because a phase is a preference. Reject a phase on a guard variable."
+}

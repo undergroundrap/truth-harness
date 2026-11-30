@@ -1,0 +1,20 @@
+{
+  "vertices": 449,
+  "variables": 2261,
+  "guardedClauses": 12357,
+  "replayedProjections": 672,
+  "assumptionsPerCase": 461,
+  "anchor": [
+    2,
+    36,
+    51
+  ],
+  "changedAssumptionRejected": true,
+  "orderedCasesSha256": "b1964c60147a7a3ae86c9a2f3e966a7ba273856dd6801448740a2c2bdbc4f87b",
+  "dimacsSha256": "c9e0a70bef2134afa7eae98fa558a617de657e8eae2375bddf0af6b7b5c73263",
+  "scheduleSha256": "a9f01341194b8c7b0c6f8502837a29fb60a80c1aedb34fe2992ddecc015d69d0",
+  "scheduledCases": 24,
+  "seedCase": 5,
+  "phaseCount": 1784,
+  "phaseSha256": "52a41b18170f8ea35c143de8c4b07b94b09382001836a298754d3aa609f021f0"
+}

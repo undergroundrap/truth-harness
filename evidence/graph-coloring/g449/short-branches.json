@@ -1,0 +1,34 @@
+{
+  "status": "scoped-contradictions-replayed",
+  "upstreamCommit": "125bfda97ed1d336f84694de04dedcfb349c5164",
+  "image": "sha256:53bf1124194f0aa766164426fb26ab09daa7d535d9e720579a78e18e8f30f0f6",
+  "memoryMiB": 1024,
+  "cpus": 2,
+  "pids": 64,
+  "secondsPerStage": 180,
+  "network": "none",
+  "cases": {
+    "case1": {
+      "formulaSha256": "c906fc6dea15a5b059920a1843354f020a699a18398f0f3fbe9c9f3dd82e184a",
+      "proofSha256": "a07fe2188d3e463f66889ae2fdf41ddbfa67cc0a26ce637693de3e30d31bbd9d",
+      "proofBytes": 156201642,
+      "solverExit": 20,
+      "checkerExit": 0,
+      "checkerResult": "s VERIFIED UNSAT",
+      "checkerSeconds": 16.691,
+      "wallSeconds": 114
+    },
+    "coverage": {
+      "formulaSha256": "d82f71015e7809ba32ffbb8bda801ccc6f23b86eb7871de09df4d3d6b0483959",
+      "proofSha256": "504aa73e58dc8749b240dccdc74dbd0082154e590c0b1994caca64f727df3a10",
+      "proofBytes": 6078668,
+      "solverExit": 20,
+      "checkerExit": 0,
+      "checkerResult": "s VERIFIED UNSAT",
+      "checkerSeconds": 0.668,
+      "wallSeconds": 4
+    }
+  },
+  "cgroupPeakBytes": 34734080,
+  "scope": "Pinned lsr-check verifies separate contradictions for the exact case1 and coverage formulas. Coverage assumes all six negated cubes. These two checks leave the other five branch refutations and the full base-formula contradiction unresolved in this replay."
+}
