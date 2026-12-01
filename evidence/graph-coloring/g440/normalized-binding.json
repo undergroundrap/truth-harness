@@ -1,0 +1,9 @@
+{
+  "status": "bound",
+  "originalClauses": 8839,
+  "ratAdditions": 2640,
+  "normalizedClauses": 11479,
+  "splitVertex": 30,
+  "exactLeaves": 4,
+  "missingColorHasModel": true
+}

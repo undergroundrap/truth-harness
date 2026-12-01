@@ -1,0 +1,6 @@
+{
+  "normalization": "VALID",
+  "coverage": "VERIFIED UNSAT",
+  "badAnchorPivotExit": 1,
+  "missingColorExit": 1
+}

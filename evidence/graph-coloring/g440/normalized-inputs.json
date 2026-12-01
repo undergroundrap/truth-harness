@@ -1,0 +1,39 @@
+{
+  "status": "prepared",
+  "planSha256": "66dfeb6ec01db26dcda5957ea93a8df5827d398502cb6856d2e38ffbde76a0b4",
+  "originalClauses": 8839,
+  "ratAdditions": 2640,
+  "normalizedClauses": 11479,
+  "anchorVariables": [
+    453,
+    1074,
+    1391
+  ],
+  "splitVertex": 30,
+  "colors": [
+    121,
+    122,
+    123,
+    124
+  ],
+  "rootAssigned": 75,
+  "additionalAssignmentsByColor": [
+    27,
+    26,
+    28,
+    28
+  ],
+  "artifacts": {
+    "original.cnf": "bc323ec4c1dc95753e02b3e2141e136b5471b4c3a939114f2806705309843fae",
+    "unsplit.cnf": "691adef8e2a0ca6301d7ff0a0fb37177592b3b0fb632ab0d5d27a2b2331547d0",
+    "normalize.lrat": "f4e705a2f18dd9b6b79944053b7c31fe3b1efa6de1abebebc7b83c5be834ba12",
+    "bad-anchor-pivot.lrat": "0589f002d5dac6120b0292b6023a4f47ee00d6318a941f5abf9664445244cb83",
+    "coverage.cnf": "98de06344f05f95ba092ca875347eb1705c648047c86613ed255bcb7ce03bce8",
+    "coverage-missing.cnf": "33b642e77221042ddc51d6567225bbdfb174c7cf5e2b2fea3929cb32765a57e2",
+    "coverage.lrat": "dfbbb762ec7c669805c98bd49d9ffb604948f00ef5ba58149046c1e6e39aabdc",
+    "color0.cnf": "3e0e0865490f409f69c5717f8072c6952c37ad868b119764f5a787f203c0a19e",
+    "color1.cnf": "9233f6d9dcafd7ef485711e342176d95784af7cf32021667ccabd886a1976b63",
+    "color2.cnf": "295b2bb306caa6aef75b92255b117053e77207c65965b3874d24840d8223e01a",
+    "color3.cnf": "c54bb900f77d4e9d6ed5b4485bb3995e8d8326d15f4523493af9dcb6ab7975d7"
+  }
+}

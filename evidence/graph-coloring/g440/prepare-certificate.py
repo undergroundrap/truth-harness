@@ -53,7 +53,7 @@ def prefix(clauses, vertices):
     return additional, "".join(proof).encode("ascii"), len(triangles)
 
 
-def split_selector(variables, clauses):
+def unit_propagator(variables, clauses):
     affected = [[] for _ in range(2 * variables + 1)]
     units = []
     for clause in clauses:
@@ -87,6 +87,12 @@ def split_selector(variables, clauses):
                     if len(free) == 1:
                         queue.append(free[0])
         return values
+
+    return propagate
+
+
+def split_selector(variables, clauses):
+    propagate = unit_propagator(variables, clauses)
 
     def choose(cube):
         fixed = propagate(cube)
