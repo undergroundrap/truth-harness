@@ -1,0 +1,14 @@
+72e21688346a5c00e7a21277d50a27c744de571594d1b18b702c077b574d90ff  Weighted.lean
+83c5ea2d4d494244b8e83176f9fb22e5862e9d8d78910ba3d991b550a0e57c97  Finite.lean
+4e10e6c6b3ae0e3b3f589d627fe63adef9cf9b7fde49adafd6bad4b91182eb63  Toy.lean
+32a658a9c1e7a94d15ae33858f0f50690731e55dca097eec8fbf77c169abdfa4  ChoiceOneByte.lean
+97ecf3514367b9831cd091468fa620a9411397494b496e5a58867f11687a616c  replay-lean.sh
+e8b2146ff9a4fa79fc94a1abd0f67f435bbc441a4bdce77f117481177372551a  choice-fixture.py
+ba40ef0106562d53f686839522ab166b2bfa1d4a6f459c0dc3313dda2432f9aa  evidence/choice/layer-0.bin
+753b4b274f2d65fc78ca220dc770af797a33bd126c50ddd98ac6a0561ee0768e  evidence/choice/layer-1.bin
+5256de5683e308a70b0bacb49c066e30c4b59c41036396a2e03652291a27864d  ../lean-sorting-closure/ReadLayer.lean
+cfac5df32b62be59023dc61cbc5107b52b16bec8be509a70254e3ab6c6744417  ../../../tools/bounded-minimum/choice.py
+da1a0a225bf2d246ff15ce3e0c5331371c551455d1946f0ef4c5f113b9d91b32  ../../../tools/bounded-minimum/test_minimum.py
+768ca376f1608589edf94b877c4678b0ba0ed68811d97080259571562f69b453  ../../../tools/bounded-minimum/minimum.py
+3ac3c80acaf52726d22c64c0546c44c2c968fdc3e3069b2f146b65fc086537c3  ../../../tools/bounded-minimum/closure_sorting.py
+16bd4ec614dbbebbab0004d8eea5417c4ad2995a36c9c2e438ca89a1f63810ad  ../../../tools/bounded-minimum/sign.py

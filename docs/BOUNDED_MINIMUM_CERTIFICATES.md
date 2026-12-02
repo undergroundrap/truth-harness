@@ -24,6 +24,9 @@ The five initial 32-bit registers vary independently. EAX, EDX, and ESI are pres
 
 All instructions in this grammar act bitwise and uniformly. Five masks over the 32 one-bit assignments therefore represent the exact required word semantics. The closure witness starts at the exact initial state, contains no accepting state, and gives every affordable successor a label no greater than the prefix label plus its cost. Induction covers all allowed shorter sequences. This adapter uses an executable instruction model and closure checker.
 
+The separate [weighted closure Lean reference](examples/lean-weighted-closure/README.md)
+replays the generic argument, three-state controls, and the one-byte Choice fixture.
+
 ## Replay
 
 The lightweight regression command is `python3 -B tools/bounded-minimum/test_minimum.py`. It exercises the sign adapter with synthetic compiler and kernel receipts at the local observation boundary. It exercises the real Choice closure checker on a one-byte prefix cover and checks exact window binding for two equivalent bodies. The full packet replay uses the pinned Linux amd64 runtime with Python 3.11+ and GNU binutils. Keep the runtime offline and mount the tools and input packets read-only.
