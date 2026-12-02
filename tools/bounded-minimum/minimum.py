@@ -64,13 +64,13 @@ def unhex(raw):
     return bytes.fromhex(raw)
 
 
-def pinned_scope(path, pin):
+def pinned_scope(path, pin, *, format_name=SCOPE):
     need(re.fullmatch(r"[a-f0-9]{64}", pin) is not None, "REQUIRE_EXTERNAL_SCOPE_PIN")
     data = path.read_bytes()
     need(digest(data) == pin, "SCOPE_DIGEST_MISMATCH")
     s = read_json_bytes(data)
     shape(s, "format study grammar semantics eligibility cost pins", "SCOPE_SHAPE")
-    need(s["format"] == SCOPE and type(s["cost"]) is dict, "UNSUPPORTED_SCOPE")
+    need(s["format"] == format_name and type(s["cost"]) is dict, "UNSUPPORTED_SCOPE")
     return s
 
 
@@ -88,18 +88,13 @@ class Incumbent:
     reason: str
 
 
-def audit(scope_file, pin, certificate, domain):
-    scope = pinned_scope(scope_file, pin)
-    shape(certificate, "format scopeSha256 cost incumbent rows", "CERTIFICATE_SHAPE")
-    need(certificate["format"] == CERT and certificate["scopeSha256"] == pin, "CERTIFICATE_SCOPE")
-    need(same(scope["cost"], certificate["cost"]), "COST_MODEL_MISMATCH")
-    expected = list(domain.obligations(scope))
+def coverage_rows(expected, reported, *, allow_missing=False):
+    """Match supplied rows to independently derived obligations."""
     ids = set()
     for key, _ in expected:
         need(type(key) is str and key not in ids, "DUPLICATE_DOMAIN_ID")
         ids.add(key)
 
-    reported = certificate["rows"]
     need(type(reported) is list and len(reported) <= len(expected), "COVERAGE_ROW_COUNT")
     records = {}
     for row in reported:
@@ -110,8 +105,20 @@ def audit(scope_file, pin, certificate, domain):
         need(row["witness"] is None or type(row["witness"]) is dict, "WITNESS_SHAPE")
         records[key] = row
     for key, term in expected:
-        need(key in records, f"MISSING_CANDIDATE {key}")
-        need(same(records[key]["term"], term), f"CANDIDATE_TERM_MISMATCH {key}")
+        if key not in records:
+            need(allow_missing, f"MISSING_CANDIDATE {key}")
+        else:
+            need(same(records[key]["term"], term), f"CANDIDATE_TERM_MISMATCH {key}")
+    return records
+
+
+def audit(scope_file, pin, certificate, domain):
+    scope = pinned_scope(scope_file, pin)
+    shape(certificate, "format scopeSha256 cost incumbent rows", "CERTIFICATE_SHAPE")
+    need(certificate["format"] == CERT and certificate["scopeSha256"] == pin, "CERTIFICATE_SCOPE")
+    need(same(scope["cost"], certificate["cost"]), "COST_MODEL_MISMATCH")
+    expected = list(domain.obligations(scope))
+    records = coverage_rows(expected, certificate["rows"])
 
     incumbent = certificate["incumbent"]
     shape(incumbent, "body cost witness", "INCUMBENT_SHAPE")
@@ -119,7 +126,7 @@ def audit(scope_file, pin, certificate, domain):
     threshold = domain.body_cost(scope, raw)
     need(type(incumbent["cost"]) is int and incumbent["cost"] == threshold, "INCUMBENT_COST_MISMATCH")
     binding = domain.check_incumbent(scope, incumbent, raw)
-    need(binding.member is None or binding.member in ids, "INCUMBENT_OUTSIDE_DOMAIN")
+    need(binding.member is None or binding.member in records, "INCUMBENT_OUTSIDE_DOMAIN")
 
     gaps = []
     counts = Counter()
