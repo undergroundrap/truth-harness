@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from choice import (LAYOUT, START, ChoiceDomain, Instruction, PrefixClosure, accepting,
                     check_elf)
+from closure_sorting import CASE_CERT, ENCODING, scope_definition, verify
 from minimum import CERT, SCOPE, Incumbent, Reject, audit, file_digest
 from sign import FORMS, OPS, TERM_COST, SignDomain
 
@@ -223,6 +224,85 @@ class ChoiceTest(ScratchTest):
             self.assertEqual(check_elf(self.root, scope, actual), 128)
             with self.assertRaisesRegex(Reject, "CHOICE_INCUMBENT_BYTES_MISMATCH"):
                 check_elf(self.root, scope, other)
+
+
+class SortingClosureTest(ScratchTest):
+    def setUp(self):
+        super().setUp()
+        self.scope = self.root / "scope.json"
+        scope = scope_definition(4, 1, 5)
+        write_json(self.scope, scope)
+        self.layer_one = bytes.fromhex("dddd f3f3 f5f5 0fff 33ff 55ff")
+        network = [[0, 1], [2, 3], [0, 2], [1, 3], [1, 2]]
+        self.cert = {
+            "format": CASE_CERT, "scopeSha256": file_digest(self.scope), "cost": scope["cost"],
+            "rows": [
+                {"id": "upper", "term": {"wireCount": 4, "cost": 5},
+                 "witness": {"comparators": network}},
+                self.layer(0, b"\xff\xff"),
+                self.layer(1, self.layer_one),
+            ],
+        }
+
+    def layer(self, depth, data):
+        path = self.root / f"layer-{depth:02d}.bin"
+        path.write_bytes(data)
+        return {
+            "id": f"lower.layer.{depth:02d}",
+            "term": {"depth": depth, "wireCount": 4, "stateBytes": 2, "encoding": ENCODING},
+            "witness": {"stateCount": len(data) // 2, "sha256": file_digest(path)},
+        }
+
+    def replay(self, cert, scope=None):
+        scope = self.scope if scope is None else scope
+        path = self.root / "certificate.json"
+        write_json(path, cert)
+        return verify(scope, file_digest(scope), path)
+
+    def assert_gap(self, result, reason):
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertEqual(result["coverage"]["unresolved"],
+                         [{"id": "lower.layer.01", "reason": reason}])
+
+    def test_clean_layers(self):
+        result = self.replay(self.cert)
+        self.assertEqual(result["status"], "VERIFIED")
+        self.assertEqual(result["closure"]["claimedInterval"], [2, 5])
+        self.assertEqual(result["closure"]["checkedTransitions"], 6)
+
+    def test_missing_evidence_names_obligation(self):
+        short = dict(self.cert, rows=self.cert["rows"][:-1])
+        self.assert_gap(self.replay(short), "MISSING_CANDIDATE")
+        null = deepcopy(self.cert)
+        null["rows"][-1]["witness"] = None
+        self.assert_gap(self.replay(null), "MISSING_WITNESS")
+        (self.root / "layer-01.bin").unlink()
+        self.assert_gap(self.replay(self.cert), "MISSING_LAYER_FILE 1")
+
+    def test_valid_shorter_budget_is_bound(self):
+        short_scope = self.root / "short.json"
+        scope = scope_definition(4, 0, 5)
+        write_json(short_scope, scope)
+        short = dict(self.cert, scopeSha256=file_digest(short_scope), cost=scope["cost"],
+                     rows=self.cert["rows"][:-1])
+        self.assertEqual(self.replay(short, short_scope)["closure"]["claimedInterval"], [1, 5])
+        with self.assertRaisesRegex(Reject, "CERTIFICATE_SCOPE"):
+            self.replay(short)
+        short.update(scopeSha256=self.cert["scopeSha256"], cost=self.cert["cost"])
+        self.assert_gap(self.replay(short), "MISSING_CANDIDATE")
+
+    def test_resealed_state_mutation_rejects(self):
+        for replacement in (b"", b"\x01\x00"):
+            with self.subTest(replacement=replacement):
+                self.cert["rows"][-1] = self.layer(1, replacement + self.layer_one[2:])
+                with self.assertRaisesRegex(Reject, "MISSING_SUCCESSOR depth=1"):
+                    self.replay(self.cert)
+
+    def test_failing_witness_has_counterexample(self):
+        self.cert["rows"][0]["witness"]["comparators"] = [[0, 1]] * 5
+        result = self.replay(self.cert)
+        self.assertEqual(result["status"], "COUNTEREXAMPLE")
+        self.assertEqual(result["coverage"]["counterexamples"][0]["id"], "upper")
 
 
 if __name__ == "__main__":
