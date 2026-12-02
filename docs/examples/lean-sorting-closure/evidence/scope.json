@@ -1,0 +1,57 @@
+{
+  "cost": {
+    "lowerBudget": 4,
+    "metric": "total-comparator-count",
+    "upperCost": 5
+  },
+  "eligibility": {
+    "lowerBudget": 4,
+    "upperCost": 5
+  },
+  "format": "truth-harness.bounded-coverage-scope.v1",
+  "grammar": {
+    "comparators": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "sequence": "ordered compare-exchanges; repeated pairs allowed",
+    "symmetry": "none",
+    "wires": 4
+  },
+  "pins": {
+    "layerEncoding": "strictly increasing unsigned little-endian output masks",
+    "stateBytes": 2
+  },
+  "semantics": {
+    "compareExchange": "min on lower-index wire; max on higher-index wire",
+    "initial": "all words before any exchange",
+    "inputs": "all binary words",
+    "layer": "exact distinct output sets after the given depth",
+    "sort": "nondecreasing wire order",
+    "state": "mask bit x is set iff binary word x can be output",
+    "wireBit": "wire i is bit i of the word"
+  },
+  "study": "sorting-network-output-set-closure-v1"
+}

@@ -1,0 +1,107 @@
+{
+  "cost": {
+    "lowerBudget": 4,
+    "metric": "total-comparator-count",
+    "upperCost": 5
+  },
+  "format": "truth-harness.bounded-coverage-certificate.v1",
+  "rows": [
+    {
+      "id": "upper",
+      "term": {
+        "cost": 5,
+        "wireCount": 4
+      },
+      "witness": {
+        "comparators": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lower.layer.00",
+      "term": {
+        "depth": 0,
+        "encoding": "strictly increasing unsigned little-endian output masks",
+        "stateBytes": 2,
+        "wireCount": 4
+      },
+      "witness": {
+        "sha256": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb",
+        "stateCount": 1
+      }
+    },
+    {
+      "id": "lower.layer.01",
+      "term": {
+        "depth": 1,
+        "encoding": "strictly increasing unsigned little-endian output masks",
+        "stateBytes": 2,
+        "wireCount": 4
+      },
+      "witness": {
+        "sha256": "a646e15b5bd0b6a7ceefcf2dc8391e0450e749604d3e253984be3a55229666bc",
+        "stateCount": 6
+      }
+    },
+    {
+      "id": "lower.layer.02",
+      "term": {
+        "depth": 2,
+        "encoding": "strictly increasing unsigned little-endian output masks",
+        "stateBytes": 2,
+        "wireCount": 4
+      },
+      "witness": {
+        "sha256": "a21ddc1dacbaf3f86ec1a7efb5ea713cb1347f8d8920e24d955c1622b3d34c20",
+        "stateCount": 17
+      }
+    },
+    {
+      "id": "lower.layer.03",
+      "term": {
+        "depth": 3,
+        "encoding": "strictly increasing unsigned little-endian output masks",
+        "stateBytes": 2,
+        "wireCount": 4
+      },
+      "witness": {
+        "sha256": "f142535aa54f3961a63979f6b87637b292c3816a0a506cad76602ac2d9f81924",
+        "stateCount": 32
+      }
+    },
+    {
+      "id": "lower.layer.04",
+      "term": {
+        "depth": 4,
+        "encoding": "strictly increasing unsigned little-endian output masks",
+        "stateBytes": 2,
+        "wireCount": 4
+      },
+      "witness": {
+        "sha256": "c8c779e098299ea92fe02fe1fbd0b0fc8dc34f10b4644edde42013b13ab8fb4e",
+        "stateCount": 40
+      }
+    }
+  ],
+  "scopeSha256": "cca92010af8431768d1a14ccb76a83cf61d8ab56759f2347a7e8d2057448e1e2"
+}
