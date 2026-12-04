@@ -86,3 +86,6 @@ fresh model responses need not reproduce word for word.
 
 The earlier protocol trials and the wording-only scope follow-up are separate
 local records. Their results are not changed by this protocol.
+
+For the separate two-stage experiment that withholds certificate formats
+until agents choose a verifier, see [Blind CS verifier discovery](CS_VERIFIER_DISCOVERY_BENCHMARK.md).
