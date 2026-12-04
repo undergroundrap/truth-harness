@@ -27,6 +27,9 @@ const modelSchema = z.strictObject({
     z.strictObject({ kind: z.literal("no_distinguishing_word") }),
   ]),
 });
+const querySchema = modelSchema.omit({ claim: true }).extend({
+  schema_version: z.literal("truth-harness.automata-cost-query.v0"),
+});
 const names = ["common_alphabet", "total_deterministic_transitions", "acceptance_xor",
   "nonnegative_exact_fees", "product_graph_binding", "weighted_distance_certificate", "claim"];
 const sha = text => createHash("sha256").update(text).digest("hex");
@@ -42,16 +45,28 @@ function ownsOnly(value, keys) {
     && Object.keys(value).every(key => keys.includes(key));
 }
 
-function readModel(raw) {
+function ownsClaimFields(value) {
+  return ownsOnly(value, ["kind", "word", "cost"])
+    && (value.kind !== "no_distinguishing_word" || Object.keys(value).length === 1);
+}
+
+export function isAutomataCostClaim(value) {
+  return ownsClaimFields(value)
+    && (value.kind === "no_distinguishing_word" ||
+      (value.kind === "least_cost" && Array.isArray(value.word) && value.word.length <= maxPairs
+        && value.word.every(item => typeof item === "string") && typeof value.cost === "string"))
+    && modelSchema.shape.claim.safeParse(value).success;
+}
+
+function readModel(raw, schema) {
   if (typeof raw !== "string" || Buffer.byteLength(raw, "utf8") > maxBytes) return null;
   try {
     const input = parseUniqueJson(raw, { naturalNumbersOnly: true });
     // Check own fields before schema parsing, including keys such as __proto__.
-    if (!ownsOnly(input, Object.keys(modelSchema.shape))
+    if (!ownsOnly(input, Object.keys(schema.shape))
       || ![input.left, input.right].every(side => ownsOnly(side, Object.keys(machine.shape)))
-      || !ownsOnly(input.claim, ["kind", "word", "cost"])
-      || (input.claim.kind === "no_distinguishing_word" && Object.keys(input.claim).length !== 1)) return null;
-    const parsed = modelSchema.safeParse(input);
+      || (schema === modelSchema && !ownsClaimFields(input.claim))) return null;
+    const parsed = schema.safeParse(input);
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
@@ -59,8 +74,18 @@ function readModel(raw) {
 }
 
 export function checkAutomataCostApplicability(modelRaw, certificateRaw) {
-  const model = readModel(modelRaw);
+  const model = readModel(modelRaw, modelSchema);
   if (!model) return report({ status: "invalid", error: "invalid_model" });
+  return analyzeModel(model, modelRaw, certificateRaw, false);
+}
+
+export function inspectAutomataCostQuery(queryRaw) {
+  const query = readModel(queryRaw, querySchema);
+  if (!query) return report({ status: "invalid", error: "invalid_query" });
+  return analyzeModel(query, queryRaw, undefined, true);
+}
+
+function analyzeModel(model, modelRaw, certificateRaw, planOnly) {
   const checks = Object.fromEntries(names.map(name => [name, { status: "not_checked" }]));
   const hashes = { model_sha256: sha(modelRaw) };
   const finish = (status, fields = {}) => report({ status, ...hashes, checks, ...fields });
@@ -132,6 +157,20 @@ export function checkAutomataCostApplicability(modelRaw, certificateRaw) {
   const edges = pairs * alphabet.length;
   const source = vertex(left.start, right.start);
   if (pairs > maxPairs || edges > maxEdges) return fail("declined", "product_graph_binding", "product_exceeds_limits");
+  function* productEdges() {
+    for (const [l, leftRow] of left.transitions.entries()) {
+      for (const [r, rightRow] of right.transitions.entries()) {
+        for (const [a, p] of leftRow.entries()) yield [vertex(l, r), vertex(p, rightRow[a]), stepFee(l, r, a)];
+      }
+    }
+  }
+  if (planOnly) {
+    const mismatch_vertices = [];
+    for (let v = 0; v < pairs; v++) {
+      if (differs(Math.floor(v / width), v % width)) mismatch_vertices.push(v);
+    }
+    return { model, graph: { vertex_count: pairs, source, edges: [...productEdges()] }, mismatch_vertices, checks };
+  }
   if (certificateRaw === undefined) return finish("incomplete", { needed: "weighted_path_certificate" });
 
   let certificate;
@@ -142,16 +181,13 @@ export function checkAutomataCostApplicability(modelRaw, certificateRaw) {
   if (request.vertex_count !== pairs || request.source !== source || request.edges.length !== edges) {
     return fail("rejected", "product_graph_binding", "graph_dimensions_or_source_mismatch");
   }
-  for (const [l, leftRow] of left.transitions.entries()) {
-    for (const [r, rightRow] of right.transitions.entries()) {
-      for (const [a, p] of leftRow.entries()) {
-        const index = key(l, r, a);
-        const [from, to, cost] = request.edges[index];
-        if (from !== vertex(l, r) || to !== vertex(p, rightRow[a]) || cost !== stepFee(l, r, a)) {
-          return fail("rejected", "product_graph_binding", "product_edge_mismatch", { edge_index: index });
-        }
-      }
+  let index = 0;
+  for (const [expectedFrom, expectedTo, expectedCost] of productEdges()) {
+    const [from, to, cost] = request.edges[index];
+    if (from !== expectedFrom || to !== expectedTo || cost !== expectedCost) {
+      return fail("rejected", "product_graph_binding", "product_edge_mismatch", { edge_index: index });
     }
+    index++;
   }
   pass("product_graph_binding", { vertex_count: pairs, edge_count: edges, source });
   if (weighted.status !== "accepted") {

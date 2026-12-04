@@ -71,6 +71,49 @@ rechecks the distance certificate, and validates the claimed word or absence.
 and refers to the matching theorem, but does not replay Lean, certify the
 upstream decoder, or admit a proof into the workspace.
 
+## Model-First Handoff
+
+When the answer is not known, start with a
+[`truth-harness.automata-cost-query.v0` document](../fixtures/weighted-paths/automata-handoff-query.json).
+It uses the same machine, alphabet, and fee fields as the instance format,
+including fees that depend on the pair of states before a transition.
+It excludes the `claim` field. Use the development image for these commands:
+
+```sh
+node tools/automata-cost-handoff.mjs plan fixtures/weighted-paths/automata-handoff-query.json
+node tools/automata-cost-handoff.mjs replay fixtures/weighted-paths/automata-handoff-query.json fixtures/weighted-paths/automata-handoff-submission.json
+```
+
+A `ready` plan gives the ordered product `graph`, its acceptance-mismatch
+vertices, and the three steps: build the graph, check weighted labels,
+then check the original claim. It does not run a path solver or assert an
+answer. A graph too large even for the smallest certificate envelope is
+declined; the final certificate must also fit the 64 KiB input limit.
+Nondeterministic or partial transitions and negative fees still decline.
+
+Pass just the planned `graph` to an independent nonnegative shortest-path
+producer. Return the computed `labels` and proposed original `claim` in a
+[`truth-harness.automata-cost-handoff-submission.v0` document](../fixtures/weighted-paths/automata-handoff-submission.json),
+with the plan's `query_sha256` and `graph_sha256`. The claim may be
+`least_cost` with a word and exact total price, or
+`no_distinguishing_word`. The submitter cannot supply a replacement graph,
+machine, command, or trust label.
+
+Replay rebuilds the graph from the original query bytes, checks both
+bindings, and actually runs the existing weighted certificate and
+original-model checks. The example verifies `r,r,t` at total cost 9.
+Keep the exact query and submission together: they are sufficient to
+recompute the graph and replay. The result records both input hashes,
+the graph digest, the reconstructed model and certificate digests, and
+the nested checks. Bytes with different whitespace have a different
+original query hash, even when their graph is identical.
+
+Exit 0 means a plan is ready or the handoff was replayed, 1 means declined
+or rejected, and 2 means invalid input or I/O. At most one input can be
+stdin (`-`). Neither the plan nor the instance replay is a kernel proof.
+These steps cover one checked reduction, not the composition of arbitrary
+results across engines.
+
 ## One-Command Offline Replay
 
 With the reviewed local Lean pilot image (below) and a local Truth Harness
